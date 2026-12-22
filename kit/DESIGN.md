@@ -1,0 +1,264 @@
+---
+version: alpha
+name: 88OS
+description: Dark, monochrome product system. Colour only carries status and priority.
+colors:
+  primary: "#ffffff"
+  black: "#000000"
+  bg: "#080808"
+  surface: "#151515"
+  surface-raised: "#252525"
+  text: "#ffffff"
+  muted: "#a3a3a3"
+  border: "#303030"
+  border-strong: "#737373"
+  status-backlog: "#8c8c8c"
+  status-todo: "#e5e5e5"
+  status-progress: "#3b82f6"
+  status-review: "#a78bfa"
+  status-done: "#22c55e"
+  status-blocked: "#ef4444"
+  priority-p0: "#ff5c5c"
+  priority-p1: "#f59e0b"
+  priority-p2: "#a3a3a3"
+  priority-p3: "#8c8c8c"
+typography:
+  h1:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 48px
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: -0.02em
+  h2:
+    fontFamily: Plus Jakarta Sans
+    fontSize: 30px
+    fontWeight: 600
+    lineHeight: 1.2
+  body:
+    fontFamily: Inter
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
+  ui:
+    fontFamily: Inter
+    fontSize: 14px
+    fontWeight: 500
+    lineHeight: 1.5
+  small:
+    fontFamily: Inter
+    fontSize: 12px
+    fontWeight: 500
+    lineHeight: 1.5
+  mono:
+    fontFamily: IBM Plex Mono
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.5
+rounded:
+  sm: 4px
+  md: 8px
+spacing:
+  1: 4px
+  2: 8px
+  4: 16px
+  6: 24px
+  8: 32px
+  12: 48px
+  16: 64px
+motion:
+  fast:
+    duration: 120ms
+    timingFunction: cubic-bezier(0.4, 0, 0.2, 1)
+  base:
+    duration: 200ms
+    timingFunction: cubic-bezier(0.4, 0, 0.2, 1)
+  slow:
+    duration: 320ms
+    timingFunction: cubic-bezier(0.4, 0, 0.2, 1)
+components:
+  button-primary:
+    backgroundColor: "{colors.text}"
+    textColor: "{colors.bg}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.md}"
+    height: 36px
+  button-secondary:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.md}"
+    height: 36px
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.4}"
+  supporting-text:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.muted}"
+    typography: "{typography.ui}"
+  chip:
+    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.text}"
+    typography: "{typography.small}"
+    rounded: "{rounded.sm}"
+---
+
+# 88OS
+
+## Overview
+
+88OS is an operating system for work run by people and AI agents. The look is intelligent, precise, calm, systematic and scalable: black and white, thin lines, plenty of space, a field of dots as the brand signal.
+
+Workflow for every UI task:
+
+1. Read this file.
+2. Use only the tokens, classes and components in this folder. Never invent a colour, radius, font or effect. Ask when something is missing.
+3. Run `node 88os/check-brand.mjs` and fix every error before you report the work as done.
+
+| File | Use |
+|---|---|
+| `@tokens.css` | Every value, as `--os-*` variables. Load it first. |
+| `@shadcn.css` | Maps shadcn/ui to the tokens and adds classes such as `bg-os-surface`. Tailwind v4 only. |
+| `@check-brand.mjs` | Finds brand errors. Run it on the whole project. |
+| `@agents-snippet.md` | Paste into the project's `AGENTS.md` or `CLAUDE.md`. |
+
+This folder is a copy named `88os/` at the project root (in a static site, the folder that is served). Do not edit files in it; change the brand kit and copy it again.
+
+Set up plain HTML, in `<head>`, before the page's own CSS:
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="88os/tokens.css">
+```
+
+Set up Next.js with shadcn/ui and Tailwind v4:
+
+```css
+/* globals.css, after the existing @import lines; use ../../88os/ when it is in src/app */
+@import "../88os/tokens.css";
+@import "../88os/shadcn.css";
+```
+
+```tsx
+// layout.tsx: the font variables and "dark" go on <html>, not on <body>
+const sans = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-inter' })
+const display = Plus_Jakarta_Sans({ subsets: ['latin', 'vietnamese'], variable: '--font-jakarta' })
+const mono = IBM_Plex_Mono({ subsets: ['latin', 'vietnamese'], weight: '400', variable: '--font-plex-mono' })
+<html className={`dark ${sans.variable} ${display.variable} ${mono.variable}`}>
+```
+
+## Colors
+
+- 90–95% of every screen is black, white and grey. Status and priority are the only colour. There is no accent colour and no light theme.
+- `bg` is the page, `surface` is a card or popover, `surface-raised` is a highlighted row, a chip or a kanban column.
+- `text` is primary text and the primary button. `muted` is supporting text.
+- `border` divides areas. `border-strong` outlines inputs and secondary buttons, because it must be visible.
+- Contrast is at least 4.5:1 for text and 3:1 for dots and control outlines.
+- Status is always a coloured dot plus a text label, never colour alone. The label is `text` or `muted`; status colours are not text colours.
+
+| Status | Token | Meaning |
+|---|---|---|
+| Backlog | `status-backlog` | Not scheduled |
+| To Do | `status-todo` | Ready to start |
+| In Progress | `status-progress` | Being worked on |
+| In Review | `status-review` | Waiting for approval |
+| Completed | `status-done` | Approved |
+| Blocked | `status-blocked` | Cannot continue |
+
+| Priority | Token | Meaning |
+|---|---|---|
+| P0 Critical | `priority-p0` | Handle now |
+| P1 High | `priority-p1` | Do first |
+| P2 Normal | `priority-p2` | Usual order |
+| P3 Low | `priority-p3` | Can wait |
+
+- Priority is not status: P0 is about impact, Blocked means work cannot continue, Overdue means the due date has passed. Show Overdue as its own text signal next to the date.
+- Colour the priority label, a thin border or an icon. Never fill a whole card with red.
+- Charts use white and greys. Tell series apart with labels, line style or shade.
+
+## Typography
+
+- Plus Jakarta Sans is for H1 and H2 only, weight 500–700. Inter is for everything else, weight 400–600. IBM Plex Mono is for technical text: task IDs, codes, timestamps.
+- H1 is 48px (32px on mobile) with -2% tracking. H2 is 30px (24px on mobile). Body is 14–16px with line height 1.5.
+- Numbers are Inter with `font-variant-numeric: tabular-nums`, except inside IDs, codes and timestamps.
+- All three fonts must load their Vietnamese subset. No thin weights in tables.
+
+## Layout
+
+- Spacing follows an 8px grid, with 4px for tight gaps. Use the `--os-space-*` tokens.
+- Touch targets are at least 44px on touch screens. Controls are 36px high with a mouse.
+- Layouts work from 360px wide with no sideways page scroll. Wide tables and boards scroll inside their own container.
+- One primary button per screen area.
+- KPIs must be readable without colour. Show the number first, then the change.
+
+## Elevation & Depth
+
+Depth comes from the step `bg` → `surface` → `surface-raised` and a 1px border. No drop shadows, no strong glow, no glass blur.
+
+## Shapes
+
+- Corners are 8px, or 4px for small parts such as chips. Buttons are 8px, not pills. Only dots and avatars are round.
+- Borders are 1px.
+- Icons are Lucide, line 1.5–2px: `lucide-react` in React, inline SVG in HTML. No emoji as icons, except in Telegram messages.
+- Photos are neutral, clean and low in saturation.
+
+Logo:
+
+- Keep clear space of at least the height of the "8" around the wordmark.
+- Keep the proportions and high contrast: light on dark, or dark on light.
+- No bent letters, no gradient, no glow, no coloured outline. Do not redraw the logo or type a replacement.
+
+## Motion & Micro-interaction
+
+- Motion explains a change of state; it never decorates. Product UI uses CSS transitions with `--os-duration-*` and `--os-ease`. Name the properties; never `transition: all`.
+- `fast` is hover and press, `base` is menus and toasts, `slow` is dialogs and panels.
+- Everything must respect `prefers-reduced-motion`. The duration tokens become 0ms on their own; scripted motion must handle it.
+- Particles are the system signal. Use them for a hero, a loading state or an empty state, one canvas per screen. Transitions take 600–1600ms, ease-in-out; with reduced motion they are one static frame. Never behind dense data, and never in place of a product image or real data.
+
+## Voice & Content Strategy
+
+- Follow the project's language when it has one. Otherwise headlines, buttons, status and priority labels are English; descriptions, help and error messages are Vietnamese.
+- The brand line is "Intelligence in Motion". Do not write another tagline.
+- Buttons start with a verb and use sentence case: "Create task", "View details".
+- Short and concrete. An error says what happened and what to do next: "Không lưu được task. Kiểm tra kết nối rồi thử lại."
+- Label sample numbers "Example data". Never present invented figures as real.
+
+Task workflow: the member finishes → In Review → an admin approves → Completed. A rejected task goes back to In Progress with a reason. A member never sets Completed directly.
+
+Telegram bot messages:
+
+- Emoji + label + task ID + one main action. Other actions are secondary.
+- Status: ⚫ Backlog, ⚪ To Do, 🔵 In Progress, 🟣 In Review, 🟢 Completed, 🔴 Blocked. Priority: 🔺 P0, 🔸 P1; P2 and P3 are text only.
+- Send with `parse_mode: HTML` and escape `<`, `>` and `&` in every dynamic value.
+
+```
+🔵 <b>In Progress</b> · <code>TASK-031</code>
+MCP Sync Server
+🔺 P0 Critical · @member · Due today
+```
+
+Telegram Mini App: verify `initData` on the server. Never grant access from `initDataUnsafe`.
+
+## Components
+
+- React: use shadcn/ui for primitives such as button, input, dialog and tabs. Do not build a second set.
+- A task card shows ID, title, owner, priority, due date and status.
+- Design every state: default, hover, focus, disabled, loading, empty and error. Keyboard focus is always visible.
+- Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.
+- Load a project's old CSS inside a layer, or it overrides this kit: `@import "legacy.css" layer(base)`.
+
+## Do's and Don'ts
+
+| Do | Don't |
+|---|---|
+| `color: var(--os-muted)` or `text-os-muted` | Hex values, `text-white`, `bg-zinc-900`, `bg-blue-500` |
+| Dot plus label for status | A coloured dot alone, or a coloured card |
+| Flat surfaces and 1px borders | Gradients, glow, `backdrop-blur`, `shadow-lg` |
+| 4px and 8px corners | Pill buttons, 16px cards |
+| Empty space and one clear action | Several primary buttons side by side |
+| Particles in a hero or empty state | Particles behind a table or a board |
+
+Browser and Telegram chrome (`theme-color`, `setHeaderColor`) cannot read variables: write the hex value of `bg` there.
+
+If an exception is truly needed (a partner's logo colour), ask first, then mark the line with `os-allow: <reason>`.
