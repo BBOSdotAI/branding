@@ -333,7 +333,7 @@ Rules for components:
 - Plain HTML: use the `os-*` classes for everything. Lay out with `os-row`, `os-stack` and `os-grid`; other layout CSS is yours, written with the tokens.
 - Tabs and the command palette are layout only: wire their behaviour, including arrow keys, in the project. Hide a toast after about 5 seconds with `hidePopover()`.
 - `os-flow` goes inside `os-fabric`, which decides when the diagram stacks.
-- A task card shows ID, title, owner, priority, due date and status. On a board the column header shows the status, so the card leaves it out. A list of one person's own tasks leaves out the owner.
+- A task card shows ID, title, owner, priority, due date and status. A board has a column for every status in use, Blocked included. On a board the column header shows the status, so the card leaves it out. A list of one person's own tasks leaves out the owner.
 - Design every state: default, hover, focus, disabled, loading, empty and error. Keyboard focus is always visible.
 - Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.
 - Load a project's old CSS inside a layer, or it overrides this kit: `@import "legacy.css" layer(base)`.

@@ -136,7 +136,7 @@
 
   .os-board {
     display: grid;
-    grid-auto-columns: minmax(240px, 1fr);
+    grid-auto-columns: minmax(216px, 1fr); /* five columns fit in 1120px */
     grid-auto-flow: column;
     gap: var(--os-space-2);
     overflow-x: auto;
