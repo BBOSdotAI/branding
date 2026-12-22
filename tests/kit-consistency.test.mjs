@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { COMPONENTS, parseExamples } from '../showcase/fragments.js'
 
 const kit = new URL('../kit/', import.meta.url)
 const design = readFileSync(new URL('DESIGN.md', kit), 'utf8').replaceAll('\r\n', '\n')
@@ -48,7 +49,7 @@ test('every DESIGN.md value equals the token of the same name', () => {
     assert.equal(value, tokens[token], `${key} differs from --os-${token}`)
     compared.add(token)
   }
-  const missing = Object.keys(tokens).filter((name) => !compared.has(name) && !/^(font-|stroke|touch)/.test(name))
+  const missing = Object.keys(tokens).filter((name) => !compared.has(name) && !/^(font-|stroke|touch|control)/.test(name))
   assert.deepEqual(missing, [], 'tokens missing from DESIGN.md')
 })
 
@@ -64,6 +65,7 @@ test('the text of DESIGN.md agrees with the tokens', () => {
     `H1 is ${tokens['size-h1']} (${mobile['size-h1']} on mobile)`,
     `H2 is ${tokens['size-h2']} (${mobile['size-h2']} on mobile)`,
     `at least ${tokens.touch} on touch`,
+    `Controls are ${tokens.control} high`,
   ]) assert.ok(body.includes(text), text)
   for (const font of ['sans', 'display', 'mono']) {
     const [, variable, family] = tokens[`font-${font}`].match(/^var\((--[\w-]+), "(.+?)"\)/)
@@ -101,6 +103,16 @@ test('shadcn.css maps every shadcn variable to the right token', () => {
   const colors = Object.entries(tokens).filter(([, value]) => value.startsWith('#')).map(([name]) => name)
   assert.deepEqual(variables(bridge.match(/@theme inline \{([^}]+)\}/)[1]),
     Object.fromEntries(colors.map((name) => [`color-os-${name}`, `var(--os-${name})`])))
+})
+
+test('every component file is parsed whole, shown in the showcase and listed in DESIGN.md', () => {
+  const files = readdirSync(new URL('components/', kit)).sort()
+  assert.deepEqual(files, COMPONENTS.map(([name]) => `${name}.html`).sort())
+  for (const file of files) {
+    const html = readFileSync(new URL(`components/${file}`, kit), 'utf8').replaceAll('\r\n', '\n')
+    assert.equal(parseExamples(html).length, html.match(/data-example/g).length, `${file}: every example needs data-example, data-use and an unindented closing tag`)
+    assert.ok(design.includes(`\`@components/${file}\``), `${file} is missing from DESIGN.md`)
+  }
 })
 
 test('every @file named in DESIGN.md exists', () => {

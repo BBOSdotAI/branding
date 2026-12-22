@@ -1,0 +1,44 @@
+<section data-example="Text input" data-use="Nhãn luôn hiện, không dùng placeholder thay nhãn.">
+  <div class="os-field">
+    <label class="os-label" for="task-title">Task title</label>
+    <input class="os-input" id="task-title" name="title" placeholder="MCP Sync Server" aria-describedby="task-title-hint">
+    <p class="os-hint" id="task-title-hint">Ngắn gọn, bắt đầu bằng động từ hoặc tên hạng mục.</p>
+  </div>
+</section>
+
+<section data-example="Input with error" data-use="Nói rõ điều gì sai và cách sửa. Lỗi nằm ngay dưới ô nhập.">
+  <div class="os-field">
+    <label class="os-label" for="task-due">Due date</label>
+    <input class="os-input" id="task-due" name="due" value="31/02/2026" aria-invalid="true" aria-describedby="task-due-error">
+    <p class="os-error" id="task-due-error">Ngày không tồn tại. Nhập theo dạng ngày/tháng/năm, ví dụ 28/02/2026.</p>
+  </div>
+</section>
+
+<section data-example="Select and textarea" data-use="Dùng select của trình duyệt để chạy tốt trên mobile.">
+  <div class="os-stack">
+    <div class="os-field">
+      <label class="os-label" for="task-priority">Priority</label>
+      <select class="os-input" id="task-priority" name="priority">
+        <option>P0 Critical</option>
+        <option>P1 High</option>
+        <option selected>P2 Normal</option>
+        <option>P3 Low</option>
+      </select>
+    </div>
+    <div class="os-field">
+      <label class="os-label" for="task-reason">Rejection reason</label>
+      <textarea class="os-input" id="task-reason" name="reason" placeholder="Thiếu test cho trường hợp mất kết nối."></textarea>
+    </div>
+  </div>
+</section>
+
+<section data-example="Checkbox and radio" data-use="Checkbox để bật tắt từng mục, radio để chọn một trong vài mục.">
+  <div class="os-stack">
+    <label class="os-check"><input type="checkbox" name="notify" checked> Notify the owner on Telegram</label>
+    <fieldset class="os-fieldset">
+      <legend class="os-label">Show tasks</legend>
+      <label class="os-check"><input type="radio" name="scope" value="mine" checked> My tasks</label>
+      <label class="os-check"><input type="radio" name="scope" value="team"> Whole team</label>
+    </fieldset>
+  </div>
+</section>

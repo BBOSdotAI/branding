@@ -10,7 +10,12 @@ const SELF = fileURLToPath(import.meta.url)
 const KIT_DIR = dirname(SELF)
 const EXTENSIONS = new Set(['.css', '.scss', '.less', '.html', '.js', '.jsx', '.mjs', '.ts', '.tsx', '.mts', '.mdx', '.vue', '.svelte', '.astro'])
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'out', 'coverage'])
-const KIT_COLORS = readFileSync(join(KIT_DIR, 'tokens.css'), 'utf8').match(/#[\da-f]{6}\b/gi)
+const TOKENS_CSS = readFileSync(join(KIT_DIR, 'tokens.css'), 'utf8')
+const KIT_COLORS = TOKENS_CSS.match(/#[\da-f]{6}\b/gi)
+const KIT_TOKENS = new Set(TOKENS_CSS.match(/--os-[\w-]+(?=:)/g))
+const KIT_CSS = readdirSync(join(KIT_DIR, 'styles')).map((name) => readFileSync(join(KIT_DIR, 'styles', name), 'utf8')).join('')
+const KIT_CLASSES = new Set(KIT_CSS.match(/(?<=\.)os-[\w-]+/g))
+const KIT_VALUES = new Set(KIT_CSS.match(/os-[\w-]+\[data-\w+="\w+"\]/g)) // os-badge[data-status="done"]
 
 const isStylesheet = (path) => /\.(?:css|scss|less)$/.test(path)
 // "image/*" and "./app/**/*.tsx" are not comment openers.
@@ -29,12 +34,15 @@ const NEEDS_LITERAL = /theme-?color|background_color|set(?:Header|Background|Bot
 const SHADCN_VARIABLE = /^\s*--(?:background|foreground|card|popover|primary|secondary|muted|accent|destructive|border|input|ring|chart-\d|sidebar)(?:-(?:foreground|primary|accent|border|ring))*\s*:/
 
 const UTILITY = '\\b(?:bg|text|border(?:-[xytrblse])?|ring|ring-offset|inset-ring|fill|stroke|from|via|to|divide|outline|decoration|shadow|inset-shadow|accent|caret|placeholder)-'
+const KIT_UTILITY = new RegExp(`${UTILITY}(os-[\\w-]+)`, 'g')
 const PALETTE = new RegExp(`${UTILITY}(?:(?:slate|gray|zinc|neutral|stone|mauve|olive|mist|taupe|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)|white|black)(?![\\w-])`)
 // One-off callbacks such as requestAnimationFrame(() => ref.current.focus()) are not animation; a named callback is a loop.
 const SCRIPTED_MOTION = /\bgsap\.(?:to|from|fromTo|timeline)\(|\brequestAnimationFrame\(\s*[\w.]+\s*\)/
 
 const LINE_RULES = [
   ['raw-color', 'error', 'use an --os-* token', hasRawColor],
+  ['unknown-name', 'error', 'is not in the kit (os-* names are reserved for it)', findUnknownName],
+  ['unknown-value', 'error', 'is not a value the kit styles: see the tables in DESIGN.md', findUnknownValue],
   ['tailwind-palette', 'error', 'use a kit colour such as bg-os-surface', (line) => PALETTE.test(line)],
   ['gradient', 'warn', 'gradients are not part of the brand', (line) =>
     !/mask/.test(line) && /\b(?:linear|radial|conic)-gradient\(|\bbg-(?:gradient|linear|radial|conic)-/.test(line)],
@@ -54,6 +62,24 @@ function hasRawColor(line, path) {
     if (NEEDS_LITERAL.test(line)) for (const color of KIT_COLORS) line = line.replaceAll(color, '')
   }
   return COLOR_FUNCTION.test(line) || NAMED_COLOR.test(line) || HEX.test(line.replace(HEX_LOOKALIKE, ''))
+}
+
+/** Invented names fail silently in the browser, so they are reported here. */
+function findUnknownName(line) {
+  const all = (pattern) => [...line.matchAll(pattern)].map(([, name]) => name)
+  const tokens = [...all(/(?:var\(\s*|-\()(--os-[\w-]+)\s*[,)]/g), ...all(KIT_UTILITY).map((name) => `--${name}`)]
+  const inClassAttribute = all(/class(?:Name)?=[{(\w]*["'`]([^"'`]*)/g).flatMap((value) => value.split(/\s+/)).filter((name) => /^os-[\w-]+$/.test(name))
+  // Elsewhere only names that extend a kit class count: "os-card-active" is a mistake, "os-locale" may be a package.
+  const extended = /\bfrom\s*["']|\b(?:import|require)\b/.test(line) ? []
+    : all(/(?<=["'`\s])(os-[\w-]+)(?=["'`\s])/g).filter((name) => [...KIT_CLASSES].some((known) => name.startsWith(`${known}-`)))
+  const unknown = [...tokens.filter((name) => !KIT_TOKENS.has(name)), ...[...inClassAttribute, ...extended].filter((name) => !KIT_CLASSES.has(name))]
+  return unknown.find((name) => !name.endsWith('-')) // "os-btn-" + kind
+}
+
+function findUnknownValue(line) {
+  const owner = { status: 'os-badge', priority: 'os-priority', state: 'os-node' }
+  return [...line.matchAll(/\bdata-(status|priority|state)="([^"{}]*)"/g)]
+    .find(([attribute, name]) => new RegExp(`["'\\s]${owner[name]}["'\\s]`).test(line) && !KIT_VALUES.has(`${owner[name]}[${attribute}]`))?.[0]
 }
 
 function hasLargeRadius(line) {
@@ -84,7 +110,8 @@ export function checkSource(path, text) {
     if (/os-allow(?!:\s*[\p{L}\d])/u.test(source[index])) report(index, 'os-allow-reason', 'error', 'write os-allow: <reason>')
     if (/^\s*\/\//.test(line)) return
     for (const [rule, level, message, matches] of LINE_RULES) {
-      if (matches(line, path)) report(index, rule, level, message)
+      const match = matches(line, path) // true, or the text at fault
+      if (match) report(index, rule, level, match === true ? message : `${match} ${message}`)
     }
   })
 
@@ -98,9 +125,9 @@ export function checkSource(path, text) {
 /** What a project uses from the kit, and the stylesheet that must be loaded for it to work. */
 const NEEDS = {
   'tokens.css': (text) => text.search(/var\(--os-/),
-  '88os.css': (text) => text.search(/(?<!from |import |require\()["'`\s]os-[a-z][\w-]*(?=["'`\s])|components\/88os/),
+  '88os.css': (text) => text.search(new RegExp(`["'\`\\s](?:${[...KIT_CLASSES].join('|')})(?=["'\`\\s])|components/88os`)),
   'shadcn.css': (text, path) => {
-    const utility = text.search(new RegExp(`${UTILITY}os-[a-z]`))
+    const utility = text.search(KIT_UTILITY)
     if (utility >= 0 || !isStylesheet(path)) return utility
     const raw = text.split('\n').find((line) => SHADCN_VARIABLE.test(line) && (COLOR_FUNCTION.test(line) || HEX.test(line)))
     return raw ? text.indexOf(raw) : -1
@@ -124,8 +151,8 @@ function main(args) {
   const isFile = (path, other) => relative(path, other) === ''
   const inKit = (path) => !/^(?:\.\.|[a-z]:)/i.test(relative(KIT_DIR, path))
   const files = targets.filter((path) => !missing.includes(path)).flatMap((path) => listFiles(resolve(path)))
-    .filter((path) => !isFile(path, SELF) && !isFile(path, join(KIT_DIR, 'tokens.css')))
-  if (!files.length) console.log(`nothing to check; supported: ${[...EXTENSIONS].join(' ')}`)
+    .filter((path) => !isFile(path, SELF) && !isFile(path, join(KIT_DIR, 'tokens.css')) && (args.length || !inKit(path)))
+  if (!files.length) console.log(`nothing to check: the kit folder is skipped, and only ${[...EXTENSIONS].join(' ')} files are read`)
 
   const count = { error: 0, warn: 0, allowed: 0 }
   const print = (path, { line, level, rule, message }) => {
@@ -138,7 +165,7 @@ function main(args) {
   for (const path of files) {
     const text = readFileSync(path, 'utf8')
     checkSource(path, text).forEach((finding) => print(path, finding))
-    if (args.length || inKit(path)) continue // a partial scan, or the kit's own templates, says nothing about the project's imports
+    if (args.length) continue // a partial scan cannot see the project's imports
     const code = blankComments(text)
     for (const [file, findUse] of Object.entries(NEEDS)) {
       if (code.includes(`${basename(KIT_DIR)}/${file}`)) loaded.add(file)

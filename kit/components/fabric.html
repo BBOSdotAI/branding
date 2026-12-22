@@ -1,0 +1,42 @@
+<section data-example="Agent node" data-use="Một agent hoặc một bước. Trạng thái có dot và có chữ.">
+  <div class="os-row">
+    <div class="os-node" data-state="running">
+      <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+      <span>Research Agent <small>Running</small></span>
+    </div>
+    <div class="os-node" data-state="idle">
+      <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg>
+      <span>Content Agent <small>Idle</small></span>
+    </div>
+    <div class="os-node" data-state="done">
+      <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+      <span>Review Agent <small>Done</small></span>
+    </div>
+    <div class="os-node" data-state="failed">
+      <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
+      <span>Publish Agent <small>Failed</small></span>
+    </div>
+  </div>
+</section>
+
+<section data-example="Workflow" data-use="Một trigger, vài agent chạy song song, một kết quả. Khung hẹp dưới 600px thì sơ đồ tự xếp dọc.">
+  <div class="os-fabric">
+    <div class="os-flow">
+      <div class="os-node">
+        <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg>
+        <span>Trigger <small>New lead</small></span>
+      </div>
+      <svg class="os-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C50 50 50 14 100 14" /><path d="M0 50H100" /><path d="M0 50C50 50 50 86 100 86" /></svg>
+      <div class="os-flow-branch">
+        <div class="os-node" data-state="done"><span>Research Agent <small>Done</small></span></div>
+        <div class="os-node" data-state="running"><span>Content Agent <small>Running</small></span></div>
+        <div class="os-node" data-state="idle"><span>Publish Agent <small>Idle</small></span></div>
+      </div>
+      <svg class="os-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C50 14 50 50 100 50" /><path d="M0 50H100" /><path d="M0 86C50 86 50 50 100 50" /></svg>
+      <div class="os-node">
+        <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+        <span>Report <small>Telegram</small></span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -113,12 +113,14 @@ components:
 Workflow for every UI task:
 
 1. Read this file.
-2. Use only the tokens, classes and components in this folder. Never invent a colour, radius, font or effect. Ask when something is missing.
-3. Run `node 88os/check-brand.mjs` and fix every error before you report the work as done.
+2. Find the closest example in `components/` and copy its markup.
+3. Use only the tokens, classes and components in this folder. Never invent a colour, radius, font or effect. Ask when something is missing.
+4. Run `node 88os/check-brand.mjs` and fix every error before you report the work as done.
 
 | File | Use |
 |---|---|
 | `@tokens.css` | Every value, as `--os-*` variables. Load it first. |
+| `@88os.css` | The `os-*` component classes. Load it after `tokens.css`. |
 | `@shadcn.css` | Maps shadcn/ui to the tokens and adds classes such as `bg-os-surface`. Tailwind v4 only. |
 | `@check-brand.mjs` | Finds brand errors. Run it on the whole project. |
 | `@agents-snippet.md` | Paste into the project's `AGENTS.md` or `CLAUDE.md`. |
@@ -130,6 +132,7 @@ Set up plain HTML, in `<head>`, before the page's own CSS:
 ```html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="88os/tokens.css">
+<link rel="stylesheet" href="88os/88os.css">
 ```
 
 Set up Next.js with shadcn/ui and Tailwind v4:
@@ -137,6 +140,7 @@ Set up Next.js with shadcn/ui and Tailwind v4:
 ```css
 /* globals.css, after the existing @import lines; use ../../88os/ when it is in src/app */
 @import "../88os/tokens.css";
+@import "../88os/88os.css";
 @import "../88os/shadcn.css";
 ```
 
@@ -151,37 +155,38 @@ const mono = IBM_Plex_Mono({ subsets: ['latin', 'vietnamese'], weight: '400', va
 ## Colors
 
 - 90–95% of every screen is black, white and grey. Status and priority are the only colour. There is no accent colour and no light theme.
-- `bg` is the page, `surface` is a card or popover, `surface-raised` is a highlighted row, a chip or a kanban column.
+- `bg` is the page, `surface` is a card, popover or kanban column, `surface-raised` is a highlighted row or a chip. A task card is `bg` with a border.
 - `text` is primary text and the primary button. `muted` is supporting text.
 - `border` divides areas. `border-strong` outlines inputs and secondary buttons, because it must be visible.
 - Contrast is at least 4.5:1 for text and 3:1 for dots and control outlines.
 - Status is always a coloured dot plus a text label, never colour alone. The label is `text` or `muted`; status colours are not text colours.
 
-| Status | Token | Meaning |
-|---|---|---|
-| Backlog | `status-backlog` | Not scheduled |
-| To Do | `status-todo` | Ready to start |
-| In Progress | `status-progress` | Being worked on |
-| In Review | `status-review` | Waiting for approval |
-| Completed | `status-done` | Approved |
-| Blocked | `status-blocked` | Cannot continue |
+| Status | Token | `data-status` | Meaning |
+|---|---|---|---|
+| Backlog | `status-backlog` | `backlog` | Not scheduled |
+| To Do | `status-todo` | `todo` | Ready to start |
+| In Progress | `status-progress` | `progress` | Being worked on |
+| In Review | `status-review` | `review` | Waiting for approval |
+| Completed | `status-done` | `done` | Approved |
+| Blocked | `status-blocked` | `blocked` | Cannot continue |
 
-| Priority | Token | Meaning |
-|---|---|---|
-| P0 Critical | `priority-p0` | Handle now |
-| P1 High | `priority-p1` | Do first |
-| P2 Normal | `priority-p2` | Usual order |
-| P3 Low | `priority-p3` | Can wait |
+| Priority | Token | `data-priority` | Meaning |
+|---|---|---|---|
+| P0 Critical | `priority-p0` | `p0` | Handle now |
+| P1 High | `priority-p1` | `p1` | Do first |
+| P2 Normal | `priority-p2` | `p2` | Usual order |
+| P3 Low | `priority-p3` | `p3` | Can wait |
 
 - Priority is not status: P0 is about impact, Blocked means work cannot continue, Overdue means the due date has passed. Show Overdue as its own text signal next to the date.
 - Colour the priority label, a thin border or an icon. Never fill a whole card with red.
+- `priority-p0` is also the colour of error text and destructive actions. Nothing else gets a colour, not even KPI changes.
 - Charts use white and greys. Tell series apart with labels, line style or shade.
 
 ## Typography
 
-- Plus Jakarta Sans is for H1 and H2 only, weight 500–700. Inter is for everything else, weight 400–600. IBM Plex Mono is for technical text: task IDs, codes, timestamps.
+- Plus Jakarta Sans is for H1 and H2 only, weight 500–700. Inter is for everything else, weight 400–600. IBM Plex Mono is for technical text: task IDs, codes, timestamps, counts, and the small uppercase labels above a block (`os-eyebrow`).
 - H1 is 48px (32px on mobile) with -2% tracking. H2 is 30px (24px on mobile). Body is 14–16px with line height 1.5.
-- Numbers are Inter with `font-variant-numeric: tabular-nums`, except inside IDs, codes and timestamps.
+- Numbers are Inter with `font-variant-numeric: tabular-nums`, except in the mono text above.
 - All three fonts must load their Vietnamese subset. No thin weights in tables.
 
 ## Layout
@@ -242,8 +247,25 @@ Telegram Mini App: verify `initData` on the server. Never grant access from `ini
 
 ## Components
 
-- React: use shadcn/ui for primitives such as button, input, dialog and tabs. Do not build a second set.
-- A task card shows ID, title, owner, priority, due date and status.
+Each file holds examples. Copy only what is inside `<section data-example>`, not the section itself; its `data-use` says when to use it.
+
+| File | Use it for |
+|---|---|
+| `@components/buttons.html` | Actions: primary, default, ghost, danger, icon, loading |
+| `@components/forms.html` | Inputs, errors, select, textarea, checkbox, radio |
+| `@components/badges.html` | Status, priority, overdue, neutral tags |
+| `@components/cards.html` | Task card, KPI tile, content card |
+| `@components/data.html` | Table, dense list, kanban board, line chart |
+| `@components/overlays.html` | Dialog, toast, command palette |
+| `@components/navigation.html` | Top bar, tabs, app dock |
+| `@components/fabric.html` | Agent nodes and workflow diagrams |
+| `@components/states.html` | Empty, loading and error |
+
+- React: use shadcn/ui for primitives such as button, input, dialog and tabs. Use `os-*` classes for the 88OS parts: badges, cards, KPI tile, dense list, kanban board, line chart, top bar, app dock, agent nodes, empty and loading states. Do not build a second set of either.
+- Plain HTML: use the `os-*` classes for everything. Lay out with `os-row`, `os-stack` and `os-grid`; other layout CSS is yours, written with the tokens.
+- Tabs and the command palette are layout only: wire their behaviour, including arrow keys, in the project. Hide a toast after about 5 seconds with `hidePopover()`.
+- `os-flow` goes inside `os-fabric`, which decides when the diagram stacks.
+- A task card shows ID, title, owner, priority, due date and status. On a board the column header shows the status, so the card leaves it out.
 - Design every state: default, hover, focus, disabled, loading, empty and error. Keyboard focus is always visible.
 - Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.
 - Load a project's old CSS inside a layer, or it overrides this kit: `@import "legacy.css" layer(base)`.

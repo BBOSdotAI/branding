@@ -1,0 +1,112 @@
+<section data-example="Table" data-use="So sánh nhiều cột. Số căn phải. Bảng rộng cuộn trong khung của nó.">
+  <div class="os-table-scroll" role="region" aria-label="Tasks" tabindex="0">
+    <table class="os-table">
+      <thead>
+        <tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Priority</th><th scope="col" class="os-number">Hours</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="os-mono">TASK-031</td><td>MCP Sync Server</td>
+          <td><span class="os-badge" data-status="progress">In Progress</span></td>
+          <td><span class="os-priority" data-priority="p0">P0 Critical</span></td><td class="os-number">12.5</td>
+        </tr>
+        <tr>
+          <td class="os-mono">TASK-027</td><td>Database ERD</td>
+          <td><span class="os-badge" data-status="review">In Review</span></td>
+          <td><span class="os-priority" data-priority="p1">P1 High</span></td><td class="os-number">6.0</td>
+        </tr>
+        <tr>
+          <td class="os-mono">TASK-018</td><td>Product PRD</td>
+          <td><span class="os-badge" data-status="done">Completed</span></td>
+          <td><span class="os-priority" data-priority="p2">P2 Normal</span></td><td class="os-number">9.0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section data-example="Dense list" data-use="Danh sách để mở từng mục, nhanh hơn bảng trên mobile.">
+  <ul class="os-list">
+    <li><a href="#task-042"><span class="os-mono">TASK-042</span><span class="os-list-title">Telegram task UX</span><span class="os-badge" data-status="todo">To Do</span></a></li>
+    <li><a href="#task-031"><span class="os-mono">TASK-031</span><span class="os-list-title">MCP Sync Server</span><span class="os-badge" data-status="progress">In Progress</span></a></li>
+    <li><a href="#task-027"><span class="os-mono">TASK-027</span><span class="os-list-title">Database ERD</span><span class="os-badge" data-status="review">In Review</span></a></li>
+  </ul>
+</section>
+
+<section data-example="Kanban board" data-use="Mỗi cột là một status, đầu cột ghi status nên thẻ không lặp lại. Không đặt particle phía sau.">
+  <div class="os-board" role="region" aria-label="Sprint board" tabindex="0">
+    <section class="os-board-column">
+      <header><span class="os-badge" data-status="todo">To Do</span><span class="os-mono">1</span></header>
+      <article class="os-card os-task">
+        <div class="os-row os-row-between"><span class="os-mono">TASK-042</span><span class="os-priority" data-priority="p1">P1 High</span></div>
+        <h3><a href="#task-042">Telegram task UX</a></h3>
+        <p class="os-muted os-text-ui">@member · Due 24/12</p>
+      </article>
+    </section>
+    <section class="os-board-column">
+      <header><span class="os-badge" data-status="progress">In Progress</span><span class="os-mono">1</span></header>
+      <article class="os-card os-task">
+        <div class="os-row os-row-between"><span class="os-mono">TASK-031</span><span class="os-priority" data-priority="p0">P0 Critical</span></div>
+        <h3><a href="#task-031">MCP Sync Server</a></h3>
+        <p class="os-muted os-text-ui">@member · Due today</p>
+      </article>
+    </section>
+    <section class="os-board-column">
+      <header><span class="os-badge" data-status="review">In Review</span><span class="os-mono">1</span></header>
+      <article class="os-card os-task">
+        <div class="os-row os-row-between"><span class="os-mono">TASK-027</span><span class="os-priority" data-priority="p1">P1 High</span></div>
+        <h3><a href="#task-027">Database ERD</a></h3>
+        <p class="os-muted os-text-ui">@member · Due 20/12</p>
+        <span class="os-overdue">Overdue 2 days</span>
+      </article>
+    </section>
+    <section class="os-board-column">
+      <header><span class="os-badge" data-status="done">Completed</span><span class="os-mono">1</span></header>
+      <article class="os-card os-task">
+        <div class="os-row os-row-between"><span class="os-mono">TASK-018</span><span class="os-priority" data-priority="p2">P2 Normal</span></div>
+        <h3><a href="#task-018">Product PRD</a></h3>
+        <p class="os-muted os-text-ui">@member · Done 18/12</p>
+      </article>
+    </section>
+  </div>
+</section>
+
+<section data-example="Line chart" data-use="Một đường trắng trên nền tối. Rê chuột xem từng ngày; bảng số nằm trong View data. Với viewBox này: x = 100 mỗi bước, y = 200 − giá trị × 10.">
+  <figure class="os-card os-chart">
+    <figcaption class="os-row os-row-between">
+      <span class="os-eyebrow">Task throughput / Example data</span>
+      <span class="os-text-ui">17 completed on Sunday</span>
+    </figcaption>
+    <div class="os-chart-plot">
+      <div class="os-chart-y" aria-hidden="true"><span>20</span><span>10</span><span>0</span></div>
+      <svg viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="Completed tasks per day, from 8 on Monday to 17 on Sunday">
+        <path class="os-chart-grid" d="M0 0H600M0 100H600M0 200H600" />
+        <path class="os-chart-line" d="M0 120L100 90L200 100L300 60L400 70L500 140L600 30" />
+        <path class="os-chart-dot" d="M600 30h.01" />
+        <path class="os-chart-hit" d="M0 120h.01"><title>Mon: 8 tasks</title></path>
+        <path class="os-chart-hit" d="M100 90h.01"><title>Tue: 11 tasks</title></path>
+        <path class="os-chart-hit" d="M200 100h.01"><title>Wed: 10 tasks</title></path>
+        <path class="os-chart-hit" d="M300 60h.01"><title>Thu: 14 tasks</title></path>
+        <path class="os-chart-hit" d="M400 70h.01"><title>Fri: 13 tasks</title></path>
+        <path class="os-chart-hit" d="M500 140h.01"><title>Sat: 6 tasks</title></path>
+        <path class="os-chart-hit" d="M600 30h.01"><title>Sun: 17 tasks</title></path>
+      </svg>
+      <div class="os-chart-x" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    </div>
+    <details>
+      <summary>View data</summary>
+      <table class="os-table">
+        <thead><tr><th scope="col">Day</th><th scope="col" class="os-number">Completed</th></tr></thead>
+        <tbody>
+          <tr><td>Mon</td><td class="os-number">8</td></tr>
+          <tr><td>Tue</td><td class="os-number">11</td></tr>
+          <tr><td>Wed</td><td class="os-number">10</td></tr>
+          <tr><td>Thu</td><td class="os-number">14</td></tr>
+          <tr><td>Fri</td><td class="os-number">13</td></tr>
+          <tr><td>Sat</td><td class="os-number">6</td></tr>
+          <tr><td>Sun</td><td class="os-number">17</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </figure>
+</section>

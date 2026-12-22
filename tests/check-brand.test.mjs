@@ -37,6 +37,17 @@ const bad = [
   ['a.tsx', '<input accept="image/*" /><p color="#ff0000" /> {/* note */}', 'error:raw-color'],
   ['a.tsx', '<p className="bg-white text-black" />', 'error:tailwind-palette'],
   ['a.tsx', '<p className="shadow-2xl" />', 'warn:effect'],
+  ['a.tsx', '<p className="flex os-button-primary" />', 'error:unknown-name'],
+  ['a.html', '<p class="os-btn os-btn-large">', 'error:unknown-name'],
+  ['a.css', '.x { color: var(--os-accent); }', 'error:unknown-name'],
+  ['a.tsx', '<p className="bg-os-card" />', 'error:unknown-name'],
+  ['a.tsx', '<p className="bg-(--os-accent)" />', 'error:unknown-name'],
+  ['a.tsx', '<p className={cn("os-card", on && "os-card-active")} />', 'error:unknown-name'],
+  ['a.tsx', '<p\n  className={cn(\n    "os-btn os-btn-large",\n  )}\n/>', 'error:unknown-name'],
+  ['a.js', "node.classList.add('os-toast-visible')", 'error:unknown-name'],
+  ['a.html', '<span class="os-badge" data-status="completed">Completed</span>', 'error:unknown-value'],
+  ['a.html', '<span data-priority="P0" class="os-priority">P0 Critical</span>', 'error:unknown-value'],
+  ['a.css', '.x { color: var(--os-accent, var(--os-text)); }', 'error:unknown-name'],
   ['a.css', '.x { backdrop-filter: blur(12px); }', 'warn:effect'],
   ['a.css', '.x { border-top-left-radius: 24px; }', 'warn:radius'],
   ['a.tsx', '<p style={{ borderTopLeftRadius: 24 }} />', 'warn:radius'],
@@ -71,6 +82,17 @@ const good = [
   ['a.css', '.x { border-radius: 50%; } .y { border-radius: 9999px; } .z { border-radius: 0.5rem; }'],
   ['a.css', '.x { mask-image: linear-gradient(black, transparent); }'],
   ['a.css', '/* #303030 is below 3:1 */'],
+  ['a.tsx', '<p className="os-btn os-btn-primary">Runs on os-level hooks</p>'],
+  ['a.tsx', '<p className={`os-btn os-btn-${kind}`} />'],
+  ['a.js', "import locale from 'os-locale'"],
+  ['a.js', "import grid from 'os-grid-utils'"],
+  ['a.tsx', '<b className={"os-btn os-btn-" + kind} />'],
+  ['a.tsx', '<p className="bg-os-surface-raised/50 border-t-os-border hover:text-os-muted" />'],
+  ['a.tsx', '<p className={`bg-os-status-${status}`} />'],
+  ['a.tsx', '<span className="os-badge" data-status={task.status}>{label}</span>'],
+  ['a.html', '<span class="os-badge" data-status="done">Completed</span>'],
+  ['a.html', '<div class="tabs" data-state="active" data-status="loading">'],
+  ['a.js', 'node.style.color = `var(--os-status-${status})`'],
   ['a.css', '/* old:\n   #ff0000 and bg-blue-500\n*/'],
   ['a.html', '<!-- was\n fill="#ff0000" -->'],
   ['a.css', '#fade,\n#added {'],
@@ -91,6 +113,10 @@ test('os-allow with a reason suppresses the line and is reported', () => {
   const [finding, ...rest] = checkSource('a.css', '.x { color: #0af; } /* os-allow: partner logo colour */')
   assert.equal(finding.level, 'allowed')
   assert.deepEqual(rest, [])
+})
+
+test('unknown-name says which name is wrong', () => {
+  assert.match(checkSource('a.tsx', '<p className="os-card os-panel" />')[0].message, /^os-panel /)
 })
 
 test('os-allow accepts a Vietnamese reason', () => {
@@ -163,7 +189,7 @@ test('CLI: a partial scan does not ask for stylesheets it cannot see', () => {
 })
 
 test('CLI: image paths and colour utilities are not kit classes', () => {
-  const { stdout } = run({ 'app/page.tsx': '<img className="w-4" src="/os-logo.svg" />' })
+  const { stdout } = run({ 'app/page.tsx': 'import locale from "os-locale"\n<img className="w-4" src="/os-logo.svg" />' })
   assert.doesNotMatch(stdout, /kit-not-loaded/)
 })
 

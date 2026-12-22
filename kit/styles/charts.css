@@ -1,0 +1,78 @@
+/* The SVG stretches to its box; non-scaling strokes keep lines and dots undistorted. */
+@layer components {
+  .os-chart {
+    display: grid;
+    gap: var(--os-space-4);
+  }
+
+  .os-chart-plot {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--os-space-2) var(--os-space-4);
+    color: var(--os-muted);
+    font-size: var(--os-size-small);
+  }
+
+  .os-chart-plot svg {
+    width: 100%;
+    height: 200px;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .os-chart-plot path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .os-chart-y,
+  .os-chart-x {
+    display: flex;
+    justify-content: space-between;
+    line-height: 1;
+  }
+
+  .os-chart-y {
+    flex-direction: column;
+    margin-block: -0.5em;
+    text-align: right;
+  }
+
+  .os-chart-x {
+    grid-column: 2;
+  }
+
+  .os-chart-grid {
+    stroke: var(--os-border);
+    stroke-width: 1px;
+  }
+
+  .os-chart-line {
+    stroke: var(--os-text);
+    stroke-width: 2px;
+  }
+
+  .os-chart-dot {
+    stroke: var(--os-text);
+    stroke-width: 8px;
+  }
+
+  /* Hover targets larger than the marks; each holds a <title>. */
+  .os-chart-hit {
+    stroke: transparent;
+    stroke-width: 24px;
+    pointer-events: stroke;
+  }
+
+  .os-chart-hit:hover {
+    stroke: color-mix(in srgb, var(--os-text) 24%, transparent);
+  }
+
+  .os-chart summary {
+    width: fit-content;
+    color: var(--os-muted);
+    font-size: var(--os-size-ui);
+    line-height: var(--os-control);
+  }
+}

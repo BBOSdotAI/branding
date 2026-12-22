@@ -1,0 +1,28 @@
+export const COMPONENTS = [
+  ['buttons', 'Buttons', 'Hành động của người dùng.'],
+  ['forms', 'Forms', 'Nhập và chọn dữ liệu.'],
+  ['badges', 'Badges', 'Status, priority, trễ hạn và nhãn phân loại.'],
+  ['cards', 'Cards', 'Task, KPI và khối nội dung.'],
+  ['data', 'Data', 'Bảng, danh sách, kanban và biểu đồ.'],
+  ['overlays', 'Overlays', 'Dialog, toast và command palette.'],
+  ['navigation', 'Navigation', 'Top bar, tabs và app dock.'],
+  ['fabric', 'Fabric', 'Agent node và sơ đồ workflow, phần riêng của 88OS.'],
+  ['states', 'States', 'Trống, đang tải và lỗi.'],
+]
+
+const EXAMPLE = /^<section data-example="([^"]+)" data-use="([^"]+)">\n([\s\S]*?)\n<\/section>$/gm
+
+export async function fetchText(path) {
+  const response = await fetch(path)
+  if (!response.ok) throw new Error(`${path}: ${response.status}`)
+  return (await response.text()).replaceAll('\r\n', '\n')
+}
+
+/** Reads the examples as text, so the code shown is exactly the code in the kit. */
+export async function loadExamples(name) {
+  return parseExamples(await fetchText(`kit/components/${name}.html`))
+}
+
+export function parseExamples(html) {
+  return [...html.matchAll(EXAMPLE)].map(([, title, use, body]) => ({ title, use, code: body.replace(/^ {2}/gm, '') }))
+}

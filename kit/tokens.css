@@ -46,6 +46,7 @@
   --os-radius: 8px;
   --os-stroke: 1px;
   --os-touch: 44px;
+  --os-control: 36px; /* height of buttons, inputs, tabs */
 
   --os-duration-fast: 120ms;
   --os-duration-base: 200ms;
@@ -65,5 +66,11 @@
     --os-duration-fast: 0ms;
     --os-duration-base: 0ms;
     --os-duration-slow: 0ms;
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --os-control: var(--os-touch);
   }
 }

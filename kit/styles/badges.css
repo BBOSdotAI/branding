@@ -1,0 +1,62 @@
+@layer components {
+  .os-badge,
+  .os-priority,
+  .os-overdue,
+  .os-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--os-space-2);
+    width: fit-content;
+    min-height: 24px;
+    padding: 0 var(--os-space-2);
+    border: var(--os-stroke) solid var(--os-border);
+    border-radius: var(--os-radius-sm);
+    color: var(--os-text);
+    font-size: var(--os-size-small);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Status: the dot carries the colour, the text carries the meaning. */
+  .os-badge::before,
+  .os-badge[data-status="backlog"]::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--os-status-backlog);
+  }
+
+  .os-badge[data-status="todo"]::before { background: var(--os-status-todo); }
+  .os-badge[data-status="progress"]::before { background: var(--os-status-progress); }
+  .os-badge[data-status="review"]::before { background: var(--os-status-review); }
+  .os-badge[data-status="done"]::before { background: var(--os-status-done); }
+  .os-badge[data-status="blocked"]::before { background: var(--os-status-blocked); }
+
+  .os-priority {
+    border-color: transparent;
+    background: var(--os-surface-raised);
+  }
+
+  .os-priority,
+  .os-priority[data-priority="p2"] {
+    color: var(--os-priority-p2);
+  }
+
+  .os-priority[data-priority="p0"] { color: var(--os-priority-p0); }
+  .os-priority[data-priority="p1"] { color: var(--os-priority-p1); }
+  .os-priority[data-priority="p3"] { color: var(--os-priority-p3); }
+
+  /* Overdue is neither a status nor a priority, so it is inverted instead of coloured. */
+  .os-overdue {
+    border-color: var(--os-text);
+    background: var(--os-text);
+    color: var(--os-bg);
+  }
+
+  .os-tag {
+    border-color: transparent;
+    background: var(--os-surface-raised);
+  }
+}
