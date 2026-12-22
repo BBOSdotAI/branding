@@ -12,6 +12,7 @@
     border: var(--os-stroke) solid var(--os-border);
     border-radius: var(--os-radius-sm);
     color: var(--os-text);
+    font-family: var(--os-font-sans); /* also on a heading */
     font-size: var(--os-size-small);
     font-weight: 500;
     line-height: 1;

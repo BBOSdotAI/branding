@@ -96,6 +96,9 @@ export function createParticleField(canvas, { mode = 'wave', count = 900 } = {})
   let morphFrom = []
   let morph = 1
 
+  // currentCSSZoom: a slide laid out at half size with zoom: 2 needs twice the pixels.
+  const pixelRatio = () => Math.min(devicePixelRatio * (canvas.currentCSSZoom ?? 1), 2)
+
   function draw() {
     const total = Math.floor(Math.min(count, MAX_PARTICLES, (width * height) / 100))
     const k = easeInOut(morph)
@@ -118,7 +121,7 @@ export function createParticleField(canvas, { mode = 'wave', count = 900 } = {})
     lastTick = now
     time += elapsed / 1000
     morph = Math.min(1, morph + elapsed / MORPH_MS)
-    if (ratio !== Math.min(devicePixelRatio, 2)) resize() // zoomed, or moved to another screen
+    if (ratio !== pixelRatio()) resize() // zoomed, or moved to another screen
     else draw()
     frame = requestAnimationFrame(tick)
   }
@@ -135,7 +138,7 @@ export function createParticleField(canvas, { mode = 'wave', count = 900 } = {})
   }
 
   function resize() {
-    ratio = Math.min(devicePixelRatio, 2)
+    ratio = pixelRatio()
     width = canvas.clientWidth
     height = canvas.clientHeight
     canvas.width = width * ratio

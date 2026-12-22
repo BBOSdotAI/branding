@@ -113,7 +113,7 @@ components:
 Workflow for every UI task:
 
 1. Read this file.
-2. Find the closest example in `components/` and copy its markup.
+2. For a whole page, start from the closest file in `templates/`. For a part, copy the markup of the closest example in `components/`.
 3. Use only the tokens, classes and components in this folder. Never invent a colour, radius, font or effect. Ask when something is missing.
 4. Run `node 88os/check-brand.mjs` and fix every error before you report the work as done.
 
@@ -188,7 +188,7 @@ const mono = IBM_Plex_Mono({ subsets: ['latin', 'vietnamese'], weight: '400', va
 ## Typography
 
 - Plus Jakarta Sans is for H1 and H2 only, weight 500–700. Inter is for everything else, weight 400–600. IBM Plex Mono is for technical text: task IDs, codes, timestamps, counts, and the small uppercase labels above a block (`os-eyebrow`).
-- H1 is 48px (32px on mobile) with -2% tracking. H2 is 30px (24px on mobile). Body is 14–16px with line height 1.5.
+- H1 is 48px (32px on mobile) with -2% tracking. In product screens the page title is an `<h1>` at the H2 size: `font-size: var(--os-size-h2)`. H2 is 30px (24px on mobile). Body is 14–16px with line height 1.5.
 - Numbers are Inter with `font-variant-numeric: tabular-nums`, except in the mono text above.
 - All three fonts must load their Vietnamese subset. No thin weights in tables.
 
@@ -211,7 +211,7 @@ Depth comes from the step `bg` → `surface` → `surface-raised` and a 1px bord
 - Icons are Lucide, line 1.5–2px: `lucide-react` in React, inline SVG in HTML. No emoji as icons, except in Telegram messages.
 - Photos are neutral, clean and low in saturation.
 
-Logo (provisional: redrawn from a small photo, waiting for the owner's approval):
+Logo:
 
 - Use `<span class="os-logo">88OS</span>`. `font-size` sets the size and `color` sets the colour of the mark and the letters. Examples are in `components/logo.html`.
 - Keep clear space of at least the height of the "8" around the wordmark.
@@ -291,7 +291,7 @@ MCP Sync Server
 🔺 P0 Critical · @member · Due today
 ```
 
-Telegram Mini App: verify `initData` on the server. Never grant access from `initDataUnsafe`.
+Telegram Mini App: start from `templates/telegram-mini-app.html`, which loads `https://telegram.org/js/telegram-web-app.js`, sets Telegram's bars to `bg` and leaves room for the safe area. Verify `initData` on the server. Never grant access from `initDataUnsafe`.
 
 ## Components
 
@@ -311,11 +311,29 @@ Each file holds examples. Copy only what is inside `<section data-example>`, not
 | `@components/fabric.html` | Agent nodes and workflow diagrams |
 | `@components/states.html` | Empty, loading, waiting for agents and error |
 
+Templates are complete pages. Links such as `#task-031`, buttons and forms in them are placeholders: connect each one or remove it.
+
+| File | Size | Use it for |
+|---|---|---|
+| `@templates/landing-hero.html` | Responsive | Marketing page: particle hero, workflow, three points |
+| `@templates/task-dashboard.html` | Responsive | Overview: KPIs, chart, table |
+| `@templates/kanban-board.html` | Responsive | Board with a create dialog |
+| `@templates/telegram-mini-app.html` | 360–430px wide | Task list inside Telegram |
+| `@templates/social-cover.html` | 1080 × 1350 | Social post image |
+| `@templates/pitch-slide.html` | 1920 × 1080 | One slide with an agent diagram |
+
+- Plain HTML: copy the file next to the `88os/` folder and change every `../` to `./88os/`. Keep the `./`: without it the script imports fail.
+- Next.js: keep the structure and the `os-*` classes, but take buttons, inputs and dialogs from shadcn/ui. Move the rules in `<style>` to your global CSS: a CSS Module would rename the `os-*` classes in them. The layout already loads fonts and CSS; export the title as `metadata`, and `theme-color` and `viewport-fit=cover` as `viewport` (`themeColor`, `viewportFit`). Load Telegram's script in the root layout with `<Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />`, or it arrives after the effect that needs it.
+- Replace the example data, or keep the label "Example data".
+- Images and slides are laid out at half size and doubled with `zoom: 2`, so the tokens stay the same and text stays readable. Another format works the same way. With the page served, export the PNG at its exact size: `npx playwright@1.66.1 screenshot --channel=chrome --viewport-size=1080,1350 --wait-for-timeout=1500 http://127.0.0.1:4888/social-cover.html cover.png`.
+
+Rules for components:
+
 - React: use shadcn/ui for primitives such as button, input, dialog and tabs. Use `os-*` classes for the 88OS parts: logo, hero, badges, cards, KPI tile, dense list, kanban board, line chart, top bar, app dock, agent nodes, empty and loading states. Do not build a second set of either.
 - Plain HTML: use the `os-*` classes for everything. Lay out with `os-row`, `os-stack` and `os-grid`; other layout CSS is yours, written with the tokens.
 - Tabs and the command palette are layout only: wire their behaviour, including arrow keys, in the project. Hide a toast after about 5 seconds with `hidePopover()`.
 - `os-flow` goes inside `os-fabric`, which decides when the diagram stacks.
-- A task card shows ID, title, owner, priority, due date and status. On a board the column header shows the status, so the card leaves it out.
+- A task card shows ID, title, owner, priority, due date and status. On a board the column header shows the status, so the card leaves it out. A list of one person's own tasks leaves out the owner.
 - Design every state: default, hover, focus, disabled, loading, empty and error. Keyboard focus is always visible.
 - Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.
 - Load a project's old CSS inside a layer, or it overrides this kit: `@import "legacy.css" layer(base)`.

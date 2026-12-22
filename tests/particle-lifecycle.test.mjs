@@ -82,6 +82,16 @@ test('a running field follows a new pixel ratio', () => {
   assert.equal(canvas.width, 300)
 })
 
+test('a canvas inside zoom: 2 gets twice the pixels, up to a ratio of 2', () => {
+  for (const ratio of [1, 2]) {
+    globalThis.devicePixelRatio = ratio
+    const canvas = Object.assign(makeCanvas(), { currentCSSZoom: 2 })
+    createParticleField(canvas)
+    show(true)
+    assert.equal(canvas.width, 600, `screen ratio ${ratio}`)
+  }
+})
+
 test('cleanup ends the loop for good', () => {
   const canvas = makeCanvas()
   const cleanup = initParticleFields(rootOf(canvas))

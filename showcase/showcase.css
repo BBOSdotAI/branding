@@ -109,6 +109,19 @@
   justify-self: start;
 }
 
+.sc-frame {
+  width: 100%;
+  overflow: hidden;
+  border: var(--os-stroke) solid var(--os-border);
+  border-radius: var(--os-radius);
+}
+
+.sc-frame iframe {
+  display: block;
+  border: 0;
+  transform-origin: 0 0;
+}
+
 .sc-code {
   min-width: 0;
   border: var(--os-stroke) solid var(--os-border);

@@ -13,6 +13,10 @@
     text-decoration: none;
   }
 
+  a.os-logo {
+    min-height: var(--os-control);
+  }
+
   .os-logo::before {
     content: "";
     width: 1.42em;

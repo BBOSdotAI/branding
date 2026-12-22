@@ -87,6 +87,7 @@
   }
 
   .os-eyebrow {
+    font-weight: 400; /* also on a heading: only this weight of the mono font is loaded */
     text-transform: uppercase;
   }
 

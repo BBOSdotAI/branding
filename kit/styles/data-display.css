@@ -91,6 +91,13 @@
     background: color-mix(in srgb, var(--os-text) 6%, transparent);
   }
 
+  .os-table td.os-table-title {
+    min-width: 200px;
+    padding-block: var(--os-space-2);
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
   .os-table .os-number {
     text-align: right;
   }

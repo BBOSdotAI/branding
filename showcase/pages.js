@@ -1,5 +1,5 @@
-import { codeBlock, copyButton, el, pageHeader, preview } from './dom.js'
-import { COMPONENTS, fetchText, loadExamples } from './fragments.js'
+import { codeBlock, copyButton, el, pageHeader, pagePreview, preview } from './dom.js'
+import { COMPONENTS, fetchText, loadExamples, TEMPLATES } from './fragments.js'
 import { createParticleField, PARTICLE_MODES } from '../kit/particle-field.js'
 
 export async function overviewPage() {
@@ -31,6 +31,18 @@ export async function componentPage(name) {
       el('p', { class: 'os-muted' }, use),
       preview(code),
       codeBlock(code, 'HTML'))),
+  ]
+}
+
+export async function templatesPage() {
+  const sources = await Promise.all(TEMPLATES.map(([name]) => fetchText(`kit/templates/${name}.html`)))
+  return [
+    pageHeader('Templates', 'Trang hoàn chỉnh để bắt đầu từ đó. Cách chép vào project và cách xuất PNG nằm ở mục Components trong DESIGN.md.'),
+    ...TEMPLATES.map(([name, title, use, width, height], index) => el('section', { class: 'sc-example' },
+      el('div', { class: 'os-row os-row-between' }, el('h2', {}, title), el('a', { class: 'os-btn', href: `kit/templates/${name}.html`, target: '_blank' }, 'Open page')),
+      el('p', { class: 'os-muted' }, use),
+      pagePreview(`kit/templates/${name}.html`, title, width, height),
+      codeBlock(sources[index], `${name}.html`))),
   ]
 }
 

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920">
+  <meta name="theme-color" content="#080808">
+  <title>Pitch slide 1920 × 1080 · 88OS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../88os.css">
+  <style>
+    /* Laid out at 960 × 540 and doubled, so that text stays readable on a projector. */
+    .pitch-slide {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: var(--os-space-6);
+      width: 960px;
+      height: 540px;
+      padding: var(--os-space-8) var(--os-space-12);
+      overflow: hidden;
+      zoom: 2;
+    }
+
+    .pitch-slide .os-fabric { align-content: center; display: grid; }
+  </style>
+</head>
+<body>
+  <main class="pitch-slide">
+    <header class="os-row os-row-between"><span class="os-logo">88OS</span><span class="os-eyebrow">How it works</span></header>
+    <h1>One request, three agents, one review</h1>
+    <div class="os-fabric">
+      <div class="os-flow">
+        <div class="os-node"><span>Request <small>From Telegram</small></span></div>
+        <svg class="os-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C50 50 50 14 100 14" /><path d="M0 50H100" data-state="running" /><path d="M0 50C50 50 50 86 100 86" /></svg>
+        <div class="os-flow-branch">
+          <div class="os-node" data-state="done"><span>Research Agent <small>Done</small></span></div>
+          <div class="os-node" data-state="running"><span>Content Agent <small>Running</small></span></div>
+          <div class="os-node" data-state="idle"><span>Publish Agent <small>Idle</small></span></div>
+        </div>
+        <svg class="os-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C50 14 50 50 100 50" /><path d="M0 50H100" /><path d="M0 86C50 86 50 50 100 50" /></svg>
+        <div class="os-node"><span>Review <small>Admin approves</small></span></div>
+      </div>
+    </div>
+    <p class="os-muted">Agent làm phần việc lặp lại. Quyết định cuối vẫn là của admin.</p>
+  </main>
+</body>
+</html>

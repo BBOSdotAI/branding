@@ -1,6 +1,6 @@
 import { el } from './dom.js'
 import { COMPONENTS } from './fragments.js'
-import { componentPage, forAiPage, motionPage, overviewPage, tokensPage } from './pages.js'
+import { componentPage, forAiPage, motionPage, overviewPage, templatesPage, tokensPage } from './pages.js'
 import { initParticleFields } from '../kit/particle-field.js'
 import { heroEntrance, revealOnScroll } from '../kit/scroll-motion.js'
 
@@ -8,6 +8,7 @@ const ROUTES = {
   overview: ['Overview', overviewPage],
   'for-ai': ['For AI', forAiPage],
   tokens: ['Tokens', tokensPage],
+  templates: ['Templates', templatesPage],
   ...Object.fromEntries(COMPONENTS.map(([name, title]) => [`components/${name}`, [title, () => componentPage(name)]])),
   'components/motion': ['Motion', motionPage],
 }

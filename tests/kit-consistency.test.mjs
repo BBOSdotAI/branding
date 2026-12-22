@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { COMPONENTS, parseExamples } from '../showcase/fragments.js'
+import { COMPONENTS, parseExamples, TEMPLATES } from '../showcase/fragments.js'
 import { PARTICLE_MODES } from '../kit/particle-field.js'
 
 const kit = new URL('../kit/', import.meta.url)
@@ -113,6 +113,47 @@ test('every component file is parsed whole, shown in the showcase and listed in 
     const html = readFileSync(new URL(`components/${file}`, kit), 'utf8').replaceAll('\r\n', '\n')
     assert.equal(parseExamples(html).length, html.match(/data-example/g).length, `${file}: every example needs data-example, data-use and an unindented closing tag`)
     assert.ok(design.includes(`\`@components/${file}\``), `${file} is missing from DESIGN.md`)
+  }
+})
+
+test('every template is a complete page, shown in the showcase and listed in DESIGN.md', () => {
+  const files = readdirSync(new URL('templates/', kit)).sort()
+  assert.deepEqual(files, TEMPLATES.map(([name]) => `${name}.html`).sort())
+  const owners = new Map()
+  for (const file of files) {
+    const html = readFileSync(new URL(`templates/${file}`, kit), 'utf8').replaceAll('\r\n', '\n')
+    assert.ok(design.includes(`\`@templates/${file}\``), `${file} is missing from DESIGN.md`)
+    assert.ok(html.indexOf('"../tokens.css"') > 0 && html.indexOf('"../tokens.css"') < html.indexOf('"../88os.css"'), `${file}: tokens.css, then 88os.css`)
+    for (const [, path] of html.matchAll(/["'](\.\.\/[^"']+)["']/g)) assert.ok(existsSync(fileURLToPath(new URL(`templates/${path}`, kit))), `${file}: ${path}`)
+    for (const [remote] of html.matchAll(/https:[^>]*(?=")/g)) assert.ok(design.includes(remote), `${file}: ${remote} differs from DESIGN.md`)
+    assert.ok(design.includes('change every `../` to `./88os/`'))
+    for (const [, path] of html.replaceAll('../', './88os/').matchAll(/\bfrom ['"]([^'"]+)/g)) assert.match(path, /^\.\/88os\//, `${file}: browsers refuse "${path}"`)
+    assert.ok(!/TASK-|os-kpi-value/.test(html) || html.includes('Example data'), `${file}: label the example data`)
+    assert.equal(html.match(/<canvas data-particle/g)?.length ?? 0, /landing|cover/.test(file) ? 1 : 0, `${file}: particles`)
+
+    const [size, ...sides] = design.match(new RegExp(`${file}\` \\| (\\d+) × (\\d+)`)) ?? []
+    if (size) {
+      const [, width, height, zoom] = html.match(/ width: (\d+)px;\s+height: (\d+)px;[^}]*zoom: (\d)/) ?? []
+      assert.deepEqual([width * zoom, height * zoom], sides.map(Number), `${file}: size`)
+    }
+
+    const [, style] = html.match(/<style>([\s\S]*?)<\/style>/)
+    for (const name of new Set([...style.matchAll(/\.([a-z][\w-]*)/g)].map(([, name]) => name).filter((name) => !name.startsWith('os-')))) {
+      assert.ok(!owners.has(name), `.${name} is in ${owners.get(name)} and ${file}: in a Next.js app both land in one stylesheet`)
+      owners.set(name, file)
+    }
+  }
+  assert.match(readFileSync(new URL('templates/telegram-mini-app.html', kit), 'utf8'), /<script defer src="https:\/\/telegram\.org/)
+})
+
+test('every status and priority label in the examples and templates is the one in DESIGN.md', () => {
+  const labels = Object.fromEntries([...body.matchAll(/^\| (.+?) \| `(status|priority)-\w+` \| `(\w+)` \|/gm)].map(([, label, kind, value]) => [`${kind} ${value}`, label]))
+  assert.equal(Object.keys(labels).length, 10)
+  for (const folder of ['components/', 'templates/']) {
+    for (const file of readdirSync(new URL(folder, kit))) {
+      const html = readFileSync(new URL(folder + file, kit), 'utf8')
+      for (const [, kind, value, label] of html.matchAll(/data-(status|priority)="(\w+)">([^<]*)</g)) assert.equal(label, labels[`${kind} ${value}`], `${file}: data-${kind}="${value}"`)
+    }
   }
 })
 

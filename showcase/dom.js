@@ -36,6 +36,14 @@ export function preview(code) {
   return node
 }
 
+/** A whole page, scaled down to fit. It is a picture: open the file to use it. */
+export function pagePreview(src, title, width, height) {
+  const frame = el('iframe', { src, title, width, height, loading: 'lazy' })
+  const node = el('div', { class: 'sc-frame', inert: '', style: `aspect-ratio: ${width} / ${height}; max-width: ${height > width ? Math.min(width, 480) : width}px` }, frame)
+  new ResizeObserver(() => { frame.style.transform = `scale(${node.clientWidth / width})` }).observe(node)
+  return node
+}
+
 export function pageHeader(title, description) {
   return el('header', { class: 'sc-header' }, el('h1', {}, title), el('p', { class: 'os-muted' }, description))
 }

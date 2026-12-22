@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>88OS · Intelligence in Motion</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../88os.css">
+  <style>
+    .landing-page { width: min(100%, 1440px); margin: 0 auto; padding-inline: var(--os-space-16); }
+    .landing-page > nav { margin-right: calc(-1 * var(--os-space-4)); } /* aligns the link text with the page edge */
+    .landing-page .os-hero { min-height: calc(100svh - 56px); padding-block: var(--os-space-8); }
+    .landing-section { display: grid; gap: var(--os-space-8); padding-block: var(--os-space-16); }
+    .landing-section p { max-width: 60ch; }
+    .landing-footer { padding-block: var(--os-space-8); border-top: var(--os-stroke) solid var(--os-border); }
+
+    @media (max-width: 640px) {
+      .landing-page { padding-inline: var(--os-space-4); }
+    }
+  </style>
+</head>
+<body>
+  <header class="os-topbar landing-page">
+    <a class="os-logo" href="#top">88OS</a>
+    <nav aria-label="Main">
+      <a class="os-btn os-btn-ghost" href="#how">How it works</a>
+    </nav>
+  </header>
+
+  <main class="landing-page">
+    <div class="os-hero">
+      <canvas data-particle="wave" aria-hidden="true"></canvas>
+      <p class="os-eyebrow" data-enter>Task OS</p>
+      <h1 data-enter>Intelligence in Motion</h1>
+      <p class="os-muted" data-enter>Người và AI agent làm chung một luồng việc: nhận việc, xử lý, duyệt và báo cáo ở một nơi.</p>
+      <a class="os-btn os-btn-primary" href="#start" data-enter>Get started</a>
+    </div>
+
+    <section class="landing-section" id="how">
+      <div class="os-stack">
+        <h2>One request, one clear path</h2>
+        <p class="os-muted">Mỗi việc đi qua cùng một đường: có người giao, agent xử lý, admin duyệt trước khi hoàn thành.</p>
+      </div>
+      <div class="os-fabric">
+        <div class="os-flow">
+          <div class="os-node"><span>Request <small>From Telegram</small></span></div>
+          <svg class="os-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C50 50 50 14 100 14" /><path d="M0 50H100" data-state="running" /><path d="M0 50C50 50 50 86 100 86" /></svg>
+          <div class="os-flow-branch">
+            <div class="os-node" data-state="done"><span>Research Agent <small>Done</small></span></div>
+            <div class="os-node" data-state="running"><span>Content Agent <small>Running</small></span></div>
+            <div class="os-node" data-state="idle"><span>Publish Agent <small>Idle</small></span></div>
+          </div>
+          <svg class="os-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C50 14 50 50 100 50" /><path d="M0 50H100" /><path d="M0 86C50 86 50 50 100 50" /></svg>
+          <div class="os-node"><span>Review <small>Admin approves</small></span></div>
+        </div>
+      </div>
+      <div class="os-grid" data-reveal>
+        <article class="os-card">
+          <h3>Assign</h3>
+          <p class="os-muted os-text-ui">Giao việc cho người hoặc agent, kèm mức ưu tiên và hạn.</p>
+        </article>
+        <article class="os-card">
+          <h3>Review</h3>
+          <p class="os-muted os-text-ui">Không việc nào tự hoàn thành. Admin duyệt hoặc trả lại kèm lý do.</p>
+        </article>
+        <article class="os-card">
+          <h3>Report</h3>
+          <p class="os-muted os-text-ui">Thay đổi trạng thái được gửi thẳng vào Telegram.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-page">
+    <div class="landing-footer"><span class="os-logo">88OS</span></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+  <script type="module">
+    import { initParticleFields } from '../particle-field.js'
+    import { heroEntrance, revealOnScroll } from '../scroll-motion.js'
+    initParticleFields()
+    if (window.gsap) {
+      heroEntrance(gsap)
+      revealOnScroll(gsap)
+    }
+  </script>
+</body>
+</html>
