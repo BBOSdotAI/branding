@@ -118,8 +118,10 @@ export async function forAiPage() {
   const step = (title, text, ...content) => el('section', { class: 'sc-example' }, el('h2', {}, title), el('p', { class: 'os-muted' }, text), ...content)
   return [
     pageHeader('For AI', 'Ba bước để một project mới làm đúng brand mà không phải giải thích lại.'),
-    step('1. Copy the kit', 'Chép cả thư mục kit vào gốc project và đặt tên là 88os. Cách nạp font và CSS nằm trong DESIGN.md.',
-      codeBlock('cp -r path/to/branding/kit ./88os', 'Terminal')),
+    step('1. Add the kit', 'HTML thường: chép cả thư mục kit vào gốc project và đặt tên là 88os. Project có shadcn/ui: chạy npm run serve ở repo này, rồi chạy một trong hai lệnh add trong project đó. Cách nạp font và CSS nằm trong DESIGN.md.',
+      codeBlock('cp -r path/to/branding/kit ./88os', 'Plain HTML'),
+      codeBlock('npx shadcn@4.24.1 add http://127.0.0.1:4888/r/88os.json --yes --overwrite', 'shadcn/ui, CSS in app/ or src/'),
+      codeBlock('npx shadcn@4.24.1 add http://127.0.0.1:4888/r/88os-src.json --yes --overwrite', 'shadcn/ui, CSS in src/app/')),
     step('2. Tell the agent', 'Dán đoạn này vào AGENTS.md hoặc CLAUDE.md. AI không tự tìm đọc DESIGN.md nếu không được nhắc.',
       codeBlock(snippet, 'AGENTS.md')),
     step('3. Ask for work', 'Prompt mẫu. Đổi phần nội dung cho hợp project.',

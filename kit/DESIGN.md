@@ -130,6 +130,15 @@ Workflow for every UI task:
 
 This folder is a copy named `88os/` at the project root (in a static site, the folder that is served). Do not edit files in it; change the brand kit and copy it again.
 
+In a project with shadcn/ui, one command installs this folder and the React components, and changes the main CSS file. The project needs a `components.json`: without one, run `npx shadcn@4.24.1 init` first. Run `npm run serve` in the brand kit repository, then one of these:
+
+```
+npx shadcn@4.24.1 add http://127.0.0.1:4888/r/88os.json --yes --overwrite       # main CSS file in app/ or src/
+npx shadcn@4.24.1 add http://127.0.0.1:4888/r/88os-src.json --yes --overwrite   # main CSS file in src/app/
+```
+
+Keep both flags: without them the command can change nothing and still exit with success. It overwrites only the kit's own files and the font and radius lines in the CSS. If `components.json` sets a Tailwind `prefix`, empty it for this command and restore it afterwards, or the CLI renames the `os-*` classes in the components. To update, commit the project, delete `88os/` and `components/88os/`, and run the same command. `node 88os/check-brand.mjs` prints the installed version.
+
 Set up plain HTML, in `<head>`, before the page's own CSS:
 
 ```html
@@ -138,13 +147,25 @@ Set up plain HTML, in `<head>`, before the page's own CSS:
 <link rel="stylesheet" href="88os/88os.css">
 ```
 
-Set up Next.js with shadcn/ui and Tailwind v4:
+Set up Next.js with shadcn/ui and Tailwind v4. The command above has already changed the CSS; the root layout is always yours to change:
 
 ```css
 /* globals.css, after the existing @import lines; use ../../88os/ when it is in src/app */
 @import "../88os/tokens.css";
 @import "../88os/88os.css";
 @import "../88os/shadcn.css";
+
+/* in its existing "@theme inline" block: replace the lines with these names */
+--font-sans: var(--os-font-sans);
+--font-mono: var(--os-font-mono);
+--font-display: var(--os-font-display);
+--radius-sm: 4px;
+--radius-md: 6px;
+--radius-lg: 8px;
+--radius-xl: 8px;
+--radius-2xl: 8px;
+--radius-3xl: 8px;
+--radius-4xl: 8px;
 ```
 
 ```tsx
@@ -154,6 +175,8 @@ const display = Plus_Jakarta_Sans({ subsets: ['latin', 'vietnamese'], variable: 
 const mono = IBM_Plex_Mono({ subsets: ['latin', 'vietnamese'], weight: '400', variable: '--font-plex-mono' })
 <html className={`dark ${sans.variable} ${display.variable} ${mono.variable}`}>
 ```
+
+Vite: in `index.html`, put `class="dark"` on `<html>` and load the fonts with the Google Fonts `<link>` above.
 
 ## Colors
 
@@ -259,15 +282,14 @@ On a marketing page, mark up the hero as in `components/motion.html` and add thi
 
 Modules and the logo need a server; they do not load from `file://`. To look at a static page, run `npx serve@14.2.8 -l tcp://127.0.0.1:4888 .`.
 
-React: `npm install gsap @gsap/react`, then call the same helpers in a client component. Each returns its cleanup function:
+React: use `<ParticleCanvas mode="wave" />` from `components/88os/`; a new `mode` morphs. For a plain `<canvas data-particle>` call `useEffect(() => initParticleFields(ref.current!), [])` on its parent. For the GSAP helpers run `npm install gsap @gsap/react` and call them in a client component. Each returns its cleanup function:
 
 ```tsx
-useEffect(() => initParticleFields(ref.current!), [])
 useGSAP(() => heroEntrance(gsap, ref.current!), { scope: ref })
 useGSAP(() => revealOnScroll(gsap, ref.current!), { scope: ref })
 ```
 
-To change the mode with a morph, keep the field: `const field = createParticleField(canvas, { mode: 'attract' })`, then `field.setMode('orbit')` and `field.destroy()` when it leaves the page. GSAP is free, but its licence forbids use in no-code animation builders that compete with Webflow.
+Without React, keep the field to change the mode with a morph: `const field = createParticleField(canvas, { mode: 'attract' })`, then `field.setMode('orbit')` and `field.destroy()` when it leaves the page. GSAP is free, but its licence forbids use in no-code animation builders that compete with Webflow.
 
 ## Voice & Content Strategy
 
@@ -327,9 +349,22 @@ Templates are complete pages. Links such as `#task-031`, buttons and forms in th
 - Replace the example data, or keep the label "Example data".
 - Images and slides are laid out at half size and doubled with `zoom: 2`, so the tokens stay the same and text stays readable. Another format works the same way. With the page served, export the PNG at its exact size: `npx playwright@1.66.1 screenshot --channel=chrome --viewport-size=1080,1350 --wait-for-timeout=1500 http://127.0.0.1:4888/social-cover.html cover.png`.
 
+React components, installed in `components/88os/`. They render the `os-*` classes, so everything above applies. Never edit them; an update replaces them. When the folder is missing, run the install command at the top of this file, or use the markup in `components/*.html`:
+
+| Component | Use |
+|---|---|
+| `<BrandLogo />` | Logo; `markOnly` for the dots alone |
+| `<ParticleCanvas mode="wave" />` | Particles in `os-hero` or `os-empty` |
+| `<StatusBadge status="progress" />` | Status; `as="h2"` in a board column header |
+| `<PriorityTag priority="p1" />` | Priority. Text inside it or a `StatusBadge` replaces the English label |
+| `<KpiTile label="Open tasks" value={128} change="+8 vs last week" />` | KPI, inside `os-grid` |
+| `<TaskCard taskId="TASK-031" priority="p0" owner="@member" due="Due today" status="progress"><Link href="/tasks/31">MCP Sync Server</Link></TaskCard>` | Task card; the link is the title. `priorityLabel` and `statusLabel` replace the English labels |
+| `<AgentNode name="Research Agent" state="running" />` | Agent or step in a diagram; `detail` replaces the small line, so keep the state in it: "Failed · 2 min ago" |
+| `<AppDock>` | Three to five links with `os-icon` icons |
+
 Rules for components:
 
-- React: use shadcn/ui for primitives such as button, input, dialog and tabs. Use `os-*` classes for the 88OS parts: logo, hero, badges, cards, KPI tile, dense list, kanban board, line chart, top bar, app dock, agent nodes, empty and loading states. Do not build a second set of either.
+- React: use shadcn/ui for primitives such as button, input, dialog and tabs. Use the components in `components/88os/`, and `os-*` classes for the other 88OS parts: hero, content card, dense list, kanban board, line chart, top bar, workflow diagram, empty and loading states. Do not build a second set of either.
 - Plain HTML: use the `os-*` classes for everything. Lay out with `os-row`, `os-stack` and `os-grid`; other layout CSS is yours, written with the tokens.
 - Tabs and the command palette are layout only: wire their behaviour, including arrow keys, in the project. Hide a toast after about 5 seconds with `hidePopover()`.
 - `os-flow` goes inside `os-fabric`, which decides when the diagram stacks.
