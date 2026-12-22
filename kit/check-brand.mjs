@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const KIT_VERSION = '1.0.0'
+export const KIT_VERSION = '1.0.1'
 
 const SELF = fileURLToPath(import.meta.url)
 const KIT_DIR = dirname(SELF)

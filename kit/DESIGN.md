@@ -293,7 +293,7 @@ Without React, keep the field to change the mode with a morph: `const field = cr
 
 ## Voice & Content Strategy
 
-- Follow the project's language when it has one. Otherwise headlines, buttons, status and priority labels are English; descriptions, help and error messages are Vietnamese.
+- Follow the language of the project's own copy when it has any; the `lang="en"` that a starter such as create-next-app writes does not count. Otherwise headlines, buttons, status and priority labels are English; descriptions, help and error messages are Vietnamese.
 - The brand line is "Intelligence in Motion". Do not write another tagline.
 - Buttons start with a verb and use sentence case: "Create task", "View details".
 - Short and concrete. An error says what happened and what to do next: "Không lưu được task. Kiểm tra kết nối rồi thử lại."
