@@ -129,7 +129,7 @@ test('every template is a complete page, shown in the showcase and listed in DES
     for (const [remote] of html.matchAll(/https:[^>]*(?=")/g)) assert.ok(design.includes(remote), `${file}: ${remote} differs from DESIGN.md`)
     assert.ok(design.includes('change every `../` to `./88os/`'))
     for (const [, path] of html.replaceAll('../', './88os/').matchAll(/\bfrom ['"]([^'"]+)/g)) assert.match(path, /^\.\/88os\//, `${file}: browsers refuse "${path}"`)
-    assert.ok(!/TASK-|os-kpi-value/.test(html) || html.includes('Example data'), `${file}: label the example data`)
+    assert.ok(!/TASK-|os-kpi-value|@(admin|member)/.test(html) || html.includes('Example data'), `${file}: label the example data`)
     assert.equal(html.match(/<canvas data-particle/g)?.length ?? 0, /landing|cover/.test(file) ? 1 : 0, `${file}: particles`)
 
     const [size, ...sides] = design.match(new RegExp(`${file}\` \\| (\\d+) × (\\d+)`)) ?? []

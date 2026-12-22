@@ -385,19 +385,23 @@ Each file holds examples. Copy only what is inside `<section data-example>`, not
 | `@components/agents.html` | Agent card, task progress, approval card, cloud computer card, artifact row |
 | `@components/states.html` | Empty, loading, waiting for agents, agent state and error |
 
-Templates are complete pages. Links such as `#task-031`, buttons and forms in them are placeholders: connect each one or remove it.
+Templates are complete pages. Links such as `#task-031`, buttons and forms in them are placeholders: connect each one or remove it. Where a page has a function marked `Connect`, replace its body with a call to your server and keep the rest: it already locks the button, shows the error and keeps what the person typed. `fetch` does not throw on 401 or 500: check `response.ok`. Give it a time limit with `AbortSignal.timeout()`, because the page waits for the answer.
 
 | File | Size | Use it for |
 |---|---|---|
 | `@templates/landing-hero.html` | Responsive | Marketing page: particle hero, workflow, three points |
 | `@templates/task-dashboard.html` | Responsive | Overview: KPIs, chart, table |
 | `@templates/kanban-board.html` | Responsive | Board with a create dialog |
+| `@templates/login.html` | Responsive | Sign-in: email and password, Google, wrong password |
+| `@templates/settings-form.html` | Responsive | Long form: groups, validation, save bar, danger area |
+| `@templates/ai-chat.html` | Responsive | Chat with an agent: state, file, task and progress in the answers |
+| `@templates/agent-approval.html` | Responsive | Requests from agents: the selected one, the ones that wait, the decided ones |
 | `@templates/telegram-mini-app.html` | 360–430px wide | Task list inside Telegram |
 | `@templates/social-cover.html` | 1080 × 1350 | Social post image |
 | `@templates/pitch-slide.html` | 1920 × 1080 | One slide with an agent diagram |
 
 - Plain HTML: copy the file next to the `88os/` folder and change every `../` to `./88os/`. Keep the `./`: without it the script imports fail.
-- Next.js: keep the structure and the `os-*` classes, but take buttons, inputs and dialogs from shadcn/ui. Move the rules in `<style>` to your global CSS: a CSS Module would rename the `os-*` classes in them. The layout already loads fonts and CSS; export the title as `metadata`, and `theme-color` and `viewport-fit=cover` as `viewport` (`themeColor`, `viewportFit`). Load Telegram's script in the root layout with `<Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />`, or it arrives after the effect that needs it.
+- Next.js: keep the structure and the `os-*` classes, but take buttons, inputs and dialogs from shadcn/ui. Move the rules in `<style>` to your global CSS: a CSS Module would rename the `os-*` classes in them. Write the `<script>` again as React state and event handlers. The layout already loads fonts and CSS; export the title as `metadata`, and `theme-color` and `viewport-fit=cover` as `viewport` (`themeColor`, `viewportFit`). Load Telegram's script in the root layout with `<Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />`, or it arrives after the effect that needs it.
 - Replace the example data, or keep the label "Example data".
 - Images and slides are laid out at half size and doubled with `zoom: 2`, so the tokens stay the same and text stays readable. Another format works the same way. With the page served, export the PNG at its exact size: `npx playwright@1.66.1 screenshot --channel=chrome --viewport-size=1080,1350 --wait-for-timeout=1500 http://127.0.0.1:4888/social-cover.html cover.png`.
 

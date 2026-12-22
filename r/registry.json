@@ -175,6 +175,16 @@
           "target": "~/88os/styles/overlays.css"
         },
         {
+          "path": "kit/templates/agent-approval.html",
+          "type": "registry:file",
+          "target": "~/88os/templates/agent-approval.html"
+        },
+        {
+          "path": "kit/templates/ai-chat.html",
+          "type": "registry:file",
+          "target": "~/88os/templates/ai-chat.html"
+        },
+        {
           "path": "kit/templates/kanban-board.html",
           "type": "registry:file",
           "target": "~/88os/templates/kanban-board.html"
@@ -185,9 +195,19 @@
           "target": "~/88os/templates/landing-hero.html"
         },
         {
+          "path": "kit/templates/login.html",
+          "type": "registry:file",
+          "target": "~/88os/templates/login.html"
+        },
+        {
           "path": "kit/templates/pitch-slide.html",
           "type": "registry:file",
           "target": "~/88os/templates/pitch-slide.html"
+        },
+        {
+          "path": "kit/templates/settings-form.html",
+          "type": "registry:file",
+          "target": "~/88os/templates/settings-form.html"
         },
         {
           "path": "kit/templates/social-cover.html",
@@ -478,6 +498,16 @@
           "target": "~/88os/styles/overlays.css"
         },
         {
+          "path": "kit/templates/agent-approval.html",
+          "type": "registry:file",
+          "target": "~/88os/templates/agent-approval.html"
+        },
+        {
+          "path": "kit/templates/ai-chat.html",
+          "type": "registry:file",
+          "target": "~/88os/templates/ai-chat.html"
+        },
+        {
           "path": "kit/templates/kanban-board.html",
           "type": "registry:file",
           "target": "~/88os/templates/kanban-board.html"
@@ -488,9 +518,19 @@
           "target": "~/88os/templates/landing-hero.html"
         },
         {
+          "path": "kit/templates/login.html",
+          "type": "registry:file",
+          "target": "~/88os/templates/login.html"
+        },
+        {
           "path": "kit/templates/pitch-slide.html",
           "type": "registry:file",
           "target": "~/88os/templates/pitch-slide.html"
+        },
+        {
+          "path": "kit/templates/settings-form.html",
+          "type": "registry:file",
+          "target": "~/88os/templates/settings-form.html"
         },
         {
           "path": "kit/templates/social-cover.html",
