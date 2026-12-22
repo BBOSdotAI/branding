@@ -37,20 +37,44 @@
     height: 20px;
   }
 
+  /* The state of an agent outside a diagram. */
+  .os-agent-state {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--os-space-2);
+    font-size: var(--os-size-small);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Every state is written out for both classes: check-brand.mjs reads the allowed values here. */
   .os-node[data-state]::after,
-  .os-node[data-state="idle"]::after {
+  .os-node[data-state="idle"]::after,
+  .os-node[data-state="offline"]::after,
+  .os-agent-state::before,
+  .os-agent-state[data-state="idle"]::before,
+  .os-agent-state[data-state="offline"]::before {
     content: "";
+    flex: none;
     width: 8px;
     height: 8px;
-    margin-left: auto;
     border-radius: 50%;
     background: var(--os-status-backlog);
   }
 
+  .os-node[data-state]::after { margin-left: auto; }
   .os-node[data-state="running"] { border-color: var(--os-text); }
-  .os-node[data-state="running"]::after { background: var(--os-status-progress); animation: os-pulse 1600ms ease-in-out infinite; }
-  .os-node[data-state="done"]::after { background: var(--os-status-done); }
-  .os-node[data-state="failed"]::after { background: var(--os-status-blocked); }
+
+  .os-node[data-state="running"]::after,
+  .os-agent-state[data-state="running"]::before { background: var(--os-status-progress); animation: os-pulse 1600ms ease-in-out infinite; }
+  .os-node[data-state="waiting"]::after,
+  .os-agent-state[data-state="waiting"]::before { background: var(--os-status-todo); }
+  .os-node[data-state="approval"]::after,
+  .os-agent-state[data-state="approval"]::before { background: var(--os-status-review); }
+  .os-node[data-state="done"]::after,
+  .os-agent-state[data-state="done"]::before { background: var(--os-status-done); }
+  .os-node[data-state="failed"]::after,
+  .os-agent-state[data-state="failed"]::before { background: var(--os-status-blocked); }
 
   /* Columns: node, connector, node(s), connector, node. Stacks when its .os-fabric is narrow. */
   .os-flow {
@@ -141,6 +165,7 @@
   @media (prefers-reduced-motion: reduce) {
     .os-skeleton,
     .os-node[data-state]::after,
+    .os-agent-state[data-state]::before,
     .os-connector path[data-state="running"] {
       animation: none;
     }

@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: 88OS
-description: Dark, monochrome product system. Colour only carries status and priority.
+description: Dark, monochrome product system. Colour only carries status, agent state and priority.
 colors:
   primary: "#ffffff"
   black: "#000000"
@@ -180,7 +180,7 @@ Vite: in `index.html`, put `class="dark"` on `<html>` and load the fonts with th
 
 ## Colors
 
-- 90–95% of every screen is black, white and grey. Status and priority are the only colour. There is no accent colour and no light theme.
+- 90–95% of every screen is black, white and grey. Status, agent state and priority are the only colour. There is no accent colour and no light theme.
 - `bg` is the page, `surface` is a card, popover or kanban column, `surface-raised` is a highlighted row or a chip. A task card is `bg` with a border.
 - `text` is primary text and the primary button. `muted` is supporting text.
 - `border` divides areas. `border-strong` outlines inputs and secondary buttons, because it must be visible.
@@ -208,6 +208,20 @@ Vite: in `index.html`, put `class="dark"` on `<html>` and load the fonts with th
 - `priority-p0` is also the colour of error text and destructive actions. Nothing else gets a colour, not even KPI changes.
 - Charts use white and greys. Tell series apart with labels, line style or shade.
 
+Agent state is what an agent is doing now. It is not task status, and these seven are the only ones. Write `<span class="os-agent-state" data-state="running">Running</span>`, or put `data-state` on an `os-node` in a diagram. The dot uses a status token; only Running pulses.
+
+| Agent state | `data-state` | Dot | Meaning |
+|---|---|---|---|
+| Idle | `idle` | `backlog` | Nothing to do |
+| Running | `running` | `progress` | Working now |
+| Waiting | `waiting` | `todo` | Waits for input, a tool or another agent |
+| Approval required | `approval` | `review` | Asks a person before it acts |
+| Done | `done` | `done` | The run finished; nobody has approved the work yet |
+| Failed | `failed` | `blocked` | The run stopped with an error |
+| Offline | `offline` | `backlog` | Cannot be reached |
+
+- A finished run is "Done", never "Completed": its task goes to In Review, and only an admin sets Completed.
+
 ## Typography
 
 - Plus Jakarta Sans is for H1 and H2 only, weight 500–700. Inter is for everything else, weight 400–600. IBM Plex Mono is for technical text: task IDs, codes, timestamps, counts, and the small uppercase labels above a block (`os-eyebrow`).
@@ -220,6 +234,7 @@ Vite: in `index.html`, put `class="dark"` on `<html>` and load the fonts with th
 - Spacing follows an 8px grid, with 4px for tight gaps. Use the `--os-space-*` tokens.
 - Touch targets are at least 44px on touch screens. Controls are 36px high with a mouse.
 - Layouts work from 360px wide with no sideways page scroll. Wide tables and boards scroll inside their own container.
+- Page columns: 4 on a phone, 8 from 640px, 12 from 1024px, 16 from 1920px. `os-grid` wraps on its own and does not need them.
 - One primary button per screen area.
 - KPIs must be readable without colour. Show the number first, then the change.
 
@@ -233,6 +248,29 @@ Depth comes from the step `bg` → `surface` → `surface-raised` and a 1px bord
 - Borders are 1px.
 - Icons are Lucide, line 1.5–2px: `lucide-react` in React, inline SVG in HTML. No emoji as icons, except in Telegram messages.
 - Photos are neutral, clean and low in saturation.
+
+Icons: one name for each meaning. These are `lucide-react` names; in HTML, inline the SVG of the same icon. For a meaning that is not here, any Lucide icon will do. Use a Radix icon only when Lucide has none.
+
+| Meaning | Icon |
+|---|---|
+| Create, add | `Plus` |
+| Edit, write | `Pen` |
+| Run, start | `Play` |
+| Search | `Search` |
+| Close, dismiss | `X` |
+| Continue, go to | `ArrowRight` |
+| Finished step, selected | `Check` |
+| Step in progress | `CircleDashed` |
+| Success, approved | `CircleCheck` |
+| Rejected, refused | `CircleX` |
+| Warning, error, failure | `TriangleAlert` |
+| Permission needed, locked | `Lock` |
+| Trigger, automation | `Zap` |
+| Notifications | `Bell` |
+| Inbox, nothing here yet | `Inbox` |
+| Home | `House` |
+| Tasks | `ListChecks` |
+| Team, people | `Users` |
 
 Logo:
 
@@ -293,7 +331,7 @@ Without React, keep the field to change the mode with a morph: `const field = cr
 
 ## Voice & Content Strategy
 
-- Follow the language of the project's own copy when it has any; the `lang="en"` that a starter such as create-next-app writes does not count. Otherwise headlines, buttons, status and priority labels are English; descriptions, help and error messages are Vietnamese.
+- Follow the language of the project's own copy when it has any; the `lang="en"` that a starter such as create-next-app writes does not count. Otherwise headlines, buttons, status, agent state and priority labels are English; descriptions, help and error messages are Vietnamese.
 - The brand line is "Intelligence in Motion". Do not write another tagline.
 - Buttons start with a verb and use sentence case: "Create task", "View details".
 - Short and concrete. An error says what happened and what to do next: "Không lưu được task. Kiểm tra kết nối rồi thử lại."
@@ -331,7 +369,7 @@ Each file holds examples. Copy only what is inside `<section data-example>`, not
 | `@components/overlays.html` | Dialog, toast, command palette |
 | `@components/navigation.html` | Top bar, tabs, app dock |
 | `@components/fabric.html` | Agent nodes and workflow diagrams |
-| `@components/states.html` | Empty, loading, waiting for agents and error |
+| `@components/states.html` | Empty, loading, waiting for agents, agent state and error |
 
 Templates are complete pages. Links such as `#task-031`, buttons and forms in them are placeholders: connect each one or remove it.
 
@@ -372,6 +410,15 @@ Rules for components:
 - Design every state: default, hover, focus, disabled, loading, empty and error. Keyboard focus is always visible.
 - Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.
 - Load a project's old CSS inside a layer, or it overrides this kit: `@import "legacy.css" layer(base)`.
+
+Accessibility. The target is WCAG 2.2 AA; this list is what to test, not a claim that a page complies:
+
+- Everything works with the keyboard alone, in a logical order, and a sticky bar or dialog never hides the focused element.
+- Every control has a name: a visible label, or `aria-label` on an icon button. An error is text next to its field, linked with `aria-describedby`.
+- Text can grow to 200% and the page can zoom to 400% with nothing lost. That view is 320px wide, narrower than the 360px you design for.
+- What can be dragged can also be moved with a button or a menu.
+- A change that does not move focus is announced: `role="status"`, or `role="alert"` for an error.
+- Sign-in allows paste and password managers.
 
 ## Do's and Don'ts
 

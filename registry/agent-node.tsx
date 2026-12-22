@@ -2,10 +2,13 @@ import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 const STATES = {
-  running: 'Running',
   idle: 'Idle',
+  running: 'Running',
+  waiting: 'Waiting',
+  approval: 'Approval required',
   done: 'Done',
   failed: 'Failed',
+  offline: 'Offline',
 }
 
 type AgentNodeProps = Omit<ComponentProps<'div'>, 'children'> & {

@@ -24,6 +24,18 @@
   </div>
 </section>
 
+<section data-example="Agent state" data-use="Agent đang làm gì, ở ngoài sơ đồ. Đây không phải status của task: agent chạy xong là Done, task của nó vẫn chờ duyệt.">
+  <div class="os-row" style="gap: var(--os-space-4)">
+    <span class="os-agent-state" data-state="idle">Idle</span>
+    <span class="os-agent-state" data-state="running">Running</span>
+    <span class="os-agent-state" data-state="waiting">Waiting</span>
+    <span class="os-agent-state" data-state="approval">Approval required</span>
+    <span class="os-agent-state" data-state="done">Done</span>
+    <span class="os-agent-state" data-state="failed">Failed</span>
+    <span class="os-agent-state" data-state="offline">Offline</span>
+  </div>
+</section>
+
 <section data-example="Error" data-use="Nói rõ điều gì đã xảy ra, dữ liệu có mất không, và có nút để thử lại.">
   <div class="os-empty" role="alert">
     <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>

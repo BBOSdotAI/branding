@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { COMPONENTS, parseExamples, TEMPLATES } from '../showcase/fragments.js'
+import { KIT_VERSION } from '../kit/check-brand.mjs'
 import { PARTICLE_MODES } from '../kit/particle-field.js'
 
 const kit = new URL('../kit/', import.meta.url)
@@ -155,6 +156,56 @@ test('every status and priority label in the examples and templates is the one i
       for (const [, kind, value, label] of html.matchAll(/data-(status|priority)="(\w+)">([^<]*)</g)) assert.equal(label, labels[`${kind} ${value}`], `${file}: data-${kind}="${value}"`)
     }
   }
+})
+
+const agentStates = [...(body.match(/^\| Agent state \|.*\n\|.*\n((?:\|.*\n)+)/m)?.[1] ?? '').matchAll(/^\| (.+?) \| `(\w+)` \| `(\w+)` \|/gm)]
+  .map(([, label, state, dot]) => [state, label, dot])
+
+test('DESIGN.md, AgentNode and the examples name the same seven agent states', () => {
+  assert.deepEqual(agentStates, [
+    ['idle', 'Idle', 'backlog'], ['running', 'Running', 'progress'], ['waiting', 'Waiting', 'todo'],
+    ['approval', 'Approval required', 'review'], ['done', 'Done', 'done'], ['failed', 'Failed', 'blocked'], ['offline', 'Offline', 'backlog'],
+  ])
+  const labels = Object.fromEntries(agentStates)
+  const wrapper = readFileSync(new URL('../registry/agent-node.tsx', kit), 'utf8')
+  assert.deepEqual(Object.fromEntries([...wrapper.matchAll(/^ {2}(\w+): '(.+)',\r?$/gm)].map(([, state, label]) => [state, label])), labels)
+
+  const shown = { 'os-node': new Set(), 'os-agent-state': new Set() }
+  for (const folder of ['components/', 'templates/']) {
+    for (const file of readdirSync(new URL(folder, kit))) {
+      const html = readFileSync(new URL(folder + file, kit), 'utf8')
+      const inNodes = [...html.matchAll(/class="(os-node)" data-state="(\w+)"[\s\S]*?<small>([^<]*)</g)]
+      const alone = [...html.matchAll(/class="(os-agent-state)" data-state="(\w+)">([^<]*)</g)]
+      for (const [, name, state, label] of [...inNodes, ...alone]) {
+        assert.equal(label.split(' · ')[0], labels[state], `${file}: ${name} data-state="${state}"`)
+        shown[name].add(state)
+      }
+    }
+  }
+  for (const [name, states] of Object.entries(shown)) assert.deepEqual([...states].sort(), Object.keys(labels).sort(), `${name}: a state has no example`)
+})
+
+test('both agent state dots have the states and colours in DESIGN.md, and only Running moves', () => {
+  const css = readFileSync(new URL('styles/fabric.css', kit), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const colors = {}
+  const pulsing = []
+  for (const [, selectors, rule] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const color = rule.match(/background: var\(--os-status-(\w+)\)/)?.[1]
+    if (color) for (const selector of selectors.split(',')) colors[selector.trim()] = color
+    if (rule.includes('os-pulse') && selectors.includes('data-state')) pulsing.push(...selectors.split(',').map((selector) => selector.trim()))
+  }
+  const [, reducedMotion] = css.match(/@media \(prefers-reduced-motion: reduce\) \{([^{]*)\{\s*animation: none/)
+  for (const [name, dot] of [['.os-node', '::after'], ['.os-agent-state', '::before']]) {
+    const styled = new Set([...css.matchAll(new RegExp(`\\${name}\\[data-state="(\\w+)"\\]`, 'g'))].map(([, state]) => state))
+    assert.deepEqual([...styled].sort(), agentStates.map(([state]) => state).sort(), `${name}: the checker accepts every state in the CSS`)
+    for (const [state, , color] of agentStates) assert.equal(colors[`${name}[data-state="${state}"]${dot}`], color, `${name} ${state}`)
+    assert.ok(reducedMotion.includes(`${name}[data-state]${dot}`), name)
+  }
+  assert.deepEqual(pulsing, ['.os-node[data-state="running"]::after', '.os-agent-state[data-state="running"]::before'])
+})
+
+test('package.json and the checker carry the same version', () => {
+  assert.equal(JSON.parse(readFileSync(new URL('../package.json', kit), 'utf8')).version, KIT_VERSION)
 })
 
 test('every @file named in DESIGN.md exists', () => {

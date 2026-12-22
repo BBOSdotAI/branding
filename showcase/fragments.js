@@ -9,7 +9,7 @@ export const COMPONENTS = [
   ['overlays', 'Overlays', 'Dialog, toast và command palette.'],
   ['navigation', 'Navigation', 'Top bar, tabs và app dock.'],
   ['fabric', 'Fabric', 'Agent node và sơ đồ workflow, phần riêng của 88OS.'],
-  ['states', 'States', 'Trống, đang tải và lỗi.'],
+  ['states', 'States', 'Trống, đang tải, lỗi và trạng thái của agent.'],
 ]
 
 /** [file name, title, when to use it, width, height] */
