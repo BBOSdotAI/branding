@@ -122,6 +122,9 @@ Workflow for every UI task:
 | `@tokens.css` | Every value, as `--os-*` variables. Load it first. |
 | `@88os.css` | The `os-*` component classes. Load it after `tokens.css`. |
 | `@shadcn.css` | Maps shadcn/ui to the tokens and adds classes such as `bg-os-surface`. Tailwind v4 only. |
+| `@particle-field.js` | The dot field on a `<canvas>`. ES module, no dependency. |
+| `@scroll-motion.js` | GSAP helpers for marketing pages. |
+| `@logo-mark.svg` | The dot mark in white, for images. `@logo-mark-inverse.svg` is black, for light backgrounds. |
 | `@check-brand.mjs` | Finds brand errors. Run it on the whole project. |
 | `@agents-snippet.md` | Paste into the project's `AGENTS.md` or `CLAUDE.md`. |
 
@@ -208,11 +211,12 @@ Depth comes from the step `bg` → `surface` → `surface-raised` and a 1px bord
 - Icons are Lucide, line 1.5–2px: `lucide-react` in React, inline SVG in HTML. No emoji as icons, except in Telegram messages.
 - Photos are neutral, clean and low in saturation.
 
-Logo:
+Logo (provisional: redrawn from a small photo, waiting for the owner's approval):
 
+- Use `<span class="os-logo">88OS</span>`. `font-size` sets the size and `color` sets the colour of the mark and the letters. Examples are in `components/logo.html`.
 - Keep clear space of at least the height of the "8" around the wordmark.
 - Keep the proportions and high contrast: light on dark, or dark on light.
-- No bent letters, no gradient, no glow, no coloured outline. Do not redraw the logo or type a replacement.
+- No bent letters, no gradient, no glow, no coloured outline. Do not redraw it or build a replacement from other fonts or dots.
 
 ## Motion & Micro-interaction
 
@@ -220,6 +224,50 @@ Logo:
 - `fast` is hover and press, `base` is menus and toasts, `slow` is dialogs and panels.
 - Everything must respect `prefers-reduced-motion`. The duration tokens become 0ms on their own; scripted motion must handle it.
 - Particles are the system signal. Use them for a hero, a loading state or an empty state, one canvas per screen. Transitions take 600–1600ms, ease-in-out; with reduced motion they are one static frame. Never behind dense data, and never in place of a product image or real data.
+- In a workflow diagram, `data-state="running"` on a connector `<path>` sends dots along it. Use it only on the step that is running.
+- GSAP is for marketing pages only: the hero entrance and the reveal on scroll. No other scroll effects, no pinning, no parallax.
+
+| `data-particle` | Use it for |
+|---|---|
+| `wave` | Hero, the default |
+| `attract` | Intake: tasks or data coming in |
+| `disperse` | Growth and scale |
+| `orbit` | Continuous processing |
+| `sphere` | The Fabric Core, and waiting for agents |
+
+A canvas stays empty until this runs. Put it at the end of `<body>`, give the canvas a CSS size unless it sits directly in `os-hero` or `os-empty`, and call `initParticleFields()` again after you insert a canvas later:
+
+```html
+<script type="module">
+  import { initParticleFields } from './88os/particle-field.js'
+  initParticleFields() // every <canvas data-particle>
+</script>
+```
+
+On a marketing page, mark up the hero as in `components/motion.html` and add this. Without GSAP the content is simply there, so never hide it with CSS. A `data-reveal` group stays empty until it is scrolled into view, also in a full-page screenshot:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script type="module">
+  import { heroEntrance, revealOnScroll } from './88os/scroll-motion.js'
+  if (window.gsap) {
+    heroEntrance(gsap) // elements with data-enter
+    revealOnScroll(gsap) // children of data-reveal
+  }
+</script>
+```
+
+Modules and the logo need a server; they do not load from `file://`. To look at a static page, run `npx serve@14.2.8 -l tcp://127.0.0.1:4888 .`.
+
+React: `npm install gsap @gsap/react`, then call the same helpers in a client component. Each returns its cleanup function:
+
+```tsx
+useEffect(() => initParticleFields(ref.current!), [])
+useGSAP(() => heroEntrance(gsap, ref.current!), { scope: ref })
+useGSAP(() => revealOnScroll(gsap, ref.current!), { scope: ref })
+```
+
+To change the mode with a morph, keep the field: `const field = createParticleField(canvas, { mode: 'attract' })`, then `field.setMode('orbit')` and `field.destroy()` when it leaves the page. GSAP is free, but its licence forbids use in no-code animation builders that compete with Webflow.
 
 ## Voice & Content Strategy
 
@@ -251,6 +299,8 @@ Each file holds examples. Copy only what is inside `<section data-example>`, not
 
 | File | Use it for |
 |---|---|
+| `@components/logo.html` | Logo, small logo, mark only, logo on light |
+| `@components/motion.html` | Particle hero, reveal on scroll |
 | `@components/buttons.html` | Actions: primary, default, ghost, danger, icon, loading |
 | `@components/forms.html` | Inputs, errors, select, textarea, checkbox, radio |
 | `@components/badges.html` | Status, priority, overdue, neutral tags |
@@ -259,9 +309,9 @@ Each file holds examples. Copy only what is inside `<section data-example>`, not
 | `@components/overlays.html` | Dialog, toast, command palette |
 | `@components/navigation.html` | Top bar, tabs, app dock |
 | `@components/fabric.html` | Agent nodes and workflow diagrams |
-| `@components/states.html` | Empty, loading and error |
+| `@components/states.html` | Empty, loading, waiting for agents and error |
 
-- React: use shadcn/ui for primitives such as button, input, dialog and tabs. Use `os-*` classes for the 88OS parts: badges, cards, KPI tile, dense list, kanban board, line chart, top bar, app dock, agent nodes, empty and loading states. Do not build a second set of either.
+- React: use shadcn/ui for primitives such as button, input, dialog and tabs. Use `os-*` classes for the 88OS parts: logo, hero, badges, cards, KPI tile, dense list, kanban board, line chart, top bar, app dock, agent nodes, empty and loading states. Do not build a second set of either.
 - Plain HTML: use the `os-*` classes for everything. Lay out with `os-row`, `os-stack` and `os-grid`; other layout CSS is yours, written with the tokens.
 - Tabs and the command palette are layout only: wire their behaviour, including arrow keys, in the project. Hide a toast after about 5 seconds with `hidePopover()`.
 - `os-flow` goes inside `os-fabric`, which decides when the diagram stacks.

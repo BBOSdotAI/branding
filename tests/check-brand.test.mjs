@@ -47,6 +47,7 @@ const bad = [
   ['a.js', "node.classList.add('os-toast-visible')", 'error:unknown-name'],
   ['a.html', '<span class="os-badge" data-status="completed">Completed</span>', 'error:unknown-value'],
   ['a.html', '<span data-priority="P0" class="os-priority">P0 Critical</span>', 'error:unknown-value'],
+  ['a.html', '<canvas data-particle="spiral" aria-hidden="true"></canvas>', 'error:unknown-value'],
   ['a.css', '.x { color: var(--os-accent, var(--os-text)); }', 'error:unknown-name'],
   ['a.css', '.x { backdrop-filter: blur(12px); }', 'warn:effect'],
   ['a.css', '.x { border-top-left-radius: 24px; }', 'warn:radius'],
@@ -166,6 +167,7 @@ const needs = [
   ['88os.css', "import { TaskCard } from '@/components/88os/task-card'"],
   ['shadcn.css', '<p className="bg-os-surface" />'],
   ['tokens.css', "<p style={{ color: 'var(--os-text)' }} />"],
+  ['particle-field.js', '<canvas data-particle="sphere" />'],
 ]
 for (const [file, source] of needs) {
   test(`CLI: ${JSON.stringify(source)} needs ${file}`, () => {

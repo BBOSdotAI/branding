@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { COMPONENTS, parseExamples } from '../showcase/fragments.js'
+import { PARTICLE_MODES } from '../kit/particle-field.js'
 
 const kit = new URL('../kit/', import.meta.url)
 const design = readFileSync(new URL('DESIGN.md', kit), 'utf8').replaceAll('\r\n', '\n')
@@ -119,6 +120,16 @@ test('every @file named in DESIGN.md exists', () => {
   const refs = [...design.matchAll(/`@([\w./-]+\.\w+)`/g)].map(([, path]) => path)
   assert.ok(refs.length > 0)
   assert.deepEqual(refs.filter((path) => !existsSync(fileURLToPath(new URL(path, kit)))), [])
+})
+
+test('DESIGN.md lists every particle mode and the CDN files the showcase loads', () => {
+  const [, table] = design.match(/\| `data-particle` \|.*\n\|.*\n([\s\S]*?)\n\n/)
+  assert.deepEqual([...table.matchAll(/^\| `(\w+)`/gm)].map(([, mode]) => mode), PARTICLE_MODES)
+
+  const showcase = readFileSync(new URL('../index.html', kit), 'utf8')
+  const cdn = [...showcase.matchAll(/https:\/\/(?:cdn\.|fonts\.googleapis\.com\/css)[^>]*(?=")/g)].map(([attributes]) => attributes)
+  assert.equal(cdn.length, 2)
+  for (const attributes of cdn) assert.ok(design.includes(attributes), attributes)
 })
 
 test('every --os-* variable used in the kit is defined', () => {

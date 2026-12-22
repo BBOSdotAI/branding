@@ -26,7 +26,7 @@
 
 .sc-brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--os-space-2);
   padding: 0 var(--os-space-2) var(--os-space-6);
   text-decoration: none;
@@ -69,15 +69,10 @@
   outline: none;
 }
 
-.sc-header,
-.sc-hero {
+.sc-header {
   display: grid;
   gap: var(--os-space-4);
   max-width: 60ch;
-}
-
-.sc-hero {
-  padding: var(--os-space-16) 0;
 }
 
 .sc-mosaic {
@@ -161,6 +156,16 @@
   border: var(--os-stroke) solid var(--os-text);
 }
 
+.sc-particles {
+  width: 100%;
+  height: 360px;
+}
+
+.sc-example [aria-pressed="true"] {
+  border-color: var(--os-text);
+  background: var(--os-surface-raised);
+}
+
 .sc-motion {
   width: var(--os-space-4);
   height: var(--os-space-4);
@@ -189,7 +194,7 @@
   }
 
   .sc-brand {
-    padding: 0 var(--os-space-2);
+    padding: 0 var(--os-space-2) var(--os-space-1);
   }
 
   .sc-sidebar nav {
@@ -203,9 +208,5 @@
 
   #main {
     padding: var(--os-space-8) var(--os-space-4) var(--os-space-12);
-  }
-
-  .sc-hero {
-    padding: var(--os-space-8) 0;
   }
 }

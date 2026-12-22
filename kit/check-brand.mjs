@@ -17,6 +17,8 @@ const KIT_CSS = readdirSync(join(KIT_DIR, 'styles')).map((name) => readFileSync(
 const KIT_CLASSES = new Set(KIT_CSS.match(/(?<=\.)os-[\w-]+/g))
 const KIT_VALUES = new Set(KIT_CSS.match(/os-[\w-]+\[data-\w+="\w+"\]/g)) // os-badge[data-status="done"]
 
+const PARTICLES = readFileSync(join(KIT_DIR, 'particle-field.js'), 'utf8').match(/(?<=^ {2})\w+(?=\(i, n, t, w, h\))/gm)
+
 const isStylesheet = (path) => /\.(?:css|scss|less)$/.test(path)
 // "image/*" and "./app/**/*.tsx" are not comment openers.
 const COMMENT = /(?<![\w"'`*.])\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g
@@ -77,6 +79,8 @@ function findUnknownName(line) {
 }
 
 function findUnknownValue(line) {
+  const particle = line.match(/\bdata-particle="([^"{}]*)"/)
+  if (particle && !PARTICLES.includes(particle[1])) return particle[0]
   const owner = { status: 'os-badge', priority: 'os-priority', state: 'os-node' }
   return [...line.matchAll(/\bdata-(status|priority|state)="([^"{}]*)"/g)]
     .find(([attribute, name]) => new RegExp(`["'\\s]${owner[name]}["'\\s]`).test(line) && !KIT_VALUES.has(`${owner[name]}[${attribute}]`))?.[0]
@@ -122,10 +126,11 @@ export function checkSource(path, text) {
   return findings
 }
 
-/** What a project uses from the kit, and the stylesheet that must be loaded for it to work. */
+/** What a project uses from the kit, and the file that must be loaded for it to work. */
 const NEEDS = {
   'tokens.css': (text) => text.search(/var\(--os-/),
   '88os.css': (text) => text.search(new RegExp(`["'\`\\s](?:${[...KIT_CLASSES].join('|')})(?=["'\`\\s])|components/88os`)),
+  'particle-field.js': (text) => text.search(/\bdata-particle=/),
   'shadcn.css': (text, path) => {
     const utility = text.search(KIT_UTILITY)
     if (utility >= 0 || !isStylesheet(path)) return utility

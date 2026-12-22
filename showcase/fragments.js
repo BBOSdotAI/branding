@@ -1,4 +1,6 @@
 export const COMPONENTS = [
+  ['logo', 'Logo', 'Cầu chấm và chữ 88OS. Bản vẽ lại, đang chờ duyệt.'],
+  ['motion', 'Motion', 'Particle và chuyển động cho trang giới thiệu.'],
   ['buttons', 'Buttons', 'Hành động của người dùng.'],
   ['forms', 'Forms', 'Nhập và chọn dữ liệu.'],
   ['badges', 'Badges', 'Status, priority, trễ hạn và nhãn phân loại.'],

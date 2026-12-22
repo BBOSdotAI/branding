@@ -1,15 +1,17 @@
 import { codeBlock, copyButton, el, pageHeader, preview } from './dom.js'
 import { COMPONENTS, fetchText, loadExamples } from './fragments.js'
+import { createParticleField, PARTICLE_MODES } from '../kit/particle-field.js'
 
 export async function overviewPage() {
   const [cards, badges, fabric] = await Promise.all(['cards', 'badges', 'fabric'].map(loadExamples))
   const pick = (examples, title) => preview(examples.find((example) => example.title === title).code)
   return [
-    el('header', { class: 'sc-hero' },
-      el('p', { class: 'os-eyebrow' }, '88OS Brand Kit'),
-      el('h1', {}, 'Intelligence in Motion'),
-      el('p', { class: 'os-muted' }, 'Token, component và luật thương hiệu trong một thư mục. Đưa cho AI là làm ra giao diện đúng 88OS.'),
-      el('div', { class: 'os-row' },
+    el('header', { class: 'os-hero' },
+      el('canvas', { 'data-particle': 'wave', 'aria-hidden': 'true' }),
+      el('p', { class: 'os-eyebrow', 'data-enter': '' }, '88OS Brand Kit'),
+      el('h1', { 'data-enter': '' }, 'Intelligence in Motion'),
+      el('p', { class: 'os-muted', 'data-enter': '' }, 'Token, component và luật thương hiệu trong một thư mục. Đưa cho AI là làm ra giao diện đúng 88OS.'),
+      el('div', { class: 'os-row', 'data-enter': '' },
         el('a', { class: 'os-btn os-btn-primary', href: '#/for-ai' }, 'Set up for AI'),
         el('a', { class: 'os-btn', href: '#/components/buttons' }, 'Browse components'))),
     el('div', { class: 'sc-mosaic' },
@@ -29,6 +31,28 @@ export async function componentPage(name) {
       el('p', { class: 'os-muted' }, use),
       preview(code),
       codeBlock(code, 'HTML'))),
+  ]
+}
+
+export async function motionPage(onLeave) {
+  const canvas = el('canvas', { class: 'sc-particles', 'aria-hidden': 'true' })
+  const field = createParticleField(canvas, { mode: 'sphere' })
+  onLeave(field.destroy)
+
+  const buttons = PARTICLE_MODES.map((mode) => el('button', { class: 'os-btn', type: 'button', 'aria-pressed': mode === 'sphere' }, mode))
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      field.setMode(button.textContent)
+      for (const other of buttons) other.setAttribute('aria-pressed', other === button)
+    })
+  }
+  return [
+    ...await componentPage('motion'),
+    el('section', { class: 'sc-example' },
+      el('h2', {}, 'Particle modes'),
+      el('p', { class: 'os-muted' }, 'Bấm để đổi kiểu. Khi nào dùng kiểu nào nằm ở mục Motion trong DESIGN.md.'),
+      el('div', { class: 'os-row' }, ...buttons),
+      canvas),
   ]
 }
 

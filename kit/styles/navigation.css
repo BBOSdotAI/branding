@@ -8,7 +8,7 @@
     border-bottom: var(--os-stroke) solid var(--os-border);
   }
 
-  .os-topbar > :last-child {
+  .os-topbar > :last-child:not(:first-child) {
     margin-left: auto;
   }
 

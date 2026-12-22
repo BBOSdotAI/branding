@@ -19,14 +19,14 @@
   </div>
 </section>
 
-<section data-example="Workflow" data-use="Một trigger, vài agent chạy song song, một kết quả. Khung hẹp dưới 600px thì sơ đồ tự xếp dọc.">
+<section data-example="Workflow" data-use="Một trigger, vài agent chạy song song, một kết quả. Đường có data-state=running chạy tín hiệu. Khung hẹp dưới 600px thì sơ đồ tự xếp dọc.">
   <div class="os-fabric">
     <div class="os-flow">
       <div class="os-node">
         <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg>
         <span>Trigger <small>New lead</small></span>
       </div>
-      <svg class="os-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C50 50 50 14 100 14" /><path d="M0 50H100" /><path d="M0 50C50 50 50 86 100 86" /></svg>
+      <svg class="os-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C50 50 50 14 100 14" /><path d="M0 50H100" data-state="running" /><path d="M0 50C50 50 50 86 100 86" /></svg>
       <div class="os-flow-branch">
         <div class="os-node" data-state="done"><span>Research Agent <small>Done</small></span></div>
         <div class="os-node" data-state="running"><span>Content Agent <small>Running</small></span></div>

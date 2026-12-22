@@ -1,6 +1,7 @@
 @layer components {
   .os-fabric {
     container-type: inline-size;
+    width: 100%; /* a size container has no width of its own in a centred flex or grid parent */
     padding: var(--os-space-6);
     border: var(--os-stroke) solid var(--os-border);
     border-radius: var(--os-radius);
@@ -47,7 +48,7 @@
   }
 
   .os-node[data-state="running"] { border-color: var(--os-text); }
-  .os-node[data-state="running"]::after { background: var(--os-status-progress); }
+  .os-node[data-state="running"]::after { background: var(--os-status-progress); animation: os-pulse 1600ms ease-in-out infinite; }
   .os-node[data-state="done"]::after { background: var(--os-status-done); }
   .os-node[data-state="failed"]::after { background: var(--os-status-blocked); }
 
@@ -74,6 +75,15 @@
 
   .os-connector path {
     vector-effect: non-scaling-stroke;
+  }
+
+  /* Work on its way: zero-length dashes with round caps are dots. */
+  .os-connector path[data-state="running"] {
+    stroke: var(--os-text);
+    stroke-width: 3px;
+    stroke-linecap: round;
+    stroke-dasharray: 0 12px;
+    animation: os-signal 600ms linear infinite;
   }
 
   @container (max-width: 600px) {
@@ -106,6 +116,11 @@
     color: var(--os-muted);
   }
 
+  .os-empty > canvas {
+    width: 160px;
+    height: 160px;
+  }
+
   .os-empty > p {
     max-width: 44ch;
     color: var(--os-muted);
@@ -124,9 +139,17 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .os-skeleton {
+    .os-skeleton,
+    .os-node[data-state]::after,
+    .os-connector path[data-state="running"] {
       animation: none;
     }
+  }
+}
+
+@keyframes os-signal {
+  from {
+    stroke-dashoffset: 12px;
   }
 }
 
