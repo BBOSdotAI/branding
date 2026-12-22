@@ -51,7 +51,7 @@ const item = (name, description, kitPath) => ({
 export const registry = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',
   name: '88os',
-  homepage: 'http://127.0.0.1:4888',
+  homepage: 'https://branding.88os.ai',
   items: [
     item('88os', 'For projects whose main CSS file is in app/ or src/.', '../88os'),
     item('88os-src', 'For projects whose main CSS file is in src/app/.', '../../88os'),

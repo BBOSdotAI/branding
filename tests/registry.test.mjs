@@ -39,6 +39,13 @@ test('registry.json and r/ are built from the current script', () => {
   }
 })
 
+test('DESIGN.md and the showcase install from the published registry', () => {
+  for (const { name } of registry.items) {
+    const command = `add ${registry.homepage}/r/${name}.json --yes --overwrite`
+    assert.ok(design.includes(command) && read('showcase/pages.js').includes(command), command)
+  }
+})
+
 test('the manual setup in DESIGN.md sets what the install command sets', () => {
   const { cssVars, css } = registry.items[0]
   for (const [name, value] of Object.entries(cssVars.theme)) assert.ok(design.includes(`\n--${name}: ${value};`), name)

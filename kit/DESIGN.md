@@ -130,11 +130,11 @@ Workflow for every UI task:
 
 This folder is a copy named `88os/` at the project root (in a static site, the folder that is served). Do not edit files in it; change the brand kit and copy it again.
 
-In a project with shadcn/ui, one command installs this folder and the React components, and changes the main CSS file. The project needs a `components.json`: without one, run `npx shadcn@4.24.1 init` first. Run `npm run serve` in the brand kit repository, then one of these:
+In a project with shadcn/ui, one command installs this folder and the React components, and changes the main CSS file. The project needs a `components.json`: without one, run `npx shadcn@4.24.1 init` first. Then run one of these:
 
 ```
-npx shadcn@4.24.1 add http://127.0.0.1:4888/r/88os.json --yes --overwrite       # main CSS file in app/ or src/
-npx shadcn@4.24.1 add http://127.0.0.1:4888/r/88os-src.json --yes --overwrite   # main CSS file in src/app/
+npx shadcn@4.24.1 add https://branding.88os.ai/r/88os.json --yes --overwrite       # main CSS file in app/ or src/
+npx shadcn@4.24.1 add https://branding.88os.ai/r/88os-src.json --yes --overwrite   # main CSS file in src/app/
 ```
 
 Keep both flags: without them the command can change nothing and still exit with success. It overwrites only the kit's own files and the font and radius lines in the CSS. If `components.json` sets a Tailwind `prefix`, empty it for this command and restore it afterwards, or the CLI renames the `os-*` classes in the components. To update, commit the project, delete `88os/` and `components/88os/`, and run the same command. `node 88os/check-brand.mjs` prints the installed version.
