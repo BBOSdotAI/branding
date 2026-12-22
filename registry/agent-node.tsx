@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-const STATES = {
+export const AGENT_STATES = {
   idle: 'Idle',
   running: 'Running',
   waiting: 'Waiting',
@@ -11,10 +11,12 @@ const STATES = {
   offline: 'Offline',
 }
 
+export type AgentState = keyof typeof AGENT_STATES
+
 type AgentNodeProps = Omit<ComponentProps<'div'>, 'children'> & {
   name: string
   /** Leave out for a step that is not an agent, such as a trigger. */
-  state?: keyof typeof STATES
+  state?: AgentState
   /** The small line. It replaces the state in words, so keep the word: "Failed · 2 min ago". */
   detail?: string
   /** <Search className="os-icon" aria-hidden /> */
@@ -22,7 +24,7 @@ type AgentNodeProps = Omit<ComponentProps<'div'>, 'children'> & {
 }
 
 /** A workflow diagram is os-fabric > os-flow with os-connector between the nodes: see 88os/components/fabric.html. */
-export function AgentNode({ name, state, detail = state && STATES[state], icon, className, ...props }: AgentNodeProps) {
+export function AgentNode({ name, state, detail = state && AGENT_STATES[state], icon, className, ...props }: AgentNodeProps) {
   return (
     <div className={cn('os-node', className)} data-state={state} {...props}>
       {icon}

@@ -267,10 +267,23 @@ Icons: one name for each meaning. These are `lucide-react` names; in HTML, inlin
 | Permission needed, locked | `Lock` |
 | Trigger, automation | `Zap` |
 | Notifications | `Bell` |
+| Time, expired | `Clock` |
+| File, artifact | `FileText` |
+| Cloud computer | `Cloud` |
 | Inbox, nothing here yet | `Inbox` |
 | Home | `House` |
 | Tasks | `ListChecks` |
 | Team, people | `Users` |
+
+Agent role is a polygon on the agent card, always next to the role in words. The sides never change with the state.
+
+| Agent role | `data-role` | Sides | Meaning |
+|---|---|---|---|
+| Atomic | `atomic` | 3 | Does one action |
+| Task | `task` | 4 | Finishes one task |
+| Specialist | `specialist` | 5 | Works in one field |
+| Workflow | `workflow` | 6 | Runs a fixed series of steps |
+| Orchestrator | `orchestrator` | 8 | Gives work to other agents |
 
 Logo:
 
@@ -369,6 +382,7 @@ Each file holds examples. Copy only what is inside `<section data-example>`, not
 | `@components/overlays.html` | Dialog, toast, command palette |
 | `@components/navigation.html` | Top bar, tabs, app dock |
 | `@components/fabric.html` | Agent nodes and workflow diagrams |
+| `@components/agents.html` | Agent card, task progress, approval card, cloud computer card, artifact row |
 | `@components/states.html` | Empty, loading, waiting for agents, agent state and error |
 
 Templates are complete pages. Links such as `#task-031`, buttons and forms in them are placeholders: connect each one or remove it.
@@ -398,6 +412,11 @@ React components, installed in `components/88os/`. They render the `os-*` classe
 | `<KpiTile label="Open tasks" value={128} change="+8 vs last week" />` | KPI, inside `os-grid` |
 | `<TaskCard taskId="TASK-031" priority="p0" owner="@member" due="Due today" status="progress"><Link href="/tasks/31">MCP Sync Server</Link></TaskCard>` | Task card; the link is the title. `priorityLabel` and `statusLabel` replace the English labels |
 | `<AgentNode name="Research Agent" state="running" />` | Agent or step in a diagram; `detail` replaces the small line, so keep the state in it: "Failed · 2 min ago" |
+| `<AgentCard name={<Link href="/agents/7">Research Agent</Link>} agentRole="specialist" state="running" />` | Agent in a list, inside `os-grid`; the link covers the card. In a diagram use `AgentNode` |
+| `<TaskProgress title="Competitor report" done={3} total={5} />` | Steps that are really finished |
+| `<ApprovalCard requestId="r12" revision={7} action="Publish 12 posts" requestedBy="Publish Agent" permission="Post to Facebook" expires="24/12 17:00" onApprove={approve} onReject={reject} />` | A request that needs a person. `approve(requestId, revision)` and `reject(requestId, revision, reason)` return the text to show when the server refuses, or nothing when it accepts; then refresh `status`. `fetch` does not throw on 403 or 409: check `response.ok`. Leave both out for a person who may not decide. `status`, `decidedBy` and `reason` show the decision; `primary={false}` on every card in a list but the selected one |
+| `<CloudComputerCard name="Cloud Computer 01" cpu={32} memory={68} storage={null} />` | Use of a machine in percent; `null` shows "n/a" |
+| `<ArtifactRow name="Market Intelligence.pdf" author="Research Agent" version="1.2" href="/artifacts/9" as={Link} />` | File an agent made, inside `<ul className="os-list">` |
 | `<AppDock>` | Three to five links with `os-icon` icons |
 
 Rules for components:
@@ -407,6 +426,9 @@ Rules for components:
 - Tabs and the command palette are layout only: wire their behaviour, including arrow keys, in the project. Hide a toast after about 5 seconds with `hidePopover()`.
 - `os-flow` goes inside `os-fabric`, which decides when the diagram stacks.
 - A task card shows ID, title, owner, priority, due date and status. A board has a column for every status in use, Blocked included. On a board the column header shows the status, so the card leaves it out. A list of one person's own tasks leaves out the owner.
+- An approval card says what will happen, who asks, the permission it needs and when it expires. All four come from the server, never from text the agent wrote in the browser. Approve and Reject send the revision on screen, and the server refuses an old one, an expired one and a person who may not decide.
+- Reject needs a reason. After a click both buttons are locked until the server answers; an error is shown and unlocks them. In a list only the selected card has a primary button.
+- Progress and usage bars show real numbers only. For an unknown value leave the `<meter>` out and write "n/a": an empty bar reads as 0.
 - Design every state: default, hover, focus, disabled, loading, empty and error. Keyboard focus is always visible.
 - Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.
 - Load a project's old CSS inside a layer, or it overrides this kit: `@import "legacy.css" layer(base)`.

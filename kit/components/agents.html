@@ -1,0 +1,151 @@
+<section data-example="Agent card" data-use="Một agent trong danh sách. Số cạnh của hình là vai trò, không đổi theo trạng thái. Link ở tên phủ cả thẻ; agent không có trang riêng thì để chữ thường. Trong sơ đồ thì dùng Agent node.">
+  <div class="os-grid">
+    <article class="os-card os-agent" data-role="atomic">
+      <div>
+        <h3><a href="#agent-1">Lookup Agent</a></h3>
+        <p class="os-muted os-text-ui">Atomic</p>
+        <span class="os-agent-state" data-state="idle">Idle</span>
+      </div>
+    </article>
+    <article class="os-card os-agent" data-role="task">
+      <div>
+        <h3><a href="#agent-2">Publish Agent</a></h3>
+        <p class="os-muted os-text-ui">Task</p>
+        <span class="os-agent-state" data-state="approval">Approval required</span>
+      </div>
+    </article>
+    <article class="os-card os-agent" data-role="specialist">
+      <div>
+        <h3><a href="#agent-3">Research Agent</a></h3>
+        <p class="os-muted os-text-ui">Specialist</p>
+        <span class="os-agent-state" data-state="running">Running</span>
+      </div>
+    </article>
+    <article class="os-card os-agent" data-role="workflow">
+      <div>
+        <h3><a href="#agent-4">Weekly Report Agent</a></h3>
+        <p class="os-muted os-text-ui">Workflow</p>
+        <span class="os-agent-state" data-state="done">Done</span>
+      </div>
+    </article>
+    <article class="os-card os-agent" data-role="orchestrator">
+      <div>
+        <h3><a href="#agent-5">Campaign Agent</a></h3>
+        <p class="os-muted os-text-ui">Orchestrator</p>
+        <span class="os-agent-state" data-state="waiting">Waiting</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section data-example="Task progress" data-use="Số bước đã xong thật. Chưa biết tổng số bước thì không dùng thanh này, dùng trạng thái Running.">
+  <article class="os-card">
+    <div class="os-row os-row-between">
+      <h3 class="os-card-title"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg>Competitor report</h3>
+      <span class="os-muted os-text-ui">3/5 steps</span>
+    </div>
+    <progress class="os-bar" value="3" max="5" aria-label="Competitor report"></progress>
+  </article>
+  <p class="os-eyebrow">Example data</p>
+</section>
+
+<section data-example="Approval card" data-use="Agent xin phép trước khi làm. Bấm xong thì khoá cả hai nút tới khi server trả lời; có lỗi thì báo bằng os-error với role=alert ngay trên hàng nút rồi mở khoá. Trong danh sách, chỉ thẻ đang chọn có nút primary.">
+  <!-- The project sends the request. Approve and Reject carry the revision shown here, and the server refuses an old one.
+       While it answers: aria-disabled="true" on both buttons, aria-busy="true" on the one that was clicked.
+       commandfor needs Chrome 135, Firefox 144 or Safari 26.2. For older phones call dialog.showModal() and dialog.close() on click instead. -->
+  <article class="os-card" aria-labelledby="approval-action">
+    <div class="os-row os-text-ui" role="status"><span class="os-agent-state" data-state="approval">Approval required</span></div>
+    <h3 id="approval-action">Publish 12 posts to the company page</h3>
+    <dl class="os-facts">
+      <dt>Requested by</dt><dd>Publish Agent</dd>
+      <dt>Permission</dt><dd>Post to Facebook</dd>
+      <dt>Expires</dt><dd>24/12 17:00</dd>
+    </dl>
+    <div class="os-row">
+      <button class="os-btn os-btn-primary" type="button" aria-describedby="approval-action">Approve</button>
+      <button class="os-btn" type="button" aria-describedby="approval-action" command="show-modal" commandfor="approval-dialog">Reject</button>
+    </div>
+    <dialog class="os-dialog" id="approval-dialog" aria-labelledby="approval-title">
+      <h2 id="approval-title">Reject request</h2>
+      <p class="os-muted">Agent sẽ không làm việc này và nhận được lý do.</p>
+      <form class="os-stack" method="dialog">
+        <div class="os-field">
+          <label class="os-label" for="approval-reason">Reason</label>
+          <textarea class="os-input" id="approval-reason" name="reason" required></textarea>
+        </div>
+        <div class="os-row">
+          <button class="os-btn os-btn-primary" type="submit">Reject request</button>
+          <button class="os-btn os-btn-ghost" type="button" command="close" commandfor="approval-dialog">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+  </article>
+</section>
+
+<section data-example="Approval approved" data-use="Đã duyệt: ghi ai duyệt và lúc nào, không còn nút. Quyết định không có màu riêng.">
+  <article class="os-card" aria-labelledby="approved-action">
+    <div class="os-row os-text-ui" role="status"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg><strong>Approved</strong></div>
+    <h3 id="approved-action">Publish 12 posts to the company page</h3>
+    <dl class="os-facts">
+      <dt>Requested by</dt><dd>Publish Agent</dd>
+      <dt>Permission</dt><dd>Post to Facebook</dd>
+      <dt>Expires</dt><dd>24/12 17:00</dd>
+      <dt>Decided by</dt><dd>@admin · 23/12 14:05</dd>
+    </dl>
+  </article>
+</section>
+
+<section data-example="Approval rejected" data-use="Đã từ chối: luôn có lý do.">
+  <article class="os-card" aria-labelledby="rejected-action">
+    <div class="os-row os-text-ui" role="status"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg><strong>Rejected</strong></div>
+    <h3 id="rejected-action">Delete 340 old leads</h3>
+    <dl class="os-facts">
+      <dt>Requested by</dt><dd>Cleanup Agent</dd>
+      <dt>Permission</dt><dd>Delete CRM records</dd>
+      <dt>Expires</dt><dd>23/12 18:00</dd>
+      <dt>Decided by</dt><dd>@admin · 23/12 09:40</dd>
+      <dt>Reason</dt><dd>Chưa có bản sao lưu.</dd>
+    </dl>
+  </article>
+</section>
+
+<section data-example="Approval expired" data-use="Hết hạn trước khi có người quyết định. Agent phải gửi yêu cầu mới.">
+  <article class="os-card" aria-labelledby="expired-action">
+    <div class="os-row os-text-ui" role="status"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg><strong>Expired</strong></div>
+    <h3 id="expired-action">Send 80 renewal emails</h3>
+    <dl class="os-facts">
+      <dt>Requested by</dt><dd>Sales Agent</dd>
+      <dt>Permission</dt><dd>Send email</dd>
+      <dt>Expires</dt><dd>22/12 17:00</dd>
+    </dl>
+  </article>
+</section>
+
+<section data-example="Cloud computer card" data-use="Mức dùng của một máy, tính theo phần trăm. Không có số liệu thì bỏ meter và ghi n/a, vì thanh trống bị đọc là 0.">
+  <div class="os-grid">
+    <article class="os-card">
+      <h3 class="os-card-title"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></svg>Cloud Computer 01</h3>
+      <dl class="os-facts">
+        <dt>CPU</dt><dd class="os-usage"><meter class="os-bar" value="32" max="100" aria-label="CPU"></meter><span>32%</span></dd>
+        <dt>Memory</dt><dd class="os-usage"><meter class="os-bar" value="68" max="100" aria-label="Memory"></meter><span>68%</span></dd>
+        <dt>Storage</dt><dd class="os-usage"><meter class="os-bar" value="24" max="100" aria-label="Storage"></meter><span>24%</span></dd>
+      </dl>
+    </article>
+    <article class="os-card">
+      <h3 class="os-card-title"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></svg>Cloud Computer 02</h3>
+      <dl class="os-facts">
+        <dt>CPU</dt><dd class="os-usage"><meter class="os-bar" value="6" max="100" aria-label="CPU"></meter><span>6%</span></dd>
+        <dt>Memory</dt><dd class="os-usage"><meter class="os-bar" value="100" max="100" aria-label="Memory"></meter><span>100%</span></dd>
+        <dt>Storage</dt><dd class="os-usage">n/a</dd>
+      </dl>
+    </article>
+  </div>
+  <p class="os-eyebrow">Example data</p>
+</section>
+
+<section data-example="Artifact row" data-use="File agent làm ra: tên, ai làm, bản nào. Cả hàng là một link.">
+  <ul class="os-list">
+    <li><a class="os-artifact" href="#artifact-1"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span>Market Intelligence.pdf <small>Research Agent · Version 1.2</small></span><span class="os-muted">Open</span></a></li>
+    <li><a class="os-artifact" href="#artifact-2"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span>Posts for week 52.docx <small>Content Agent · Version 3</small></span><span class="os-muted">Open</span></a></li>
+  </ul>
+</section>

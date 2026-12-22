@@ -18,14 +18,19 @@
     line-height: 1.2;
   }
 
-  /* The title link covers the whole card, so the card has one tab stop. */
   .os-task {
-    position: relative;
     background: var(--os-bg);
+  }
+
+  /* The title link covers the whole card, so the card has one tab stop. */
+  .os-task,
+  .os-agent {
+    position: relative;
     transition: border-color var(--os-duration-fast) var(--os-ease);
   }
 
-  .os-task:hover {
+  .os-task:hover,
+  .os-agent:has(h3 a):hover {
     border-color: var(--os-border-strong);
   }
 
@@ -33,22 +38,22 @@
     font-size: var(--os-size-ui);
   }
 
-  .os-task h3 a {
+  :is(.os-task, .os-agent) h3 a {
     text-decoration: none;
   }
 
-  .os-task h3 a::after {
+  :is(.os-task, .os-agent) h3 a::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: var(--os-radius);
   }
 
-  .os-task h3 a:focus-visible {
+  :is(.os-task, .os-agent) h3 a:focus-visible {
     outline: none;
   }
 
-  .os-task h3 a:focus-visible::after {
+  :is(.os-task, .os-agent) h3 a:focus-visible::after {
     outline: 2px solid var(--os-text);
     outline-offset: 2px;
   }

@@ -81,9 +81,9 @@ function findUnknownName(line) {
 function findUnknownValue(line) {
   const particle = line.match(/\bdata-particle="([^"{}]*)"/)
   if (particle && !PARTICLES.includes(particle[1])) return particle[0]
-  const owners = { status: ['os-badge'], priority: ['os-priority'], state: ['os-node', 'os-agent-state'] }
+  const owners = { status: ['os-badge'], priority: ['os-priority'], state: ['os-node', 'os-agent-state'], role: ['os-agent'] }
   // Per tag: a table row or tab around a kit element has data-state values of its own.
-  return line.split('<').flatMap((tag) => [...tag.matchAll(/\bdata-(status|priority|state)="[^"{}]*"/g)]
+  return line.split('<').flatMap((tag) => [...tag.matchAll(/\bdata-(status|priority|state|role)="[^"{}]*"/g)]
     .filter(([attribute, name]) => owners[name].some((owner) => new RegExp(`["'\\s]${owner}["'\\s]`).test(tag) && !KIT_VALUES.has(`${owner}[${attribute}]`))))[0]?.[0]
 }
 

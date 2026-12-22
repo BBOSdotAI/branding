@@ -204,6 +204,24 @@ test('both agent state dots have the states and colours in DESIGN.md, and only R
   assert.deepEqual(pulsing, ['.os-node[data-state="running"]::after', '.os-agent-state[data-state="running"]::before'])
 })
 
+test('DESIGN.md, the CSS, AgentCard and the examples name the same five agent roles', () => {
+  const [, table] = body.match(/^\| Agent role \|.*\n\|.*\n((?:\|.*\n)+)/m)
+  const roles = [...table.matchAll(/^\| (.+?) \| `(\w+)` \| (\d) \|/gm)].map(([, label, role, sides]) => ({ label, role, sides: Number(sides) }))
+  assert.deepEqual(roles.map(({ sides }) => sides), [3, 4, 5, 6, 8])
+
+  const css = readFileSync(new URL('styles/agents.css', kit), 'utf8')
+  const drawn = [...css.matchAll(/\.os-agent\[data-role="(\w+)"\]::before \{[^}]*points='([^']+)'/g)].map(([, role, points]) => [role, points.split(' ').length])
+  assert.deepEqual(drawn, roles.map(({ role, sides }) => [role, sides]))
+
+  const labels = Object.fromEntries(roles.map(({ role, label }) => [role, label]))
+  const wrapper = readFileSync(new URL('../registry/agent-card.tsx', kit), 'utf8')
+  assert.deepEqual(Object.fromEntries([...wrapper.matchAll(/^ {2}(\w+): '(.+)',\r?$/gm)].map(([, role, label]) => [role, label])), labels)
+
+  const html = readFileSync(new URL('components/agents.html', kit), 'utf8')
+  const shown = [...html.matchAll(/data-role="(\w+)"[\s\S]*?<p class="os-muted os-text-ui">([^<]*)</g)].map(([, role, label]) => [role, label])
+  assert.deepEqual(Object.fromEntries(shown), labels)
+})
+
 test('package.json and the checker carry the same version', () => {
   assert.equal(JSON.parse(readFileSync(new URL('../package.json', kit), 'utf8')).version, KIT_VERSION)
 })

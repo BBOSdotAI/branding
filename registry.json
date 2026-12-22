@@ -30,6 +30,11 @@
           "target": "~/88os/check-brand.mjs"
         },
         {
+          "path": "kit/components/agents.html",
+          "type": "registry:file",
+          "target": "~/88os/components/agents.html"
+        },
+        {
           "path": "kit/components/badges.html",
           "type": "registry:file",
           "target": "~/88os/components/badges.html"
@@ -120,6 +125,11 @@
           "target": "~/88os/shadcn.css"
         },
         {
+          "path": "kit/styles/agents.css",
+          "type": "registry:file",
+          "target": "~/88os/styles/agents.css"
+        },
+        {
           "path": "kit/styles/badges.css",
           "type": "registry:file",
           "target": "~/88os/styles/badges.css"
@@ -200,6 +210,11 @@
           "target": "~/88os/tokens.css"
         },
         {
+          "path": "registry/agent-card.tsx",
+          "type": "registry:component",
+          "target": "@components/88os/agent-card.tsx"
+        },
+        {
           "path": "registry/agent-node.tsx",
           "type": "registry:component",
           "target": "@components/88os/agent-node.tsx"
@@ -210,9 +225,24 @@
           "target": "@components/88os/app-dock.tsx"
         },
         {
+          "path": "registry/approval-card.tsx",
+          "type": "registry:component",
+          "target": "@components/88os/approval-card.tsx"
+        },
+        {
+          "path": "registry/artifact-row.tsx",
+          "type": "registry:component",
+          "target": "@components/88os/artifact-row.tsx"
+        },
+        {
           "path": "registry/brand-logo.tsx",
           "type": "registry:component",
           "target": "@components/88os/brand-logo.tsx"
+        },
+        {
+          "path": "registry/cloud-computer-card.tsx",
+          "type": "registry:component",
+          "target": "@components/88os/cloud-computer-card.tsx"
         },
         {
           "path": "registry/kpi-tile.tsx",
@@ -238,6 +268,11 @@
           "path": "registry/task-card.tsx",
           "type": "registry:component",
           "target": "@components/88os/task-card.tsx"
+        },
+        {
+          "path": "registry/task-progress.tsx",
+          "type": "registry:component",
+          "target": "@components/88os/task-progress.tsx"
         },
         {
           "path": "kit/particle-field.js",
@@ -298,6 +333,11 @@
           "target": "~/88os/check-brand.mjs"
         },
         {
+          "path": "kit/components/agents.html",
+          "type": "registry:file",
+          "target": "~/88os/components/agents.html"
+        },
+        {
           "path": "kit/components/badges.html",
           "type": "registry:file",
           "target": "~/88os/components/badges.html"
@@ -388,6 +428,11 @@
           "target": "~/88os/shadcn.css"
         },
         {
+          "path": "kit/styles/agents.css",
+          "type": "registry:file",
+          "target": "~/88os/styles/agents.css"
+        },
+        {
           "path": "kit/styles/badges.css",
           "type": "registry:file",
           "target": "~/88os/styles/badges.css"
@@ -468,6 +513,11 @@
           "target": "~/88os/tokens.css"
         },
         {
+          "path": "registry/agent-card.tsx",
+          "type": "registry:component",
+          "target": "@components/88os/agent-card.tsx"
+        },
+        {
           "path": "registry/agent-node.tsx",
           "type": "registry:component",
           "target": "@components/88os/agent-node.tsx"
@@ -478,9 +528,24 @@
           "target": "@components/88os/app-dock.tsx"
         },
         {
+          "path": "registry/approval-card.tsx",
+          "type": "registry:component",
+          "target": "@components/88os/approval-card.tsx"
+        },
+        {
+          "path": "registry/artifact-row.tsx",
+          "type": "registry:component",
+          "target": "@components/88os/artifact-row.tsx"
+        },
+        {
           "path": "registry/brand-logo.tsx",
           "type": "registry:component",
           "target": "@components/88os/brand-logo.tsx"
+        },
+        {
+          "path": "registry/cloud-computer-card.tsx",
+          "type": "registry:component",
+          "target": "@components/88os/cloud-computer-card.tsx"
         },
         {
           "path": "registry/kpi-tile.tsx",
@@ -506,6 +571,11 @@
           "path": "registry/task-card.tsx",
           "type": "registry:component",
           "target": "@components/88os/task-card.tsx"
+        },
+        {
+          "path": "registry/task-progress.tsx",
+          "type": "registry:component",
+          "target": "@components/88os/task-progress.tsx"
         },
         {
           "path": "kit/particle-field.js",
