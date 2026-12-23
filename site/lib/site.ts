@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://branding.88os.ai'
 export const SITE_NAME = '88OS Brand Kit'
 
-export const GET_STARTED = '/docs/getting-started'
+export const GET_STARTED = '/docs'
 
 export const SECTIONS = [
   { href: '/docs', title: 'Docs', description: 'Cài kit, nạp font và đọc từng phần của luật thương hiệu. Có sẵn prompt để giao việc cho AI.' },

@@ -27,8 +27,8 @@ export function LiveSamples() {
           <TaskProgress title="Competitor report" done={3} total={5} icon={<ListChecks className="os-icon" aria-hidden />} />
         </div>
         <div className="grid gap-4">
-          <TaskCard taskId="TASK-031" priority="p0" owner="@member" due="Due 24/12" status="progress"><Link href="/components">MCP Sync Server</Link></TaskCard>
-          <AgentCard name={<Link href="/components">Research Agent</Link>} agentRole="specialist" state="running" />
+          <TaskCard taskId="TASK-031" priority="p0" owner="@member" due="Due 24/12" status="progress"><Link href="/components/task-card">MCP Sync Server</Link></TaskCard>
+          <AgentCard name={<Link href="/components/agent-card">Research Agent</Link>} agentRole="specialist" state="running" />
         </div>
         <div className="grid gap-4 md:col-span-2 md:grid-cols-2 lg:col-span-1 lg:grid-cols-1">
           <div className="grid grid-cols-2 gap-4">
