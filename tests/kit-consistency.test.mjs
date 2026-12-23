@@ -150,13 +150,16 @@ test('every template is a complete page and is listed in DESIGN.md', () => {
   assert.match(readFileSync(new URL('templates/telegram-mini-app.html', kit), 'utf8'), /<script defer src="https:\/\/telegram\.org/)
 })
 
-test('the kit has no Vietnamese text, and every template is lang="en"', () => {
+test('the kit and the site have no Vietnamese text outside the typeface sample and the translations, and every template is lang="en"', () => {
   // Not the range À-ỹ: it holds the × of "1080 × 1350".
   const vietnamese = /[ăđĩũơưàáâãèéêìíòóôõùúý\u1ea0-\u1ef9]/i
   const root = new URL('../', import.meta.url)
-  const files = ['kit', 'registry'].flatMap((folder) => readdirSync(new URL(`${folder}/`, root), { recursive: true }).map((name) => `${folder}/${name}`))
-    .filter((name) => /\.(css|html|js|md|mjs|ts|tsx)$/.test(name))
-  assert.ok(files.length > 50)
+  // A typeface sample, and the accents that the search ignores.
+  const allowed = ['site/app/[locale]/docs/tokens/page.tsx', 'site/lib/search.ts']
+  const files = ['kit', 'registry', 'site/app', 'site/components', 'site/lib'].flatMap((folder) => readdirSync(new URL(`${folder}/`, root), { recursive: true }).map((name) => `${folder}/${name}`.replaceAll('\\', '/')))
+    .filter((name) => /\.(css|html|js|md|mjs|ts|tsx)$/.test(name) && !allowed.includes(name))
+  files.push('site/messages/en.json')
+  assert.ok(files.length > 100)
   for (const file of files) {
     const text = readFileSync(new URL(file, root), 'utf8').normalize('NFC')
     text.split('\n').forEach((line, index) => assert.doesNotMatch(line, vietnamese, `${file}:${index + 1}`))

@@ -1,10 +1,9 @@
 'use client'
 
 import { ChevronDown } from 'lucide-react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { Link, usePathname } from '@/i18n/navigation'
 
 export type NavGroup = { title: string, links: { href: string, title: string }[] }
 

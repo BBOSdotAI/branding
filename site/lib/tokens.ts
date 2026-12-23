@@ -11,11 +11,11 @@ export function parseTokens(css: string): Token[] {
 
 const startsWith = (prefix: string) => ({ name }: Token) => name.startsWith(prefix)
 
-/** The font variables are shown as typefaces, not here. */
+/** The font variables are shown as typefaces, not here. Titles are in messages/, under "docs.tokens.groups". */
 export const TOKEN_GROUPS = [
-  { id: 'color', title: 'Color', matches: ({ value }: Token) => value.startsWith('#') },
-  { id: 'type-size', title: 'Type size', matches: startsWith('--os-size-') },
-  { id: 'spacing', title: 'Spacing', matches: startsWith('--os-space-') },
-  { id: 'shape', title: 'Shape', matches: startsWith('--os-radius') },
-  { id: 'motion', title: 'Motion', matches: startsWith('--os-duration-') },
-]
+  { id: 'color', matches: ({ value }: Token) => value.startsWith('#') },
+  { id: 'type-size', matches: startsWith('--os-size-') },
+  { id: 'spacing', matches: startsWith('--os-space-') },
+  { id: 'shape', matches: startsWith('--os-radius') },
+  { id: 'motion', matches: startsWith('--os-duration-') },
+] as const

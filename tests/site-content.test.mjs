@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
-import { DOC_PAGES } from '../site/lib/docs-pages.ts'
+import { DOC_PAGES, docKey } from '../site/lib/docs-pages.ts'
 import { iconRows, installCommands, parseSections } from '../site/lib/design-sections.ts'
 import { loadGroups, slugify } from '../site/lib/kit-examples.ts'
 import { reactUsage } from '../site/lib/react-usage.ts'
@@ -14,6 +14,7 @@ import { registry } from '../scripts/build-registry.mjs'
 const root = new URL('../', import.meta.url)
 const read = (path) => readFileSync(new URL(`kit/${path}`, root), 'utf8').replaceAll('\r\n', '\n')
 const design = read('DESIGN.md')
+const messages = JSON.parse(readFileSync(new URL('site/messages/en.json', root), 'utf8'))
 const groups = loadGroups(read)
 const examples = groups.flatMap((group) => group.examples)
 const count = (values) => Object.fromEntries(values.map((value) => [value, values.filter((other) => other === value).length]))
@@ -24,6 +25,8 @@ test('every data-example in the kit has exactly one page, with the markup of the
   const html = files.map((file) => read(`components/${file}`)).join('\n')
   const titles = [...html.matchAll(/data-example="([^"]+)"/g)].map(([, title]) => title)
   assert.ok(titles.length > 40)
+  assert.deepEqual(groups.map(({ file }) => `${file}.html`).sort(), files.sort())
+  assert.deepEqual(Object.keys(messages.components.groups), groups.map(({ file }) => file))
   assert.deepEqual(examples.map(({ title }) => title).sort(), titles.sort())
   once(examples.map(({ slug }) => slug))
   for (const { slug, title, use, code } of examples) {
@@ -42,16 +45,19 @@ test('every section of DESIGN.md has one docs page, and nothing of the text is l
   assert.equal(design.slice(0, design.indexOf('\n## ')).split('---\n').at(-1).trim(), '# 88OS', 'text above the first section has no page')
 
   once(DOC_PAGES.map(({ slug }) => slug))
-  once(DOC_PAGES.map(({ title }) => title))
+  assert.deepEqual(Object.keys(messages.docs.pages), DOC_PAGES.map(({ slug }) => docKey(slug)))
+  const titleOf = (slug) => messages.docs.pages[docKey(slug)].title
+  once(DOC_PAGES.map(({ slug }) => titleOf(slug)))
   const own = DOC_PAGES.filter(({ slug }) => ['', 'icons', 'tokens'].includes(slug))
   assert.equal(own.length, 3)
-  assert.deepEqual(DOC_PAGES.filter((page) => !own.includes(page)).map(({ slug, title }) => [slug, title]).sort(),
+  assert.deepEqual(DOC_PAGES.filter((page) => !own.includes(page)).map(({ slug }) => [slug, titleOf(slug)]).sort(),
     sections.map(({ slug, title }) => [slug, title]).sort())
 })
 
 test('every template has one entry and one category', () => {
   assert.deepEqual(TEMPLATES.map(({ name }) => `${name}.html`).sort(), readdirSync(new URL('kit/templates/', root)).sort())
-  assert.deepEqual(CATEGORIES, ['Dashboard', 'Form', 'Agent', 'Marketing', 'Mobile', 'Media'])
+  assert.deepEqual(Object.keys(messages.templates.items).sort(), TEMPLATES.map(({ name }) => name).sort())
+  assert.deepEqual(Object.keys(messages.templates.categories), ['all', ...CATEGORIES])
   for (const category of CATEGORIES) assert.ok(TEMPLATES.some((template) => template.category === category), category)
   for (const { name, width, height } of TEMPLATES) {
     const size = design.match(new RegExp(`templates/${name}\\.html\` \\| (\\d+) × (\\d+)`))
@@ -60,8 +66,8 @@ test('every template has one entry and one category', () => {
 })
 
 test('the sitemap has every page once', () => {
-  const routes = readdirSync(new URL('site/app/', root), { recursive: true }).map((file) => `/${file.replaceAll('\\', '/')}`)
-    .filter((file) => file.endsWith('/page.tsx')).map((file) => file.replace('/page.tsx', '').replace(/\/\(\w+\)/g, '') || '/')
+  const routes = readdirSync(new URL('site/app/[locale]/', root), { recursive: true }).map((file) => `/${file.replaceAll('\\', '/')}`)
+    .filter((file) => file.endsWith('/page.tsx') && file !== '/[...rest]/page.tsx').map((file) => file.replace('/page.tsx', '').replace(/\/\(\w+\)/g, '') || '/')
   const slugs = { '/docs/[slug]': parseSections(design), '/components/[slug]': examples }
   const pages = routes.flatMap((route) => slugs[route]?.map(({ slug }) => route.replace('[slug]', slug)) ?? [route])
   once(sitePaths(groups))
@@ -99,7 +105,8 @@ test('the docs show the install commands, icons and tokens of the kit', () => {
   const tokens = parseTokens(css)
   assert.deepEqual(tokens.map(({ name }) => name), [...new Set(css.match(/--os-[\w-]+(?=:)/g))])
   assert.deepEqual(tokens.find(({ name }) => name === '--os-size-h1'), { name: '--os-size-h1', value: '48px', mobile: '32px' })
-  for (const { title, matches } of TOKEN_GROUPS) assert.ok(tokens.some(matches), title)
+  assert.deepEqual(Object.keys(messages.docs.tokens.groups), TOKEN_GROUPS.map(({ id }) => id))
+  for (const { id, matches } of TOKEN_GROUPS) assert.ok(tokens.some(matches), id)
   const hidden = tokens.filter((token) => !TOKEN_GROUPS.some(({ matches }) => matches(token))).map(({ name }) => name)
   assert.deepEqual(hidden, ['--os-font-sans', '--os-font-display', '--os-font-mono', '--os-tracking-h1', '--os-stroke', '--os-touch', '--os-control', '--os-ease'])
 })

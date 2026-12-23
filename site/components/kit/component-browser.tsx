@@ -1,14 +1,16 @@
 'use client'
 
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import { useRef, useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Link } from '@/i18n/navigation'
 import { matchesSearch } from '@/lib/search'
 
 type BrowserGroup = { title: string, description: string, items: { slug: string, title: string, use: string, preview: ReactNode }[] }
 
 export function ComponentBrowser({ groups }: { groups: BrowserGroup[] }) {
+  const t = useTranslations('components')
   const [query, setQuery] = useState('')
   const search = useRef<HTMLInputElement>(null)
   const found = groups
@@ -24,9 +26,9 @@ export function ComponentBrowser({ groups }: { groups: BrowserGroup[] }) {
   return (
     <div className="grid gap-12">
       <div className="os-field max-w-md">
-        <label className="os-label" htmlFor="component-search">Search components</label>
+        <label className="os-label" htmlFor="component-search">{t('search')}</label>
         <Input ref={search} className="h-(--os-control)" id="component-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} autoComplete="off" spellCheck={false} />
-        <p className="os-hint" role="status">{total} {total === 1 ? 'component' : 'components'}</p>
+        <p className="os-hint" role="status">{t('count', { count: total })}</p>
       </div>
       {found.map(({ title, description, items }) => (
         <section key={title} className="grid gap-6">
@@ -49,9 +51,9 @@ export function ComponentBrowser({ groups }: { groups: BrowserGroup[] }) {
       ))}
       {total === 0 && (
         <div className="os-empty">
-          <h2 className="font-sans text-(length:--os-size-body)">No component found</h2>
-          <p>Không có component nào khớp với “{query}”. Thử một từ tiếng Anh khác.</p>
-          <Button className="px-4" variant="outline" size="lg" onClick={clear}>Clear search</Button>
+          <h2 className="font-sans text-(length:--os-size-body)">{t('none')}</h2>
+          <p>{t('noneText', { query })}</p>
+          <Button className="px-4" variant="outline" size="lg" onClick={clear}>{t('clear')}</Button>
         </div>
       )}
     </div>

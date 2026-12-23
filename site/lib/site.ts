@@ -3,8 +3,9 @@ export const SITE_NAME = '88OS Brand Kit'
 
 export const GET_STARTED = '/docs'
 
+/** Titles and descriptions are in messages/, under "sections". */
 export const SECTIONS = [
-  { href: '/docs', title: 'Docs', description: 'Cài kit, nạp font và đọc từng phần của luật thương hiệu. Có sẵn prompt để giao việc cho AI.' },
-  { href: '/components', title: 'Components', description: 'Từng component chạy thật, kèm HTML để chép và cách dùng trong React.' },
-  { href: '/templates', title: 'Templates', description: 'Trang hoàn chỉnh để bắt đầu: dashboard, kanban, đăng nhập, chat với agent, Telegram và slide.' },
-]
+  { href: '/docs', key: 'docs' },
+  { href: '/components', key: 'components' },
+  { href: '/templates', key: 'templates' },
+] as const

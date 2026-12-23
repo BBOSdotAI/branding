@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import createNextIntlPlugin from 'next-intl/plugin'
 
 const text = { key: 'Content-Type', value: 'text/plain; charset=utf-8' }
 
@@ -35,4 +36,4 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default nextConfig
+export default createNextIntlPlugin()(nextConfig)

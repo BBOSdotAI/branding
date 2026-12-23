@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 
@@ -10,7 +11,8 @@ type CopyButtonProps = {
 } & ({ text: string, src?: undefined } | { src: string, text?: undefined })
 
 /** src is the address of a file: it is loaded on click, so its text does not weigh on the page. */
-export function CopyButton({ text, src, label = 'Copy', name }: CopyButtonProps) {
+export function CopyButton({ text, src, label, name }: CopyButtonProps) {
+  const t = useTranslations('copy')
   const [result, setResult] = useState('')
 
   useEffect(() => {
@@ -23,15 +25,16 @@ export function CopyButton({ text, src, label = 'Copy', name }: CopyButtonProps)
       // Safari allows a write only during the click, so it gets the promise and not the loaded text.
       if (src) await navigator.clipboard.write([new ClipboardItem({ 'text/plain': loadText(src) })])
       else await navigator.clipboard.writeText(text!)
-      setResult('Copied')
+      setResult(t('copied'))
     } catch {
-      setResult(src ? 'Copy failed' : 'Select the text to copy')
+      setResult(t(src ? 'failed' : 'select'))
     }
   }
 
+  const shown = result || label || t('copy')
   return (
     <>
-      <Button className="px-4" variant="outline" size="lg" aria-label={name && `${result || label} ${name}`} onClick={copy}>{result || label}</Button>
+      <Button className="px-4" variant="outline" size="lg" aria-label={name && `${shown} ${name}`} onClick={copy}>{shown}</Button>
       <span className="os-visually-hidden" role="status">{result}</span>
     </>
   )
