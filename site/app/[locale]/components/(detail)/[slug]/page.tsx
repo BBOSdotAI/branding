@@ -8,7 +8,7 @@ import { KitPreview } from '@/components/kit/kit-preview'
 import { PageHeader } from '@/components/page-header'
 import { getPathname } from '@/i18n/navigation'
 import { pageLocale } from '@/i18n/page-locale'
-import { kitGroups, readDesign } from '@/lib/kit-files'
+import { kitGroups, previewHtml, readDesign } from '@/lib/kit-files'
 import { reactUsage } from '@/lib/react-usage'
 
 export const dynamicParams = false
@@ -29,11 +29,12 @@ export default async function ComponentPage({ params }: PageProps<'/[locale]/com
   const t = await getTranslations('components')
   const { slug } = await params
   const { file, name, title, use, code } = examplesIn(locale).find((example) => example.slug === slug)!
+  const preview = previewHtml(code, locale)
   return (
     <div className="grid gap-12">
       <PageHeader eyebrow={<>{t(`groups.${file}.title`)}{name !== title && <> · <span lang="en">{name}</span></>}</>} title={title} description={use} />
       <section className="min-w-0 overflow-x-auto rounded-lg border border-os-border p-4 sm:p-6" aria-label={t('preview')}>
-        {/data-(enter|reveal)/.test(code) ? <EntrancePreview html={code} /> : <KitPreview html={code} />}
+        {/data-(enter|reveal)/.test(code) ? <EntrancePreview html={preview} /> : <KitPreview html={preview} />}
       </section>
       <section className="grid min-w-0 gap-4">
         <h2>HTML</h2>

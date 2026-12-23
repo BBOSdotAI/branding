@@ -29,7 +29,7 @@
   "table": { "title": "Bảng", "use": "So sánh nhiều cột. Số căn phải. Bảng rộng cuộn trong khung của nó." },
   "dense-list": { "title": "Danh sách gọn", "use": "Danh sách để mở từng mục. Trên điện thoại dùng nhanh hơn bảng." },
   "kanban-board": { "title": "Bảng kanban", "use": "Mỗi trạng thái một cột. Đầu cột đã ghi trạng thái nên thẻ không lặp lại. Không đặt hiệu ứng hạt phía sau." },
-  "line-chart": { "title": "Biểu đồ đường", "use": "Một đường trắng trên nền tối. Rê chuột để xem từng ngày; các số nằm trong bảng ở “View data”. Với viewBox này: x = 100 mỗi bước, y = 200 − giá trị × 10." },
+  "line-chart": { "title": "Biểu đồ đường", "use": "Một đường trắng trên nền tối. Rê chuột để xem từng ngày; các số nằm trong bảng ở “Xem số liệu”. Với viewBox này: x = 100 mỗi bước, y = 200 − giá trị × 10." },
   "dialog": { "title": "Hộp thoại", "use": "Hỏi lại trước một việc khó hoàn tác, hoặc chứa một biểu mẫu ngắn. Nút ghi rõ việc sẽ xảy ra." },
   "toast": { "title": "Thông báo nhanh", "use": "Báo một việc vừa xong. Dự án tự ẩn nó sau khoảng 5 giây bằng hidePopover(). Không dùng cho lỗi cần xử lý." },
   "command-palette": { "title": "Bảng lệnh", "use": "Chỉ là bố cục: dự án tự thêm bộ lọc, phím mũi tên và Ctrl K. Trong React, dùng Command của shadcn." },
@@ -39,7 +39,7 @@
   "agent-node": { "title": "Khối agent", "use": "Một agent hoặc một bước trong sơ đồ. Trạng thái có chấm và có chữ." },
   "workflow": { "title": "Quy trình", "use": "Một điểm kích hoạt, vài agent chạy cùng lúc, một kết quả. Đường có data-state=running hiện tín hiệu đang chạy. Trong khung hẹp hơn 600px, sơ đồ xếp dọc." },
   "agent-card": { "title": "Thẻ agent", "use": "Một agent trong danh sách. Số cạnh của hình là vai trò và không đổi theo trạng thái. Liên kết ở tên phủ cả thẻ; agent không có trang riêng thì để chữ thường. Trong sơ đồ thì dùng Khối agent." },
-  "task-progress": { "title": "Tiến độ công việc", "use": "Số bước đã xong thật. Khi chưa biết tổng số bước, bỏ thanh này và hiện trạng thái “Running”." },
+  "task-progress": { "title": "Tiến độ công việc", "use": "Số bước đã xong thật. Khi chưa biết tổng số bước, bỏ thanh này và hiện trạng thái “Đang chạy”." },
   "failed-run": { "title": "Lượt chạy lỗi", "use": "Agent dừng vì lỗi: đã xong những gì, còn lại gì, rồi tới nút chạy lại. Lượt chạy mới chỉ làm phần còn lại. Sau khi bấm, nút bị khóa tới khi máy chủ trả lời, như ở thẻ duyệt." },
   "approval-card": { "title": "Thẻ duyệt", "use": "Agent xin phép một người trước khi làm. Nội dung đã chuẩn bị nằm trên hàng nút: đoạn chữ sẽ gửi, bảng các thay đổi, hoặc file. Sau khi bấm, cả hai nút bị khóa tới khi máy chủ trả lời; lỗi hiện ngay trên hàng nút, trong os-error với role=alert, rồi hai nút được mở khóa. Trong danh sách, chỉ thẻ đang chọn có nút chính." },
   "approval-approved": { "title": "Yêu cầu đã duyệt", "use": "Đã duyệt: ghi ai duyệt và lúc nào, không còn nút. Quyết định không có màu riêng." },
@@ -50,6 +50,6 @@
   "empty": { "title": "Trống", "use": "Nói rõ vì sao trống và nên làm gì tiếp theo." },
   "loading": { "title": "Đang tải", "use": "Giữ chỗ cho nội dung sắp hiện, để trang không nhảy." },
   "waiting-for-agents": { "title": "Đang chờ agent", "use": "Agent chạy lâu và chưa biết kết quả sẽ trông thế nào. Mỗi màn hình chỉ một canvas. Đoạn mã khởi động nằm ở mục Motion trong DESIGN.md." },
-  "agent-state": { "title": "Trạng thái agent", "use": "Agent đang làm gì, ở ngoài sơ đồ. Đây không phải trạng thái của công việc: lượt chạy đã xong là “Done”, còn công việc của nó vẫn chờ duyệt." },
+  "agent-state": { "title": "Trạng thái agent", "use": "Agent đang làm gì, ở ngoài sơ đồ. Đây không phải trạng thái của công việc: lượt chạy đã xong là “Xong”, còn công việc của nó vẫn chờ duyệt." },
   "error": { "title": "Lỗi", "use": "Nói rõ điều gì đã xảy ra và dữ liệu có mất không, kèm một nút để thử lại." }
 }

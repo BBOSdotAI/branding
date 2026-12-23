@@ -307,7 +307,7 @@
       },
       "login": {
         "title": "Đăng nhập",
-        "use": "Đăng nhập bằng email và mật khẩu, hoặc bằng Google. Điền hai ô rồi bấm “Sign in” để xem lỗi."
+        "use": "Đăng nhập bằng email và mật khẩu, hoặc bằng Google. Mở trang, điền hai ô rồi bấm “Sign in” để xem lỗi."
       },
       "settings-form": {
         "title": "Biểu mẫu cài đặt",

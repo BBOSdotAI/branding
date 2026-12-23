@@ -1,6 +1,6 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { CopyButton } from '@/components/copy-button'
 import { FileLinkButton } from '@/components/link-button'
@@ -11,6 +11,7 @@ import { CATEGORIES, TEMPLATES } from '@/lib/templates'
 const FILTERS = ['all', ...CATEGORIES] as const
 
 export function TemplateGallery() {
+  const locale = useLocale()
   const t = useTranslations('templates')
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('all')
   const shows = (category: string) => filter === 'all' || filter === category
@@ -26,10 +27,11 @@ export function TemplateGallery() {
         {TEMPLATES.map(({ name, category, width, height }) => {
           const title = t(`items.${name}.title`)
           const src = `/kit/templates/${name}.html`
+          const preview = locale === 'en' ? src : `/kit/preview-${locale}/${name}.html`
           return (
             // Hidden and not removed, so a page that has loaded does not load again.
             <li key={name} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-os-border" hidden={!shows(category)}>
-              <TemplatePreview src={src} title={title} width={width} height={height} />
+              <TemplatePreview src={preview} title={title} width={width} height={height} />
               <div className="grid flex-1 content-between gap-4 bg-os-surface p-4">
                 <div className="grid gap-1">
                   <p className="os-eyebrow">{t(`categories.${category}`)}</p>

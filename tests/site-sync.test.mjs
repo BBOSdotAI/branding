@@ -25,13 +25,19 @@ test('the site gets every kit file unchanged, and files that left the kit go awa
       for (const name of names) assert.ok(readFileSync(join(root, source, name)).equals(readFileSync(join(site, copy, name))), `${copy}/${name}`)
     }
     for (const [source, copy] of [['kit', '88os'], ['kit', 'public/kit'], ['r', 'public/r']]) {
-      assert.deepEqual(list(join(site, copy)), list(join(root, source)))
+      assert.deepEqual(list(join(site, copy)).filter((name) => !name.startsWith('preview-')), list(join(root, source)))
       same(source, copy)
     }
     const engine = ['particle-field.d.ts', 'particle-field.js']
     assert.deepEqual(list(join(site, 'components/88os')), [...list(join(root, 'registry')), ...engine].sort())
     same('registry', 'components/88os')
     same('kit', 'components/88os', engine)
+    for (const [locale, title] of [['vi', 'Đăng nhập'], ['zh', '登录']]) {
+      const folder = join(site, `public/kit/preview-${locale}`)
+      assert.deepEqual(list(folder), list(join(root, 'kit/templates')))
+      for (const name of list(folder)) assert.ok(readFileSync(join(folder, name), 'utf8').includes(`<html lang="${locale}">`), name)
+      assert.ok(readFileSync(join(folder, 'login.html'), 'utf8').includes(`<h1>${title}</h1>`))
+    }
     assert.equal(readFileSync(join(site, 'public/own-file.txt'), 'utf8'), 'stays')
   } finally {
     rmSync(site, { recursive: true })
