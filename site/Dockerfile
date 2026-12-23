@@ -14,6 +14,8 @@ RUN npm run site:build
 FROM node:24.24.0-alpine
 # Next listens on HOSTNAME, and Docker sets that to the container id.
 ENV NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
+# Longer than the 90 s of Traefik: a request on a connection that Node has just closed gives a 502.
+ENV KEEP_ALIVE_TIMEOUT=100000
 WORKDIR /app
 COPY --from=builder /repo/site/.next/standalone ./
 # Standalone leaves these two out.
