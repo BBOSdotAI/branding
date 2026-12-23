@@ -6,7 +6,9 @@
   "scripts": {
     "serve": "npx serve@14.2.8 -l tcp://127.0.0.1:4888 .",
     "test": "node --test",
-    "check": "node kit/check-brand.mjs kit registry showcase index.html",
+    "check": "node kit/check-brand.mjs kit registry showcase index.html site/app site/components site/lib",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build",
     "build:registry": "node scripts/build-registry.mjs",
     "lint:design": "npx -p @google/design.md@0.5.0 designmd lint kit/DESIGN.md"
   }

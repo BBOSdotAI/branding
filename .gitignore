@@ -1,3 +1,10 @@
 node_modules/
 .claude/agent-memory/
 plans/
+/site/88os/
+/site/components/88os/
+/site/public/kit/
+/site/public/r/
+/site/.next/
+/site/next-env.d.ts
+/site/tsconfig.tsbuildinfo
