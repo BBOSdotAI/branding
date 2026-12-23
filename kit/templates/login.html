@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,7 +45,7 @@
     <div class="os-card login-card">
       <div>
         <h1>Sign in</h1>
-        <p class="os-muted os-text-ui">Dùng tài khoản công ty để mở Task OS.</p>
+        <p class="os-muted os-text-ui">Use your company account to open Task OS.</p>
       </div>
       <!-- method="post" keeps the password out of the address when the script does not run. -->
       <form class="os-stack" id="login-form" method="post">
@@ -72,7 +72,7 @@
      * Use one message for an unknown email and a wrong password, so that nobody can find out who has an account.
      */
     async function signIn({ email, password }) {
-      return 'Email hoặc mật khẩu không đúng. Thử lại hoặc đặt lại mật khẩu.'
+      return 'Wrong email or password. Try again, or reset your password.'
     }
 
     const form = document.getElementById('login-form')
@@ -97,7 +97,7 @@
         if (!message) return location.replace('/') // "Back" must not return to this page
         refused = true
       } catch {
-        message = 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'
+        message = 'Could not reach the server. Check your connection and try again.'
       }
       button.ariaBusy = button.ariaDisabled = null
       button.textContent = 'Sign in'

@@ -1,13 +1,13 @@
-<section data-example="Empty" data-use="Nói rõ vì sao trống và nên làm gì tiếp theo.">
+<section data-example="Empty" data-use="Say why it is empty and what to do next.">
   <div class="os-empty">
     <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg>
     <h3>No tasks yet</h3>
-    <p>Tạo task đầu tiên hoặc nhắn cho bot Telegram để thêm việc.</p>
+    <p>Create the first task, or send one to the Telegram bot.</p>
     <button class="os-btn os-btn-primary" type="button">Create task</button>
   </div>
 </section>
 
-<section data-example="Loading" data-use="Khung giữ đúng chỗ của nội dung sắp hiện, để trang không nhảy.">
+<section data-example="Loading" data-use="Holds the place of the content to come, so that the page does not jump.">
   <div class="os-card" role="status">
     <span class="os-visually-hidden">Loading tasks</span>
     <div class="os-skeleton" style="width: 30%"></div>
@@ -16,15 +16,15 @@
   </div>
 </section>
 
-<section data-example="Waiting for agents" data-use="Agent chạy lâu và chưa biết nội dung sẽ trông thế nào. Mỗi màn hình chỉ một canvas. Đoạn script khởi động nằm ở mục Motion trong DESIGN.md.">
+<section data-example="Waiting for agents" data-use="An agent works for a long time and the shape of the result is not known yet. One canvas on a screen. The script that starts it is in the section Motion of DESIGN.md.">
   <div class="os-empty" role="status">
     <canvas data-particle="sphere" aria-hidden="true"></canvas>
     <h3>Agents are working</h3>
-    <p>Kết quả sẽ hiện ở đây. Bạn có thể rời trang này.</p>
+    <p>The result will show here. You can leave this page.</p>
   </div>
 </section>
 
-<section data-example="Agent state" data-use="Agent đang làm gì, ở ngoài sơ đồ. Đây không phải status của task: agent chạy xong là Done, task của nó vẫn chờ duyệt.">
+<section data-example="Agent state" data-use="What an agent is doing now, outside a diagram. It is not the status of a task: a finished run is Done, and its task still waits for approval.">
   <div class="os-row" style="gap: var(--os-space-4)">
     <span class="os-agent-state" data-state="idle">Idle</span>
     <span class="os-agent-state" data-state="running">Running</span>
@@ -36,11 +36,11 @@
   </div>
 </section>
 
-<section data-example="Error" data-use="Nói rõ điều gì đã xảy ra, dữ liệu có mất không, và có nút để thử lại.">
+<section data-example="Error" data-use="Say what happened and whether data was lost, and offer a button to try again.">
   <div class="os-empty" role="alert">
     <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg>
     <h3>Tasks did not load</h3>
-    <p>Không kết nối được máy chủ. Dữ liệu của bạn vẫn an toàn.</p>
+    <p>Could not reach the server. Your data is safe.</p>
     <button class="os-btn" type="button">Try again</button>
   </div>
 </section>

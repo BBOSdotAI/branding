@@ -14,7 +14,7 @@ declare global {
 }
 
 const root = createRoot(document.querySelector('main')!)
-const request = { requestId: 'r12', revision: 7, action: 'Publish 12 posts', requestedBy: 'Publish Agent', permission: 'Post to Facebook', expires: '24/12 17:00' }
+const request = { requestId: 'r12', revision: 7, action: 'Publish 12 posts', requestedBy: 'Publish Agent', permission: 'Post to Facebook', expires: '24 Dec 17:00' }
 
 /** Stays open until the check calls window.answer or window.lose, as a slow server does. */
 const send = (...call: Call) => new Promise<string | void>((resolve, reject) => {

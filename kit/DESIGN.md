@@ -148,7 +148,7 @@ Set up plain HTML, in `<head>`, before the page's own CSS:
 <link rel="stylesheet" href="88os/88os.css">
 ```
 
-Set up Next.js with shadcn/ui and Tailwind v4. The command above has already changed the CSS; the root layout is always yours to change:
+Set up Next.js with shadcn/ui and Tailwind v4. The install command writes this CSS. Check that it is there; if it is missing, run the command again with both flags. Add it yourself only when you copied the folder by hand:
 
 ```css
 /* globals.css, after the existing @import lines; use ../../88os/ when it is in src/app */
@@ -161,13 +161,15 @@ Set up Next.js with shadcn/ui and Tailwind v4. The command above has already cha
 --font-mono: var(--os-font-mono);
 --font-display: var(--os-font-display);
 --radius-sm: 4px;
---radius-md: 6px;
+--radius-md: 8px;
 --radius-lg: 8px;
 --radius-xl: 8px;
 --radius-2xl: 8px;
 --radius-3xl: 8px;
 --radius-4xl: 8px;
 ```
+
+The command does not touch the root layout. Change it yourself:
 
 ```tsx
 // layout.tsx: the font variables and "dark" go on <html>, not on <body>
@@ -245,7 +247,7 @@ Depth comes from the step `bg` → `surface` → `surface-raised` and a 1px bord
 
 ## Shapes
 
-- Corners are 8px, or 4px for small parts such as chips. Buttons are 8px, not pills. Only dots and avatars are round.
+- Corners are 8px, or 4px for small parts such as chips. Buttons are 8px, not pills. Only dots and avatars are round. In Tailwind, `rounded-sm` is 4px and every larger size is 8px.
 - Borders are 1px.
 - Icons are Lucide, line 1.5–2px: `lucide-react` in React, inline SVG in HTML. No emoji as icons, except in Telegram messages.
 - Photos are neutral, clean and low in saturation.
@@ -360,10 +362,12 @@ Without React, keep the field to change the mode with a morph: `const field = cr
 
 ## Voice & Content Strategy
 
-- Follow the language of the project's own copy when it has any; the `lang="en"` that a starter such as create-next-app writes does not count. Otherwise headlines, buttons, status, agent state and priority labels are English; descriptions, help and error messages are Vietnamese.
+- Write one language on a screen and in a bot message: the language of the project's own copy. The `lang="en"` that a starter such as create-next-app writes and text copied from this kit do not count as its copy. When there is no copy yet, or when it mixes languages, ask which language to use. If you cannot ask, use English when there is no copy, and the language of the descriptions and errors when it is mixed. In a project with several locales, each locale has one language.
+- This kit is in English. When the project uses another language, translate all text that a person reads, also the labels quoted in this file: status, agent state, agent role, priority, buttons, "Example data". Only names and technical terms stay English: 88OS, "Intelligence in Motion", Agent, MCP, P0–P3. Never translate class names or `data-*` values. "Done" (a finished run) and "Completed" (an approved task) need two different words.
+- In React, pass the translated text as `labels`, a `…Label` prop, `unit` or `detail`, or as the children of `StatusBadge` and `PriorityTag`. Set `lang` on `<html>`.
 - The brand line is "Intelligence in Motion". Do not write another tagline.
 - Buttons start with a verb and use sentence case: "Create task", "View details".
-- Short and concrete. An error says what happened and what to do next: "Không lưu được task. Kiểm tra kết nối rồi thử lại."
+- Short and concrete. An error says what happened and what to do next: "Could not save the task. Check your connection and try again."
 - Label sample numbers "Example data". Never present invented figures as real.
 
 Task workflow: the member finishes → In Review → an admin approves → Completed. A rejected task goes back to In Progress with a reason. A member never sets Completed directly.
@@ -435,7 +439,7 @@ React components, installed in `components/88os/`. They render the `os-*` classe
 | `<AgentNode name="Research Agent" state="running" />` | Agent or step in a diagram; `detail` replaces the small line, so keep the state in it: "Failed · 2 min ago" |
 | `<AgentCard name={<Link href="/agents/7">Research Agent</Link>} agentRole="specialist" state="running" />` | Agent in a list, inside `os-grid`; the link covers the card. In a diagram use `AgentNode` |
 | `<TaskProgress title="Competitor report" done={3} total={5} />` | Steps that are really finished |
-| `<ApprovalCard requestId="r12" revision={7} action="Publish 12 posts" requestedBy="Publish Agent" permission="Post to Facebook" expires="24/12 17:00" onApprove={approve} onReject={reject}>{content}</ApprovalCard>` | A request that needs a person. `content` is what the agent prepared; the card shows it above the buttons, with a heading. `approve(requestId, revision)` and `reject(requestId, revision, reason)` return the text to show when the server refuses, or nothing when it accepts; then refresh `status`. `fetch` does not throw on 403 or 409: check `response.ok`. Leave both out for a person who may not decide. `status`, `decidedBy` and `reason` show the decision; `primary={false}` on every card in a list but the selected one |
+| `<ApprovalCard requestId="r12" revision={7} action="Publish 12 posts" requestedBy="Publish Agent" permission="Post to Facebook" expires="24 Dec 17:00" onApprove={approve} onReject={reject}>{content}</ApprovalCard>` | A request that needs a person. `content` is what the agent prepared; the card shows it above the buttons, with a heading. `approve(requestId, revision)` and `reject(requestId, revision, reason)` return the text to show when the server refuses, or nothing when it accepts; then refresh `status`. `fetch` does not throw on 403 or 409: check `response.ok`. Leave both out for a person who may not decide. `status`, `decidedBy` and `reason` show the decision; `primary={false}` on every card in a list but the selected one |
 | `<CloudComputerCard name="Cloud Computer 01" cpu={32} memory={68} storage={null} />` | Use of a machine in percent; `null` shows "n/a" |
 | `<ArtifactRow name="Market Intelligence.pdf" author="Research Agent" version="1.2" href="/artifacts/9" as={Link} />` | File an agent made, inside `<ul className="os-list">` |
 | `<AppDock>` | Three to five links with `os-icon` icons |
@@ -476,6 +480,6 @@ Accessibility. The target is WCAG 2.2 AA; this list is what to test, not a claim
 | Empty space and one clear action | Several primary buttons side by side |
 | Particles in a hero or empty state | Particles behind a table or a board |
 
-Browser and Telegram chrome (`theme-color`, `setHeaderColor`) cannot read variables: write the hex value of `bg` there.
+`theme-color` and Telegram's colour functions, such as `setHeaderColor`, need a hex colour, not `var()`. In the meta tag write the hex value of `bg`; in a script read it with `getComputedStyle`, as `templates/telegram-mini-app.html` does.
 
 If an exception is truly needed (a partner's logo colour), ask first, then mark the line with `os-allow: <reason>`.

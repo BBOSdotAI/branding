@@ -50,7 +50,7 @@ export function ComponentBrowser({ groups }: { groups: BrowserGroup[] }) {
       {total === 0 && (
         <div className="os-empty">
           <h2 className="font-sans text-(length:--os-size-body)">No component found</h2>
-          <p>Không có component nào khớp với “{query}”. Thử một từ khác, tiếng Anh hoặc tiếng Việt.</p>
+          <p>Không có component nào khớp với “{query}”. Thử một từ tiếng Anh khác.</p>
           <Button className="px-4" variant="outline" size="lg" onClick={clear}>Clear search</Button>
         </div>
       )}

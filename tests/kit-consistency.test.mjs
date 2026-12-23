@@ -150,6 +150,20 @@ test('every template is a complete page and is listed in DESIGN.md', () => {
   assert.match(readFileSync(new URL('templates/telegram-mini-app.html', kit), 'utf8'), /<script defer src="https:\/\/telegram\.org/)
 })
 
+test('the kit has no Vietnamese text, and every template is lang="en"', () => {
+  // Not the range À-ỹ: it holds the × of "1080 × 1350".
+  const vietnamese = /[ăđĩũơưàáâãèéêìíòóôõùúý\u1ea0-\u1ef9]/i
+  const root = new URL('../', import.meta.url)
+  const files = ['kit', 'registry'].flatMap((folder) => readdirSync(new URL(`${folder}/`, root), { recursive: true }).map((name) => `${folder}/${name}`))
+    .filter((name) => /\.(css|html|js|md|mjs|ts|tsx)$/.test(name))
+  assert.ok(files.length > 50)
+  for (const file of files) {
+    const text = readFileSync(new URL(file, root), 'utf8').normalize('NFC')
+    text.split('\n').forEach((line, index) => assert.doesNotMatch(line, vietnamese, `${file}:${index + 1}`))
+    if (/templates.+html$/.test(file)) assert.match(text, /^<html lang="en">/m, file)
+  }
+})
+
 test('every status and priority label in the examples and templates is the one in DESIGN.md', () => {
   const labels = Object.fromEntries([...body.matchAll(/^\| (.+?) \| `(status|priority)-\w+` \| `(\w+)` \|/gm)].map(([, label, kind, value]) => [`${kind} ${value}`, label]))
   assert.equal(Object.keys(labels).length, 10)

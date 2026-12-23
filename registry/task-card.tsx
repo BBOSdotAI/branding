@@ -8,7 +8,7 @@ type TaskCardProps = Omit<ComponentProps<'article'>, 'title' | 'children'> & {
   children: ReactNode
   taskId: string
   priority: Priority
-  /** "Due 24/12", or "Done 18/12". */
+  /** "Due 24 Dec", or "Done 18 Dec". */
   due: string
   /** "Overdue 2 days". */
   overdue?: string

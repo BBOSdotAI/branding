@@ -37,13 +37,13 @@ const CODE: Record<string, string> = {
   <Link href="/" aria-current="page"><House className="os-icon" aria-hidden />Home</Link>
 </AppDock>`,
   'approval-approved': `<ApprovalCard requestId="r12" revision={7} action="Publish 12 posts to the company page"
-  requestedBy="Publish Agent" permission="Post to Facebook" expires="24/12 17:00"
-  status="approved" decidedBy="@admin · 23/12 14:05" icon={<CircleCheck className="os-icon" aria-hidden />} />`,
+  requestedBy="Publish Agent" permission="Post to Facebook" expires="24 Dec 17:00"
+  status="approved" decidedBy="@admin · 23 Dec 14:05" icon={<CircleCheck className="os-icon" aria-hidden />} />`,
   'approval-rejected': `<ApprovalCard requestId="r11" revision={2} action="Delete 340 old leads"
-  requestedBy="Cleanup Agent" permission="Delete CRM records" expires="23/12 18:00"
-  status="rejected" decidedBy="@admin · 23/12 09:40" reason="Chưa có bản sao lưu." icon={<CircleX className="os-icon" aria-hidden />} />`,
+  requestedBy="Cleanup Agent" permission="Delete CRM records" expires="23 Dec 18:00"
+  status="rejected" decidedBy="@admin · 23 Dec 09:40" reason="There is no backup yet." icon={<CircleX className="os-icon" aria-hidden />} />`,
   'approval-expired': `<ApprovalCard requestId="r10" revision={1} action="Send 80 renewal emails"
-  requestedBy="Sales Agent" permission="Send email" expires="22/12 17:00"
+  requestedBy="Sales Agent" permission="Send email" expires="22 Dec 17:00"
   status="expired" icon={<Clock className="os-icon" aria-hidden />} />`,
 }
 

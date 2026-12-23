@@ -1,9 +1,9 @@
-<section data-example="Dialog" data-use="Hỏi lại trước việc khó hoàn tác, hoặc form ngắn. Nút ghi rõ việc sẽ xảy ra.">
+<section data-example="Dialog" data-use="Asks again before something that is hard to undo, or holds a short form. The button says what will happen.">
   <!-- commandfor needs Chrome 135, Firefox 144 or Safari 26.2. For older phones call dialog.showModal() and dialog.close() on click instead. -->
   <button class="os-btn" type="button" command="show-modal" commandfor="reject-dialog">Reject task</button>
   <dialog class="os-dialog" id="reject-dialog" aria-labelledby="reject-title">
     <h2 id="reject-title">Reject task</h2>
-    <p class="os-muted">Task sẽ quay về In Progress. Người làm nhận được lý do qua Telegram.</p>
+    <p class="os-muted">The task goes back to In Progress. Its owner gets the reason on Telegram.</p>
     <form class="os-stack" method="dialog">
       <div class="os-field">
         <label class="os-label" for="reject-reason">Reason</label>
@@ -17,18 +17,18 @@
   </dialog>
 </section>
 
-<section data-example="Toast" data-use="Báo việc vừa xong. Project tự ẩn sau khoảng 5 giây bằng hidePopover(). Không dùng cho lỗi cần xử lý.">
+<section data-example="Toast" data-use="Says that something has just finished. The project hides it after about 5 seconds with hidePopover(). Not for an error that needs action.">
   <button class="os-btn" type="button" popovertarget="saved-toast" popovertargetaction="show">Show toast</button>
   <div role="status">
     <div class="os-toast" id="saved-toast" popover="manual">
       <p><strong>Task created</strong></p>
-      <p class="os-muted os-text-ui">TASK-043 đã vào Backlog.</p>
+      <p class="os-muted os-text-ui">TASK-043 is in Backlog.</p>
       <button class="os-btn os-btn-ghost" type="button" popovertarget="saved-toast" popovertargetaction="hide">Dismiss</button>
     </div>
   </div>
 </section>
 
-<section data-example="Command palette" data-use="Mẫu layout: project tự gắn lọc, phím mũi tên và Ctrl K. React dùng Command của shadcn.">
+<section data-example="Command palette" data-use="Layout only: the project adds the filter, the arrow keys and Ctrl K. In React use shadcn's Command.">
   <div class="os-command">
     <div class="os-command-search">
       <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>

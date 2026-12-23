@@ -15,7 +15,7 @@ export function ApprovalSample() {
       action="Publish a post to the company page"
       requestedBy="Publish Agent"
       permission="Post to Facebook"
-      expires="24/12 17:00"
+      expires="24 Dec 17:00"
       icon={<Icon className="os-icon" aria-hidden />}
       decidedBy={decision && 'You'}
       onApprove={async () => setDecision({ status: 'approved' })}

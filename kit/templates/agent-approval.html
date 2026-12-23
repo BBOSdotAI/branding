@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,7 +65,7 @@
           <dl class="os-facts">
             <dt>Requested by</dt><dd>Publish Agent</dd>
             <dt>Permission</dt><dd>Post to Facebook</dd>
-            <dt>Expires</dt><dd>24/12 17:00</dd>
+            <dt>Expires</dt><dd>24 Dec 17:00</dd>
           </dl>
           <!-- What the person approves, above the buttons and in full: files here, or the text to send, or a table of the changes. -->
           <h4 class="os-eyebrow">What the agent prepared</h4>
@@ -85,17 +85,17 @@
         <section class="os-stack">
           <h2 class="os-eyebrow">Waiting</h2>
           <ul class="os-list approval-list">
-            <li><a href="#r14"><span class="os-list-title">Delete 340 old leads <span class="os-muted">Cleanup Agent · Expires 23/12 18:00</span></span></a></li>
-            <li><a href="#r12" aria-current="true"><span class="os-list-title">Publish 12 posts to the company page <span class="os-muted">Publish Agent · Expires 24/12 17:00</span></span></a></li>
-            <li><a href="#r15"><span class="os-list-title">Send 80 renewal emails <span class="os-muted">Sales Agent · Expires 26/12 09:00</span></span></a></li>
+            <li><a href="#r14"><span class="os-list-title">Delete 340 old leads <span class="os-muted">Cleanup Agent · Expires 23 Dec 18:00</span></span></a></li>
+            <li><a href="#r12" aria-current="true"><span class="os-list-title">Publish 12 posts to the company page <span class="os-muted">Publish Agent · Expires 24 Dec 17:00</span></span></a></li>
+            <li><a href="#r15"><span class="os-list-title">Send 80 renewal emails <span class="os-muted">Sales Agent · Expires 26 Dec 09:00</span></span></a></li>
           </ul>
         </section>
         <section class="os-stack">
           <h2 class="os-eyebrow">Decided</h2>
           <ul class="os-list approval-list">
-            <li><a href="#r11"><span class="os-list-title">Post the weekly report to Telegram <span class="os-muted">Approved by @admin · 23/12 14:05</span></span></a></li>
-            <li><a href="#r10"><span class="os-list-title">Change the price of 3 plans <span class="os-muted">Rejected by @admin · 23/12 09:40</span></span></a></li>
-            <li><a href="#r9"><span class="os-list-title">Restart Cloud Computer 02 <span class="os-muted">Expired · 22/12 17:00</span></span></a></li>
+            <li><a href="#r11"><span class="os-list-title">Post the weekly report to Telegram <span class="os-muted">Approved by @admin · 23 Dec 14:05</span></span></a></li>
+            <li><a href="#r10"><span class="os-list-title">Change the price of 3 plans <span class="os-muted">Rejected by @admin · 23 Dec 09:40</span></span></a></li>
+            <li><a href="#r9"><span class="os-list-title">Restart Cloud Computer 02 <span class="os-muted">Expired · 22 Dec 17:00</span></span></a></li>
           </ul>
         </section>
       </div>
@@ -104,7 +104,7 @@
 
   <dialog class="os-dialog" id="reject-dialog" aria-labelledby="reject-title">
     <h2 id="reject-title">Reject request</h2>
-    <p class="os-muted">Agent sẽ không làm việc này và nhận được lý do.</p>
+    <p class="os-muted">The agent will not do this. It gets your reason.</p>
     <form class="os-stack" id="reject-form">
       <div class="os-field">
         <label class="os-label" for="reject-reason">Reason</label>
@@ -124,7 +124,7 @@
      * Return the message to show when it refuses, or nothing when it accepts. `fetch` does not throw on 401 or 500: check `response.ok`.
      */
     async function decide({ request, revision, decision, reason }) {
-      return 'Chưa gửi được quyết định. Kiểm tra kết nối rồi thử lại.'
+      return 'Could not send the decision. Check your connection and try again.'
     }
 
     const card = document.getElementById('approval-card')
@@ -142,7 +142,7 @@
       error.hidden = true
       approve.ariaDisabled = reject.ariaDisabled = button.ariaBusy = 'true'
       button.textContent = label
-      const message = await decide(answer).catch(() => 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.')
+      const message = await decide(answer).catch(() => 'Could not reach the server. Check your connection and try again.')
       if (!message) return location.reload() // the server now shows the decision
       approve.ariaDisabled = reject.ariaDisabled = button.ariaBusy = null
       button.textContent = idle

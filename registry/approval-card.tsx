@@ -19,9 +19,9 @@ const LABELS = {
   reject: 'Reject',
   rejecting: 'Rejecting',
   rejectTitle: 'Reject request',
-  rejectHint: 'Agent sẽ không làm việc này và nhận được lý do.',
+  rejectHint: 'The agent will not do this. It gets your reason.',
   cancel: 'Cancel',
-  error: 'Không gửi được quyết định. Kiểm tra kết nối rồi thử lại.',
+  error: 'Could not send the decision. Check your connection and try again.',
 }
 
 type Id = string | number
@@ -41,7 +41,7 @@ type ApprovalCardProps = Omit<ComponentProps<'article'>, 'children'> & {
   permission: string
   expires: string
   status?: 'pending' | 'approved' | 'rejected' | 'expired'
-  /** "@admin · 23/12 14:05" */
+  /** "@admin · 23 Dec 14:05" */
   decidedBy?: string
   /** Why it was rejected. */
   reason?: string

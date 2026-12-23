@@ -10,7 +10,7 @@ export const DOC_PAGES = [
   { group: 'Foundations', slug: 'icons', title: 'Icons', description: 'Mỗi nghĩa một icon Lucide. Tên icon là tên trong lucide-react.' },
   { group: 'Foundations', slug: 'tokens', title: 'Tokens', description: 'Mọi giá trị nằm trong tokens.css. Bấm Copy để lấy tên biến.' },
   { group: 'Foundations', slug: 'motion-micro-interaction', title: 'Motion & Micro-interaction', description: 'Chuyển động giải thích một thay đổi, không để trang trí. Có thể bấm thử năm kiểu particle.' },
-  { group: 'Guidelines', slug: 'voice-content-strategy', title: 'Voice & Content Strategy', description: 'Chữ nào viết tiếng Anh, chữ nào viết tiếng Việt, và tin nhắn của bot Telegram.' },
+  { group: 'Guidelines', slug: 'voice-content-strategy', title: 'Voice & Content Strategy', description: 'Mỗi màn hình một ngôn ngữ, cách viết nút và báo lỗi, và tin nhắn của bot Telegram.' },
   { group: 'Guidelines', slug: 'components', title: 'Components', description: 'Luật dùng component và template, bảng component React, và các điểm tiếp cận cần kiểm tra.' },
   { group: 'Guidelines', slug: 'dos-and-donts', title: "Do's and Don'ts", description: 'Bảng nên và không nên, để đối chiếu nhanh trước khi báo xong.' },
 ]

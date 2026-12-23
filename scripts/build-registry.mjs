@@ -26,8 +26,7 @@ const theme = {
   'font-mono': 'var(--os-font-mono)',
   'font-display': 'var(--os-font-display)',
   'radius-sm': '4px',
-  'radius-md': '6px',
-  ...Object.fromEntries(['lg', 'xl', '2xl', '3xl', '4xl'].map((size) => [`radius-${size}`, '8px'])),
+  ...Object.fromEntries(['md', 'lg', 'xl', '2xl', '3xl', '4xl'].map((size) => [`radius-${size}`, '8px'])),
 }
 
 const docs = `88OS is in 88os/ and components/88os/. To finish:
