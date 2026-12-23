@@ -3,6 +3,9 @@
 @import "../88os/88os.css";
 @import "../88os/shadcn.css";
 
+/* Text about classes, also about those that the kit forbids. */
+@source not "../content";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

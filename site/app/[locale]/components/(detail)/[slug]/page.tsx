@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { useTranslations, type Locale } from 'next-intl'
+import { useLocale, useTranslations, type Locale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { CodeBlock } from '@/components/code-block'
 import { Markdown } from '@/components/docs/markdown'
@@ -8,7 +8,7 @@ import { KitPreview } from '@/components/kit/kit-preview'
 import { PageHeader } from '@/components/page-header'
 import { getPathname } from '@/i18n/navigation'
 import { pageLocale } from '@/i18n/page-locale'
-import { kitGroups, readKit } from '@/lib/kit-files'
+import { kitGroups, readDesign } from '@/lib/kit-files'
 import { reactUsage } from '@/lib/react-usage'
 
 export const dynamicParams = false
@@ -49,7 +49,7 @@ export default async function ComponentPage({ params }: PageProps<'/[locale]/com
 
 function ReactUsage({ slug }: { slug: string }) {
   const t = useTranslations('components')
-  const usage = reactUsage(readKit('DESIGN.md'))[slug]
+  const usage = reactUsage(readDesign(useLocale()))[slug]
   if (!usage) return <p className="os-muted max-w-prose">{t('sameMarkup')}</p>
   if (!usage.component) {
     return (

@@ -1,7 +1,7 @@
 {
   "site": {
     "openGraphLocale": "vi_VN",
-    "description": "Token, component, template và luật thương hiệu của 88OS trong một thư mục. Người và AI cùng đọc một file và làm ra đúng giao diện.",
+    "description": "Token, thành phần, trang mẫu và luật thương hiệu của 88OS trong một thư mục. Người và AI cùng đọc một file và làm ra đúng giao diện.",
     "skip": "Tới nội dung chính",
     "getStarted": "Bắt đầu"
   },
@@ -17,11 +17,11 @@
       "description": "Cài kit, nạp phông chữ và đọc từng phần của luật thương hiệu. Có sẵn câu lệnh mẫu để giao việc cho AI."
     },
     "components": {
-      "title": "Component",
-      "description": "Từng component chạy thật, kèm HTML để chép và cách dùng trong React."
+      "title": "Thành phần",
+      "description": "Từng thành phần chạy thật, kèm HTML để chép và cách dùng trong React."
     },
     "templates": {
-      "title": "Template",
+      "title": "Trang mẫu",
       "description": "Trang hoàn chỉnh để bắt đầu: bảng điều khiển, kanban, đăng nhập, trò chuyện với agent, Telegram và slide."
     }
   },
@@ -37,13 +37,13 @@
     "select": "Hãy bôi đen chữ để chép"
   },
   "home": {
-    "text": "Token, component và luật thương hiệu trong một thư mục. Đưa cho người hay AI thì giao diện làm ra đều đúng thương hiệu.",
-    "browse": "Xem các component",
+    "text": "Token, thành phần và luật thương hiệu trong một thư mục. Đưa cho người hay AI thì giao diện làm ra đều đúng thương hiệu.",
+    "browse": "Xem các thành phần",
     "start": "Bắt đầu từ việc bạn cần"
   },
   "samples": {
     "title": "Một hệ thống cho cả người và agent",
-    "text": "Các component dưới đây chạy thật, lấy thẳng từ kit. Bấm thử Duyệt hoặc Từ chối.",
+    "text": "Các thành phần dưới đây chạy thật, lấy thẳng từ kit. Bấm thử Duyệt hoặc Từ chối.",
     "exampleData": "Dữ liệu mẫu",
     "approval": {
       "action": "Đăng một bài lên trang công ty",
@@ -98,7 +98,7 @@
     "forAiText": "Một file chứa toàn bộ luật. Gửi cho AI, hoặc dán vào công cụ không đọc được file.",
     "copyRules": "Sao chép DESIGN.md",
     "openFile": "Mở file",
-    "englishNote": "Phần dưới đây lấy từ DESIGN.md, file luật của kit. File này chỉ có bản tiếng Anh.",
+    "plainText": "Văn bản",
     "groups": {
       "start": "Bắt đầu",
       "foundations": "Nền tảng",
@@ -150,8 +150,8 @@
         "description": "Mỗi màn hình một ngôn ngữ, cách viết nút và báo lỗi, và tin nhắn của bot Telegram."
       },
       "components": {
-        "title": "Component",
-        "description": "Luật dùng component và template, danh sách component React, và các điểm về khả năng tiếp cận cần kiểm tra."
+        "title": "Thành phần",
+        "description": "Luật dùng thành phần và trang mẫu, danh sách thành phần React, và các điểm về khả năng tiếp cận cần kiểm tra."
       },
       "dos-and-donts": {
         "title": "Nên và không nên",
@@ -208,17 +208,17 @@
     }
   },
   "components": {
-    "nav": "Tất cả component",
-    "search": "Tìm component",
-    "count": "{count} component",
-    "none": "Không tìm thấy component nào",
-    "noneText": "Không có component nào khớp với “{query}”. Hãy thử một từ khác.",
+    "nav": "Tất cả thành phần",
+    "search": "Tìm thành phần",
+    "count": "{count} thành phần",
+    "none": "Không tìm thấy thành phần nào",
+    "noneText": "Không có thành phần nào khớp với “{query}”. Hãy thử một từ khác.",
     "clear": "Xóa tìm kiếm",
     "preview": "Xem trước",
     "play": "Chạy chuyển động",
     "terminal": "Dòng lệnh",
-    "sameMarkup": "Mẫu này không có component React riêng. Dùng lại đúng HTML này và viết thuộc tính theo kiểu JSX, ví dụ className thay cho class và một đối tượng cho style.",
-    "shadcn": "Dùng component của shadcn/ui, không dùng đoạn HTML này. File shadcn.css của kit đã gán sẵn màu và kích thước của 88OS.",
+    "sameMarkup": "Ví dụ này không có thành phần React riêng. Dùng lại đúng HTML này và viết thuộc tính theo kiểu JSX, ví dụ className thay cho class và một đối tượng cho style.",
+    "shadcn": "Dùng thành phần của shadcn/ui, không dùng đoạn HTML này. File shadcn.css của kit đã gán sẵn màu và kích thước của 88OS.",
     "groups": {
       "logo": {
         "title": "Logo",
@@ -276,9 +276,9 @@
   },
   "templates": {
     "description": "Mười trang hoàn chỉnh để bắt đầu: xem trước, mở trang thật, hoặc chép HTML của trang.",
-    "help": "Trang <link>Tài liệu: Component</link> hướng dẫn cách chép một template vào dự án và cách xuất ảnh PNG.",
-    "filter": "Lọc template",
-    "count": "{count} template",
+    "help": "Trang <link>Tài liệu: Thành phần</link> hướng dẫn cách chép một trang mẫu vào dự án và cách xuất ảnh PNG.",
+    "filter": "Lọc trang mẫu",
+    "count": "{count} trang mẫu",
     "open": "Mở trang",
     "openNamed": "Mở trang {title}",
     "copyHtml": "Sao chép HTML",

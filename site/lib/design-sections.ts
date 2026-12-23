@@ -9,5 +9,6 @@ export const parseSections = (design: string) => design.split(/^## /m).slice(1).
 
 export const installCommands = (design: string) => [...new Set(design.match(/npx shadcn@\S+ add https:\S+ --yes --overwrite/g))]
 
-export const iconRows = (design: string) => [...design.split('| Meaning | Icon |')[1].split('\n\n')[0].matchAll(/^\| (.+) \| `(\w+)` \|$/gm)]
+/** The only table that ends with the name of an icon. */
+export const iconRows = (design: string) => [...design.matchAll(/^\| (.+) \| `([A-Z]\w*)` \|$/gm)]
   .map(([, meaning, name]) => ({ meaning, name }))

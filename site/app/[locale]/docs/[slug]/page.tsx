@@ -5,7 +5,7 @@ import { ParticleModes } from '@/components/docs/particle-modes'
 import { pageLocale } from '@/i18n/page-locale'
 import { parseSections } from '@/lib/design-sections'
 import type { DocSlug } from '@/lib/docs-pages'
-import { readKit } from '@/lib/kit-files'
+import { readDesign, readKit } from '@/lib/kit-files'
 
 export const dynamicParams = false
 
@@ -16,10 +16,11 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/docs/[sl
 }
 
 export default async function DesignSectionPage({ params }: PageProps<'/[locale]/docs/[slug]'>) {
-  await pageLocale(params)
+  const locale = await pageLocale(params)
   const t = await getTranslations('docs.particles')
   const slug = (await params).slug as DocSlug
-  const { markdown } = parseSections(readKit('DESIGN.md')).find((section) => section.slug === slug)!
+  const index = parseSections(readKit('DESIGN.md')).findIndex((section) => section.slug === slug)
+  const { markdown } = parseSections(readDesign(locale))[index]
   const particles = slug === 'motion-micro-interaction' && { id: 'particle-modes', title: t('title') }
   return (
     <DocsPage slug={slug} toc={particles ? [particles] : []}>

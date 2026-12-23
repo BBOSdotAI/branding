@@ -98,7 +98,7 @@
     "forAiText": "One file with all the rules. Send it to an AI, or paste it into a tool that cannot read files.",
     "copyRules": "Copy DESIGN.md",
     "openFile": "Open file",
-    "englishNote": "The text below comes from DESIGN.md, the rule file of the kit. It is in English only.",
+    "plainText": "Text",
     "groups": {
       "start": "Start",
       "foundations": "Foundations",
