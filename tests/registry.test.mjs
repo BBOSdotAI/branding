@@ -39,10 +39,10 @@ test('registry.json and r/ are built from the current script', () => {
   }
 })
 
-test('DESIGN.md and the showcase install from the published registry', () => {
+test('DESIGN.md installs from the published registry', () => {
   for (const { name } of registry.items) {
     const command = `add ${registry.homepage}/r/${name}.json --yes --overwrite`
-    assert.ok(design.includes(command) && read('showcase/pages.js').includes(command), command)
+    assert.ok(design.includes(command), command)
   }
 })
 

@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "serve": "npx serve@14.2.8 -l tcp://127.0.0.1:4888 .",
+    "serve": "npm --prefix site run dev -- -H 127.0.0.1 -p 4888",
     "test": "node --test",
-    "check": "node kit/check-brand.mjs kit registry showcase index.html site/app site/components site/lib",
+    "check": "node kit/check-brand.mjs kit registry site/app site/components site/lib",
     "site:dev": "npm --prefix site run dev",
     "site:build": "npm --prefix site run build",
     "build:registry": "node scripts/build-registry.mjs",

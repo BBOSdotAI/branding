@@ -2,7 +2,6 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { COMPONENTS, parseExamples, TEMPLATES } from '../showcase/fragments.js'
 import { KIT_VERSION } from '../kit/check-brand.mjs'
 import { PARTICLE_MODES } from '../kit/particle-field.js'
 
@@ -107,21 +106,15 @@ test('shadcn.css maps every shadcn variable to the right token', () => {
     Object.fromEntries(colors.map((name) => [`color-os-${name}`, `var(--os-${name})`])))
 })
 
-test('every component file is parsed whole, shown in the showcase and listed in DESIGN.md', () => {
-  const files = readdirSync(new URL('components/', kit)).sort()
-  assert.deepEqual(files, COMPONENTS.map(([name]) => `${name}.html`).sort())
-  for (const file of files) {
-    const html = readFileSync(new URL(`components/${file}`, kit), 'utf8').replaceAll('\r\n', '\n')
-    assert.equal(parseExamples(html).length, html.match(/data-example/g).length, `${file}: every example needs data-example, data-use and an unindented closing tag`)
+test('every component file is listed in DESIGN.md', () => {
+  for (const file of readdirSync(new URL('components/', kit))) {
     assert.ok(design.includes(`\`@components/${file}\``), `${file} is missing from DESIGN.md`)
   }
 })
 
-test('every template is a complete page, shown in the showcase and listed in DESIGN.md', () => {
-  const files = readdirSync(new URL('templates/', kit)).sort()
-  assert.deepEqual(files, TEMPLATES.map(([name]) => `${name}.html`).sort())
+test('every template is a complete page and is listed in DESIGN.md', () => {
   const owners = new Map()
-  for (const file of files) {
+  for (const file of readdirSync(new URL('templates/', kit)).sort()) {
     const html = readFileSync(new URL(`templates/${file}`, kit), 'utf8').replaceAll('\r\n', '\n')
     assert.ok(design.includes(`\`@templates/${file}\``), `${file} is missing from DESIGN.md`)
     assert.ok(html.indexOf('"../tokens.css"') > 0 && html.indexOf('"../tokens.css"') < html.indexOf('"../88os.css"'), `${file}: tokens.css, then 88os.css`)
@@ -232,12 +225,12 @@ test('every @file named in DESIGN.md exists', () => {
   assert.deepEqual(refs.filter((path) => !existsSync(fileURLToPath(new URL(path, kit)))), [])
 })
 
-test('DESIGN.md lists every particle mode and the CDN files the showcase loads', () => {
+test('DESIGN.md lists every particle mode and the CDN files the landing page loads', () => {
   const [, table] = design.match(/\| `data-particle` \|.*\n\|.*\n([\s\S]*?)\n\n/)
   assert.deepEqual([...table.matchAll(/^\| `(\w+)`/gm)].map(([, mode]) => mode), PARTICLE_MODES)
 
-  const showcase = readFileSync(new URL('../index.html', kit), 'utf8')
-  const cdn = [...showcase.matchAll(/https:\/\/(?:cdn\.|fonts\.googleapis\.com\/css)[^>]*(?=")/g)].map(([attributes]) => attributes)
+  const landing = readFileSync(new URL('templates/landing-hero.html', kit), 'utf8')
+  const cdn = [...landing.matchAll(/https:\/\/(?:cdn\.|fonts\.googleapis\.com\/css)[^>]*(?=")/g)].map(([attributes]) => attributes)
   assert.equal(cdn.length, 2)
   for (const attributes of cdn) assert.ok(design.includes(attributes), attributes)
 })
