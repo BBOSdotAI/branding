@@ -57,6 +57,17 @@ export default function Page() {
   'app/forms/page.tsx': FORMS_PAGE,
   'app/forms/colour-field.tsx': COLOUR_FIELD,
   ...NAV_FILES,
+  'app/hidden/page.tsx': `import { Button, Checkbox, Fieldset, Input, Radio, StatusBadge } from '@88os/core'
+export default function Page() {
+  return <main>
+      <Button hidden>Create task</Button>
+      <StatusBadge status="done" hidden />
+      <Input label="Title" hidden />
+      <Checkbox label="Tick" hidden />
+      <Radio label="Mine" name="scope" hidden />
+      <Fieldset legend="Group" hidden>x</Fieldset>
+  </main>
+}`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'
 import { Dialog, DialogClose } from '@88os/core/dialog'
 import { Checkbox } from '@88os/core/checkbox'

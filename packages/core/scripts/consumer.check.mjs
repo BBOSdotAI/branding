@@ -135,6 +135,16 @@ test('a theme is a CSS file: --os-* on :root changes both components, and a long
   assert.ok(box.y >= 0 && box.y + box.height <= 700, JSON.stringify(box))
 })
 
+test('the hidden attribute hides a component, as a prop and set on the element', async (t) => {
+  const page = await openPage(t, '/hidden')
+  // The attribute off and on again, as code with a ref does it.
+  const shown = await page.locator('main > *').evaluateAll((elements) => elements.map((element) => [true, false, true].map((hidden) => {
+    element.hidden = hidden
+    return `${element.tagName} ${getComputedStyle(element).display !== 'none'}`
+  })))
+  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
+})
+
 test('base.css: the page and the focus ring look like the old kit', async (t) => {
   const [page, old] = await Promise.all([openPage(t, '/'), openOldKit(t, '<a href="#">Link</a>')])
   await page.locator('main').evaluate((main) => main.insertAdjacentHTML('beforeend', '<a href="#">Link</a>'))

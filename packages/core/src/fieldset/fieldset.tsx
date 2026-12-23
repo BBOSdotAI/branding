@@ -7,7 +7,7 @@ import { color, size, type } from '../theme/tokens.stylex.ts'
 const styles = stylex.create({
   fieldset: {
     boxSizing: 'border-box',
-    display: 'flex',
+    display: { default: 'flex', '[hidden]': 'none' },
     flexWrap: 'wrap',
     rowGap: 0,
     columnGap: size['--os-space-4'],
@@ -23,7 +23,6 @@ const styles = stylex.create({
     lineHeight: 1.5,
   },
   legend: { boxSizing: 'border-box', padding: 0, fontSize: type['--os-size-ui'], fontWeight: 500 },
-  hidden: { display: 'none' }, // "display: flex" would beat the hidden attribute
 })
 
 export type FieldsetProps = ComponentProps<'fieldset'> & {
@@ -32,9 +31,9 @@ export type FieldsetProps = ComponentProps<'fieldset'> & {
 }
 
 /** A named group of checkboxes or radios, in a row that wraps. */
-export function Fieldset({ legend, className, hidden, children, ...props }: FieldsetProps) {
+export function Fieldset({ legend, className, children, ...props }: FieldsetProps) {
   return (
-    <fieldset {...props} className={classNames(stylex.props(styles.fieldset, hidden && styles.hidden).className, className)} hidden={hidden}>
+    <fieldset {...props} className={classNames(stylex.props(styles.fieldset).className, className)}>
       <legend className={stylex.props(styles.legend).className}>{legend}</legend>
       {children}
     </fieldset>

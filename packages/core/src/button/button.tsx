@@ -10,7 +10,8 @@ const spin = stylex.keyframes({ to: { transform: 'rotate(1turn)' } })
 const styles = stylex.create({
   base: {
     boxSizing: 'border-box',
-    display: 'inline-flex',
+    // Without [hidden], "display" here would beat the attribute. The same in every component that sets display.
+    display: { default: 'inline-flex', '[hidden]': 'none' },
     alignItems: 'center',
     justifyContent: 'center',
     gap: size['--os-space-2'],

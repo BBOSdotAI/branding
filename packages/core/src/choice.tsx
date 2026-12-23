@@ -8,7 +8,7 @@ import { color, size, type } from './theme/tokens.stylex.ts'
 const styles = stylex.create({
   label: {
     boxSizing: 'border-box',
-    display: 'inline-flex',
+    display: { default: 'inline-flex', '[hidden]': 'none' },
     alignItems: 'center',
     gap: size['--os-space-2'],
     minHeight: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
@@ -38,14 +38,13 @@ const styles = stylex.create({
     outline: { default: null, ':focus-visible': `2px solid ${color['--os-text']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
   },
-  hidden: { display: 'none' }, // "display: inline-flex" would beat the hidden attribute
 })
 
 export type ChoiceProps = Omit<ComponentProps<'input'>, 'type' | 'children'> & Pick<FieldProps, 'label'>
 
 export function Choice({ type: inputType, label, className, style, hidden, ...props }: ChoiceProps & { type: 'checkbox' | 'radio' }) {
   return (
-    <label className={classNames(stylex.props(styles.label, hidden && styles.hidden).className, className)} style={style} hidden={hidden}>
+    <label className={classNames(stylex.props(styles.label).className, className)} style={style} hidden={hidden}>
       <input {...props} type={inputType} className={stylex.props(styles.input).className} />
       {/* One flex item, so that markup in the label keeps its spaces. */}
       <span>{label}</span>

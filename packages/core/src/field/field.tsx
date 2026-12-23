@@ -9,7 +9,7 @@ import { color, size, type } from '../theme/tokens.stylex.ts'
 const styles = stylex.create({
   field: {
     boxSizing: 'border-box',
-    display: 'grid',
+    display: { default: 'grid', '[hidden]': 'none' },
     gap: size['--os-space-1'],
     margin: 0,
     color: color['--os-text'],
@@ -20,7 +20,6 @@ const styles = stylex.create({
   label: { boxSizing: 'border-box', fontSize: type['--os-size-ui'], fontWeight: 500 },
   message: { boxSizing: 'border-box', margin: 0, color: color['--os-muted'], fontSize: type['--os-size-ui'] },
   error: { color: color['--os-priority-p0'] },
-  hidden: { display: 'none' }, // "display: grid" would beat the hidden attribute
 })
 
 /** false, [] and '' render nothing, so they are no message. */
@@ -55,7 +54,7 @@ export function Field({ label, hint, error, id, className, style, hidden, childr
   const errorId = shown(error) ? `${controlId}-error` : undefined
   const hintId = shown(hint) ? `${controlId}-hint` : undefined
   return (
-    <div className={classNames(stylex.props(styles.field, hidden && styles.hidden).className, className)} style={style} hidden={hidden}>
+    <div className={classNames(stylex.props(styles.field).className, className)} style={style} hidden={hidden}>
       <label className={stylex.props(styles.label).className} htmlFor={controlId}>{label}</label>
       {children({
         id: controlId,

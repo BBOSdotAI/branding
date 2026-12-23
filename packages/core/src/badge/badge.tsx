@@ -6,7 +6,7 @@ import { color, size, type } from '../theme/tokens.stylex.ts'
 const styles = stylex.create({
   badge: {
     boxSizing: 'border-box',
-    display: 'inline-flex',
+    display: { default: 'inline-flex', '[hidden]': 'none' },
     alignItems: 'center',
     gap: size['--os-space-2'],
     width: 'fit-content',
