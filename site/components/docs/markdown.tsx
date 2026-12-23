@@ -1,6 +1,7 @@
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { CodeBlock } from '@/components/code-block'
+import { EnglishNote } from '@/components/docs/english-note'
 
 type HastNode = { value?: string, tagName?: string, children?: HastNode[] }
 
@@ -30,8 +31,11 @@ const COMPONENTS: Components = {
 /** Text of DESIGN.md, which is English. */
 export function Markdown({ children }: { children: string }) {
   return (
-    <div className="grid grid-cols-1 gap-6" lang="en">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={COMPONENTS}>{children}</ReactMarkdown>
-    </div>
+    <>
+      <EnglishNote />
+      <div className="grid grid-cols-1 gap-6" lang="en">
+        <ReactMarkdown remarkPlugins={[remarkGfm]} components={COMPONENTS}>{children}</ReactMarkdown>
+      </div>
+    </>
   )
 }

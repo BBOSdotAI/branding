@@ -11,7 +11,7 @@ export function ParticleModes() {
   const [mode, setMode] = useState<ParticleMode>('sphere')
   return (
     <>
-      <ToggleButtons label={t('label')} names={PARTICLE_MODES} value={mode} onChange={setMode} />
+      <ToggleButtons label={t('label')} names={PARTICLE_MODES} value={mode} onChange={setMode} textOf={(name) => <span lang="en">{name}</span>} />
       <ParticleCanvas className="h-90 w-full" mode={mode} />
     </>
   )

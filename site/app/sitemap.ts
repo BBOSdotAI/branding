@@ -6,5 +6,5 @@ import { SITE_URL } from '@/lib/site'
 import { sitePaths } from '@/lib/site-paths'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routing.locales.flatMap((locale) => sitePaths(kitGroups()).map((href) => ({ url: new URL(getPathname({ locale, href }), SITE_URL).href })))
+  return routing.locales.flatMap((locale) => sitePaths(kitGroups(locale)).map((href) => ({ url: new URL(getPathname({ locale, href }), SITE_URL).href })))
 }

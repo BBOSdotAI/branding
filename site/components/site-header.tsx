@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl'
+import { LanguageMenu } from '@/components/language-menu'
 import { LinkButton } from '@/components/link-button'
 import { MobileMenu } from '@/components/mobile-menu'
 import { SectionLinks } from '@/components/section-links'
@@ -15,6 +16,7 @@ export function SiteHeader() {
       </nav>
       <div className="flex gap-2">
         <LinkButton variant="outline" href={GET_STARTED}>{t('site.getStarted')}</LinkButton>
+        <LanguageMenu />
         <MobileMenu />
       </div>
     </header>

@@ -1,4 +1,6 @@
-export function PageHeader({ eyebrow, title, description }: { eyebrow?: string, title: string, description: string }) {
+import type { ReactNode } from 'react'
+
+export function PageHeader({ eyebrow, title, description }: { eyebrow?: ReactNode, title: string, description: string }) {
   return (
     <header className="grid gap-4">
       {eyebrow && <p className="os-eyebrow">{eyebrow}</p>}

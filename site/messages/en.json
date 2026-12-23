@@ -8,7 +8,8 @@
   "nav": {
     "main": "Main",
     "menu": "Menu",
-    "footer": "Footer"
+    "footer": "Footer",
+    "language": "Language"
   },
   "sections": {
     "docs": {
@@ -49,7 +50,25 @@
       "permission": "Post to Facebook",
       "expires": "24 Dec 17:00",
       "you": "You",
-      "content": "Week 51: 42 tasks are completed and 3 wait for approval. The full report is in the first comment."
+      "content": "Week 51: 42 tasks are completed and 3 wait for approval. The full report is in the first comment.",
+      "labels": {
+        "pending": "Approval required",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "requestedBy": "Requested by",
+        "permission": "Permission",
+        "expires": "Expires",
+        "decidedBy": "Decided by",
+        "reason": "Reason",
+        "prepared": "What the agent prepared",
+        "approve": "Approve",
+        "approving": "Approving",
+        "reject": "Reject",
+        "rejecting": "Rejecting",
+        "rejectTitle": "Reject request",
+        "rejectHint": "The agent will not do this. It gets your reason.",
+        "cancel": "Cancel"
+      }
     },
     "progress": "Competitor report",
     "taskDue": "Due 24 Dec",
@@ -59,7 +78,18 @@
     "inReviewChange": "−3 vs last week",
     "trigger": "Trigger",
     "triggerDetail": "New lead",
-    "report": "Report"
+    "report": "Report",
+    "priority": "P0 Critical",
+    "status": "In Progress",
+    "role": "Specialist",
+    "states": {
+      "running": "Running",
+      "approval": "Approval required",
+      "done": "Done"
+    },
+    "steps": "steps",
+    "memory": "Memory",
+    "storage": "Storage"
   },
   "docs": {
     "nav": "Docs pages",
@@ -68,6 +98,7 @@
     "forAiText": "One file with all the rules. Send it to an AI, or paste it into a tool that cannot read files.",
     "copyRules": "Copy DESIGN.md",
     "openFile": "Open file",
+    "englishNote": "The text below comes from DESIGN.md, the rule file of the kit. It is in English only.",
     "groups": {
       "start": "Start",
       "foundations": "Foundations",

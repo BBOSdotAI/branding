@@ -12,7 +12,7 @@ const PROMPTS = ['dashboard', 'restyle', 'telegram'] as const
 export const generateMetadata = async ({ params }: PageProps<'/[locale]/docs'>) => docsMetadata(await pageLocale(params), '')
 
 export default async function GettingStartedPage({ params }: PageProps<'/[locale]/docs'>) {
-  await pageLocale(params)
+  const locale = await pageLocale(params)
   const t = await getTranslations('docs.start')
   const toc = [{ id: 'add-the-kit', title: t('add') }, { id: 'tell-the-agent', title: t('tell') }, { id: 'ask-for-work', title: t('ask') }]
   return (
@@ -26,7 +26,7 @@ export default async function GettingStartedPage({ params }: PageProps<'/[locale
         <CodeBlock text={readKit('agents-snippet.md')} label="AGENTS.md" />
       </DocsSection>
       <DocsSection {...toc[2]} text={t('askText')}>
-        {PROMPTS.map((name) => <CodeBlock key={name} text={t(`prompts.${name}.text`)} label={t(`prompts.${name}.label`)} />)}
+        {PROMPTS.map((name) => <CodeBlock key={name} lang={locale} text={t(`prompts.${name}.text`)} label={t(`prompts.${name}.label`)} />)}
       </DocsSection>
     </DocsPage>
   )

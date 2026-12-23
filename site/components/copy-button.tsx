@@ -1,6 +1,6 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 
@@ -13,6 +13,7 @@ type CopyButtonProps = {
 /** src is the address of a file: it is loaded on click, so its text does not weigh on the page. */
 export function CopyButton({ text, src, label, name }: CopyButtonProps) {
   const t = useTranslations('copy')
+  const lang = useLocale() // the button also stands inside English text
   const [result, setResult] = useState('')
 
   useEffect(() => {
@@ -34,8 +35,8 @@ export function CopyButton({ text, src, label, name }: CopyButtonProps) {
   const shown = result || label || t('copy')
   return (
     <>
-      <Button className="px-4" variant="outline" size="lg" aria-label={name && `${shown} ${name}`} onClick={copy}>{shown}</Button>
-      <span className="os-visually-hidden" role="status">{result}</span>
+      <Button lang={lang} className="px-4" variant="outline" size="lg" aria-label={name && `${shown} ${name}`} onClick={copy}>{shown}</Button>
+      <span lang={lang} className="os-visually-hidden" role="status">{result}</span>
     </>
   )
 }

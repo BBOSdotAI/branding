@@ -14,12 +14,12 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/componen
 }
 
 export default async function ComponentsPage({ params }: PageProps<'/[locale]/components'>) {
-  await pageLocale(params)
+  const locale = await pageLocale(params)
   const t = await getTranslations()
-  const groups = kitGroups().map(({ file, examples }) => ({
+  const groups = kitGroups(locale).map(({ file, examples }) => ({
     title: t(`components.groups.${file}.title`),
     description: t(`components.groups.${file}.description`),
-    items: examples.map(({ slug, title, use, code }) => ({ slug, title, use, preview: <KitPreview html={code} /> })),
+    items: examples.map(({ slug, name, title, use, code }) => ({ slug, name, title, use, preview: <KitPreview html={code} /> })),
   }))
   return (
     <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 sm:px-8 sm:py-16">

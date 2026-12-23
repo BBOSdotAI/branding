@@ -12,9 +12,9 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]/compon
 
 // In a group and not in [slug]: a layout there starts again for every component, and the sidebar loses its scroll position.
 export default async function ComponentLayout({ children, params }: LayoutProps<'/[locale]/components'>) {
-  await pageLocale(params)
+  const locale = await pageLocale(params)
   const t = await getTranslations('components')
-  const groups = kitGroups().map(({ file, examples }) => ({
+  const groups = kitGroups(locale).map(({ file, examples }) => ({
     title: t(`groups.${file}.title`),
     links: examples.map(({ slug, title }) => ({ href: `/components/${slug}`, title })),
   }))

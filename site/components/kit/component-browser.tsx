@@ -7,14 +7,14 @@ import { Input } from '@/components/ui/input'
 import { Link } from '@/i18n/navigation'
 import { matchesSearch } from '@/lib/search'
 
-type BrowserGroup = { title: string, description: string, items: { slug: string, title: string, use: string, preview: ReactNode }[] }
+type BrowserGroup = { title: string, description: string, items: { slug: string, name: string, title: string, use: string, preview: ReactNode }[] }
 
 export function ComponentBrowser({ groups }: { groups: BrowserGroup[] }) {
   const t = useTranslations('components')
   const [query, setQuery] = useState('')
   const search = useRef<HTMLInputElement>(null)
   const found = groups
-    .map((group) => ({ ...group, items: group.items.filter(({ title, use }) => matchesSearch(query, `${title} ${use}`)) }))
+    .map((group) => ({ ...group, items: group.items.filter(({ name, title, use }) => matchesSearch(query, `${title} ${name} ${use}`)) }))
     .filter(({ items }) => items.length)
   const total = found.reduce((sum, { items }) => sum + items.length, 0)
 

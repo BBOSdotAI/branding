@@ -12,5 +12,5 @@ function stopSampleLink(event: MouseEvent) {
 export function KitPreview({ html }: { html: string }) {
   const root = useRef<HTMLDivElement>(null)
   useEffect(() => initParticleFields(root.current!), [])
-  return <div ref={root} className="grid min-w-0 gap-2 *:[.os-btn]:justify-self-start" onClick={stopSampleLink} dangerouslySetInnerHTML={{ __html: html }} />
+  return <div ref={root} lang="en" className="grid min-w-0 gap-2 *:[.os-btn]:justify-self-start" onClick={stopSampleLink} dangerouslySetInnerHTML={{ __html: html }} />
 }

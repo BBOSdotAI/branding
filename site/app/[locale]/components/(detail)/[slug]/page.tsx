@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { useTranslations } from 'next-intl'
+import { useTranslations, type Locale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { CodeBlock } from '@/components/code-block'
 import { Markdown } from '@/components/docs/markdown'
@@ -13,25 +13,25 @@ import { reactUsage } from '@/lib/react-usage'
 
 export const dynamicParams = false
 
-const examples = () => kitGroups().flatMap(({ file, examples }) => examples.map((example) => ({ file, ...example })))
+const examplesIn = (locale: Locale) => kitGroups(locale).flatMap(({ file, examples }) => examples.map((example) => ({ file, ...example })))
 
-export const generateStaticParams = () => examples().map(({ slug }) => ({ slug }))
+export const generateStaticParams = () => examplesIn('en').map(({ slug }) => ({ slug }))
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/components/[slug]'>): Promise<Metadata> {
   const locale = await pageLocale(params)
   const { slug } = await params
-  const { title, use } = examples().find((example) => example.slug === slug)!
+  const { title, use } = examplesIn(locale).find((example) => example.slug === slug)!
   return { title, description: use, alternates: { canonical: getPathname({ locale, href: `/components/${slug}` }) } }
 }
 
 export default async function ComponentPage({ params }: PageProps<'/[locale]/components/[slug]'>) {
-  await pageLocale(params)
+  const locale = await pageLocale(params)
   const t = await getTranslations('components')
   const { slug } = await params
-  const { file, title, use, code } = examples().find((example) => example.slug === slug)!
+  const { file, name, title, use, code } = examplesIn(locale).find((example) => example.slug === slug)!
   return (
     <div className="grid gap-12">
-      <PageHeader eyebrow={t(`groups.${file}.title`)} title={title} description={use} />
+      <PageHeader eyebrow={<>{t(`groups.${file}.title`)}{name !== title && <> · <span lang="en">{name}</span></>}</>} title={title} description={use} />
       <section className="min-w-0 overflow-x-auto rounded-lg border border-os-border p-4 sm:p-6" aria-label={t('preview')}>
         {/data-(enter|reveal)/.test(code) ? <EntrancePreview html={code} /> : <KitPreview html={code} />}
       </section>

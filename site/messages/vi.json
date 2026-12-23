@@ -1,0 +1,338 @@
+{
+  "site": {
+    "openGraphLocale": "vi_VN",
+    "description": "Token, component, template và luật thương hiệu của 88OS trong một thư mục. Người và AI cùng đọc một file và làm ra đúng giao diện.",
+    "skip": "Tới nội dung chính",
+    "getStarted": "Bắt đầu"
+  },
+  "nav": {
+    "main": "Điều hướng chính",
+    "menu": "Menu",
+    "footer": "Cuối trang",
+    "language": "Ngôn ngữ"
+  },
+  "sections": {
+    "docs": {
+      "title": "Tài liệu",
+      "description": "Cài kit, nạp phông chữ và đọc từng phần của luật thương hiệu. Có sẵn câu lệnh mẫu để giao việc cho AI."
+    },
+    "components": {
+      "title": "Component",
+      "description": "Từng component chạy thật, kèm HTML để chép và cách dùng trong React."
+    },
+    "templates": {
+      "title": "Template",
+      "description": "Trang hoàn chỉnh để bắt đầu: bảng điều khiển, kanban, đăng nhập, trò chuyện với agent, Telegram và slide."
+    }
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "text": "Địa chỉ này không có trang nào, hoặc trang đã được chuyển đi.",
+    "home": "Về trang chủ"
+  },
+  "copy": {
+    "copy": "Sao chép",
+    "copied": "Đã chép",
+    "failed": "Chưa chép được",
+    "select": "Hãy bôi đen chữ để chép"
+  },
+  "home": {
+    "text": "Token, component và luật thương hiệu trong một thư mục. Đưa cho người hay AI thì giao diện làm ra đều đúng thương hiệu.",
+    "browse": "Xem các component",
+    "start": "Bắt đầu từ việc bạn cần"
+  },
+  "samples": {
+    "title": "Một hệ thống cho cả người và agent",
+    "text": "Các component dưới đây chạy thật, lấy thẳng từ kit. Bấm thử Duyệt hoặc Từ chối.",
+    "exampleData": "Dữ liệu mẫu",
+    "approval": {
+      "action": "Đăng một bài lên trang công ty",
+      "permission": "Đăng lên Facebook",
+      "expires": "17:00, 24/12",
+      "you": "Bạn",
+      "content": "Tuần 51: 42 công việc đã hoàn thành, 3 công việc đang chờ duyệt. Báo cáo đầy đủ ở bình luận đầu tiên.",
+      "labels": {
+        "pending": "Cần duyệt",
+        "approved": "Đã duyệt",
+        "rejected": "Đã từ chối",
+        "requestedBy": "Bên yêu cầu",
+        "permission": "Quyền",
+        "expires": "Hết hạn",
+        "decidedBy": "Người quyết định",
+        "reason": "Lý do",
+        "prepared": "Nội dung agent đã chuẩn bị",
+        "approve": "Duyệt",
+        "approving": "Đang gửi",
+        "reject": "Từ chối",
+        "rejecting": "Đang gửi",
+        "rejectTitle": "Từ chối yêu cầu",
+        "rejectHint": "Agent sẽ không làm việc này và sẽ nhận được lý do của bạn.",
+        "cancel": "Hủy"
+      }
+    },
+    "progress": "Báo cáo về đối thủ",
+    "taskDue": "Hạn 24/12",
+    "openTasks": "Việc đang mở",
+    "openTasksChange": "+8 so với tuần trước",
+    "inReview": "Đang duyệt",
+    "inReviewChange": "−3 so với tuần trước",
+    "trigger": "Kích hoạt",
+    "triggerDetail": "Khách tiềm năng mới",
+    "report": "Báo cáo",
+    "priority": "P0 Nghiêm trọng",
+    "status": "Đang làm",
+    "role": "Chuyên môn",
+    "states": {
+      "running": "Đang chạy",
+      "approval": "Cần duyệt",
+      "done": "Xong"
+    },
+    "steps": "bước",
+    "memory": "Bộ nhớ",
+    "storage": "Lưu trữ"
+  },
+  "docs": {
+    "nav": "Các trang tài liệu",
+    "toc": "Trong trang này",
+    "forAi": "Dành cho AI",
+    "forAiText": "Một file chứa toàn bộ luật. Gửi cho AI, hoặc dán vào công cụ không đọc được file.",
+    "copyRules": "Sao chép DESIGN.md",
+    "openFile": "Mở file",
+    "englishNote": "Phần dưới đây lấy từ DESIGN.md, file luật của kit. File này chỉ có bản tiếng Anh.",
+    "groups": {
+      "start": "Bắt đầu",
+      "foundations": "Nền tảng",
+      "guidelines": "Hướng dẫn"
+    },
+    "pages": {
+      "start": {
+        "title": "Bắt đầu sử dụng",
+        "description": "Ba bước để một dự án mới làm đúng thương hiệu mà không phải giải thích lại."
+      },
+      "overview": {
+        "title": "Tổng quan",
+        "description": "Kit gồm những file nào, cài ra sao, và các bước cho mỗi việc làm giao diện."
+      },
+      "colors": {
+        "title": "Màu sắc",
+        "description": "Đen, trắng và xám. Màu chỉ dành cho trạng thái công việc, trạng thái agent và mức ưu tiên."
+      },
+      "typography": {
+        "title": "Kiểu chữ",
+        "description": "Ba bộ chữ, mỗi bộ dùng cho việc gì, cỡ chữ và cách viết số."
+      },
+      "layout": {
+        "title": "Bố cục",
+        "description": "Lưới 8px, vùng chạm 44px và bố cục chạy tốt từ 360px trở lên."
+      },
+      "elevation-depth": {
+        "title": "Lớp và chiều sâu",
+        "description": "Chiều sâu đến từ ba mức nền và viền 1px, không có bóng đổ."
+      },
+      "shapes": {
+        "title": "Hình dạng",
+        "description": "Góc bo, viền, biểu tượng theo nghĩa, hình của vai trò agent và cách dùng logo."
+      },
+      "icons": {
+        "title": "Biểu tượng",
+        "description": "Mỗi nghĩa một biểu tượng Lucide. Tên biểu tượng là tên của nó trong lucide-react."
+      },
+      "tokens": {
+        "title": "Token",
+        "description": "Mọi giá trị nằm trong tokens.css. Bấm Sao chép để lấy tên biến."
+      },
+      "motion-micro-interaction": {
+        "title": "Chuyển động và tương tác nhỏ",
+        "description": "Chuyển động giải thích một thay đổi, không để trang trí. Có thể bấm thử năm kiểu hạt."
+      },
+      "voice-content-strategy": {
+        "title": "Giọng văn và chiến lược nội dung",
+        "description": "Mỗi màn hình một ngôn ngữ, cách viết nút và báo lỗi, và tin nhắn của bot Telegram."
+      },
+      "components": {
+        "title": "Component",
+        "description": "Luật dùng component và template, danh sách component React, và các điểm về khả năng tiếp cận cần kiểm tra."
+      },
+      "dos-and-donts": {
+        "title": "Nên và không nên",
+        "description": "Những điều nên và không nên làm, để đối chiếu nhanh trước khi báo xong."
+      }
+    },
+    "start": {
+      "add": "1. Thêm kit",
+      "addText": "HTML thuần: chép cả thư mục kit vào thư mục gốc của dự án và đặt tên là 88os. Dự án có shadcn/ui: chạy một trong hai lệnh add trong dự án đó.",
+      "plainHtml": "HTML thuần",
+      "commandApp": "shadcn/ui, CSS trong app/ hoặc src/",
+      "commandSrcApp": "shadcn/ui, CSS trong src/app/",
+      "fonts": "Trang <link>Tổng quan</link> hướng dẫn cách nạp phông chữ và CSS.",
+      "tell": "2. Báo cho agent",
+      "tellText": "Dán đoạn này vào AGENTS.md hoặc CLAUDE.md. AI không tự tìm DESIGN.md nếu không ai bảo.",
+      "ask": "3. Giao việc",
+      "askText": "Các câu lệnh mẫu. Sửa nội dung cho hợp với dự án của bạn.",
+      "prompts": {
+        "dashboard": {
+          "label": "Bảng điều khiển",
+          "text": "Đọc 88os/DESIGN.md rồi làm trang bảng điều khiển cho dự án này: 4 KPI, một biểu đồ đường và một bảng công việc. Chỉ dùng token và class của kit. Chạy node 88os/check-brand.mjs và sửa hết lỗi trước khi báo xong."
+        },
+        "restyle": {
+          "label": "Đổi giao diện một trang",
+          "text": "Đọc 88os/DESIGN.md rồi chuyển trang này sang thương hiệu 88OS. Giữ nguyên nội dung và cách hoạt động. Chạy node 88os/check-brand.mjs trước và sau, rồi báo số lỗi còn lại."
+        },
+        "telegram": {
+          "label": "Tin nhắn Telegram",
+          "text": "Đọc mục Voice & Content Strategy trong 88os/DESIGN.md rồi viết hàm tạo tin nhắn bot khi một công việc đổi trạng thái: emoji, nhãn, mã công việc và một hành động chính. Mã hóa ký tự HTML (escape) trong mọi giá trị động."
+        }
+      }
+    },
+    "tokens": {
+      "groups": {
+        "color": "Màu",
+        "type-size": "Cỡ chữ",
+        "spacing": "Khoảng cách",
+        "shape": "Hình dạng",
+        "motion": "Chuyển động"
+      },
+      "motionText": "Rê chuột lên thẻ, hoặc bấm Sao chép, để xem chấm chạy trong khoảng thời gian đó.",
+      "onMobile": "{value}, trên điện thoại {mobile}",
+      "typefaces": "Bộ chữ"
+    },
+    "icons": {
+      "icon": "Biểu tượng",
+      "meaning": "Nghĩa",
+      "name": "Tên"
+    },
+    "particles": {
+      "title": "Các kiểu hạt",
+      "text": "Bấm một nút để đổi kiểu. Bảng phía trên ghi khi nào dùng kiểu nào.",
+      "label": "Kiểu hạt"
+    }
+  },
+  "components": {
+    "nav": "Tất cả component",
+    "search": "Tìm component",
+    "count": "{count} component",
+    "none": "Không tìm thấy component nào",
+    "noneText": "Không có component nào khớp với “{query}”. Hãy thử một từ khác.",
+    "clear": "Xóa tìm kiếm",
+    "preview": "Xem trước",
+    "play": "Chạy chuyển động",
+    "terminal": "Dòng lệnh",
+    "sameMarkup": "Mẫu này không có component React riêng. Dùng lại đúng HTML này và viết thuộc tính theo kiểu JSX, ví dụ className thay cho class và một đối tượng cho style.",
+    "shadcn": "Dùng component của shadcn/ui, không dùng đoạn HTML này. File shadcn.css của kit đã gán sẵn màu và kích thước của 88OS.",
+    "groups": {
+      "logo": {
+        "title": "Logo",
+        "description": "Cầu chấm và chữ 88OS."
+      },
+      "patterns": {
+        "title": "Họa tiết",
+        "description": "Sáu họa tiết pixel cho ảnh bìa, slide và đầu mục."
+      },
+      "motion": {
+        "title": "Chuyển động",
+        "description": "Hiệu ứng hạt và chuyển động cho trang tiếp thị."
+      },
+      "buttons": {
+        "title": "Nút",
+        "description": "Những việc người dùng có thể làm."
+      },
+      "forms": {
+        "title": "Biểu mẫu",
+        "description": "Nhập và chọn dữ liệu."
+      },
+      "badges": {
+        "title": "Nhãn",
+        "description": "Trạng thái, mức ưu tiên, quá hạn và nhãn phân loại."
+      },
+      "cards": {
+        "title": "Thẻ",
+        "description": "Công việc, KPI và khối nội dung."
+      },
+      "data": {
+        "title": "Dữ liệu",
+        "description": "Bảng, danh sách, bảng kanban và biểu đồ."
+      },
+      "overlays": {
+        "title": "Lớp phủ",
+        "description": "Hộp thoại, thông báo nhanh và bảng lệnh."
+      },
+      "navigation": {
+        "title": "Điều hướng",
+        "description": "Thanh trên cùng, tab và thanh ứng dụng."
+      },
+      "fabric": {
+        "title": "Fabric",
+        "description": "Khối agent và sơ đồ quy trình, phần chỉ 88OS có."
+      },
+      "agents": {
+        "title": "Agent",
+        "description": "Agent, tiến độ, lượt chạy lỗi, yêu cầu duyệt, máy tính đám mây và file agent làm ra."
+      },
+      "states": {
+        "title": "Trạng thái",
+        "description": "Trống, đang tải, lỗi và trạng thái của agent."
+      }
+    }
+  },
+  "templates": {
+    "description": "Mười trang hoàn chỉnh để bắt đầu: xem trước, mở trang thật, hoặc chép HTML của trang.",
+    "help": "Trang <link>Tài liệu: Component</link> hướng dẫn cách chép một template vào dự án và cách xuất ảnh PNG.",
+    "filter": "Lọc template",
+    "count": "{count} template",
+    "open": "Mở trang",
+    "openNamed": "Mở trang {title}",
+    "copyHtml": "Sao chép HTML",
+    "ofTitle": "của {title}",
+    "categories": {
+      "all": "Tất cả",
+      "dashboard": "Bảng điều khiển",
+      "form": "Biểu mẫu",
+      "agent": "Agent",
+      "marketing": "Tiếp thị",
+      "mobile": "Di động",
+      "media": "Ảnh và slide"
+    },
+    "items": {
+      "landing-hero": {
+        "title": "Phần mở đầu trang tiếp thị",
+        "use": "Trang tiếp thị: phần mở đầu có hiệu ứng hạt, sơ đồ quy trình và ba ý chính."
+      },
+      "task-dashboard": {
+        "title": "Bảng điều khiển công việc",
+        "use": "Tổng quan: KPI, biểu đồ và bảng việc cần chú ý."
+      },
+      "kanban-board": {
+        "title": "Bảng kanban",
+        "use": "Công việc theo trạng thái, có hộp thoại để tạo công việc."
+      },
+      "login": {
+        "title": "Đăng nhập",
+        "use": "Đăng nhập bằng email và mật khẩu, hoặc bằng Google. Điền hai ô rồi bấm “Sign in” để xem lỗi."
+      },
+      "settings-form": {
+        "title": "Biểu mẫu cài đặt",
+        "use": "Biểu mẫu dài chia nhóm, có kiểm tra lỗi, thanh lưu và vùng nguy hiểm."
+      },
+      "ai-chat": {
+        "title": "Trò chuyện với AI",
+        "use": "Trò chuyện với agent: trạng thái, file, công việc và tiến độ nằm ngay trong câu trả lời."
+      },
+      "agent-approval": {
+        "title": "Duyệt yêu cầu của agent",
+        "use": "Các yêu cầu cần duyệt: yêu cầu đang xem, yêu cầu đang chờ và yêu cầu đã quyết định."
+      },
+      "telegram-mini-app": {
+        "title": "Telegram Mini App",
+        "use": "Danh sách công việc trong Telegram, rộng 360 đến 430px."
+      },
+      "social-cover": {
+        "title": "Ảnh bìa mạng xã hội",
+        "use": "Ảnh bài đăng 1080 × 1350."
+      },
+      "pitch-slide": {
+        "title": "Slide thuyết trình",
+        "use": "Slide 1920 × 1080 với sơ đồ agent."
+      }
+    }
+  }
+}

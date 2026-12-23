@@ -43,7 +43,7 @@ export default async function TokensPage({ params }: PageProps<'/[locale]/docs/t
         {FONTS.flatMap(({ variable, family, weights }) => weights.map((weight) => (
           <div key={family + weight} className="os-card">
             <p className="os-mono">{family} {weight}</p>
-            <p className="wrap-anywhere" style={{ fontFamily: `var(${variable})`, fontWeight: weight }}>{VIETNAMESE}</p>
+            <p lang="vi" className="wrap-anywhere" style={{ fontFamily: `var(${variable})`, fontWeight: weight }}>{VIETNAMESE}</p>
           </div>
         )))}
       </DocsSection>

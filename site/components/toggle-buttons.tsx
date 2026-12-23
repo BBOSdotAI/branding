@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 
-type ToggleButtonsProps<Name extends string> = { label: string, names: readonly Name[], value: Name, onChange: (name: Name) => void, textOf?: (name: Name) => string }
+type ToggleButtonsProps<Name extends string> = { label: string, names: readonly Name[], value: Name, onChange: (name: Name) => void, textOf?: (name: Name) => ReactNode }
 
 /** One choice out of a few. The outline marks the current one, so it does not depend on a shade of grey. */
 export function ToggleButtons<Name extends string>({ label, names, value, onChange, textOf = (name) => name }: ToggleButtonsProps<Name>) {

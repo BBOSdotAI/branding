@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { DOC_PAGES, docKey } from '../site/lib/docs-pages.ts'
 import { iconRows, installCommands, parseSections } from '../site/lib/design-sections.ts'
-import { loadGroups, slugify } from '../site/lib/kit-examples.ts'
+import { loadGroups, slugify, translateGroups } from '../site/lib/kit-examples.ts'
 import { reactUsage } from '../site/lib/react-usage.ts'
 import { matchesSearch } from '../site/lib/search.ts'
 import { sitePaths } from '../site/lib/site-paths.ts'
@@ -14,7 +14,8 @@ import { registry } from '../scripts/build-registry.mjs'
 const root = new URL('../', import.meta.url)
 const read = (path) => readFileSync(new URL(`kit/${path}`, root), 'utf8').replaceAll('\r\n', '\n')
 const design = read('DESIGN.md')
-const messages = JSON.parse(readFileSync(new URL('site/messages/en.json', root), 'utf8'))
+const readMessages = (name) => JSON.parse(readFileSync(new URL(`site/messages/${name}.json`, root), 'utf8'))
+const messages = readMessages('en')
 const groups = loadGroups(read)
 const examples = groups.flatMap((group) => group.examples)
 const count = (values) => Object.fromEntries(values.map((value) => [value, values.filter((other) => other === value).length]))
@@ -63,6 +64,47 @@ test('every template has one entry and one category', () => {
     const size = design.match(new RegExp(`templates/${name}\\.html\` \\| (\\d+) × (\\d+)`))
     if (size) assert.deepEqual([width, height], size.slice(1).map(Number), name)
   }
+})
+
+/** [['nav.main', 'Main'], ...] */
+const flat = (value, path) => (typeof value === 'string' ? [[path, value]] : Object.entries(value).flatMap(([key, child]) => flat(child, path ? `${path}.${key}` : key)))
+/** The arguments and tags of a message: ['count', '</link>', '<link>']. */
+const parts = (text) => [...new Set([...text.matchAll(/\{(\w+)|<(\/?\w+)>/g)].map(([, name, tag]) => name ?? `<${tag}>`))].sort()
+
+/** Names, and "Menu", which is the Vietnamese word too. */
+const SAME_AS_ENGLISH = ['nav.menu', 'components.groups.logo.title', 'components.groups.fabric.title', 'templates.categories.agent', 'templates.items.telegram-mini-app.title']
+
+for (const locale of ['vi', 'zh']) {
+  test(`${locale}: every text of the site is translated`, () => {
+    const [english, translated] = [flat(messages), flat(readMessages(locale))]
+    assert.deepEqual(translated.map(([key]) => key), english.map(([key]) => key))
+    translated.forEach(([key, text], index) => {
+      assert.ok(text.trim(), key)
+      assert.deepEqual(parts(text), parts(english[index][1]), key)
+      assert.equal(text.split('{').length, text.split('}').length, key)
+      assert.ok(text !== english[index][1] || SAME_AS_ENGLISH.includes(key), `${key} is still in English`)
+    })
+  })
+
+  test(`${locale}: every example of the kit has a title and a description`, () => {
+    const texts = readMessages(`examples.${locale}`)
+    assert.deepEqual(Object.keys(texts), examples.map(({ slug }) => slug))
+    for (const { slug, use } of examples) assert.ok(texts[slug].title.trim() && texts[slug].use.trim() && texts[slug].use !== use, slug)
+    once(Object.values(texts).map(({ title }) => title))
+    const translated = translateGroups(groups, texts).flatMap((group) => group.examples)
+    assert.deepEqual(translated.map(({ name, code }) => [name, code]), examples.map(({ title, code }) => [title, code]), 'the name and the code stay as they are in the kit')
+    assert.equal(translated[0].use, texts[examples[0].slug].use)
+  })
+}
+
+test('the spoken label of a template link holds the visible one in every language', () => {
+  for (const { templates } of [messages, readMessages('vi'), readMessages('zh')]) assert.ok(templates.openNamed.includes(templates.open), templates.openNamed)
+})
+
+test('the English labels of the approval sample are those of the kit', () => {
+  const { labels } = messages.samples.approval
+  const card = readFileSync(new URL('registry/approval-card.tsx', root), 'utf8')
+  for (const [name, text] of Object.entries(labels)) assert.ok(card.includes(`\n  ${name}: '${text}',\n`), name)
 })
 
 test('the sitemap has every page once', () => {
