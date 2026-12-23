@@ -276,7 +276,7 @@
   },
   "templates": {
     "description": "十个可作为起点的完整页面：可以预览、打开真实页面，或复制其 HTML。",
-    "help": "<link>文档：Component</link>页面说明了如何把 Template 复制到项目里，以及如何导出 PNG。",
+    "help": "<link>文档：Component</link> 页面说明了如何把 Template 复制到项目里，以及如何导出 PNG。",
     "filter": "筛选 Template",
     "count": "{count} 个 Template",
     "open": "打开页面",
@@ -331,7 +331,7 @@
       },
       "pitch-slide": {
         "title": "演示幻灯片",
-        "use": "1920 × 1080 的幻灯片，带有 Agent 图示。"
+        "use": "1920 × 1080 的幻灯片，带有 Agent 工作流图。"
       }
     }
   }

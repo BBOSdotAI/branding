@@ -19,6 +19,12 @@ export function LanguageMenu() {
     menu.current?.hidePopover?.() // as in the mobile menu
   }, [pathname])
 
+  function choose(locale: string) {
+    // next-intl saves only a change of language, and only until the browser closes. One year (Safari cuts it to 7 days).
+    document.cookie = `NEXT_LOCALE=${locale};path=/;max-age=31536000;samesite=lax`
+    menu.current?.hidePopover?.()
+  }
+
   return (
     <>
       <Button variant="ghost" size="icon-lg" aria-label={t('language')} popoverTarget="language-menu">
@@ -27,7 +33,7 @@ export function LanguageMenu() {
       <nav ref={menu} className="fixed top-14 right-4 bottom-auto left-auto m-0 rounded-lg border border-os-border bg-os-bg p-2 text-os-text sm:right-8" id="language-menu" popover="auto" aria-label={t('language')}>
         <div className="grid">
           {routing.locales.map((locale) => (
-            <LinkButton key={locale} className="justify-start text-os-muted hover:text-os-text aria-[current]:text-os-text" variant="ghost" href={pathname} locale={locale} lang={locale} aria-current={locale === current || undefined} onClick={() => menu.current?.hidePopover?.()}>
+            <LinkButton key={locale} className="justify-start text-os-muted hover:text-os-text aria-[current]:text-os-text" variant="ghost" href={pathname} locale={locale} lang={locale} aria-current={locale === current || undefined} onClick={() => choose(locale)}>
               {LANGUAGE_NAMES[locale]}
             </LinkButton>
           ))}
