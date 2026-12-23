@@ -16,7 +16,7 @@ const styles = stylex.create({
     gap: size['--os-space-2'],
     flex: 'none',
     maxWidth: '100%',
-    minHeight: size['--os-control'],
+    minHeight: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
     margin: 0,
     paddingBlock: 0,
     paddingInline: size['--os-space-4'],
@@ -34,11 +34,11 @@ const styles = stylex.create({
     outline: { default: null, ':focus-visible': `2px solid ${color['--os-text']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
     transitionProperty: 'background-color, border-color',
-    transitionDuration: motion['--os-duration-fast'],
+    transitionDuration: { default: motion['--os-duration-fast'], '@media (prefers-reduced-motion: reduce)': '0s' },
     transitionTimingFunction: motion['--os-ease'],
   },
   iconOnly: {
-    width: size['--os-control'],
+    width: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
     paddingInline: 0,
   },
   // Not :hover alone: in StyleX it beats :disabled.

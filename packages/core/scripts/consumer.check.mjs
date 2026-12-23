@@ -1,57 +1,8 @@
 // Run with "pnpm check:consumer". Needs Chrome on this computer.
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
-import { after, before, test } from 'node:test'
-import { chromium } from 'playwright-core'
-import { startConsumerApp } from './consumer-app.mjs'
-
-const kit = new URL('../../../kit/', import.meta.url)
-let app
-let browser
-// One after the other: when the second fails, "after" still closes the first.
-before(async () => {
-  browser = await chromium.launch({ channel: 'chrome' })
-  app = await startConsumerApp()
-})
-after(() => Promise.all([app?.stop(), browser?.close()]))
-
-/** Every message in the console and every script error fails the test. */
-async function openPage(t, path, options) {
-  const context = await browser.newContext({ viewport: { width: 1000, height: 700 }, ...options })
-  const problems = []
-  await context.route('https://kit.test/**', async (route) => route.fulfill({ body: await readFile(new URL(new URL(route.request().url()).pathname.slice(1), kit)), contentType: 'text/css' }))
-  const page = await context.newPage()
-  page.on('pageerror', (error) => problems.push(error.message))
-  page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) problems.push(message.text()) })
-  t.after(async () => { await context.close(); assert.deepEqual(problems, []) })
-  if (path) await page.goto(`${app.url}${path}`, { waitUntil: 'networkidle' })
-  return page
-}
-
-async function openOldKit(t, body, options) {
-  const page = await openPage(t, null, options)
-  await page.setContent(`<!doctype html><html lang="en"><link rel="stylesheet" href="https://kit.test/tokens.css"><link rel="stylesheet" href="https://kit.test/88os.css">${body}`)
-  return page
-}
-
-/** All computed properties, after the running transitions. The spinner never ends, so it is left out. */
-const readStyles = (locator, pseudo) => locator.evaluate(async (element, pseudo) => {
-  await new Promise((resolve) => requestAnimationFrame(resolve))
-  await Promise.all(element.getAnimations().filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished))
-  const computed = getComputedStyle(element, pseudo)
-  return Object.fromEntries([...computed].map((name) => [name, computed.getPropertyValue(name)]))
-}, pseudo)
-
-const PAGE_LEVEL = ['color-scheme', 'text-size-adjust']
-/** "0.12s, 0.12s" is "0.12s": the old kit writes its transitions as a list. */
-const once = (value) => { const parts = value.split(/, (?![^(]*\))/); return new Set(parts).size === 1 ? parts[0] : value }
-function differences(now, old) {
-  const animated = [now, old].map((styles) => styles['animation-name'] !== 'none')
-  if (animated[0] !== animated[1]) return [`animated: ${animated[0]}, was ${animated[1]}`]
-  // The keyframes have another name, and a spinner turns while we read it.
-  const ignored = (name) => name.startsWith('--') || PAGE_LEVEL.includes(name) || name === 'animation-name' || (animated[0] ? name === 'transform' : name.startsWith('animation-'))
-  return Object.keys(old).filter((name) => !ignored(name) && once(now[name]) !== once(old[name])).map((name) => `${name}: ${now[name]}, was ${old[name]}`)
-}
+import { test } from 'node:test'
+import { PROBE } from './consumer-app.mjs'
+import { app, differences, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
 
 const OLD_CLASS = { primary: 'os-btn-primary', secondary: '', ghost: 'os-btn-ghost', danger: 'os-btn-danger' }
 const OLD_STATE = { '': '', disabled: 'disabled', loading: 'aria-busy="true" aria-disabled="true"' }
@@ -167,6 +118,12 @@ test('dialog: same place, size and look as the old kit', async (t) => {
   }
 })
 
+test('a theme cannot make a touch target smaller than 44px or bring motion back', async (t) => {
+  const page = await openPage(t, '/themed', { hasTouch: true, isMobile: true, reducedMotion: 'reduce' })
+  const [popup, button] = await Promise.all([readStyles(page.getByRole('dialog')), readStyles(page.getByRole('dialog').getByRole('button', { name: 'Cancel' }))])
+  assert.deepEqual([popup['transition-duration'], button['min-height']], ['0s', '44px'])
+})
+
 test('a theme is a CSS file: --os-* on :root changes both components, and a long dialog stays on the screen', async (t) => {
   const page = await openPage(t, '/themed')
   const dialog = page.getByRole('dialog')
@@ -175,4 +132,48 @@ test('a theme is a CSS file: --os-* on :root changes both components, and a long
   assert.deepEqual([primary['background-color'], primary['border-top-left-radius']], ['rgb(1, 2, 3)', '2px'])
   const box = await dialog.boundingBox()
   assert.ok(box.y >= 0 && box.y + box.height <= 700, JSON.stringify(box))
+})
+
+test('base.css: the page and the focus ring look like the old kit', async (t) => {
+  const [page, old] = await Promise.all([openPage(t, '/'), openOldKit(t, '<a href="#">Link</a>')])
+  await page.locator('main').evaluate((main) => main.insertAdjacentHTML('beforeend', '<a href="#">Link</a>'))
+  const rings = await Promise.all([page, old].map(async (target) => {
+    await target.keyboard.press('Shift')
+    await target.getByRole('link').focus()
+    const styles = await readStyles(target.getByRole('link'))
+    return [styles['outline-style'], styles['outline-width'], styles['outline-color'], styles['outline-offset']]
+  }))
+  assert.deepEqual(rings[0], rings[1])
+  const names = ['color-scheme', 'background-color', 'color', 'font-family', 'font-size', 'font-variant-numeric', 'line-height', 'margin-top', 'text-size-adjust']
+  for (const element of ['html', 'body']) {
+    const [now, before] = await Promise.all([page, old].map((target) => readStyles(target.locator(element))))
+    assert.deepEqual(names.map((name) => now[name]), names.map((name) => before[name]), element)
+  }
+})
+
+test('a theme on a part of the page changes that part only, also the dialog added to it', async (t) => {
+  const page = await openPage(t, '/probe')
+  const dialog = page.getByRole('dialog')
+  await dialog.waitFor()
+  const probe = (name) => PROBE[`--os-${name}`]
+  const pick = async (locator, expected) => {
+    const styles = await readStyles(locator)
+    assert.deepEqual(Object.fromEntries(Object.keys(expected).map((name) => [name, styles[name]])), expected)
+  }
+  const font = (value) => value.replace(/^"(.+)", serif$/, '"$1", serif')
+  await pick(page.locator('[data-case="inside"]'), {
+    'background-color': probe('text'), color: probe('bg'), 'border-top-left-radius': probe('radius'), 'border-top-width': probe('stroke'),
+    'min-height': probe('control'), 'padding-left': probe('space-4'), 'column-gap': probe('space-2'), 'font-size': probe('size-ui'),
+    'font-family': font(probe('font-sans')), 'transition-duration': probe('duration-fast'), 'transition-timing-function': probe('ease'),
+  })
+  await pick(dialog, {
+    'background-color': probe('surface'), color: probe('text'), 'border-top-color': probe('border'), 'padding-left': probe('space-6'),
+    'row-gap': probe('space-4'), 'font-size': probe('size-body'), 'transition-duration': probe('duration-slow'),
+  })
+  await pick(dialog.getByText('Why'), { color: probe('muted') })
+  await pick(page.locator('[data-case="border"]'), { 'border-top-color': probe('border-strong') })
+  // color-mix() of the probe black, rgb(1, 100, 200)
+  assert.match(await page.locator('.probe [role="presentation"][data-open]').first().evaluate((element) => getComputedStyle(element).backgroundColor), /^color\(srgb 0\.0039/)
+  await pick(dialog.getByRole('heading'), { 'font-family': font(probe('font-display')), 'font-size': probe('size-h2') })
+  await pick(page.locator('[data-case="outside"]'), { 'background-color': 'rgb(255, 255, 255)', 'border-top-left-radius': '8px', 'font-size': '14px' })
 })

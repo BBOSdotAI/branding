@@ -11,7 +11,7 @@ const styles = stylex.create({
   layer: { position: 'fixed', inset: 0, zIndex: 1000 },
   fade: {
     opacity: { default: 1, '[data-starting-style]': 0, '[data-ending-style]': 0 },
-    transitionDuration: motion['--os-duration-slow'],
+    transitionDuration: { default: motion['--os-duration-slow'], '@media (prefers-reduced-motion: reduce)': '0s' },
     transitionTimingFunction: motion['--os-ease'],
   },
   backdrop: {
@@ -68,14 +68,19 @@ export type DialogProps = {
   actions?: ReactNode
   children?: ReactNode
   className?: string
+  /**
+   * Where the dialog is added, when a theme is set on a part of the page. Default: <body>. Pass the ref, not ref.current.
+   * A transform or z-index on this element or above it also traps the dialog there.
+   */
+  container?: Base.Portal.Props['container']
 } & Pick<Base.Root.Props, 'open' | 'defaultOpen' | 'onOpenChange'> & Omit<ComponentProps<typeof Base.Popup>, 'title' | 'className' | 'children' | 'render'>
 
 /** A press outside does not close it: that would lose what the person typed. */
-export function Dialog({ title, description, trigger, actions, children, className, open, defaultOpen, onOpenChange, ...props }: DialogProps) {
+export function Dialog({ title, description, trigger, actions, children, className, open, defaultOpen, onOpenChange, container, ...props }: DialogProps) {
   return (
     <Base.Root disablePointerDismissal open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {trigger && <Base.Trigger render={trigger} />}
-      <Base.Portal>
+      <Base.Portal container={container ?? undefined}>
         <Base.Backdrop {...stylex.props(styles.layer, styles.fade, styles.backdrop)} />
         <Base.Popup {...props} className={classNames(stylex.props(styles.layer, styles.fade, styles.popup).className, className)}>
           <Base.Title {...stylex.props(styles.title)}>{title}</Base.Title>

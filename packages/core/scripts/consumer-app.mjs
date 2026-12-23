@@ -4,8 +4,9 @@ import { once } from 'node:events'
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { tokens } from '../../tokens/generate.mjs'
 
 const core = fileURLToPath(new URL('..', import.meta.url))
 const { devDependencies: dev } = JSON.parse(readFileSync(join(core, 'package.json'), 'utf8'))
@@ -17,19 +18,30 @@ const BUTTONS = ['primary', 'secondary', 'ghost', 'danger']
 const dialog = (props) => `<Dialog title="Reject task" description="The task goes back to In Progress." trigger={<Button>Reject</Button>}
         actions={<><Button variant="primary">Send back</Button><DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose></>} ${props}`
 
+/** A loud value for every token, so that one that does not reach a component shows. Only for this check. */
+export const PROBE = Object.fromEntries(Object.entries(tokens).flatMap(([group, entries]) => Object.keys(entries).map((name, index) => {
+  const n = index + 1
+  const value = group === 'color' ? `rgb(${n}, 100, 200)`
+    : name.startsWith('font-') ? `"probe ${name}", serif`
+      : name === 'ease' ? 'linear'
+        : group === 'motion' ? `${n}s` : name === 'stroke' ? '3px' : name === 'tracking-h1' ? '0.1em' : `${n + 40}px`
+  return [`--os-${name}`, value]
+})))
+
 // No 'use client' in the pages: they are Server Components.
 const FILES = {
   'next.config.mjs': 'export default { turbopack: { root: import.meta.dirname } }',
   'tsconfig.json': '{ "compilerOptions": { "strict": true } }',
   'app/layout.tsx': `import type { ReactNode } from 'react'
 import './globals.css'
+import '@88os/core/base.css'
 import '@88os/core/styles.css'
 export default function Layout({ children }: { children: ReactNode }) { return <html lang="en"><body>{children}</body></html> }`,
   // The layers of Tailwind: its reset of a button in "base", a class in "utilities". Imported first, the order that is easy to get wrong.
   'app/globals.css': `@layer properties; @layer theme, base, components, utilities;
 @layer base { button { background: red; border-radius: 0; padding: 0; color: red } }
 @layer utilities { .wide { padding-inline: 40px } }
-body { margin: 0 } header { position: sticky; top: 0; z-index: 50; height: 40px; background: #333 }`,
+header { position: sticky; top: 0; z-index: 50; height: 40px; background: #333 }`,
   'app/page.tsx': `import { Button, Dialog, DialogClose } from '@88os/core'
 export default function Page() {
   return <><header /><main>
@@ -44,8 +56,27 @@ export default function Page() {
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'
 import { Dialog, DialogClose } from '@88os/core/dialog'
 import './theme.css'
-export default function Page() { return <>${dialog('defaultOpen><p style={{ height: 2000 }}>Long</p></Dialog>')}</> }`,
-  'app/themed/theme.css': ':root { --os-text: rgb(1, 2, 3); --os-radius: 2px }',
+import '@88os/core/tokens.css'
+export default function Page() { return <><Button data-case="themed">Create task</Button>${dialog('defaultOpen><p style={{ height: 2000 }}>Long</p></Dialog>')}</> }`,
+  // In "base", as Tailwind projects write it, with values that must not beat a touch screen or reduced motion.
+  'app/themed/theme.css': '@layer base { :root { --os-text: rgb(1, 2, 3); --os-radius: 2px; --os-control: 30px; --os-duration-slow: 1s } }',
+  // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
+  'app/probe/page.tsx': `'use client'
+import { Button, Dialog } from '@88os/core'
+import { useState } from 'react'
+import './probe.css'
+export default function Page() {
+  const [part, setPart] = useState<HTMLDivElement | null>(null)
+  return <>
+    <div className="probe" ref={setPart}>
+      <Button variant="primary" data-case="inside">Create task</Button>
+      <Button data-case="border">Create task</Button>
+      {part && <Dialog defaultOpen container={part} title="Reject task" description="Why">Reason</Dialog>}
+    </div>
+    <Button variant="primary" data-case="outside">Create task</Button>
+  </>
+}`,
+  'app/probe/probe.css': `.probe { ${Object.entries(PROBE).map(([name, value]) => `${name}: ${value}`).join('; ')} }`,
 }
 
 const freePort = async () => {
@@ -74,8 +105,10 @@ export async function startConsumerApp() {
       dependencies: { '@88os/core': `file:${tarball}`, next: '16.5.3', react: dev.react, 'react-dom': dev['react-dom'] },
       devDependencies: { '@types/node': dev['@types/node'], '@types/react': dev['@types/react'], '@types/react-dom': dev['@types/react-dom'], typescript: dev.typescript },
     }))
-    mkdirSync(join(app, 'app/themed'), { recursive: true })
-    for (const [name, text] of Object.entries(FILES)) writeFileSync(join(app, name), text)
+    for (const [name, text] of Object.entries(FILES)) {
+      mkdirSync(dirname(join(app, name)), { recursive: true })
+      writeFileSync(join(app, name), text)
+    }
     run('npm install --no-audit --no-fund --prefer-offline')
     const buildLog = run('npx next build')
     const port = await freePort()

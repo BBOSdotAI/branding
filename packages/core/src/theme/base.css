@@ -1,0 +1,25 @@
+/* What the old kit set on the page. Optional: components bring their own styles. */
+@layer components.os.base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background: var(--os-bg);
+    color: var(--os-text);
+    font-family: var(--os-font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-size: var(--os-size-body);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--os-text);
+    outline-offset: 2px;
+  }
+}

@@ -50,6 +50,17 @@ test('passes native props, the class and the ref to the dialog element', async (
   expect([dialog.id, dialog.dataset.step, dialog.className.split(' ').at(-1), ref.current]).toEqual(['reject', '2', 'mine', dialog])
 })
 
+test('is added to the container, so a theme on that element reaches it', async () => {
+  const container = document.body.appendChild(document.createElement('div'))
+  render(rejectDialog({ defaultOpen: true, container }))
+  expect(container.contains(await screen.findByRole('dialog'))).toBe(true)
+})
+
+test('a container that is not there yet (ref.current on the first render) does not lose the dialog', async () => {
+  render(rejectDialog({ defaultOpen: true, container: null }))
+  await screen.findByRole('dialog')
+})
+
 test('controlled: it asks to close and stays open until the owner agrees', async () => {
   const onOpenChange = vi.fn()
   render(rejectDialog({ open: true, onOpenChange }))
