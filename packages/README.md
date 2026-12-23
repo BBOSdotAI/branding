@@ -1,0 +1,34 @@
+# Packages
+
+`core` is the React and StyleX package, `tokens` the source of its `--os-*` variables. Run everything with pnpm.
+
+| Command | In | Does |
+|---|---|---|
+| `pnpm check` | `core` (root: `npm run check:packages`) | types, component contract, unit and token tests |
+| `pnpm build` | `core` | writes `dist/` |
+| `pnpm check:consumer` | `core` | installs the packed package in a new Next app and looks at it in Chrome |
+| `pnpm generate` | `tokens` | rewrites `tokens.stylex.ts` after a change in `tokens.json` |
+
+## Add a component
+
+One component per folder. Only its parts, such as `DialogClose`, sit beside it, and the doc of the component covers them; the check does not look at their props.
+
+1. Make `core/src/<name>/`, kebab-case, with these files (copy `button/` as a start):
+   - `<name>.tsx`: the component. `'use client'` only if it has state or handlers. Values come from the token variables. Code files stay under 200 lines.
+   - `index.ts`: `export { Name, type NameProps } from './<name>.tsx'`
+   - `<name>.test.tsx`: what the person and the screen reader get, not class names.
+   - `<name>.doc.ts`: `satisfies ComponentDoc`. List every prop of the component's own.
+   - `<name>.doc.vi.ts` and `<name>.doc.zh.ts`: `satisfies Translation<typeof english>`. Words of the site are in `../site/messages/`.
+2. Add `export * from './<name>/index.ts'` to `core/src/index.ts`.
+3. Add `"./<name>": { "types": "./dist/<name>/index.d.ts", "default": "./dist/<name>/index.js" }` to `exports` in `core/package.json`.
+4. Run `pnpm check`.
+
+A control guards what a theme must not take away, as `Button` does: at least `--os-touch` on a touch screen, and no motion when the person asks for none.
+
+## Theme
+
+A theme is a CSS file that sets `--os-*` (names in `tokens/tokens.json`), unlayered or in the `theme` or `base` layer. `base.css` is optional page styling.
+
+- On `:root` it changes the whole page.
+- On a part of the page, a `Dialog` opens in `<body>` and does not get it: pass `container`. A transform or z-index on the container, or above it, also traps the dialog there.
+- A part that changes `--os-font-sans` must set `--os-font-display` too: headings read it from `:root`.

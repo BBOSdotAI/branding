@@ -1,0 +1,32 @@
+import type { ComponentDoc } from '../doc-types.ts'
+
+export const doc = {
+  name: 'Button',
+  group: 'buttons',
+  description: 'An action the person can take.',
+  props: {
+    variant: { type: "'primary' | 'secondary' | 'ghost' | 'danger'", default: "'secondary'", description: 'How much the action stands out. Danger is for what cannot be undone.' },
+    loading: { type: 'boolean', default: 'false', description: 'Shows a spinner and ignores clicks. The button keeps the focus.' },
+    iconOnly: { type: 'boolean', default: 'false', description: 'A square button with only an icon. It needs aria-label.' },
+    'aria-label': { type: 'string', description: 'The name of the button when it has no text.' },
+  },
+  guidelines: {
+    do: {
+      onePrimary: 'Use one primary button per screen area.',
+      verb: 'Start the label with a verb in sentence case: "Create task".',
+    },
+    dont: {
+      navigate: 'Do not use a button to go to another page: use a link.',
+      secondClick: 'Do not disable a button while a request runs: use loading.',
+    },
+  },
+  a11y: {
+    name: 'Every button has a name: its text, or aria-label on an icon button.',
+    touch: 'On a touch screen the button is at least --os-touch (44px) high, even when the theme sets a smaller control.',
+  },
+  examples: {
+    variants: { title: 'Button styles', code: '<><Button variant="primary">Create task</Button><Button>View details</Button><Button variant="ghost">Cancel</Button><Button variant="danger">Delete</Button></>' },
+    loading: { title: 'While a request runs', code: '<Button variant="primary" loading>Saving</Button>' },
+    icon: { title: 'Icon only', code: '<Button iconOnly aria-label="Close">×</Button>' },
+  },
+} satisfies ComponentDoc

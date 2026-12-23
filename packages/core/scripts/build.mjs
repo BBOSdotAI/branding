@@ -9,7 +9,7 @@ import { compile } from './compile.mjs'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
 
-const modules = (await readdir(join(root, 'src'), { recursive: true })).filter((name) => /(?<!\.test)\.tsx?$/.test(name)).sort()
+const modules = (await readdir(join(root, 'src'), { recursive: true })).filter((name) => /\.tsx?$/.test(name) && !/\.(test|doc)(\.\w+)?\.tsx?$|^doc-types\.ts$/.test(name)).sort()
 
 if (!isCurrent(await readFile(STYLEX_FILE, 'utf8'))) throw new Error('tokens.stylex.ts is stale: run "pnpm generate" in packages/tokens.')
 await rm(dist, { recursive: true, force: true })

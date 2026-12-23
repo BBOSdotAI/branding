@@ -3,12 +3,29 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "sideEffects": ["*.css"],
-  "files": ["dist"],
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./button": { "types": "./dist/button/index.d.ts", "default": "./dist/button/index.js" },
-    "./dialog": { "types": "./dist/dialog/index.d.ts", "default": "./dist/dialog/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./badge": {
+      "types": "./dist/badge/index.d.ts",
+      "default": "./dist/badge/index.js"
+    },
+    "./button": {
+      "types": "./dist/button/index.d.ts",
+      "default": "./dist/button/index.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog/index.d.ts",
+      "default": "./dist/dialog/index.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./base.css": "./dist/base.css",
     "./tokens.css": "./dist/tokens.css"
@@ -16,8 +33,9 @@
   "scripts": {
     "build": "node scripts/build.mjs && tsc -p tsconfig.build.json",
     "typecheck": "tsc",
-    "test": "vitest run",
-    "check:consumer": "pnpm build && node --test scripts/consumer.check.mjs"
+    "test": "vitest run && node --test \"scripts/*.test.mjs\"",
+    "check:consumer": "pnpm build && node --test scripts/consumer.check.mjs",
+    "check": "tsc && node scripts/check-components.mjs && pnpm test && pnpm --filter @88os/tokens test"
   },
   "peerDependencies": {
     "react": ">=19",

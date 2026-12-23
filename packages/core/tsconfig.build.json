@@ -7,5 +7,5 @@
     "rootDir": "src",
     "outDir": "dist"
   },
-  "exclude": ["src/**/*.test.tsx"]
+  "exclude": ["src/**/*.test.tsx", "src/**/*.doc.ts", "src/**/*.doc.*.ts", "src/doc-types.ts"]
 }

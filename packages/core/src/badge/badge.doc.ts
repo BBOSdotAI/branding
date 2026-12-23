@@ -1,0 +1,22 @@
+import type { ComponentDoc } from '../doc-types.ts'
+
+export const doc = {
+  name: 'StatusBadge',
+  group: 'badges',
+  description: 'The status of a task.',
+  props: {
+    status: { type: "'backlog' | 'todo' | 'progress' | 'review' | 'done' | 'blocked'", description: 'Sets the colour of the dot and the English label.' },
+    as: { type: "'span' | 'h2'", default: "'span'", description: 'Use h2 at the head of a board column.' },
+  },
+  guidelines: {
+    do: { words: 'Keep the text: the dot carries the colour, the text the meaning.' },
+    dont: { priority: 'Do not use a status for priority: P0 does not mean Blocked.' },
+  },
+  a11y: {
+    color: 'Colour is never the only signal.',
+  },
+  examples: {
+    all: { title: 'Task status', code: '<><StatusBadge status="backlog" /><StatusBadge status="progress" /><StatusBadge status="done" /></>' },
+    translated: { title: 'In another language', code: '<StatusBadge status="review">Đang duyệt</StatusBadge>' },
+  },
+} satisfies ComponentDoc
