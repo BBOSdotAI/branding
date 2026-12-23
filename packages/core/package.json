@@ -1,0 +1,46 @@
+{
+  "name": "@88os/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "files": ["dist"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./button": { "types": "./dist/button/index.d.ts", "default": "./dist/button/index.js" },
+    "./dialog": { "types": "./dist/dialog/index.d.ts", "default": "./dist/dialog/index.js" },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "check:consumer": "pnpm build && node --test scripts/consumer.check.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.10.0",
+    "@stylexjs/stylex": "0.19.2"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.7",
+    "@babel/preset-react": "7.29.7",
+    "@babel/preset-typescript": "7.29.7",
+    "@stylexjs/babel-plugin": "0.19.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "24.10.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.3.0",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

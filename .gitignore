@@ -1,4 +1,5 @@
 node_modules/
+dist/
 .claude/agent-memory/
 plans/
 /site/88os/
