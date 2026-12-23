@@ -9,7 +9,8 @@ const files = ['components', 'templates'].flatMap((folder) => readdirSync(new UR
 
 /** Names only: the same in every language. */
 const SAME_AS_ENGLISH = /^((\w+|Weekly Report) Agent|Cloud Computer \d+|@\w+|88os-core|AgentOS|Task OS|Gateway|Telegram|MCP Sync Server|Intelligence|in Motion|Intelligence in Motion|Asia\/\w+|Email|Esc|n\/a|v1\.0\.0)$/
-const namesInTables = (path) => read(path).match(/(?<=^\| )[^|]+(?= \|)/gm)
+/** Statuses, states, roles and the like: the rows with their code in the second cell. */
+const namesInTables = (path) => read(path).match(/(?<=^\| )[^|`]+(?= \| `)/gm)
 
 const texts = new Set()
 for (const file of files) translateMarkup(read(file), (text) => texts.add(text) && text)
@@ -33,7 +34,7 @@ test('only the text that people read changes', () => {
 for (const locale of ['vi', 'zh']) {
   const table = JSON.parse(read(`site/messages/kit.${locale}.json`))
 
-  test(`${locale}: each text in the examples and templates has a translation, and no translation is left over`, () => {
+  test(`site/messages/kit.${locale}.json: each text in the examples and templates has a translation, and no translation is left over`, () => {
     assert.deepEqual(Object.keys(table).sort(), [...texts].sort())
   })
 

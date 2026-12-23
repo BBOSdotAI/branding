@@ -44,7 +44,7 @@
   "approval-card": { "title": "Thẻ duyệt", "use": "Agent xin phép một người trước khi làm. Nội dung đã chuẩn bị nằm trên hàng nút: đoạn chữ sẽ gửi, bảng các thay đổi, hoặc file. Sau khi bấm, cả hai nút bị khóa tới khi máy chủ trả lời; lỗi hiện ngay trên hàng nút, trong os-error với role=alert, rồi hai nút được mở khóa. Trong danh sách, chỉ thẻ đang chọn có nút chính." },
   "approval-approved": { "title": "Yêu cầu đã duyệt", "use": "Đã duyệt: ghi ai duyệt và lúc nào, không còn nút. Quyết định không có màu riêng." },
   "approval-rejected": { "title": "Yêu cầu đã từ chối", "use": "Đã từ chối: luôn có lý do." },
-  "approval-expired": { "title": "Yêu cầu hết hạn", "use": "Hết hạn trước khi có người quyết định. Agent phải gửi yêu cầu mới." },
+  "approval-expired": { "title": "Yêu cầu đã hết hạn", "use": "Đã hết hạn trước khi có người quyết định. Agent phải gửi yêu cầu mới." },
   "cloud-computer-card": { "title": "Thẻ máy tính đám mây", "use": "Mức dùng của một máy, tính theo phần trăm. Khi không có số liệu, bỏ thanh đo và ghi n/a, vì thanh trống bị đọc là 0." },
   "artifact-row": { "title": "Dòng file kết quả", "use": "Một file agent làm ra: tên, ai làm và phiên bản. Cả dòng là một liên kết." },
   "empty": { "title": "Trống", "use": "Nói rõ vì sao trống và nên làm gì tiếp theo." },

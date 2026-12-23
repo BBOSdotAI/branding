@@ -8,10 +8,11 @@ export function TemplatePreview({ src, title, width, height }: { src: string, ti
   const frame = useRef<HTMLIFrameElement>(null)
 
   useEffect(() => {
+    const { style } = frame.current! // the observer reports once more after React has removed the frame
     const observer = new ResizeObserver(([{ contentRect }]) => {
       const scale = Math.min(contentRect.width / width, contentRect.height / height)
-      frame.current!.style.scale = String(scale)
-      frame.current!.style.visibility = 'visible'
+      style.scale = String(scale)
+      style.visibility = 'visible'
     })
     observer.observe(box.current!)
     return () => observer.disconnect()

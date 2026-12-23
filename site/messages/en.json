@@ -307,7 +307,7 @@
       },
       "login": {
         "title": "Login",
-        "use": "Sign in with email and password, or with Google. Fill in both fields and press Sign in to see the error."
+        "use": "Sign in with email and password, or with Google. Open the page, fill in both fields and press Sign in to see the error."
       },
       "settings-form": {
         "title": "Settings form",

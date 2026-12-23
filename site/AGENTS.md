@@ -2,6 +2,8 @@
 
 `npm run dev` and `npm run build` first copy the brand kit from the repository root (`scripts/sync-kit.mjs`). `next build` alone skips that. Change the kit in `../kit` and `../registry`, never in the copies.
 
+The site shows the kit in English, Vietnamese and Chinese. After you change a text in `../kit`, update `content/design.{vi,zh}.md`, `messages/kit.{vi,zh}.json` and `messages/examples.{vi,zh}.json` too. `npm test` in the repository root says what is missing, and the deploy fails without it.
+
 ## UI and brand (88OS)
 
 - Before any UI, page, slide, image or Telegram message work, read `88os/DESIGN.md` and follow it.
