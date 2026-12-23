@@ -94,9 +94,9 @@ test('what the agent prepared shows above the error and the buttons, and stays a
   await approve.click()
   await page.evaluate(() => window.answer('Yêu cầu đã hết hạn.'))
   const parts = () => page.locator('.os-card').evaluate((card) => [...card.children].map((node) => node.dataset.content ?? (node.role || node.localName)))
-  assert.deepEqual(await parts(), ['status', 'h3', 'dl', 'content', 'alert', 'div', 'dialog'])
+  assert.deepEqual(await parts(), ['status', 'h3', 'dl', 'h4', 'content', 'alert', 'div', 'dialog'])
   await show({ status: 'approved' })
-  assert.deepEqual(await parts(), ['status', 'h3', 'dl', 'content'])
+  assert.deepEqual(await parts(), ['status', 'h3', 'dl', 'h4', 'content'])
 })
 
 test('a person who may not decide sees no buttons', async () => {

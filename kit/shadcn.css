@@ -61,6 +61,7 @@
 
 /* Outside any layer so these win over the utilities inside shadcn components. */
 [data-slot="button"],
+[class~="group/button"]:not([class*=" size-"]),
 [data-slot="input"],
 [data-slot="input-group"],
 [data-slot="select-trigger"],
@@ -73,20 +74,32 @@
 }
 
 /* The fill, padding and hover of os-btn and os-input, for variant="outline" and the text fields. The names are classes of
-   the stock parts: a className that replaces one of them still wins. */
-[data-slot="button"][class~="px-2.5"],
-[data-slot="input"][class~="px-2.5"],
-[data-slot="textarea"][class~="px-2.5"],
-[data-slot="select-trigger"][class~="pl-2.5"],
-[data-slot="input-group"]:not(:has(> [data-align="inline-start"])) > [class~="px-2.5"] {
-  padding-inline: var(--os-space-4);
+   the stock parts: a className that replaces one of them still wins. "group/button" finds a button in a trigger or a
+   close part, which has a data-slot of its own. */
+:is([data-slot="button"], [class~="group/button"], [data-slot="input"], [data-slot="textarea"], [data-slot="input-group"]:not(:has(> [data-align="inline-start"])) > *)[class~="px-2.5"] {
+  /* pl-9 beside an icon does not replace px-2.5. */
+  &:not([class*=" pl-"], [class*=" ps-"]) {
+    padding-inline-start: var(--os-space-4);
+  }
+
+  &:not([class*=" pr-"], [class*=" pe-"]) {
+    padding-inline-end: var(--os-space-4);
+  }
 }
 
-:is([data-slot="button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"])[class~="dark:bg-input/30"]:not(:disabled, :has(:disabled)) {
+[data-slot="select-trigger"][class~="pl-2.5"] {
+  padding-inline-start: var(--os-space-4);
+}
+
+[data-slot="select-trigger"][class~="pr-2"] {
+  padding-inline-end: var(--os-space-4);
+}
+
+:is([data-slot="button"], [class~="group/button"], [data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"])[class~="dark:bg-input/30"]:not(:disabled, :has(:disabled)) {
   background: var(--os-bg);
 }
 
-[data-slot="button"][class~="dark:bg-input/30"]:is(:hover, [aria-expanded="true"]):not(:disabled) {
+:is([data-slot="button"], [class~="group/button"])[class~="dark:bg-input/30"]:is(:hover, [aria-expanded="true"]):not(:disabled, [aria-disabled="true"]) {
   border-color: var(--os-text);
   background: var(--os-surface-raised);
 }
@@ -107,7 +120,7 @@
 
 /* Here the group is the control, so with a mouse the button inside keeps its own size. */
 @media not (pointer: coarse) {
-  [data-slot="input-group"] [data-slot="button"] {
+  [data-slot="input-group"] :is([data-slot="button"], [class~="group/button"]) {
     min-width: 0;
     min-height: 0;
   }

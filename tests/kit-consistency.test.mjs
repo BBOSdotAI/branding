@@ -107,8 +107,9 @@ test('shadcn.css maps every shadcn variable to the right token', () => {
 })
 
 test('the classes that shadcn.css looks for are in the stock button and input', () => {
-  assert.deepEqual([...new Set([...bridge.matchAll(/\[class~="([^"]+)"\]/g)].map(([, name]) => name))], ['px-2.5', 'pl-2.5', 'dark:bg-input/30', 'border-input'])
+  assert.deepEqual([...new Set([...bridge.matchAll(/\[class~="([^"]+)"\]/g)].map(([, name]) => name))], ['group/button', 'px-2.5', 'pl-2.5', 'pr-2', 'dark:bg-input/30', 'border-input'])
   const stock = (file, pattern) => readFileSync(new URL(`../site/components/ui/${file}.tsx`, kit), 'utf8').match(pattern)[1].split(' ')
+  assert.ok(stock('button', /cva\(\s+"([^"]+)"/).includes('group/button'))
   assert.ok(stock('button', /outline:\s+"([^"]+)"/).includes('dark:bg-input/30'))
   for (const size of ['default', 'sm', 'lg']) assert.ok(stock('button', new RegExp(`size: \\{[^]*?\\b${size}:\\s+"([^"]+)"`)).includes('px-2.5'), size)
   const input = stock('input', /cn\(\s+"([^"]+)"/)

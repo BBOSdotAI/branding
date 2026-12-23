@@ -13,6 +13,7 @@ const LABELS = {
   expires: 'Expires',
   decidedBy: 'Decided by',
   reason: 'Reason',
+  prepared: 'What the agent prepared',
   approve: 'Approve',
   approving: 'Approving',
   reject: 'Reject',
@@ -44,7 +45,7 @@ type ApprovalCardProps = Omit<ComponentProps<'article'>, 'children'> & {
   decidedBy?: string
   /** Why it was rejected. */
   reason?: string
-  /** What the agent prepared, in full: the text to send, the values to change, the files. It shows above the buttons and belongs to `revision`. */
+  /** What the agent prepared, in full: the text to send, the values to change, the files. It shows above the buttons and belongs to `revision`: leave out onApprove and onReject until it has loaded. */
   children?: ReactNode
   /** False on every card in a list but the selected one. */
   primary?: boolean
@@ -117,6 +118,7 @@ function Card({
         <Fact label={text.decidedBy} value={decidedBy} />
         <Fact label={text.reason} value={reason} />
       </dl>
+      {children && <h4 className="os-eyebrow">{text.prepared}</h4>}
       {children}
       {status === 'pending' && (onApprove || onReject) && (
         <>

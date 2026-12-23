@@ -83,7 +83,7 @@ components:
     rounded: "{rounded.md}"
     height: 36px
   button-secondary:
-    backgroundColor: "{colors.surface}"
+    backgroundColor: "{colors.bg}"
     textColor: "{colors.text}"
     typography: "{typography.ui}"
     rounded: "{rounded.md}"
@@ -305,7 +305,7 @@ Pixel patterns are static art for a cover, a slide or a section divider. Each on
 | Cluster | `cluster` | Collaboration | People and agents that work as one group |
 
 - Use `<div class="os-pattern" data-pattern="matrix" aria-hidden="true"></div>`. `width` sets the size (320px when you set none) and `color` sets the colour: white, or black on a light background.
-- Particles or a pattern, never both on one screen. A hero, a loading state and an empty state use particles. A cover, a slide and a section divider that do not move may use a pattern.
+- Particles or a pattern, never both on one screen. A hero, a loading state and an empty state use particles. A cover, a slide or a section divider may use either one.
 - At most one pattern per screen, beside the text and never behind it. It does not move, and it is not the logo, an icon or a status.
 
 ## Motion & Micro-interaction
@@ -347,7 +347,7 @@ On a marketing page, mark up the hero as in `components/motion.html` and add thi
 </script>
 ```
 
-Modules and the logo need a server; they do not load from `file://`. To look at a static page, run `npx serve@14.2.8 -l tcp://127.0.0.1:4888 .`.
+Modules, the logo and the patterns need a server; they do not load from `file://`. To look at a static page, run `npx serve@14.2.8 -l tcp://127.0.0.1:4888 .`.
 
 React: use `<ParticleCanvas mode="wave" />` from `components/88os/`; a new `mode` morphs. For a plain `<canvas data-particle>` call `useEffect(() => initParticleFields(ref.current!), [])` on its parent. For the GSAP helpers run `npm install gsap @gsap/react` and call them in a client component. Each returns its cleanup function:
 
@@ -435,7 +435,7 @@ React components, installed in `components/88os/`. They render the `os-*` classe
 | `<AgentNode name="Research Agent" state="running" />` | Agent or step in a diagram; `detail` replaces the small line, so keep the state in it: "Failed · 2 min ago" |
 | `<AgentCard name={<Link href="/agents/7">Research Agent</Link>} agentRole="specialist" state="running" />` | Agent in a list, inside `os-grid`; the link covers the card. In a diagram use `AgentNode` |
 | `<TaskProgress title="Competitor report" done={3} total={5} />` | Steps that are really finished |
-| `<ApprovalCard requestId="r12" revision={7} action="Publish 12 posts" requestedBy="Publish Agent" permission="Post to Facebook" expires="24/12 17:00" onApprove={approve} onReject={reject}>{content}</ApprovalCard>` | A request that needs a person. `content` is what the agent prepared; it shows above the buttons. `approve(requestId, revision)` and `reject(requestId, revision, reason)` return the text to show when the server refuses, or nothing when it accepts; then refresh `status`. `fetch` does not throw on 403 or 409: check `response.ok`. Leave both out for a person who may not decide. `status`, `decidedBy` and `reason` show the decision; `primary={false}` on every card in a list but the selected one |
+| `<ApprovalCard requestId="r12" revision={7} action="Publish 12 posts" requestedBy="Publish Agent" permission="Post to Facebook" expires="24/12 17:00" onApprove={approve} onReject={reject}>{content}</ApprovalCard>` | A request that needs a person. `content` is what the agent prepared; the card shows it above the buttons, with a heading. `approve(requestId, revision)` and `reject(requestId, revision, reason)` return the text to show when the server refuses, or nothing when it accepts; then refresh `status`. `fetch` does not throw on 403 or 409: check `response.ok`. Leave both out for a person who may not decide. `status`, `decidedBy` and `reason` show the decision; `primary={false}` on every card in a list but the selected one |
 | `<CloudComputerCard name="Cloud Computer 01" cpu={32} memory={68} storage={null} />` | Use of a machine in percent; `null` shows "n/a" |
 | `<ArtifactRow name="Market Intelligence.pdf" author="Research Agent" version="1.2" href="/artifacts/9" as={Link} />` | File an agent made, inside `<ul className="os-list">` |
 | `<AppDock>` | Three to five links with `os-icon` icons |
@@ -448,9 +448,9 @@ Rules for components:
 - `os-flow` goes inside `os-fabric`, which decides when the diagram stacks.
 - A task card shows ID, title, owner, priority, due date and status. A board has a column for every status in use, Blocked included. On a board the column header shows the status, so the card leaves it out. A list of one person's own tasks leaves out the owner.
 - An approval card says what will happen, who asks, the permission it needs and when it expires. All four come from the server, never from text the agent wrote in the browser. Approve and Reject send the revision on screen, and the server refuses an old one, an expired one and a person who may not decide.
-- What the agent prepared goes inside the card, above the buttons and in full: the text it will send, a table of the values it will change, or an `os-list` of files. Load it from the server for the revision on screen and show it as text, never as HTML. It adds to the four facts and never replaces one.
+- What the agent prepared goes inside the card, above the buttons, in full and under a heading that says so: the text it will send, a table of the values it will change, or an `os-list` of files. Load it from the server for the revision on screen. Show it as text, never as HTML, and keep its line breaks (`white-space: pre-wrap`). It adds to the four facts and never replaces one. Until it has loaded, leave out the buttons; in React, leave out `onApprove` and `onReject`.
 - Reject needs a reason. After a click both buttons are locked until the server answers; an error is shown and unlocks them. In a list only the selected card has a primary button.
-- A failed run says what stopped it, what is done and what is left, then offers "Try again". The button sends the id of the run, the server does only the part that is left, and the button is locked until the server answers.
+- A failed run says what stopped it, what is done and what is left, then offers "Try again". The button sends the id of the run and is locked until the server answers; an error is shown and unlocks it. The server starts a run again only once, checks what was really finished, and does only the rest.
 - Progress and usage bars show real numbers only. For an unknown value leave the `<meter>` out and write "n/a": an empty bar reads as 0.
 - Design every state: default, hover, focus, disabled, loading, empty and error. Keyboard focus is always visible.
 - Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.

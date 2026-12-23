@@ -31,13 +31,14 @@
     }
   }
 
-  /* <div class="os-pattern" data-pattern="matrix" aria-hidden="true"></div>. width sets the size, color sets the colour. */
+  /* <div class="os-pattern" data-pattern="matrix" aria-hidden="true"></div>. width sets the size, color sets the colour.
+     An unknown name draws nothing. */
   .os-pattern {
     width: 320px;
     max-width: 100%;
     aspect-ratio: 1;
     background: currentColor;
-    mask: center / contain no-repeat;
+    mask: linear-gradient(transparent, transparent) center / contain no-repeat;
   }
 
   .os-pattern[data-pattern="matrix"] {

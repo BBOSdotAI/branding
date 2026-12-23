@@ -12,7 +12,7 @@ export function ApprovalSample() {
     <ApprovalCard
       requestId="r12"
       revision={7}
-      action="Publish 12 posts to the company page"
+      action="Publish a post to the company page"
       requestedBy="Publish Agent"
       permission="Post to Facebook"
       expires="24/12 17:00"
@@ -21,6 +21,8 @@ export function ApprovalSample() {
       onApprove={async () => setDecision({ status: 'approved' })}
       onReject={async (requestId, revision, reason) => setDecision({ status: 'rejected', reason })}
       {...decision}
-    />
+    >
+      <p className="os-text-ui">Tuần 51: 42 task đã xong, 3 task đang chờ duyệt. Báo cáo đầy đủ ở bình luận đầu tiên.</p>
+    </ApprovalCard>
   )
 }

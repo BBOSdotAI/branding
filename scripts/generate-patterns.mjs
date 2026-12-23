@@ -64,7 +64,7 @@ export function patternSvg(name) {
       const r = Math.hypot(x, y)
       const pixel = r <= HALF + 0.35 && PATTERNS[name](x, y, r, Math.atan2(y, x))
       if (!pixel) continue
-      const [size, light] = [SIZES, LIGHTS].map((steps, i) => steps[Math.min(3, Math.floor(pixel[i] * 4))])
+      const [size, light] = [SIZES, LIGHTS].map((steps, i) => steps[Math.min(3, Math.floor(pixel[i] * 4 + 1e-9))]) // sin and cos differ in the last digit between machines
       const at = (value) => +(32 + value * PITCH - size / 2).toFixed(2)
       ;(paths[light] ??= []).push(`M${at(x)} ${at(y)}h${size}v${size}h-${size}z`)
     }
