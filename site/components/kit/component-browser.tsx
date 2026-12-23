@@ -37,7 +37,7 @@ export function ComponentBrowser({ groups }: { groups: BrowserGroup[] }) {
           <ul className="grid list-none gap-4 p-0 md:grid-cols-2 xl:grid-cols-3">
             {items.map(({ slug, title, use, preview }) => (
               <li key={slug} className="relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-os-border transition-[border-color] duration-(--os-duration-fast) ease-(--os-ease) focus-within:border-os-border-strong hover:border-os-border-strong">
-                <div className="grid h-48 content-[safe_center] overflow-hidden p-4" inert>{preview}</div>
+                <div className="grid h-48 content-[safe_center] overflow-hidden p-4 [&_.os-pattern]:w-40!" inert>{preview}</div>
                 <div className="grid flex-1 content-start gap-1 border-t border-os-border bg-os-surface p-4">
                   <h3><Link className="no-underline after:absolute after:inset-0" href={`/components/${slug}`}>{title}</Link></h3>
                   <p className="os-muted os-text-ui line-clamp-2">{use}</p>

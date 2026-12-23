@@ -31,6 +31,39 @@
     }
   }
 
+  /* <div class="os-pattern" data-pattern="matrix" aria-hidden="true"></div>. width sets the size, color sets the colour. */
+  .os-pattern {
+    width: 320px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    background: currentColor;
+    mask: center / contain no-repeat;
+  }
+
+  .os-pattern[data-pattern="matrix"] {
+    mask-image: url("../patterns/matrix.svg");
+  }
+
+  .os-pattern[data-pattern="field"] {
+    mask-image: url("../patterns/field.svg");
+  }
+
+  .os-pattern[data-pattern="dither"] {
+    mask-image: url("../patterns/dither.svg");
+  }
+
+  .os-pattern[data-pattern="orbital"] {
+    mask-image: url("../patterns/orbital.svg");
+  }
+
+  .os-pattern[data-pattern="radial"] {
+    mask-image: url("../patterns/radial.svg");
+  }
+
+  .os-pattern[data-pattern="cluster"] {
+    mask-image: url("../patterns/cluster.svg");
+  }
+
   /* Text on the left, particles on the right; in a narrow frame the particles move below the text. */
   .os-hero {
     container-type: inline-size;

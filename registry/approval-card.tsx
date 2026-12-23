@@ -44,6 +44,8 @@ type ApprovalCardProps = Omit<ComponentProps<'article'>, 'children'> & {
   decidedBy?: string
   /** Why it was rejected. */
   reason?: string
+  /** What the agent prepared, in full: the text to send, the values to change, the files. It shows above the buttons and belongs to `revision`. */
+  children?: ReactNode
   /** False on every card in a list but the selected one. */
   primary?: boolean
   /** Next to the decision: CircleCheck, CircleX or Clock with className="os-icon" and aria-hidden. */
@@ -62,7 +64,7 @@ export function ApprovalCard(props: ApprovalCardProps) {
 }
 
 function Card({
-  requestId, action, requestedBy, permission, expires, revision, status = 'pending', decidedBy, reason, primary = true, icon, labels, onApprove, onReject, className, ...props
+  requestId, action, requestedBy, permission, expires, revision, status = 'pending', decidedBy, reason, primary = true, children, icon, labels, onApprove, onReject, className, ...props
 }: ApprovalCardProps) {
   const text = { ...LABELS, ...labels }
   const id = useId()
@@ -115,6 +117,7 @@ function Card({
         <Fact label={text.decidedBy} value={decidedBy} />
         <Fact label={text.reason} value={reason} />
       </dl>
+      {children}
       {status === 'pending' && (onApprove || onReject) && (
         <>
           {sent?.answer && <p className="os-error" role="alert">{sent.answer}</p>}

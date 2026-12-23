@@ -3,6 +3,7 @@ export type Example = { slug: string, title: string, use: string, code: string }
 /** [file in kit/components, title, description], in the order of the pages. */
 const GROUPS = [
   ['logo', 'Logo', 'Cầu chấm và chữ 88OS.'],
+  ['patterns', 'Patterns', 'Sáu hoạ tiết pixel cho ảnh bìa, slide và đầu mục.'],
   ['motion', 'Motion', 'Particle và chuyển động cho trang giới thiệu.'],
   ['buttons', 'Buttons', 'Hành động của người dùng.'],
   ['forms', 'Forms', 'Nhập và chọn dữ liệu.'],

@@ -56,33 +56,30 @@
       Load another request as a new page: a card that only gets new text keeps the old error, reason and lock.
     -->
     <div class="approval-columns">
-      <div class="os-stack">
-        <section class="os-stack">
-          <h2 class="os-eyebrow">Selected request</h2>
-          <!-- The text, the permission and the expiry come from the server, never from text the agent wrote in the browser. -->
-          <article class="os-card" id="approval-card" data-request="r12" data-revision="7" aria-labelledby="approval-action">
-            <div class="os-row os-text-ui" role="status"><span class="os-agent-state" data-state="approval">Approval required</span></div>
-            <h3 id="approval-action">Publish 12 posts to the company page</h3>
-            <dl class="os-facts">
-              <dt>Requested by</dt><dd>Publish Agent</dd>
-              <dt>Permission</dt><dd>Post to Facebook</dd>
-              <dt>Expires</dt><dd>24/12 17:00</dd>
-            </dl>
-            <p class="os-error" id="approval-error" role="alert" hidden></p>
-            <div class="os-row">
-              <button class="os-btn os-btn-primary" id="approval-approve" type="button" aria-describedby="approval-action">Approve</button>
-              <button class="os-btn" id="approval-reject" type="button" aria-describedby="approval-action">Reject</button>
-            </div>
-          </article>
-        </section>
-        <section class="os-stack">
-          <h2 class="os-eyebrow">Files in this request</h2>
+      <section class="os-stack">
+        <h2 class="os-eyebrow">Selected request</h2>
+        <!-- The text, the permission and the expiry come from the server, never from text the agent wrote in the browser. -->
+        <article class="os-card" id="approval-card" data-request="r12" data-revision="7" aria-labelledby="approval-action">
+          <div class="os-row os-text-ui" role="status"><span class="os-agent-state" data-state="approval">Approval required</span></div>
+          <h3 id="approval-action">Publish 12 posts to the company page</h3>
+          <dl class="os-facts">
+            <dt>Requested by</dt><dd>Publish Agent</dd>
+            <dt>Permission</dt><dd>Post to Facebook</dd>
+            <dt>Expires</dt><dd>24/12 17:00</dd>
+          </dl>
+          <!-- What the person approves, above the buttons and in full: files here, or the text to send, or a table of the changes. -->
+          <h4 class="os-eyebrow">What the agent prepared</h4>
           <ul class="os-list">
             <li><a class="os-artifact" href="#artifact-21"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span>Posts for week 52.docx <small>Content Agent · Version 3</small></span><span class="os-muted">Open</span></a></li>
             <li><a class="os-artifact" href="#artifact-22"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span>Cover images.zip <small>Design Agent · Version 1</small></span><span class="os-muted">Open</span></a></li>
           </ul>
-        </section>
-      </div>
+          <p class="os-error" id="approval-error" role="alert" hidden></p>
+          <div class="os-row">
+            <button class="os-btn os-btn-primary" id="approval-approve" type="button" aria-describedby="approval-action">Approve</button>
+            <button class="os-btn" id="approval-reject" type="button" aria-describedby="approval-action">Reject</button>
+          </div>
+        </article>
+      </section>
 
       <div class="os-stack">
         <section class="os-stack">

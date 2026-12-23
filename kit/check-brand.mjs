@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const KIT_VERSION = '1.1.0'
+export const KIT_VERSION = '1.2.0'
 
 const SELF = fileURLToPath(import.meta.url)
 const KIT_DIR = dirname(SELF)
@@ -81,9 +81,9 @@ function findUnknownName(line) {
 function findUnknownValue(line) {
   const particle = line.match(/\bdata-particle="([^"{}]*)"/)
   if (particle && !PARTICLES.includes(particle[1])) return particle[0]
-  const owners = { status: ['os-badge'], priority: ['os-priority'], state: ['os-node', 'os-agent-state'], role: ['os-agent'] }
+  const owners = { status: ['os-badge'], priority: ['os-priority'], state: ['os-node', 'os-agent-state'], role: ['os-agent'], pattern: ['os-pattern'] }
   // Per tag: a table row or tab around a kit element has data-state values of its own.
-  return line.split('<').flatMap((tag) => [...tag.matchAll(/\bdata-(status|priority|state|role)="[^"{}]*"/g)]
+  return line.split('<').flatMap((tag) => [...tag.matchAll(/\bdata-(status|priority|state|role|pattern)="[^"{}]*"/g)]
     .filter(([attribute, name]) => owners[name].some((owner) => new RegExp(`["'\\s]${owner}["'\\s]`).test(tag) && !KIT_VALUES.has(`${owner}[${attribute}]`))))[0]?.[0]
 }
 

@@ -49,7 +49,21 @@
   <p class="os-eyebrow">Example data</p>
 </section>
 
-<section data-example="Approval card" data-use="Agent xin phép trước khi làm. Bấm xong thì khoá cả hai nút tới khi server trả lời; có lỗi thì báo bằng os-error với role=alert ngay trên hàng nút rồi mở khoá. Trong danh sách, chỉ thẻ đang chọn có nút primary.">
+<section data-example="Failed run" data-use="Agent dừng vì lỗi: đã xong tới đâu, còn lại gì, rồi tới nút chạy lại. Chạy lại chỉ làm phần còn thiếu. Bấm xong thì khoá nút tới khi server trả lời, giống Approval card.">
+  <!-- While the server answers: aria-disabled="true" and aria-busy="true" on the button, and its text is "Starting". -->
+  <article class="os-card" aria-labelledby="failed-run">
+    <div class="os-row os-text-ui"><span class="os-agent-state" data-state="failed">Failed</span></div>
+    <h3 id="failed-run">Create invoices for 6 orders</h3>
+    <p class="os-muted os-text-ui">Invoice Agent · 4/6 invoices · 23/12 13:48</p>
+    <p class="os-text-ui">Mất kết nối với dịch vụ hoá đơn. 4 hoá đơn đã gửi, còn 2 hoá đơn chưa tạo.</p>
+    <div class="os-row">
+      <button class="os-btn" type="button" aria-describedby="failed-run">Try again</button>
+    </div>
+  </article>
+  <p class="os-eyebrow">Example data</p>
+</section>
+
+<section data-example="Approval card" data-use="Agent xin phép trước khi làm. Nội dung cần duyệt nằm trên hàng nút: đoạn chữ sẽ gửi, bảng thay đổi hoặc file. Bấm xong thì khoá cả hai nút tới khi server trả lời; có lỗi thì báo bằng os-error với role=alert ngay trên hàng nút rồi mở khoá. Trong danh sách, chỉ thẻ đang chọn có nút primary.">
   <!-- The project sends the request. Approve and Reject carry the revision shown here, and the server refuses an old one.
        While it answers: aria-disabled="true" on both buttons, aria-busy="true" on the one that was clicked.
        commandfor needs Chrome 135, Firefox 144 or Safari 26.2. For older phones call dialog.showModal() and dialog.close() on click instead. -->
@@ -61,6 +75,10 @@
       <dt>Permission</dt><dd>Post to Facebook</dd>
       <dt>Expires</dt><dd>24/12 17:00</dd>
     </dl>
+    <h4 class="os-eyebrow">What the agent prepared</h4>
+    <ul class="os-list">
+      <li><a class="os-artifact" href="#artifact-3"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg><span>Posts for week 52.docx <small>Content Agent · Version 3</small></span><span class="os-muted">Open</span></a></li>
+    </ul>
     <div class="os-row">
       <button class="os-btn os-btn-primary" type="button" aria-describedby="approval-action">Approve</button>
       <button class="os-btn" type="button" aria-describedby="approval-action" command="show-modal" commandfor="approval-dialog">Reject</button>

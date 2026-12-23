@@ -85,6 +85,11 @@
           "target": "~/88os/components/overlays.html"
         },
         {
+          "path": "kit/components/patterns.html",
+          "type": "registry:file",
+          "target": "~/88os/components/patterns.html"
+        },
+        {
           "path": "kit/components/states.html",
           "type": "registry:file",
           "target": "~/88os/components/states.html"
@@ -108,6 +113,36 @@
           "path": "kit/particle-field.js",
           "type": "registry:file",
           "target": "~/88os/particle-field.js"
+        },
+        {
+          "path": "kit/patterns/cluster.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/cluster.svg"
+        },
+        {
+          "path": "kit/patterns/dither.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/dither.svg"
+        },
+        {
+          "path": "kit/patterns/field.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/field.svg"
+        },
+        {
+          "path": "kit/patterns/matrix.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/matrix.svg"
+        },
+        {
+          "path": "kit/patterns/orbital.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/orbital.svg"
+        },
+        {
+          "path": "kit/patterns/radial.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/radial.svg"
         },
         {
           "path": "kit/scroll-motion.d.ts",
@@ -408,6 +443,11 @@
           "target": "~/88os/components/overlays.html"
         },
         {
+          "path": "kit/components/patterns.html",
+          "type": "registry:file",
+          "target": "~/88os/components/patterns.html"
+        },
+        {
           "path": "kit/components/states.html",
           "type": "registry:file",
           "target": "~/88os/components/states.html"
@@ -431,6 +471,36 @@
           "path": "kit/particle-field.js",
           "type": "registry:file",
           "target": "~/88os/particle-field.js"
+        },
+        {
+          "path": "kit/patterns/cluster.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/cluster.svg"
+        },
+        {
+          "path": "kit/patterns/dither.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/dither.svg"
+        },
+        {
+          "path": "kit/patterns/field.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/field.svg"
+        },
+        {
+          "path": "kit/patterns/matrix.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/matrix.svg"
+        },
+        {
+          "path": "kit/patterns/orbital.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/orbital.svg"
+        },
+        {
+          "path": "kit/patterns/radial.svg",
+          "type": "registry:file",
+          "target": "~/88os/patterns/radial.svg"
         },
         {
           "path": "kit/scroll-motion.d.ts",

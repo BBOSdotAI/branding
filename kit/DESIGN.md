@@ -125,6 +125,7 @@ Workflow for every UI task:
 | `@particle-field.js` | The dot field on a `<canvas>`. ES module, no dependency. |
 | `@scroll-motion.js` | GSAP helpers for marketing pages. |
 | `@logo-mark.svg` | The dot mark in white, for images. `@logo-mark-inverse.svg` is black, for light backgrounds. |
+| `patterns/` | Six pixel patterns, drawn with `os-pattern`. The meanings are in the section Shapes. |
 | `@check-brand.mjs` | Finds brand errors. Run it on the whole project. |
 | `@agents-snippet.md` | Paste into the project's `AGENTS.md` or `CLAUDE.md`. |
 
@@ -292,6 +293,21 @@ Logo:
 - Keep the proportions and high contrast: light on dark, or dark on light.
 - No bent letters, no gradient, no glow, no coloured outline. Do not redraw it or build a replacement from other fonts or dots.
 
+Pixel patterns are static art for a cover, a slide or a section divider. Each one has one meaning, so choose by what the page says, not by how it looks:
+
+| Pattern | `data-pattern` | Stands for | Use it for |
+|---|---|---|---|
+| Matrix | `matrix` | Structure | Data and systems in order |
+| Field | `field` | Intelligence | AI, knowledge, signals |
+| Dither | `dither` | Computation | Processing and automation |
+| Orbital | `orbital` | Orchestration | One agent that directs other agents |
+| Radial | `radial` | Distribution | One source that goes out to many channels |
+| Cluster | `cluster` | Collaboration | People and agents that work as one group |
+
+- Use `<div class="os-pattern" data-pattern="matrix" aria-hidden="true"></div>`. `width` sets the size (320px when you set none) and `color` sets the colour: white, or black on a light background.
+- Particles or a pattern, never both on one screen. A hero, a loading state and an empty state use particles. A cover, a slide and a section divider that do not move may use a pattern.
+- At most one pattern per screen, beside the text and never behind it. It does not move, and it is not the logo, an icon or a status.
+
 ## Motion & Micro-interaction
 
 - Motion explains a change of state; it never decorates. Product UI uses CSS transitions with `--os-duration-*` and `--os-ease`. Name the properties; never `transition: all`.
@@ -373,6 +389,7 @@ Each file holds examples. Copy only what is inside `<section data-example>`, not
 | File | Use it for |
 |---|---|
 | `@components/logo.html` | Logo, small logo, mark only, logo on light |
+| `@components/patterns.html` | The six pixel patterns, and a section title with a pattern |
 | `@components/motion.html` | Particle hero, reveal on scroll |
 | `@components/buttons.html` | Actions: primary, default, ghost, danger, icon, loading |
 | `@components/forms.html` | Inputs, errors, select, textarea, checkbox, radio |
@@ -382,7 +399,7 @@ Each file holds examples. Copy only what is inside `<section data-example>`, not
 | `@components/overlays.html` | Dialog, toast, command palette |
 | `@components/navigation.html` | Top bar, tabs, app dock |
 | `@components/fabric.html` | Agent nodes and workflow diagrams |
-| `@components/agents.html` | Agent card, task progress, approval card, cloud computer card, artifact row |
+| `@components/agents.html` | Agent card, task progress, failed run, approval card, cloud computer card, artifact row |
 | `@components/states.html` | Empty, loading, waiting for agents, agent state and error |
 
 Templates are complete pages. Links such as `#task-031`, buttons and forms in them are placeholders: connect each one or remove it. Where a page has a function marked `Connect`, replace its body with a call to your server and keep the rest: it already locks the button, shows the error and keeps what the person typed. `fetch` does not throw on 401 or 500: check `response.ok`. Give it a time limit with `AbortSignal.timeout()`, because the page waits for the answer.
@@ -418,20 +435,22 @@ React components, installed in `components/88os/`. They render the `os-*` classe
 | `<AgentNode name="Research Agent" state="running" />` | Agent or step in a diagram; `detail` replaces the small line, so keep the state in it: "Failed · 2 min ago" |
 | `<AgentCard name={<Link href="/agents/7">Research Agent</Link>} agentRole="specialist" state="running" />` | Agent in a list, inside `os-grid`; the link covers the card. In a diagram use `AgentNode` |
 | `<TaskProgress title="Competitor report" done={3} total={5} />` | Steps that are really finished |
-| `<ApprovalCard requestId="r12" revision={7} action="Publish 12 posts" requestedBy="Publish Agent" permission="Post to Facebook" expires="24/12 17:00" onApprove={approve} onReject={reject} />` | A request that needs a person. `approve(requestId, revision)` and `reject(requestId, revision, reason)` return the text to show when the server refuses, or nothing when it accepts; then refresh `status`. `fetch` does not throw on 403 or 409: check `response.ok`. Leave both out for a person who may not decide. `status`, `decidedBy` and `reason` show the decision; `primary={false}` on every card in a list but the selected one |
+| `<ApprovalCard requestId="r12" revision={7} action="Publish 12 posts" requestedBy="Publish Agent" permission="Post to Facebook" expires="24/12 17:00" onApprove={approve} onReject={reject}>{content}</ApprovalCard>` | A request that needs a person. `content` is what the agent prepared; it shows above the buttons. `approve(requestId, revision)` and `reject(requestId, revision, reason)` return the text to show when the server refuses, or nothing when it accepts; then refresh `status`. `fetch` does not throw on 403 or 409: check `response.ok`. Leave both out for a person who may not decide. `status`, `decidedBy` and `reason` show the decision; `primary={false}` on every card in a list but the selected one |
 | `<CloudComputerCard name="Cloud Computer 01" cpu={32} memory={68} storage={null} />` | Use of a machine in percent; `null` shows "n/a" |
 | `<ArtifactRow name="Market Intelligence.pdf" author="Research Agent" version="1.2" href="/artifacts/9" as={Link} />` | File an agent made, inside `<ul className="os-list">` |
 | `<AppDock>` | Three to five links with `os-icon` icons |
 
 Rules for components:
 
-- React: use shadcn/ui for primitives such as button, input, dialog and tabs. Use the components in `components/88os/`, and `os-*` classes for the other 88OS parts: hero, content card, dense list, kanban board, line chart, top bar, workflow diagram, empty and loading states. Do not build a second set of either.
+- React: use shadcn/ui for primitives such as button, input, dialog and tabs. Use the components in `components/88os/`, and `os-*` classes for the other 88OS parts: hero, content card, dense list, kanban board, line chart, top bar, workflow diagram, empty and loading states. Do not build a second set of either. `<Button variant="outline">` is the secondary button (`os-btn`).
 - Plain HTML: use the `os-*` classes for everything. Lay out with `os-row`, `os-stack` and `os-grid`; other layout CSS is yours, written with the tokens.
 - Tabs and the command palette are layout only: wire their behaviour, including arrow keys, in the project. Hide a toast after about 5 seconds with `hidePopover()`.
 - `os-flow` goes inside `os-fabric`, which decides when the diagram stacks.
 - A task card shows ID, title, owner, priority, due date and status. A board has a column for every status in use, Blocked included. On a board the column header shows the status, so the card leaves it out. A list of one person's own tasks leaves out the owner.
 - An approval card says what will happen, who asks, the permission it needs and when it expires. All four come from the server, never from text the agent wrote in the browser. Approve and Reject send the revision on screen, and the server refuses an old one, an expired one and a person who may not decide.
+- What the agent prepared goes inside the card, above the buttons and in full: the text it will send, a table of the values it will change, or an `os-list` of files. Load it from the server for the revision on screen and show it as text, never as HTML. It adds to the four facts and never replaces one.
 - Reject needs a reason. After a click both buttons are locked until the server answers; an error is shown and unlocks them. In a list only the selected card has a primary button.
+- A failed run says what stopped it, what is done and what is left, then offers "Try again". The button sends the id of the run, the server does only the part that is left, and the button is locked until the server answers.
 - Progress and usage bars show real numbers only. For an unknown value leave the `<meter>` out and write "n/a": an empty bar reads as 0.
 - Design every state: default, hover, focus, disabled, loading, empty and error. Keyboard focus is always visible.
 - Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.

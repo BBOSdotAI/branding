@@ -30,6 +30,8 @@ window.show = (props) => flushSync(() => root.render(
     onApprove={(id, revision) => send('approve', id, revision)}
     onReject={(id, revision, reason) => send('reject', id, revision, reason)}
     {...props}
-  />,
+  >
+    <p data-content="content">Text of the 12 posts</p>
+  </ApprovalCard>,
 ))
 window.show()
