@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
 import { app, differences, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
+import './consumer-forms.mjs'
 
 const OLD_CLASS = { primary: 'os-btn-primary', secondary: '', ghost: 'os-btn-ghost', danger: 'os-btn-danger' }
 const OLD_STATE = { '': '', disabled: 'disabled', loading: 'aria-busy="true" aria-disabled="true"' }

@@ -30,7 +30,9 @@ export function toCss() {
   const queries = [...new Set(all.flatMap(([, , media]) => media.map(([query]) => query)))]
   const rule = (pairs) => `:root {\n${pairs.map(([name, value]) => `  ${name}: ${value};`).join('\n')}\n}`
   const overrides = queries.map((query) => `@media ${query} {\n${rule(all.flatMap(([name, , media]) => media.filter(([q]) => q === query).map(([, value]) => [name, value])))}\n}`)
-  return `@layer theme.os {\n${[rule(all), ...overrides].join('\n')}\n}\n`
+  // For the native pickers and scrollbars. Not in base.css, whose layer a theme with "light" could not beat.
+  const scheme = ':root {\n  color-scheme: dark;\n}'
+  return `@layer theme.os {\n${[scheme, rule(all), ...overrides].join('\n')}\n}\n`
 }
 
 export const isCurrent = (text) => text.replaceAll('\r\n', '\n') === toStylex()

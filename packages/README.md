@@ -14,7 +14,7 @@
 One component per folder. Only its parts, such as `DialogClose`, sit beside it, and the doc of the component covers them; the check does not look at their props.
 
 1. Make `core/src/<name>/`, kebab-case, with these files (copy `button/` as a start):
-   - `<name>.tsx`: the component. `'use client'` only if it has state or handlers. Values come from the token variables. Code files stay under 200 lines.
+   - `<name>.tsx`: the component. `'use client'` if it has state, handlers or `useId`: ids made in a Server Component repeat after a client navigation. Values come from the token variables. Code files stay under 200 lines.
    - `index.ts`: `export { Name, type NameProps } from './<name>.tsx'`
    - `<name>.test.tsx`: what the person and the screen reader get, not class names.
    - `<name>.doc.ts`: `satisfies ComponentDoc`. List every prop of the component's own.
