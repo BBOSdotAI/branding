@@ -11,7 +11,9 @@
 
 ## Add a component
 
-One component per folder. Only its parts, such as `DialogClose`, sit beside it, and the doc of the component covers them; the check does not look at their props.
+One component per folder. Only its parts, such as `DialogClose`, sit beside it, and the doc of the component covers them; the check does not look at their props. A folder in `src/` is always a component: code that components share is a flat file in `src/`, such as `choice.tsx`.
+
+A form control has an element around it for layout. `className`, `style` and `hidden` go there, `ref` and the other props to the control. `hidden` needs `display: none` wherever that element sets `display`.
 
 1. Make `core/src/<name>/`, kebab-case, with these files (copy `button/` as a start):
    - `<name>.tsx`: the component. `'use client'` if it has state, handlers or `useId`: ids made in a Server Component repeat after a client navigation. Values come from the token variables. Code files stay under 200 lines.

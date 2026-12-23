@@ -55,17 +55,40 @@ export const FIELDS = {
   ],
 }
 
+const NOTIFY = 'Notify the owner on Telegram'
+const LONG = 'Remind the owner one day before the due date, and tell the admins when a task has waited for review for more than two days'
+// flex: none is the one change made on purpose: the kit squeezes the box beside a long text on a narrow screen.
+const oldCheck = (type, attributes, label) => `<label class="os-check"><input type="${type}" style="flex: none" ${attributes}><span>${label}</span></label>`
+const oldGroup = (legend, attributes, inside) => `<fieldset class="os-fieldset"${attributes}><legend class="os-label">${legend}</legend>${inside}</fieldset>`
+
+/** The "Checkbox and radio" example of kit/components/forms.html, with disabled and long cases, in a grid as os-stack is. */
+export const CHOICES = [
+  `<Checkbox label="${NOTIFY}" name="notify" defaultChecked />
+      <Checkbox label="Locked" disabled />
+      <Checkbox label="${LONG}" />
+      <Fieldset legend="Show tasks"><Radio label="My tasks" name="scope" value="mine" defaultChecked /><Radio label="Whole team" name="scope" value="team" /><Radio label="Archived" name="scope" value="old" disabled /></Fieldset>
+      <Fieldset legend="Notifications" disabled><Checkbox label="Due tomorrow" defaultChecked /><Checkbox label="Ready for review" /></Fieldset>`,
+  oldCheck('checkbox', 'name="notify" checked', NOTIFY)
+    + oldCheck('checkbox', 'disabled', 'Locked')
+    + oldCheck('checkbox', '', LONG)
+    + oldGroup('Show tasks', '', oldCheck('radio', 'name="scope" value="mine" checked', 'My tasks') + oldCheck('radio', 'name="scope" value="team"', 'Whole team') + oldCheck('radio', 'name="scope" value="old" disabled', 'Archived'))
+    + oldGroup('Notifications', ' disabled', oldCheck('checkbox', 'checked', 'Due tomorrow') + oldCheck('checkbox', '', 'Ready for review')),
+]
+
 // A Server Component. The function child of Field cannot cross to the client, so it has a file of its own.
 export const COLOUR_FIELD = `'use client'
 import { Field } from '@88os/core'
 export const ColourField = () => <Field label="Project colour" hint="Shown on the board.">{(control) => <input type="color" {...control} />}</Field>`
 
-export const FORMS_PAGE = `import { Input, Select, Textarea } from '@88os/core'
+export const FORMS_PAGE = `import { Checkbox, Fieldset, Input, Radio, Select, Textarea } from '@88os/core'
 import { ColourField } from './colour-field'
 export default function Page() {
   return <main>
       ${Object.values(FIELDS).map(([component]) => component).join('\n      ')}
       <ColourField />
+      <div data-choices style={{ display: 'grid' }}>
+      ${CHOICES[0]}
+      </div>
   </main>
 }`
 

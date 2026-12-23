@@ -59,15 +59,16 @@ export default function Page() {
   ...NAV_FILES,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'
 import { Dialog, DialogClose } from '@88os/core/dialog'
+import { Checkbox } from '@88os/core/checkbox'
 import { Input } from '@88os/core/input'
 import './theme.css'
 import '@88os/core/tokens.css'
-export default function Page() { return <><Button data-case="themed">Create task</Button><Input label="Name" name="themed" />${dialog('defaultOpen><p style={{ height: 2000 }}>Long</p></Dialog>')}</> }`,
+export default function Page() { return <><Button data-case="themed">Create task</Button><Input label="Name" name="themed" /><Checkbox label="Tick" name="themed-tick" />${dialog('defaultOpen><p style={{ height: 2000 }}>Long</p></Dialog>')}</> }`,
   // In "base", as Tailwind projects write it, with values that must not beat a touch screen or reduced motion.
   'app/themed/theme.css': '@layer base { :root { --os-text: rgb(1, 2, 3); --os-radius: 2px; --os-control: 30px; --os-size-body: 12px; --os-duration-fast: 1s; --os-duration-slow: 1s } }',
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { Button, Dialog } from '@88os/core'
+import { Button, Checkbox, Dialog, Fieldset, Input, Textarea } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
 export default function Page() {
@@ -76,6 +77,10 @@ export default function Page() {
     <div className="probe" ref={setPart}>
       <Button variant="primary" data-case="inside">Create task</Button>
       <Button data-case="border">Create task</Button>
+      <Input label="Name" hint="Short." name="plain" />
+      <Input label="Due" hint="Day first." error="Wrong." name="wrong" />
+      <Textarea label="Reason" name="area" />
+      <Fieldset legend="Group"><Checkbox label="Tick" name="tick" /></Fieldset>
       {part && <Dialog defaultOpen container={part} title="Reject task" description="Why">Reason</Dialog>}
     </div>
     <Button variant="primary" data-case="outside">Create task</Button>
