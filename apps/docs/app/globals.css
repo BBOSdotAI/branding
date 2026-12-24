@@ -58,3 +58,18 @@ html:lang(zh) {
     min-width: 0;
   }
 }
+
+/* The dot of a motion token moves while its card has the pointer or the focus. */
+@layer components.os.base {
+  .token-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--os-text);
+    transition: transform var(--os-duration-slow) var(--os-ease);
+  }
+
+  .token:is(:hover, :focus-within) .token-dot {
+    transform: translateX(120px);
+  }
+}

@@ -41,7 +41,7 @@ export function previewModule({ en, vi, zh, names }) {
   return `'use client'\n\n${HEADER}${importLine(imports)}\n\n${exports.join('\n')}\n`
 }
 
-const pretty = async (code) => (await format(code, { parser: 'typescript', semi: false, singleQuote: true, printWidth: 90 })).trim().replace(/^;/, '')
+export const pretty = async (code) => (await format(code, { parser: 'typescript', semi: false, singleQuote: true, printWidth: 90 })).trim().replace(/^;/, '')
 
 async function docsModule(components) {
   const lines = []

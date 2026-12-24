@@ -38,15 +38,15 @@ const styles = stylex.create({
   },
 })
 
-/** Code is English on every page. */
-export function CodeBlock({ text, label, name }: { text: string, label: string, name: string }) {
+/** lang: of the text. Code is English on every page. */
+export function CodeBlock({ text, label, name, lang = 'en' }: { text: string, label: string, name: string, lang?: string }) {
   return (
     <figure {...stylex.props(styles.figure)}>
       <figcaption {...stylex.props(styles.caption)}>
         <span {...stylex.props(styles.label)}>{label}</span>
         <CopyButton text={text} name={name} />
       </figcaption>
-      <pre tabIndex={0} {...stylex.props(styles.code)}><code lang="en">{text}</code></pre>
+      <pre tabIndex={0} {...stylex.props(styles.code)}><code lang={lang}>{text}</code></pre>
     </figure>
   )
 }

@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "pnpm --filter @88os/core build && node scripts/generate-previews.mjs",
+    "generate": "pnpm --filter @88os/core build && node scripts/generate-previews.mjs && node scripts/generate-ai-files.mjs",
     "predev": "pnpm generate",
     "dev": "next dev",
     "prebuild": "pnpm generate",
     "build": "next build",
     "start": "next start",
     "precheck": "pnpm generate",
-    "check": "next typegen && tsc && node --test scripts/*.test.mjs",
+    "check": "next typegen && tsc && node --test scripts/*.test.mjs tests/*.test.mjs",
     "check:browser": "pnpm build && node --test checks/*.check.mjs"
   },
   "dependencies": {
@@ -20,7 +20,9 @@
     "next": "16.5.3",
     "next-intl": "4.17.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
   },
   "devDependencies": {
     "@stylexjs/babel-plugin": "0.19.2",

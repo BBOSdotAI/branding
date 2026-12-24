@@ -1,0 +1,241 @@
+# 88OS
+
+## Tổng quan <!-- en: 3428bebf -->
+
+88OS là hệ điều hành cho công việc do người và AI agent cùng làm. Phong cách thông minh, chính xác, điềm tĩnh, có hệ thống và dễ mở rộng: đen và trắng, nét mảnh, nhiều khoảng trống, và một trường chấm làm tín hiệu thương hiệu.
+
+Các bước cho mỗi việc làm giao diện:
+
+1. Đọc DESIGN.md.
+2. Tìm thành phần làm được việc đó ở mục Component reference, và bắt đầu từ ví dụ của nó.
+3. Chỉ dùng thành phần của `@88os/core` và các biến `--os-*`. Không bao giờ tự đặt ra màu, góc bo, phông chữ hay hiệu ứng mới. Thiếu gì thì hỏi.
+4. Trước khi báo xong, kiểm tra trang chỉ bằng bàn phím và ở bề rộng 320px.
+
+`@88os/core` là thư viện cho React 19. Gói này chưa có trên npm. Ứng dụng nạp style của gói một lần và nạp ba phông chữ; đây là layout gốc của Next.js:
+
+```tsx
+import '@88os/core/base.css' // optional: the background, text and focus of the page
+import '@88os/core/styles.css'
+import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from 'next/font/google'
+
+const sans = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-inter' })
+const display = Plus_Jakarta_Sans({ subsets: ['latin', 'vietnamese'], variable: '--font-jakarta' })
+const mono = IBM_Plex_Mono({ subsets: ['latin', 'vietnamese'], weight: '400', variable: '--font-plex-mono' })
+// <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+```
+
+Không dùng Next.js thì nạp Inter, Plus Jakarta Sans và IBM Plex Mono bằng liên kết Google Fonts. Theme là một file CSS đặt các biến `--os-*` trên `:root`.
+
+## Màu sắc <!-- en: c22007df -->
+
+- 90–95% mỗi màn hình là đen, trắng và xám. Chỉ trạng thái công việc, trạng thái agent và mức ưu tiên có màu. Không có màu nhấn và không có giao diện sáng.
+- `bg` là nền trang, `surface` là thẻ, popover hoặc cột kanban, `surface-raised` là dòng được làm nổi hoặc chip. Thẻ công việc dùng `bg` với một đường viền.
+- `text` là chữ chính và nút chính. `muted` là chữ phụ.
+- `border` chia các vùng. `border-strong` là viền của ô nhập và nút phụ, vì viền này phải nhìn thấy được.
+- Độ tương phản tối thiểu là 4.5:1 cho chữ và 3:1 cho chấm và viền của phần tử điều khiển.
+- Trạng thái luôn gồm một chấm màu và một nhãn chữ, không bao giờ chỉ có màu. Nhãn dùng `text` hoặc `muted`; màu trạng thái không phải màu chữ.
+
+| Trạng thái | Token | `status` | Ý nghĩa |
+|---|---|---|---|
+| Chờ xếp lịch | `status-backlog` | `backlog` | Chưa lên lịch |
+| Cần làm | `status-todo` | `todo` | Sẵn sàng để bắt đầu |
+| Đang làm | `status-progress` | `progress` | Đang được thực hiện |
+| Đang duyệt | `status-review` | `review` | Đang chờ duyệt |
+| Hoàn thành | `status-done` | `done` | Đã được duyệt |
+| Bị chặn | `status-blocked` | `blocked` | Không thể làm tiếp |
+
+| Mức ưu tiên | Token | `priority` | Ý nghĩa |
+|---|---|---|---|
+| P0 Nghiêm trọng | `priority-p0` | `p0` | Xử lý ngay |
+| P1 Cao | `priority-p1` | `p1` | Làm trước |
+| P2 Bình thường | `priority-p2` | `p2` | Theo thứ tự thường |
+| P3 Thấp | `priority-p3` | `p3` | Có thể chờ |
+
+- Mức ưu tiên không phải là trạng thái: P0 nói về mức ảnh hưởng, “Bị chặn” nghĩa là không thể làm tiếp, “Quá hạn” nghĩa là đã qua ngày hết hạn. “Quá hạn” là một tín hiệu chữ riêng, đặt cạnh ngày.
+- Tô màu cho nhãn ưu tiên, một đường viền mảnh hoặc một biểu tượng. Không bao giờ tô đỏ cả thẻ.
+- `priority-p0` cũng là màu của chữ báo lỗi và của hành động nguy hiểm như xóa hoặc hủy dữ liệu. Ngoài ra không gì có màu, kể cả mức thay đổi của KPI.
+- Biểu đồ dùng trắng và các mức xám. Phân biệt các chuỗi dữ liệu bằng nhãn, kiểu nét hoặc độ đậm nhạt.
+
+Trạng thái agent là việc agent đang làm lúc này. Nó không phải trạng thái công việc, và chỉ có bảy trạng thái dưới đây. Viết `<AgentStatus state="running" />`, hoặc truyền `state` cho một `AgentNode` trong sơ đồ. Chấm dùng token trạng thái; chỉ “Đang chạy” có nhịp đập.
+
+| Trạng thái agent | `state` | Chấm | Ý nghĩa |
+|---|---|---|---|
+| Rảnh | `idle` | `backlog` | Không có việc gì |
+| Đang chạy | `running` | `progress` | Đang làm việc |
+| Đang chờ | `waiting` | `todo` | Chờ thông tin đầu vào, một công cụ hoặc một agent khác |
+| Cần duyệt | `approval` | `review` | Xin phép một người trước khi làm |
+| Xong | `done` | `done` | Lượt chạy đã kết thúc; chưa ai duyệt kết quả |
+| Lỗi | `failed` | `blocked` | Lượt chạy dừng vì lỗi |
+| Ngoại tuyến | `offline` | `backlog` | Không liên lạc được |
+
+- Lượt chạy đã kết thúc là “Xong”, không bao giờ là “Hoàn thành”: công việc của nó chuyển sang “Đang duyệt”, và chỉ quản trị viên mới đặt “Hoàn thành”.
+
+## Kiểu chữ <!-- en: 601c384c -->
+
+- Plus Jakarta Sans chỉ dành cho H1 và H2, độ đậm 500–700. Inter dành cho mọi phần còn lại, độ đậm 400–600. IBM Plex Mono dành cho chữ kỹ thuật: mã công việc, các loại mã, mốc thời gian, số đếm, và dòng nhãn nhỏ viết hoa phía trên một khối.
+- H1 là 48px (32px trên điện thoại), giãn chữ -2%. Trong màn hình sản phẩm, tên trang là `<h1>` nhưng có cỡ của H2: `font-size: var(--os-size-h2)`. H2 là 30px (24px trên điện thoại). Chữ nội dung là 14–16px, giãn dòng 1.5.
+- Số dùng Inter với `font-variant-numeric: tabular-nums`, trừ phần chữ mono ở trên.
+- Cả ba phông chữ phải nạp bộ ký tự tiếng Việt. Không dùng nét mảnh trong bảng.
+
+## Bố cục <!-- en: 75a809da -->
+
+- Khoảng cách theo lưới 8px, và 4px cho khe hẹp. Dùng các token `--os-space-*`.
+- Vùng chạm tối thiểu 44px trên màn hình cảm ứng. Khi dùng chuột, phần tử điều khiển cao 36px.
+- Bố cục chạy tốt từ bề rộng 360px và trang không bị cuộn ngang. Bảng rộng và bảng kanban cuộn trong khung riêng của chúng.
+- Số cột của trang: 4 trên điện thoại, 8 từ 640px, 12 từ 1024px, 16 từ 1920px.
+- Mỗi vùng màn hình có một nút chính.
+- KPI phải đọc được khi không có màu. Hiện số trước, rồi tới mức thay đổi.
+
+## Lớp và chiều sâu <!-- en: a957060d -->
+
+Chiều sâu đến từ các bậc `bg` → `surface` → `surface-raised` và đường viền 1px. Không đổ bóng, không phát sáng mạnh, không làm mờ kiểu kính.
+
+## Hình dạng <!-- en: 66f5e07c -->
+
+- Góc bo là 8px, hoặc 4px cho phần nhỏ như chip. Nút bo 8px, không bo tròn hai đầu. Chỉ chấm và ảnh đại diện có hình tròn.
+- Đường viền dày 1px.
+- Biểu tượng là Lucide, nét 1.5–2px, lấy từ `lucide-react`. Không dùng emoji làm biểu tượng, trừ trong tin nhắn Telegram.
+- Ảnh chụp có màu trung tính, sạch và ít bão hòa.
+
+Biểu tượng: mỗi nghĩa một tên. Đây là tên trong `lucide-react`. Nghĩa nào không có ở đây thì chọn một biểu tượng Lucide bất kỳ. Chỉ dùng biểu tượng Radix khi Lucide không có.
+
+| Nghĩa | Biểu tượng |
+|---|---|
+| Tạo, thêm | `Plus` |
+| Sửa, viết | `Pen` |
+| Chạy, bắt đầu | `Play` |
+| Tìm kiếm | `Search` |
+| Đóng, bỏ qua | `X` |
+| Tiếp tục, đi tới | `ArrowRight` |
+| Bước đã xong, mục được chọn | `Check` |
+| Bước đang làm | `CircleDashed` |
+| Thành công, đã duyệt | `CircleCheck` |
+| Bị từ chối | `CircleX` |
+| Cảnh báo, lỗi, thất bại | `TriangleAlert` |
+| Cần quyền, bị khóa | `Lock` |
+| Điểm kích hoạt, tự động hóa | `Zap` |
+| Thông báo | `Bell` |
+| Thời gian, hết hạn | `Clock` |
+| File, kết quả agent làm ra | `FileText` |
+| Máy tính đám mây | `Cloud` |
+| Hộp thư, chưa có gì ở đây | `Inbox` |
+| Trang chủ | `House` |
+| Công việc | `ListChecks` |
+| Nhóm, thành viên | `Users` |
+
+Vai trò agent là một hình đa giác trên thẻ agent, luôn đi cùng tên vai trò bằng chữ. Số cạnh không bao giờ đổi theo trạng thái.
+
+| Vai trò agent | `agentRole` | Số cạnh | Ý nghĩa |
+|---|---|---|---|
+| Đơn lẻ | `atomic` | 3 | Làm một thao tác |
+| Công việc | `task` | 4 | Làm xong một công việc |
+| Chuyên môn | `specialist` | 5 | Làm trong một lĩnh vực |
+| Quy trình | `workflow` | 6 | Chạy một chuỗi bước cố định |
+| Điều phối | `orchestrator` | 8 | Giao việc cho các agent khác |
+
+Logo:
+
+- Dùng `<Logo />`. `font-size` đặt kích thước, còn `color` đặt màu của cầu chấm và chữ.
+- Khoảng trống quanh logo ít nhất bằng chiều cao của chữ số “8”.
+- Giữ nguyên tỉ lệ và độ tương phản cao: sáng trên nền tối, hoặc tối trên nền sáng.
+- Không bẻ cong chữ, không chuyển màu, không phát sáng, không viền màu. Không vẽ lại logo và không ghép một bản thay thế từ phông chữ hay chấm khác.
+
+Họa tiết pixel là hình tĩnh cho ảnh bìa, slide hoặc phần ngăn giữa các mục. Mỗi họa tiết có một ý nghĩa, nên hãy chọn theo điều trang muốn nói, không theo vẻ ngoài:
+
+| Họa tiết | `name` | Tượng trưng cho | Dùng cho |
+|---|---|---|---|
+| Ma trận | `matrix` | Cấu trúc | Dữ liệu và hệ thống có trật tự |
+| Trường lực | `field` | Trí tuệ | AI, tri thức, tín hiệu |
+| Chấm rải | `dither` | Tính toán | Xử lý và tự động hóa |
+| Quỹ đạo | `orbital` | Điều phối | Một agent chỉ huy các agent khác |
+| Tỏa tròn | `radial` | Phân phối | Một nguồn đi ra nhiều kênh |
+| Cụm | `cluster` | Cộng tác | Người và agent làm việc như một nhóm |
+
+- Dùng `<Pattern name="matrix" />`. `width` đặt kích thước (320px khi bạn không đặt), còn `color` đặt màu: trắng, hoặc đen trên nền sáng.
+- Hiệu ứng hạt hoặc họa tiết, không bao giờ có cả hai trên một màn hình. Phần mở đầu, trạng thái đang tải và trạng thái trống dùng hiệu ứng hạt. Ảnh bìa, slide và phần ngăn giữa các mục dùng cái nào cũng được.
+- Mỗi màn hình có tối đa một họa tiết, đặt cạnh chữ và không bao giờ nằm sau chữ. Họa tiết không chuyển động, và không phải là logo, biểu tượng hay trạng thái.
+
+## Chuyển động và tương tác nhỏ <!-- en: 405b2580 -->
+
+- Chuyển động giải thích một thay đổi trạng thái, không bao giờ để trang trí. Giao diện sản phẩm dùng CSS transition với `--os-duration-*` và `--os-ease`. Ghi rõ tên thuộc tính; không bao giờ dùng `transition: all`.
+- `fast` cho rê chuột và nhấn, `base` cho menu và thông báo nhanh, `slow` cho hộp thoại và bảng bên.
+- Mọi chuyển động phải tôn trọng `prefers-reduced-motion`. Các token thời lượng tự về 0ms; chuyển động viết bằng script phải tự xử lý.
+- Hiệu ứng hạt là tín hiệu của hệ thống. Dùng cho phần mở đầu, trạng thái đang tải hoặc trạng thái trống, mỗi màn hình một canvas. Mỗi lần đổi kiểu hạt mất 600–1600ms, với ease-in-out; khi người dùng giảm chuyển động, hiệu ứng hạt chỉ là một khung hình tĩnh. Không bao giờ đặt sau dữ liệu dày đặc, và không bao giờ thay cho ảnh sản phẩm hay dữ liệu thật.
+- Trong sơ đồ `Workflow`, các chấm chạy dọc đường nối tới agent có trạng thái đang chạy. Chỉ hiện trạng thái mà agent thật sự đang ở.
+- Trang tiếp thị có thể cho các khối hiện dần khi cuộn bằng `<Reveal>`. Không có hiệu ứng cuộn nào khác, không ghim phần tử, không parallax.
+
+Dùng `<ParticleCanvas mode="wave" />`; đổi `mode` thì hình biến dần sang dạng mới.
+
+| `mode` | Dùng cho |
+|---|---|
+| `wave` | Phần mở đầu, kiểu mặc định |
+| `attract` | Tiếp nhận: công việc hoặc dữ liệu đang vào |
+| `disperse` | Tăng trưởng và mở rộng |
+| `orbit` | Xử lý liên tục |
+| `sphere` | Fabric Core, và lúc chờ agent |
+
+## Giọng văn và chiến lược nội dung <!-- en: 1cf7ff21 -->
+
+- Mỗi màn hình và mỗi tin nhắn của bot chỉ dùng một ngôn ngữ: ngôn ngữ mà dự án đang viết. `lang="en"` do bộ khởi tạo như create-next-app ghi sẵn và chữ chép từ ví dụ không tính là nội dung của dự án. Khi dự án chưa có nội dung, hoặc nội dung lẫn nhiều ngôn ngữ, hãy hỏi nên dùng ngôn ngữ nào. Nếu không hỏi được, dùng tiếng Anh khi chưa có nội dung, và dùng ngôn ngữ của phần mô tả và báo lỗi khi nội dung bị lẫn. Với dự án có nhiều bản ngôn ngữ, mỗi bản dùng một ngôn ngữ.
+- Gói tự viết sẵn một số chữ tiếng Anh. Khi dự án dùng ngôn ngữ khác, hãy dịch mọi chữ mà người dùng đọc, kể cả các nhãn được nhắc tới trong tài liệu này: trạng thái, trạng thái agent, vai trò agent, mức ưu tiên, nút, “Dữ liệu mẫu”. Chỉ tên riêng và thuật ngữ giữ tiếng Anh: 88OS, “Intelligence in Motion”, Agent, MCP, P0–P3. “Xong” (lượt chạy đã kết thúc) và “Hoàn thành” (công việc đã được duyệt) phải là hai từ khác nhau.
+- Truyền chữ đã dịch qua `labels`, một prop `…Label`, `unit`, hoặc làm nội dung bên trong `StatusBadge`, `PriorityTag` và `AgentStatus`. Đặt `lang` trên `<html>`.
+- Câu thương hiệu là “Intelligence in Motion”. Không viết khẩu hiệu nào khác.
+- Nút bắt đầu bằng động từ và chỉ viết hoa chữ đầu câu: “Tạo công việc”, “Xem chi tiết”.
+- Ngắn và cụ thể. Báo lỗi phải nói điều gì đã xảy ra và cần làm gì tiếp: “Chưa lưu được công việc. Hãy kiểm tra kết nối rồi thử lại.”
+- Ghi nhãn “Dữ liệu mẫu” cho các con số minh họa. Không bao giờ trình bày số tự nghĩ ra như số thật.
+
+Quy trình công việc: thành viên làm xong → Đang duyệt → quản trị viên duyệt → Hoàn thành. Công việc bị từ chối quay lại “Đang làm” kèm lý do. Thành viên không bao giờ tự đặt “Hoàn thành”.
+
+Tin nhắn của bot Telegram:
+
+- Emoji + nhãn + mã công việc + một hành động chính. Các hành động khác là phụ.
+- Trạng thái: ⚫ Chờ xếp lịch, ⚪ Cần làm, 🔵 Đang làm, 🟣 Đang duyệt, 🟢 Hoàn thành, 🔴 Bị chặn. Mức ưu tiên: 🔺 P0, 🔸 P1; P2 và P3 chỉ ghi bằng chữ.
+- Gửi với `parse_mode: HTML` và mã hóa (escape) `<`, `>` và `&` trong mọi giá trị động.
+
+```
+🔵 <b>In Progress</b> · <code>TASK-031</code>
+MCP Sync Server
+🔺 P0 Critical · @member · Due today
+```
+
+Telegram Mini App: đặt màu các thanh của Telegram thành `bg`, chừa chỗ cho vùng an toàn, và kiểm tra `initData` trên máy chủ. Không bao giờ cấp quyền dựa vào `initDataUnsafe`.
+
+## Thành phần <!-- en: b24c8e64 -->
+
+- Dùng thành phần của `@88os/core` trước khi tự làm, và không thêm thư viện thành phần khác cho những gì gói đã có. Không bao giờ chép ra rồi sửa một thành phần; theme đổi các biến `--os-*` của nó.
+- `<Button variant="primary">` là hành động chính; không có `variant` thì nút là nút phụ.
+- Dàn trang bằng CSS của bạn và các token. Gói không có trợ giúp bố cục.
+- `Tabs`, `Dialog` và `CommandPalette` đã có sẵn thao tác bàn phím, và thông báo nhanh tự biến mất.
+- Thẻ công việc hiện mã, tên, người làm, mức ưu tiên, hạn và trạng thái. Bảng kanban có một cột cho mỗi trạng thái đang dùng, kể cả “Bị chặn”. Trên bảng kanban, đầu cột đã ghi trạng thái nên thẻ bỏ phần này. Danh sách công việc của riêng một người thì bỏ tên người làm.
+- Thẻ duyệt nói điều gì sắp xảy ra, ai yêu cầu, cần quyền gì và khi nào hết hạn. Cả bốn thông tin đều đến từ máy chủ, không bao giờ lấy từ chữ do agent viết trong trình duyệt. Nút “Duyệt” và “Từ chối” gửi kèm số phiên bản đang hiện trên màn hình; máy chủ từ chối phiên bản cũ, yêu cầu đã hết hạn và người không có quyền quyết định.
+- Nội dung agent đã chuẩn bị nằm trong thẻ, phía trên các nút, đầy đủ: đoạn chữ sẽ gửi, bảng các giá trị sẽ đổi, hoặc một `ArtifactList` gồm các file. Tải nội dung từ máy chủ theo đúng phiên bản đang hiện. Hiện nó dưới dạng chữ, không bao giờ dưới dạng HTML, và giữ các chỗ xuống dòng (`white-space: pre-wrap`). Nó bổ sung cho bốn thông tin trên và không bao giờ thay thông tin nào. Khi nội dung chưa tải xong thì bỏ `onApprove` và `onReject`.
+- Từ chối phải có lý do. Sau khi bấm, cả hai nút bị khóa tới khi máy chủ trả lời; nếu có lỗi thì hiện lỗi và mở khóa hai nút. Trong danh sách, chỉ thẻ đang chọn có nút chính.
+- Lượt chạy lỗi nói điều gì đã làm nó dừng, đã xong những gì và còn lại gì, rồi đưa ra nút “Thử lại”. Nút gửi mã của lượt chạy và bị khóa tới khi máy chủ trả lời; nếu có lỗi thì hiện lỗi và mở khóa nút. Máy chủ chỉ chạy lại một lượt đúng một lần, kiểm tra những gì đã xong thật, và chỉ làm phần còn lại.
+- Thanh tiến độ và thanh mức dùng chỉ hiện số thật. Khi chưa biết giá trị, truyền `null`: thanh trống sẽ bị đọc là 0.
+- Thiết kế đủ mọi trạng thái: mặc định, rê chuột, được focus, bị tắt, đang tải, trống và lỗi. Focus của bàn phím luôn nhìn thấy được.
+- Phần tử bấm được dùng `cursor: pointer`; phần tử bị tắt dùng `not-allowed`.
+- Nạp CSS cũ của dự án trong một layer, nếu không nó sẽ đè lên các thành phần: `@import "legacy.css" layer(base)`.
+
+Khả năng tiếp cận. Mục tiêu là WCAG 2.2 AA; danh sách này là những điều cần kiểm tra, không phải lời khẳng định rằng một trang đã đạt chuẩn:
+
+- Mọi thứ dùng được chỉ với bàn phím, theo thứ tự hợp lý, và thanh ghim cố định hay hộp thoại không bao giờ che phần tử đang có focus.
+- Mọi phần tử điều khiển đều có tên: một nhãn nhìn thấy được, hoặc `aria-label` trên nút chỉ có biểu tượng. Báo lỗi là chữ nằm cạnh ô của nó, được nối bằng `aria-describedby`.
+- Chữ có thể phóng tới 200% và trang có thể phóng tới 400% mà không mất gì. Khi đó khung nhìn rộng 320px, hẹp hơn mức 360px mà bạn thiết kế.
+- Thứ gì kéo được thì cũng phải di chuyển được bằng nút hoặc menu.
+- Thay đổi không làm chuyển focus phải được trình đọc màn hình đọc lên: `role="status"`, hoặc `role="alert"` cho lỗi.
+- Trang đăng nhập cho phép dán và dùng trình quản lý mật khẩu.
+
+## Nên và không nên <!-- en: 40ebc747 -->
+
+| Nên | Không nên |
+|---|---|
+| `color: var(--os-muted)` | Mã màu hex, tên màu và bảng màu khác |
+| Chấm kèm nhãn cho trạng thái | Chỉ có chấm màu, hoặc tô màu cả thẻ |
+| Nền phẳng và viền 1px | Chuyển màu, phát sáng, làm mờ và đổ bóng |
+| Góc bo 4px và 8px | Nút bo tròn hai đầu, thẻ bo 16px |
+| Khoảng trống và một hành động rõ ràng | Nhiều nút chính nằm cạnh nhau |
+| Hiệu ứng hạt ở phần mở đầu hoặc trạng thái trống | Hiệu ứng hạt phía sau bảng hoặc bảng kanban |
+
+`theme-color` và các hàm màu của Telegram, như `setHeaderColor`, cần mã màu hex, không nhận `var()`. Trong thẻ meta, viết mã hex của `bg`; trong script, đọc nó bằng `getComputedStyle`.
+
+Nếu thật sự cần một ngoại lệ (màu logo của đối tác), hãy hỏi trước.

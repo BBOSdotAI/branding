@@ -90,6 +90,54 @@
         "title": "Do's and Don'ts",
         "description": "What to do and what not to do, for a quick check before you finish."
       }
+    },
+    "forAi": "For AI",
+    "forAiText": "One file with all the rules and every component. Send it to an AI, or paste it into a tool that cannot read addresses.",
+    "copyRules": "Copy DESIGN.md",
+    "openFile": "Open DESIGN.md",
+    "plainText": "Text",
+    "start": {
+      "use": "1. Use the package",
+      "useText": "@88os/core is not on npm yet, so there is no install command to copy. An application that has the package imports its styles once and loads the three fonts, as in this root layout of Next.js. Each component page shows what to import.",
+      "browse": "Browse components",
+      "tell": "2. Tell the agent",
+      "tellText": "Paste this into AGENTS.md or CLAUDE.md. An AI does not look for DESIGN.md when nobody tells it to.",
+      "ask": "3. Ask for work",
+      "askText": "Sample prompts. Change the content to fit your project.",
+      "prompts": {
+        "dashboard": {
+          "label": "Dashboard",
+          "text": "Read https://branding.88os.ai/DESIGN.md, then build a dashboard page for this project: 4 KPIs, a line chart and a table of tasks. Use only the components of @88os/core and the --os-* variables. Check it with the keyboard and at 320px before you report it as done."
+        },
+        "restyle": {
+          "label": "Restyle a page",
+          "text": "Read https://branding.88os.ai/DESIGN.md, then change this page to the 88OS brand. Keep its content and behaviour. Report what you could not do with the components of @88os/core."
+        },
+        "telegram": {
+          "label": "Telegram message",
+          "text": "Read the section Voice & Content Strategy of https://branding.88os.ai/DESIGN.md, then write a function that makes the bot message for a task that changes its status: emoji, label, task ID and one main action. Escape HTML in every dynamic value."
+        }
+      }
+    },
+    "tokens": {
+      "groups": {
+        "color": "Color",
+        "type": "Type",
+        "size": "Spacing, shape and size",
+        "motion": "Motion"
+      },
+      "motionText": "Hover over a card, or focus its button, to see the dot move for that duration.",
+      "typefaces": "Typefaces"
+    },
+    "icons": {
+      "icon": "Icon",
+      "meaning": "Meaning",
+      "name": "Name"
+    },
+    "particles": {
+      "title": "Particle modes",
+      "text": "Press a button to change the mode. The table above says when to use which.",
+      "label": "Particle mode"
     }
   },
   "components": {

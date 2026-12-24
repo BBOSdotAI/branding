@@ -90,6 +90,54 @@
         "title": "该做与不该做",
         "description": "哪些该做、哪些不该做，供完成前快速核对。"
       }
+    },
+    "forAi": "给 AI 用",
+    "forAiText": "一个文件包含全部规则和每个组件。把它发给 AI，或粘贴到无法读取网址的工具中。",
+    "copyRules": "复制 DESIGN.md",
+    "openFile": "打开 DESIGN.md",
+    "plainText": "文本",
+    "start": {
+      "use": "1. 使用组件库",
+      "useText": "@88os/core 还没有发布到 npm，所以没有可复制的安装命令。已经拿到组件库的应用只需引入一次它的样式，并加载三种字体，如下面的 Next.js 根布局。每个组件页面都写明了要导入什么。",
+      "browse": "浏览组件",
+      "tell": "2. 告诉 Agent",
+      "tellText": "把这段粘贴到 AGENTS.md 或 CLAUDE.md。没有人告诉它时，AI 不会自己去找 DESIGN.md。",
+      "ask": "3. 布置任务",
+      "askText": "示例提示词。请按你的项目修改内容。",
+      "prompts": {
+        "dashboard": {
+          "label": "仪表盘",
+          "text": "阅读 https://branding.88os.ai/DESIGN.md，然后为本项目做一个仪表盘页面：4 个 KPI、一张折线图和一个任务表格。只使用 @88os/core 的组件和 --os-* 变量。报告完成之前，用键盘并在 320px 宽度下检查。"
+        },
+        "restyle": {
+          "label": "改版页面",
+          "text": "阅读 https://branding.88os.ai/DESIGN.md，然后把本页面改成 88OS 品牌风格。保留内容和功能。说明哪些地方无法用 @88os/core 的组件完成。"
+        },
+        "telegram": {
+          "label": "Telegram 消息",
+          "text": "阅读 https://branding.88os.ai/DESIGN.md 中的 Voice & Content Strategy 一节，然后写一个函数，为状态发生变化的任务生成机器人消息：emoji、标签、任务 ID 和一个主要操作。对每个动态值做 HTML 转义。"
+        }
+      }
+    },
+    "tokens": {
+      "groups": {
+        "color": "颜色",
+        "type": "文字",
+        "size": "间距、形状和尺寸",
+        "motion": "动效"
+      },
+      "motionText": "将鼠标悬停在卡片上，或让焦点落到卡片的按钮上，即可看到圆点按该时长移动。",
+      "typefaces": "字体"
+    },
+    "icons": {
+      "icon": "图标",
+      "meaning": "含义",
+      "name": "名称"
+    },
+    "particles": {
+      "title": "粒子模式",
+      "text": "按按钮切换模式。上面的表格说明各模式的适用场景。",
+      "label": "粒子模式"
     }
   },
   "components": {

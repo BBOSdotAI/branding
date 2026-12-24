@@ -90,6 +90,54 @@
         "title": "Nên và không nên",
         "description": "Những điều nên và không nên làm, để đối chiếu nhanh trước khi báo xong."
       }
+    },
+    "forAi": "Dành cho AI",
+    "forAiText": "Một file gồm mọi luật và mọi thành phần. Gửi cho AI, hoặc dán vào công cụ không đọc được địa chỉ web.",
+    "copyRules": "Chép DESIGN.md",
+    "openFile": "Mở DESIGN.md",
+    "plainText": "Văn bản",
+    "start": {
+      "use": "1. Dùng gói",
+      "useText": "@88os/core chưa có trên npm nên chưa có lệnh cài để chép. Ứng dụng đã có gói thì nạp style của gói một lần và nạp ba phông chữ, như layout gốc của Next.js dưới đây. Trang của từng thành phần cho biết cần import gì.",
+      "browse": "Xem các thành phần",
+      "tell": "2. Báo cho agent",
+      "tellText": "Dán đoạn này vào AGENTS.md hoặc CLAUDE.md. AI không tự tìm DESIGN.md khi không ai bảo.",
+      "ask": "3. Giao việc",
+      "askText": "Câu lệnh mẫu. Đổi nội dung cho đúng dự án của bạn.",
+      "prompts": {
+        "dashboard": {
+          "label": "Bảng tổng quan",
+          "text": "Đọc https://branding.88os.ai/DESIGN.md, rồi làm một trang tổng quan cho dự án này: 4 KPI, một biểu đồ đường và một bảng công việc. Chỉ dùng thành phần của @88os/core và các biến --os-*. Kiểm tra bằng bàn phím và ở bề rộng 320px trước khi báo xong."
+        },
+        "restyle": {
+          "label": "Đổi giao diện một trang",
+          "text": "Đọc https://branding.88os.ai/DESIGN.md, rồi đổi trang này sang thương hiệu 88OS. Giữ nguyên nội dung và hành vi. Báo lại những gì không làm được bằng thành phần của @88os/core."
+        },
+        "telegram": {
+          "label": "Tin nhắn Telegram",
+          "text": "Đọc phần Voice & Content Strategy trong https://branding.88os.ai/DESIGN.md, rồi viết hàm tạo tin nhắn bot khi một công việc đổi trạng thái: emoji, nhãn, mã công việc và một hành động chính. Escape HTML cho mọi giá trị động."
+        }
+      }
+    },
+    "tokens": {
+      "groups": {
+        "color": "Màu",
+        "type": "Chữ",
+        "size": "Khoảng cách, hình dạng và kích thước",
+        "motion": "Chuyển động"
+      },
+      "motionText": "Rê chuột vào một thẻ, hoặc đưa tiêu điểm vào nút của thẻ, để thấy chấm chạy đúng thời lượng đó.",
+      "typefaces": "Phông chữ"
+    },
+    "icons": {
+      "icon": "Biểu tượng",
+      "meaning": "Ý nghĩa",
+      "name": "Tên"
+    },
+    "particles": {
+      "title": "Các chế độ hạt",
+      "text": "Bấm một nút để đổi chế độ. Bảng phía trên cho biết khi nào dùng chế độ nào.",
+      "label": "Chế độ hạt"
     }
   },
   "components": {

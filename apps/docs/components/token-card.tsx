@@ -1,0 +1,53 @@
+import * as stylex from '@stylexjs/stylex'
+import type { CSSProperties } from 'react'
+import { CopyButton } from '@/components/copy-button'
+import { shared } from '@/components/shared-styles'
+
+const styles = stylex.create({
+  card: {
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    alignContent: 'space-between',
+    justifyItems: 'start',
+    gap: 'var(--os-space-2)',
+    padding: 'var(--os-space-4)',
+    borderWidth: 'var(--os-stroke)',
+    borderStyle: 'solid',
+    borderColor: 'var(--os-border)',
+    borderRadius: 'var(--os-radius)',
+    overflow: 'hidden',
+    overflowWrap: 'anywhere',
+  },
+  name: { fontFamily: 'var(--os-font-mono)', fontSize: 'var(--os-size-ui)' },
+  value: { fontFamily: 'var(--os-font-mono)', fontSize: 'var(--os-size-small)' },
+  color: { width: '100%', height: '64px', borderWidth: 'var(--os-stroke)', borderStyle: 'solid', borderColor: 'var(--os-border)', borderRadius: 'var(--os-radius-sm)' },
+  text: { lineHeight: 1.2, whiteSpace: 'nowrap' },
+  space: { height: '16px', backgroundColor: 'var(--os-text)' },
+  box: { width: '64px', height: '64px', borderWidth: 'var(--os-stroke)', borderStyle: 'solid', borderColor: 'var(--os-text)' },
+})
+
+/** What the token does, drawn with the token itself. A token without a picture has none. */
+function Sample({ name }: { name: string }) {
+  const value = `var(${name})`
+  if (/^--os-(black|bg|surface|text|muted|border|status|priority)/.test(name)) return <div {...stylex.props(styles.color)} style={{ background: value }} />
+  if (name.startsWith('--os-font-')) return <div {...stylex.props(styles.text)} style={{ fontFamily: value }}>Motion</div>
+  if (name.startsWith('--os-size-')) return <div {...stylex.props(styles.text)} style={{ fontSize: value }}>Motion</div>
+  if (name.startsWith('--os-space-')) return <div {...stylex.props(styles.space)} style={{ width: value }} />
+  if (name.startsWith('--os-radius')) return <div {...stylex.props(styles.box)} style={{ borderRadius: value }} />
+  if (/^--os-(duration|ease)/.test(name)) {
+    const transition: CSSProperties = name === '--os-ease' ? { transitionTimingFunction: value } : { transitionDuration: value }
+    return <div className="token-dot" style={transition} />
+  }
+  return null
+}
+
+export function TokenCard({ name, value, media }: { name: string, value: string, media: string[] }) {
+  return (
+    <li className="token" {...stylex.props(styles.card)}>
+      <Sample name={name} />
+      <code {...stylex.props(styles.name)}>{name}</code>
+      {[value, ...media].map((line) => <span key={line} {...stylex.props(shared.muted, styles.value)}>{line}</span>)}
+      <CopyButton text={`var(${name})`} name={name} />
+    </li>
+  )
+}

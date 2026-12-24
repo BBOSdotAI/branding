@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { ForAi } from '@/components/for-ai'
 import { SidebarLayout } from '@/components/sidebar-layout'
 import { pageLocale } from '@/i18n/page-locale'
 import { DOC_PAGES, docKey, docPath } from '@/lib/docs-pages'
@@ -17,5 +18,10 @@ export default async function DocsLayout({ children, params }: LayoutProps<'/[lo
     title: t(`groups.${name}`),
     links: DOC_PAGES.filter(({ group }) => group === name).map(({ slug }) => ({ href: docPath(slug), title: t(`pages.${docKey(slug)}.title`) })),
   }))
-  return <SidebarLayout label={t('nav')} groups={groups}>{children}</SidebarLayout>
+  return (
+    <SidebarLayout label={t('nav')} groups={groups}>
+      {children}
+      <ForAi />
+    </SidebarLayout>
+  )
 }
