@@ -67,7 +67,8 @@ export async function compareElements(label, now, before, kept) {
   for (let index = 0; index < count; index++) {
     const found = differences(await readStyles(now.nth(index)), await readStyles(before.nth(index))).filter((line) => !kept?.test(line))
     const boxes = await Promise.all([box(now.nth(index)), box(before.nth(index))])
-    if (boxes[0].join() !== boxes[1].join()) found.push(`box: ${boxes[0]}, was ${boxes[1]}`)
+    const moved = `box: ${boxes[0]}, was ${boxes[1]}`
+    if (boxes[0].join() !== boxes[1].join() && !kept?.test(moved)) found.push(moved)
     if (found.length) all.push(`${label} ${index} -> ${found.join('; ')}`)
   }
   return all

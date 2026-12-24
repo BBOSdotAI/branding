@@ -6,6 +6,7 @@ import './consumer-agents.mjs'
 import './consumer-approvals.mjs'
 import './consumer-axe.mjs'
 import './consumer-cards.mjs'
+import './consumer-chart.mjs'
 import './consumer-data.mjs'
 import './consumer-forms.mjs'
 import './consumer-navigation.mjs'
@@ -151,7 +152,7 @@ test('the hidden attribute hides a component, as a prop and set on the element',
     element.hidden = hidden
     return `${element.tagName} ${getComputedStyle(element).display !== 'none'}`
   })))
-  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
+  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
 })
 
 test('base.css: the page and the focus ring look like the old kit', async (t) => {

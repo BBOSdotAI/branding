@@ -14,7 +14,7 @@ export const PROBE = Object.fromEntries(Object.entries(tokens).flatMap(([group, 
 export const PROBE_FILES = {
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { AgentCard, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, CommandPalette, DenseList, Dialog, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, Skeleton, Table, Tabs, Tag, TaskCard, TaskProgress, Textarea, toast, Toaster, TopBar } from '@88os/core'
+import { AgentCard, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, CommandPalette, DenseList, Dialog, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Skeleton, Table, Tabs, Tag, TaskCard, TaskProgress, Textarea, toast, Toaster, TopBar } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
 export default function Page() {
@@ -42,6 +42,7 @@ export default function Page() {
       <Table data-case="table" label="Probe table" columns={[{ key: 'a', header: 'ID' }]} rows={[{ id: '1', cells: { a: 'x' } }]} />
       <DenseList data-case="list" items={[{ href: '#top', title: 'Row' }]} />
       <KanbanBoard data-case="board" label="Probe board" columns={[{ status: 'todo', cards: [] }]} />
+      <LineChart data-case="chart" title="Probe" label="Probe line" points={[{ label: 'a', value: 1 }, { label: 'b', value: 2 }]} />
       <Tabs label="Views" tabs={[{ value: 'a', label: 'Board', content: 'x' }, { value: 'b', label: 'List', content: 'y' }]} />
       <Button onClick={() => toast({ title: 'Probe' })}>Notify</Button>
       {part && <Toaster container={part} />}

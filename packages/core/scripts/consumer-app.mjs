@@ -65,7 +65,7 @@ export default function Page() {
   ...PALETTE_FILES,
   ...DATA_FILES,
   ...PASSED_FILES,
-  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, Table, Tabs, Tag, TaskCard, TaskProgress, TopBar } from '@88os/core'
+  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, PriorityTag, Radio, Skeleton, StatusBadge, Table, Tabs, Tag, TaskCard, TaskProgress, TopBar } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -95,6 +95,7 @@ export default function Page() {
       <Table label="Empty" columns={[]} rows={[]} hidden />
       <DenseList items={[]} hidden />
       <KanbanBoard label="Board" columns={[]} hidden />
+      <LineChart title="Run" label="No runs" points={[]} hidden />
   </main>
 }`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'

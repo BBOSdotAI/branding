@@ -90,6 +90,10 @@
       "types": "./dist/kanban-board/index.d.ts",
       "default": "./dist/kanban-board/index.js"
     },
+    "./line-chart": {
+      "types": "./dist/line-chart/index.d.ts",
+      "default": "./dist/line-chart/index.js"
+    },
     "./kpi-tile": {
       "types": "./dist/kpi-tile/index.d.ts",
       "default": "./dist/kpi-tile/index.js"

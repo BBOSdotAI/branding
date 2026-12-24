@@ -81,7 +81,7 @@ test('data: with forced colours the selected row is underlined, and no other', a
 })
 
 test('data: with styles.css alone, without base.css, they look the same', async (t) => {
-  assert.deepEqual(await bareDifferences(t, '/data', 'main > div :not(path)'), [])
+  assert.deepEqual(await bareDifferences(t, '/data', 'main > div :not(path, title)'), [])
 })
 
 test('data: a theme on a part of the page reaches the table, the dense list and the board', async (t) => {

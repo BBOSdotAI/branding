@@ -10,6 +10,12 @@ for (const path of ['/', '/forms', '/cards', '/agents', '/approvals', '/data', '
   })
 }
 
+test('axe: no WCAG A or AA violation with the numbers of the charts open', async (t) => {
+  const page = await openPage(t, '/data', { reducedMotion: 'reduce' })
+  for (const toggle of await page.locator('summary').all()) await toggle.click()
+  assert.deepEqual(await axeViolations(page), [])
+})
+
 test('axe: no WCAG A or AA violation with the dialog open', async (t) => {
   const page = await openPage(t, '/', { reducedMotion: 'reduce' })
   await page.getByRole('button', { name: 'Reject' }).click()
