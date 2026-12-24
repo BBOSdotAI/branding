@@ -14,7 +14,7 @@ export const PROBE = Object.fromEntries(Object.entries(tokens).flatMap(([group, 
 export const PROBE_FILES = {
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { AgentCard, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, Dialog, EmptyState, Fieldset, Input, KpiTile, Skeleton, Tag, TaskCard, TaskProgress, Textarea, TopBar } from '@88os/core'
+import { AgentCard, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, Dialog, EmptyState, Fieldset, Input, KpiTile, Skeleton, Tabs, Tag, TaskCard, TaskProgress, Textarea, toast, Toaster, TopBar } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
 export default function Page() {
@@ -39,6 +39,9 @@ export default function Page() {
       <ApprovalCard data-case="approval" requestId="r" revision={1} action="Act" requestedBy="b" permission="c" expires="d" container={part} onReject={async () => {}}>x</ApprovalCard>
       <TopBar brand={{ label: '88OS', href: '#top' }} crumbs={[{ label: 'Projects', href: '#projects' }, { label: 'Task OS', href: '#os' }]} />
       <AppDock items={[{ label: 'Home', href: '#top', icon: 'h', current: true }, { label: 'Tasks', href: '#tasks', icon: 't' }]} />
+      <Tabs label="Views" tabs={[{ value: 'a', label: 'Board', content: 'x' }, { value: 'b', label: 'List', content: 'y' }]} />
+      <Button onClick={() => toast({ title: 'Probe' })}>Notify</Button>
+      {part && <Toaster container={part} />}
       {part && <Dialog defaultOpen container={part} title="Reject task" description="Why">Reason</Dialog>}
     </div>
     <Button variant="primary" data-case="outside">Create task</Button>

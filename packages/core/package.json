@@ -98,6 +98,10 @@
       "types": "./dist/skeleton/index.d.ts",
       "default": "./dist/skeleton/index.js"
     },
+    "./tabs": {
+      "types": "./dist/tabs/index.d.ts",
+      "default": "./dist/tabs/index.js"
+    },
     "./tag": {
       "types": "./dist/tag/index.d.ts",
       "default": "./dist/tag/index.js"
@@ -113,6 +117,10 @@
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",
       "default": "./dist/textarea/index.js"
+    },
+    "./toaster": {
+      "types": "./dist/toaster/index.d.ts",
+      "default": "./dist/toaster/index.js"
     },
     "./top-bar": {
       "types": "./dist/top-bar/index.d.ts",

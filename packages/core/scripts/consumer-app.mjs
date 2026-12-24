@@ -11,6 +11,7 @@ import { APPROVAL_FILES } from './consumer-approvals-page.mjs'
 import { CARDS_PAGE, PASSED_FILES } from './consumer-cards-page.mjs'
 import { COLOUR_FIELD, FORMS_PAGE, NAV_FILES } from './consumer-forms-page.mjs'
 import { NAVIGATION_PAGE } from './consumer-navigation-page.mjs'
+import { OVERLAY_FILES } from './consumer-overlays-page.mjs'
 import { PROBE_FILES } from './consumer-probe-page.mjs'
 
 export { PROBE } from './consumer-probe-page.mjs'
@@ -58,8 +59,9 @@ export default function Page() {
   'app/agents/page.tsx': AGENTS_PAGE,
   'app/navigation/page.tsx': NAVIGATION_PAGE,
   ...APPROVAL_FILES,
+  ...OVERLAY_FILES,
   ...PASSED_FILES,
-  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, EmptyState, Fieldset, Input, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, Tag, TaskCard, TaskProgress, TopBar } from '@88os/core'
+  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, EmptyState, Fieldset, Input, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, Tabs, Tag, TaskCard, TaskProgress, TopBar } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -85,6 +87,7 @@ export default function Page() {
       <ApprovalCard requestId="r" revision={1} action="a" requestedBy="b" permission="c" expires="d" hidden />
       <TopBar brand={{ label: '88OS' }} hidden />
       <AppDock items={[]} hidden />
+      <Tabs label="Views" tabs={[]} hidden />
   </main>
 }`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'
@@ -92,9 +95,10 @@ import { Dialog, DialogClose } from '@88os/core/dialog'
 import { Checkbox } from '@88os/core/checkbox'
 import { Input } from '@88os/core/input'
 import { TopBar } from '@88os/core/top-bar'
+import { Tabs } from '@88os/core/tabs'
 import './theme.css'
 import '@88os/core/tokens.css'
-export default function Page() { return <><Button data-case="themed">Create task</Button><Input label="Name" name="themed" /><Checkbox label="Tick" name="themed-tick" /><TopBar brand={{ label: '88OS', href: '#top' }} crumbs={[{ label: 'Tasks', href: '#tasks' }]} />${dialog('defaultOpen><p style={{ height: 2000 }}>Long</p></Dialog>')}</> }`,
+export default function Page() { return <><Button data-case="themed">Create task</Button><Input label="Name" name="themed" /><Checkbox label="Tick" name="themed-tick" /><TopBar brand={{ label: '88OS', href: '#top' }} crumbs={[{ label: 'Tasks', href: '#tasks' }]} /><Tabs label="Views" tabs={[{ value: 'a', label: 'Board', content: 'x' }]} />${dialog('defaultOpen><p style={{ height: 2000 }}>Long</p></Dialog>')}</> }`,
   // In "base", as Tailwind projects write it, with values that must not beat a touch screen or reduced motion.
   'app/themed/theme.css': '@layer base { :root { --os-text: rgb(1, 2, 3); --os-radius: 2px; --os-control: 30px; --os-size-body: 12px; --os-duration-fast: 1s; --os-duration-slow: 1s } }',
   ...PROBE_FILES,
