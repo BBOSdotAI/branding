@@ -94,6 +94,18 @@
       "types": "./dist/line-chart/index.d.ts",
       "default": "./dist/line-chart/index.js"
     },
+    "./logo": {
+      "types": "./dist/logo/index.d.ts",
+      "default": "./dist/logo/index.js"
+    },
+    "./pattern": {
+      "types": "./dist/pattern/index.d.ts",
+      "default": "./dist/pattern/index.js"
+    },
+    "./section-title": {
+      "types": "./dist/section-title/index.d.ts",
+      "default": "./dist/section-title/index.js"
+    },
     "./kpi-tile": {
       "types": "./dist/kpi-tile/index.d.ts",
       "default": "./dist/kpi-tile/index.js"

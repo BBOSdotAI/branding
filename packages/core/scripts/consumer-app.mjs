@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { AGENTS_PAGE } from './consumer-agents-page.mjs'
 import { APPROVAL_FILES } from './consumer-approvals-page.mjs'
+import { BRAND_FILES } from './consumer-brand-page.mjs'
 import { CARDS_PAGE, PASSED_FILES } from './consumer-cards-page.mjs'
 import { DATA_FILES } from './consumer-data-page.mjs'
 import { COLOUR_FIELD, FORMS_PAGE, NAV_FILES } from './consumer-forms-page.mjs'
@@ -64,8 +65,9 @@ export default function Page() {
   ...OVERLAY_FILES,
   ...PALETTE_FILES,
   ...DATA_FILES,
+  ...BRAND_FILES,
   ...PASSED_FILES,
-  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, PriorityTag, Radio, Skeleton, StatusBadge, Table, Tabs, Tag, TaskCard, TaskProgress, TopBar } from '@88os/core'
+  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, Pattern, PriorityTag, Radio, SectionTitle, Skeleton, StatusBadge, Table, Tabs, Tag, TaskCard, TaskProgress, TopBar } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -96,6 +98,9 @@ export default function Page() {
       <DenseList items={[]} hidden />
       <KanbanBoard label="Board" columns={[]} hidden />
       <LineChart title="Run" label="No runs" points={[]} hidden />
+      <Logo hidden />
+      <Pattern name="matrix" hidden />
+      <SectionTitle title="Part" hidden />
   </main>
 }`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'

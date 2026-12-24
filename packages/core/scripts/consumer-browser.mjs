@@ -20,7 +20,11 @@ after(() => Promise.all([app?.stop(), browser?.close()]))
 export async function openPage(t, path, options) {
   const context = await browser.newContext({ viewport: { width: 1000, height: 700 }, ...options })
   const problems = []
-  await context.route('https://kit.test/**', async (route) => route.fulfill({ body: await readFile(new URL(new URL(route.request().url()).pathname.slice(1), kit)), contentType: 'text/css' }))
+  await context.route('https://kit.test/**', async (route) => {
+    const path = new URL(route.request().url()).pathname.slice(1)
+    // A mask loads across origins only with this header.
+    await route.fulfill({ body: await readFile(new URL(path, kit)), contentType: path.endsWith('.svg') ? 'image/svg+xml' : 'text/css', headers: { 'access-control-allow-origin': '*' } })
+  })
   const page = await context.newPage()
   page.on('pageerror', (error) => problems.push(error.message))
   page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) problems.push(message.text()) })
