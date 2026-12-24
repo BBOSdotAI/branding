@@ -63,7 +63,7 @@ export default function Page() {
   'app/cards/page.tsx': CARDS_PAGE,
   'app/agents/page.tsx': AGENTS_PAGE,
   ...PASSED_FILES,
-  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, Button, ButtonLink, Card, Checkbox, EmptyState, Fieldset, Input, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, Tag, TaskCard } from '@88os/core'
+  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, EmptyState, Fieldset, Input, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, Tag, TaskCard, TaskProgress } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -82,6 +82,10 @@ export default function Page() {
       <AgentStatus state="idle" hidden />
       <Tag hidden>Old</Tag>
       <AgentCard name="Hidden agent" agentRole="task" state="idle" hidden />
+      <TaskProgress title="Run" done={1} total={2} hidden />
+      <CloudComputerCard name="Box" cpu={1} memory={2} storage={3} hidden />
+      <ArtifactList hidden />
+      <ArtifactRow name="a" author="b" version={1} href="#top" hidden />
   </main>
 }`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'
@@ -95,7 +99,7 @@ export default function Page() { return <><Button data-case="themed">Create task
   'app/themed/theme.css': '@layer base { :root { --os-text: rgb(1, 2, 3); --os-radius: 2px; --os-control: 30px; --os-size-body: 12px; --os-duration-fast: 1s; --os-duration-slow: 1s } }',
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { AgentCard, Button, ButtonLink, Card, Checkbox, Dialog, EmptyState, Fieldset, Input, KpiTile, Skeleton, Tag, TaskCard, Textarea } from '@88os/core'
+import { AgentCard, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, Dialog, EmptyState, Fieldset, Input, KpiTile, Skeleton, Tag, TaskCard, TaskProgress, Textarea } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
 export default function Page() {
@@ -114,6 +118,9 @@ export default function Page() {
       <TaskCard data-case="task" taskId="TASK-1" priority="p0" due="Today" overdue="Late"><a href="#top">Task</a></TaskCard>
       <AgentCard data-case="agent" name="Probe" agentRole="task" state="approval" />
       <Tag data-case="tag">Team</Tag><Tag data-case="late" overdue>Late</Tag>
+      <TaskProgress data-case="progress" title="Probe run" done={1} total={2} />
+      <CloudComputerCard data-case="computer" name="Probe" cpu={50} memory={null} storage={null} />
+      <ArtifactList data-case="files"><ArtifactRow name="f" author="a" version={1} href="#top" /></ArtifactList>
       {part && <Dialog defaultOpen container={part} title="Reject task" description="Why">Reason</Dialog>}
     </div>
     <Button variant="primary" data-case="outside">Create task</Button>

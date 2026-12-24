@@ -97,3 +97,23 @@ export async function bareDifferences(t, path, selector) {
   }
   return all
 }
+
+/** The largest difference of a colour channel between two screenshots, -1 when the sizes differ. */
+export const mostOff = (page, images) => page.evaluate(async (urls) => {
+  const [a, b] = await Promise.all(urls.map(async (url) => {
+    const image = await createImageBitmap(await (await fetch(url)).blob())
+    const context = new OffscreenCanvas(image.width, image.height).getContext('2d', { willReadFrequently: true })
+    context.drawImage(image, 0, 0)
+    return context.getImageData(0, 0, image.width, image.height)
+  }))
+  if (a.width !== b.width || a.height !== b.height) return -1
+  return a.data.reduce((most, value, index) => Math.max(most, Math.abs(value - b.data[index])), 0)
+}, images.map((image) => `data:image/png;base64,${image.toString('base64')}`))
+
+/** The colour of a screenshot at these points of its width, in the middle of its height. */
+export const coloursAt = (page, image, points) => page.evaluate(async ([url, points]) => {
+  const bitmap = await createImageBitmap(await (await fetch(url)).blob())
+  const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d', { willReadFrequently: true })
+  context.drawImage(bitmap, 0, 0)
+  return points.map((point) => `rgb(${[...context.getImageData(Math.floor(point * bitmap.width), Math.floor(bitmap.height / 2), 1, 1).data.slice(0, 3)].join(', ')})`)
+}, [`data:image/png;base64,${image.toString('base64')}`, points])

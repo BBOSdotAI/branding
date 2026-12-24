@@ -22,6 +22,10 @@
       "types": "./dist/agent-status/index.d.ts",
       "default": "./dist/agent-status/index.js"
     },
+    "./artifact-row": {
+      "types": "./dist/artifact-row/index.d.ts",
+      "default": "./dist/artifact-row/index.js"
+    },
     "./badge": {
       "types": "./dist/badge/index.d.ts",
       "default": "./dist/badge/index.js"
@@ -41,6 +45,10 @@
     "./checkbox": {
       "types": "./dist/checkbox/index.d.ts",
       "default": "./dist/checkbox/index.js"
+    },
+    "./cloud-computer-card": {
+      "types": "./dist/cloud-computer-card/index.d.ts",
+      "default": "./dist/cloud-computer-card/index.js"
     },
     "./dialog": {
       "types": "./dist/dialog/index.d.ts",
@@ -89,6 +97,10 @@
     "./task-card": {
       "types": "./dist/task-card/index.d.ts",
       "default": "./dist/task-card/index.js"
+    },
+    "./task-progress": {
+      "types": "./dist/task-progress/index.d.ts",
+      "default": "./dist/task-progress/index.js"
     },
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",

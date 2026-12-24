@@ -1,9 +1,8 @@
 import * as stylex from '@stylexjs/stylex'
-import { cloneElement, type ComponentProps, type ReactElement, type ReactNode } from 'react'
+import type { ComponentProps, ReactElement } from 'react'
 import { buttonStyles } from '../button-styles.ts'
 import { classNames } from '../class-names.ts'
-import { elementOf } from '../element-of.ts'
-import { hasContent } from '../has-content.ts'
+import { renderLink } from '../render-link.ts'
 
 export type ButtonLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
@@ -23,14 +22,6 @@ export type ButtonLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
 /** A link with the look of a button, for going to another page. */
 export function ButtonLink({ variant = 'secondary', render, className, children, ...props }: ButtonLinkProps) {
   const look = stylex.props(buttonStyles.base, buttonStyles[variant]).className
-  if (render) return withLook(render, look, className, children, props)
+  if (render) return renderLink(render, look, className, children, props)
   return <a {...props} className={classNames(look, className)}>{children}</a>
-}
-
-function withLook(render: ReactElement, look: string | undefined, className: string | undefined, children: ReactNode, props: object) {
-  const element = elementOf(render)
-  // What ButtonLink was not given must not erase what the element has.
-  const given: Record<string, unknown> = Object.fromEntries(Object.entries(props).filter(([, value]) => value !== undefined))
-  if (hasContent(children)) given.children = children
-  return cloneElement(element, { ...given, className: classNames(look, element.props.className, className) })
 }

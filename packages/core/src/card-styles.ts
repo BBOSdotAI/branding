@@ -26,5 +26,8 @@ export const cardStyles = stylex.create({
   },
   heading: { boxSizing: 'border-box', margin: 0, fontFamily: type['--os-font-sans'], fontSize: type['--os-size-body'], fontWeight: 600 },
   mono: { boxSizing: 'border-box', margin: 0, color: color['--os-muted'], fontFamily: type['--os-font-mono'], fontSize: type['--os-size-small'] },
+  // A heading with an icon, and a head row with something at its end.
+  title: { display: 'flex', alignItems: 'center', gap: size['--os-space-2'], minWidth: 0 },
+  between: { boxSizing: 'border-box', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: size['--os-space-2'] },
   muted: { boxSizing: 'border-box', margin: 0, color: color['--os-muted'], fontSize: type['--os-size-ui'] },
 })
