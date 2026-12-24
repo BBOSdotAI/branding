@@ -14,7 +14,7 @@ export const PROBE = Object.fromEntries(Object.entries(tokens).flatMap(([group, 
 export const PROBE_FILES = {
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { AgentCard, AgentNode, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, CommandPalette, DenseList, Dialog, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, SectionTitle, Skeleton, Table, Tabs, Tag, TaskCard, TaskProgress, Textarea, toast, Toaster, TopBar, Workflow } from '@88os/core'
+import { AgentCard, AgentNode, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, CommandPalette, DenseList, Dialog, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, ParticleCanvas, SectionTitle, Skeleton, Table, Tabs, Tag, TaskCard, TaskProgress, Textarea, toast, Toaster, TopBar, Workflow } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
 export default function Page() {
@@ -47,6 +47,7 @@ export default function Page() {
       <SectionTitle data-case="heading" eyebrow="Part" title="Probe title" pattern="radial" />
       <AgentNode data-case="node" name="Probe" state="done" />
       <Workflow data-case="workflow" label="Probe flow" start={{ name: 'a' }} agents={[{ name: 'b' }]} end={{ name: 'c' }} />
+      <ParticleCanvas data-case="particles" />
       <Tabs label="Views" tabs={[{ value: 'a', label: 'Board', content: 'x' }, { value: 'b', label: 'List', content: 'y' }]} />
       <Button onClick={() => toast({ title: 'Probe' })}>Notify</Button>
       {part && <Toaster container={part} />}

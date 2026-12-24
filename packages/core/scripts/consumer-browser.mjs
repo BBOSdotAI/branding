@@ -23,7 +23,7 @@ export async function openPage(t, path, options) {
   await context.route('https://kit.test/**', async (route) => {
     const path = new URL(route.request().url()).pathname.slice(1)
     // A mask loads across origins only with this header.
-    await route.fulfill({ body: await readFile(new URL(path, kit)), contentType: path.endsWith('.svg') ? 'image/svg+xml' : 'text/css', headers: { 'access-control-allow-origin': '*' } })
+    await route.fulfill({ body: await readFile(new URL(path, kit)), contentType: path.endsWith('.svg') ? 'image/svg+xml' : path.endsWith('.js') ? 'text/javascript' : 'text/css', headers: { 'access-control-allow-origin': '*' } })
   })
   const page = await context.newPage()
   page.on('pageerror', (error) => problems.push(error.message))

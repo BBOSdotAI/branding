@@ -102,6 +102,10 @@
       "types": "./dist/logo/index.d.ts",
       "default": "./dist/logo/index.js"
     },
+    "./particle-canvas": {
+      "types": "./dist/particle-canvas/index.d.ts",
+      "default": "./dist/particle-canvas/index.js"
+    },
     "./pattern": {
       "types": "./dist/pattern/index.d.ts",
       "default": "./dist/pattern/index.js"
@@ -121,6 +125,10 @@
     "./radio": {
       "types": "./dist/radio/index.d.ts",
       "default": "./dist/radio/index.js"
+    },
+    "./reveal": {
+      "types": "./dist/reveal/index.d.ts",
+      "default": "./dist/reveal/index.js"
     },
     "./select": {
       "types": "./dist/select/index.d.ts",
