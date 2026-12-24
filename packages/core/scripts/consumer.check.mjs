@@ -1,17 +1,18 @@
 // Run with "pnpm check:consumer". Needs Chrome on this computer.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { PROBE } from './consumer-app.mjs'
 import { app, differences, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
 import './consumer-agents.mjs'
 import './consumer-approvals.mjs'
 import './consumer-axe.mjs'
 import './consumer-cards.mjs'
+import './consumer-data.mjs'
 import './consumer-forms.mjs'
 import './consumer-navigation.mjs'
 import './consumer-overlays.mjs'
 import './consumer-palette-keys.mjs'
 import './consumer-palette.mjs'
+import './consumer-theme.mjs'
 
 const OLD_CLASS = { primary: 'os-btn-primary', secondary: '', ghost: 'os-btn-ghost', danger: 'os-btn-danger' }
 const OLD_STATE = { '': '', disabled: 'disabled', loading: 'aria-busy="true" aria-disabled="true"' }
@@ -150,7 +151,7 @@ test('the hidden attribute hides a component, as a prop and set on the element',
     element.hidden = hidden
     return `${element.tagName} ${getComputedStyle(element).display !== 'none'}`
   })))
-  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
+  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
 })
 
 test('base.css: the page and the focus ring look like the old kit', async (t) => {
@@ -168,31 +169,4 @@ test('base.css: the page and the focus ring look like the old kit', async (t) =>
     const [now, before] = await Promise.all([page, old].map((target) => readStyles(target.locator(element))))
     assert.deepEqual(names.map((name) => now[name]), names.map((name) => before[name]), element)
   }
-})
-
-test('a theme on a part of the page changes that part only, also the dialog added to it', async (t) => {
-  const page = await openPage(t, '/probe')
-  const dialog = page.getByRole('dialog')
-  await dialog.waitFor()
-  const probe = (name) => PROBE[`--os-${name}`]
-  const pick = async (locator, expected) => {
-    const styles = await readStyles(locator)
-    assert.deepEqual(Object.fromEntries(Object.keys(expected).map((name) => [name, styles[name]])), expected)
-  }
-  const font = (value) => value.replace(/^"(.+)", serif$/, '"$1", serif')
-  await pick(page.locator('[data-case="inside"]'), {
-    'background-color': probe('text'), color: probe('bg'), 'border-top-left-radius': probe('radius'), 'border-top-width': probe('stroke'),
-    'min-height': probe('control'), 'padding-left': probe('space-4'), 'column-gap': probe('space-2'), 'font-size': probe('size-ui'),
-    'font-family': font(probe('font-sans')), 'transition-duration': probe('duration-fast'), 'transition-timing-function': probe('ease'),
-  })
-  await pick(dialog, {
-    'background-color': probe('surface'), color: probe('text'), 'border-top-color': probe('border'), 'padding-left': probe('space-6'),
-    'row-gap': probe('space-4'), 'font-size': probe('size-body'), 'transition-duration': probe('duration-slow'),
-  })
-  await pick(dialog.getByText('Why'), { color: probe('muted') })
-  await pick(page.locator('[data-case="border"]'), { 'border-top-color': probe('border-strong') })
-  // color-mix() of the probe black, rgb(1, 100, 200)
-  assert.match(await page.locator('.probe [role="presentation"][data-open]').first().evaluate((element) => getComputedStyle(element).backgroundColor), /^color\(srgb 0\.0039/)
-  await pick(dialog.getByRole('heading'), { 'font-family': font(probe('font-display')), 'font-size': probe('size-h2') })
-  await pick(page.locator('[data-case="outside"]'), { 'background-color': 'rgb(255, 255, 255)', 'border-top-left-radius': '8px', 'font-size': '14px' })
 })

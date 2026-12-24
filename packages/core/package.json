@@ -62,6 +62,10 @@
       "types": "./dist/command-palette/index.d.ts",
       "default": "./dist/command-palette/index.js"
     },
+    "./dense-list": {
+      "types": "./dist/dense-list/index.d.ts",
+      "default": "./dist/dense-list/index.js"
+    },
     "./dialog": {
       "types": "./dist/dialog/index.d.ts",
       "default": "./dist/dialog/index.js"
@@ -82,6 +86,10 @@
       "types": "./dist/input/index.d.ts",
       "default": "./dist/input/index.js"
     },
+    "./kanban-board": {
+      "types": "./dist/kanban-board/index.d.ts",
+      "default": "./dist/kanban-board/index.js"
+    },
     "./kpi-tile": {
       "types": "./dist/kpi-tile/index.d.ts",
       "default": "./dist/kpi-tile/index.js"
@@ -101,6 +109,10 @@
     "./skeleton": {
       "types": "./dist/skeleton/index.d.ts",
       "default": "./dist/skeleton/index.js"
+    },
+    "./table": {
+      "types": "./dist/table/index.d.ts",
+      "default": "./dist/table/index.js"
     },
     "./tabs": {
       "types": "./dist/tabs/index.d.ts",

@@ -1,0 +1,27 @@
+import type { ComponentDoc } from '../doc-types.ts'
+
+export const doc = {
+  name: 'Table',
+  group: 'data',
+  description: 'Compares many columns. A wide table scrolls inside its own frame.',
+  props: {
+    label: { type: 'string', description: 'Names the frame for screen readers, so it is required.' },
+    columns: { type: '{ key, header, numeric?, wrap?, mono? }[]', description: 'The columns in order. numeric aligns right, wrap lets long text break, mono is for ids and codes.' },
+    rows: { type: '{ id, cells }[]', description: 'Each row has an id of its own, and its cells under the keys of the columns.' },
+    empty: { type: 'ReactNode', default: "'No data'", description: 'Your own words when there are no rows.' },
+  },
+  guidelines: {
+    do: { numbers: 'Mark a column of numbers as numeric, so that its digits line up.' },
+    dont: { phone: 'Do not use a table for a short list of things to open on a phone: use a DenseList.' },
+  },
+  a11y: {
+    keyboard: 'The frame can be focused, and the arrow keys scroll it.',
+    headers: 'Each column has a header, which a screen reader says with its cells.',
+  },
+  examples: {
+    tasks: {
+      title: 'Tasks',
+      code: '<Table label="Tasks" columns={[{ key: \'id\', header: \'ID\', mono: true }, { key: \'title\', header: \'Title\', wrap: true }, { key: \'status\', header: \'Status\' }, { key: \'hours\', header: \'Hours\', numeric: true }]} rows={[{ id: \'31\', cells: { id: \'TASK-031\', title: \'MCP Sync Server\', status: <StatusBadge status="progress" />, hours: \'12.5\' } }]} />',
+    },
+  },
+} satisfies ComponentDoc

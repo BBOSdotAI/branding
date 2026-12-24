@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { AGENTS_PAGE } from './consumer-agents-page.mjs'
 import { APPROVAL_FILES } from './consumer-approvals-page.mjs'
 import { CARDS_PAGE, PASSED_FILES } from './consumer-cards-page.mjs'
+import { DATA_FILES } from './consumer-data-page.mjs'
 import { COLOUR_FIELD, FORMS_PAGE, NAV_FILES } from './consumer-forms-page.mjs'
 import { NAVIGATION_PAGE } from './consumer-navigation-page.mjs'
 import { OVERLAY_FILES } from './consumer-overlays-page.mjs'
@@ -62,8 +63,9 @@ export default function Page() {
   ...APPROVAL_FILES,
   ...OVERLAY_FILES,
   ...PALETTE_FILES,
+  ...DATA_FILES,
   ...PASSED_FILES,
-  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, EmptyState, Fieldset, Input, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, Tabs, Tag, TaskCard, TaskProgress, TopBar } from '@88os/core'
+  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, Table, Tabs, Tag, TaskCard, TaskProgress, TopBar } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -90,6 +92,9 @@ export default function Page() {
       <TopBar brand={{ label: '88OS' }} hidden />
       <AppDock items={[]} hidden />
       <Tabs label="Views" tabs={[]} hidden />
+      <Table label="Empty" columns={[]} rows={[]} hidden />
+      <DenseList items={[]} hidden />
+      <KanbanBoard label="Board" columns={[]} hidden />
   </main>
 }`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'
