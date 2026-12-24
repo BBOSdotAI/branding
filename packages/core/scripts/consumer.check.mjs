@@ -15,6 +15,7 @@ import './consumer-overlays.mjs'
 import './consumer-palette-keys.mjs'
 import './consumer-palette.mjs'
 import './consumer-theme.mjs'
+import './consumer-workflow.mjs'
 
 const OLD_CLASS = { primary: 'os-btn-primary', secondary: '', ghost: 'os-btn-ghost', danger: 'os-btn-danger' }
 const OLD_STATE = { '': '', disabled: 'disabled', loading: 'aria-busy="true" aria-disabled="true"' }
@@ -153,7 +154,7 @@ test('the hidden attribute hides a component, as a prop and set on the element',
     element.hidden = hidden
     return `${element.tagName} ${getComputedStyle(element).display !== 'none'}`
   })))
-  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE', 'SPAN', 'DIV', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
+  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE', 'SPAN', 'DIV', 'DIV', 'DIV', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
 })
 
 test('base.css: the page and the focus ring look like the old kit', async (t) => {

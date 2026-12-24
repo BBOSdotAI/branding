@@ -16,6 +16,7 @@ import { NAVIGATION_PAGE } from './consumer-navigation-page.mjs'
 import { OVERLAY_FILES } from './consumer-overlays-page.mjs'
 import { PALETTE_FILES } from './consumer-palette-page.mjs'
 import { PROBE_FILES } from './consumer-probe-page.mjs'
+import { WORKFLOW_FILES } from './consumer-workflow-page.mjs'
 
 export { PROBE } from './consumer-probe-page.mjs'
 
@@ -66,8 +67,9 @@ export default function Page() {
   ...PALETTE_FILES,
   ...DATA_FILES,
   ...BRAND_FILES,
+  ...WORKFLOW_FILES,
   ...PASSED_FILES,
-  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, Pattern, PriorityTag, Radio, SectionTitle, Skeleton, StatusBadge, Table, Tabs, Tag, TaskCard, TaskProgress, TopBar } from '@88os/core'
+  'app/hidden/page.tsx': `import { AgentCard, AgentNode, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, Pattern, PriorityTag, Radio, SectionTitle, Skeleton, StatusBadge, Table, Tabs, Tag, TaskCard, TaskProgress, TopBar, Workflow } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -101,6 +103,8 @@ export default function Page() {
       <Logo hidden />
       <Pattern name="matrix" hidden />
       <SectionTitle title="Part" hidden />
+      <AgentNode name="Step" hidden />
+      <Workflow label="Flow" start={{ name: 'a' }} agents={[]} end={{ name: 'b' }} hidden />
   </main>
 }`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'

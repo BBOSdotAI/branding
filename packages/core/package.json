@@ -18,6 +18,10 @@
       "types": "./dist/agent-card/index.d.ts",
       "default": "./dist/agent-card/index.js"
     },
+    "./agent-node": {
+      "types": "./dist/agent-node/index.d.ts",
+      "default": "./dist/agent-node/index.js"
+    },
     "./agent-status": {
       "types": "./dist/agent-status/index.d.ts",
       "default": "./dist/agent-status/index.js"
@@ -157,6 +161,10 @@
     "./top-bar": {
       "types": "./dist/top-bar/index.d.ts",
       "default": "./dist/top-bar/index.js"
+    },
+    "./workflow": {
+      "types": "./dist/workflow/index.d.ts",
+      "default": "./dist/workflow/index.js"
     },
     "./styles.css": "./dist/styles.css",
     "./base.css": "./dist/base.css",

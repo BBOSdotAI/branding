@@ -1,9 +1,8 @@
 import * as stylex from '@stylexjs/stylex'
 import type { ComponentProps } from 'react'
+import { AGENT_STATES, stateDots, type AgentState } from '../agent-state-styles.ts'
 import { classNames } from '../class-names.ts'
 import { color, size, type } from '../theme/tokens.stylex.ts'
-
-const pulse = stylex.keyframes({ '50%': { opacity: 0.4 } })
 
 const styles = stylex.create({
   status: {
@@ -24,39 +23,11 @@ const styles = stylex.create({
   },
 })
 
-const dots = stylex.create({
-  idle: { '::before': { backgroundColor: color['--os-status-backlog'] } },
-  running: {
-    '::before': {
-      backgroundColor: color['--os-status-progress'],
-      animationName: { default: pulse, '@media (prefers-reduced-motion: reduce)': 'none' },
-      animationDuration: '1600ms',
-      animationTimingFunction: 'ease-in-out',
-      animationIterationCount: 'infinite',
-    },
-  },
-  waiting: { '::before': { backgroundColor: color['--os-status-todo'] } },
-  approval: { '::before': { backgroundColor: color['--os-status-review'] } },
-  done: { '::before': { backgroundColor: color['--os-status-done'] } },
-  failed: { '::before': { backgroundColor: color['--os-status-blocked'] } },
-  offline: { '::before': { backgroundColor: color['--os-status-backlog'] } },
-})
-
-const LABELS = {
-  idle: 'Idle',
-  running: 'Running',
-  waiting: 'Waiting',
-  approval: 'Approval required',
-  done: 'Done',
-  failed: 'Failed',
-  offline: 'Offline',
-}
-
-export type AgentState = keyof typeof LABELS
+export type { AgentState }
 
 export type AgentStatusProps = ComponentProps<'span'> & { state: AgentState }
 
 /** What an agent is doing now, which is not the status of a task. Children replace the English label. */
-export function AgentStatus({ state, className, children = LABELS[state], ...props }: AgentStatusProps) {
-  return <span {...props} className={classNames(stylex.props(styles.status, dots[state]).className, className)}>{children}</span>
+export function AgentStatus({ state, className, children = AGENT_STATES[state], ...props }: AgentStatusProps) {
+  return <span {...props} className={classNames(stylex.props(styles.status, stateDots[state]).className, className)}>{children}</span>
 }
