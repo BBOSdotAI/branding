@@ -60,7 +60,7 @@ export default function Page() {
   ...NAV_FILES,
   'app/cards/page.tsx': CARDS_PAGE,
   ...PASSED_FILES,
-  'app/hidden/page.tsx': `import { Button, ButtonLink, Card, Checkbox, EmptyState, Fieldset, Input, Radio, Skeleton, StatusBadge } from '@88os/core'
+  'app/hidden/page.tsx': `import { Button, ButtonLink, Card, Checkbox, EmptyState, Fieldset, Input, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, TaskCard } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -73,6 +73,9 @@ export default function Page() {
       <Card title="Plan" hidden />
       <EmptyState title="Empty" hidden />
       <Skeleton label="Loading" hidden />
+      <PriorityTag priority="p1" hidden />
+      <KpiTile label="Open" value={1} hidden />
+      <TaskCard taskId="TASK-1" priority="p1" due="Today" hidden><a href="#top">Hidden task</a></TaskCard>
   </main>
 }`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'
@@ -86,7 +89,7 @@ export default function Page() { return <><Button data-case="themed">Create task
   'app/themed/theme.css': '@layer base { :root { --os-text: rgb(1, 2, 3); --os-radius: 2px; --os-control: 30px; --os-size-body: 12px; --os-duration-fast: 1s; --os-duration-slow: 1s } }',
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { Button, ButtonLink, Card, Checkbox, Dialog, EmptyState, Fieldset, Input, Skeleton, Textarea } from '@88os/core'
+import { Button, ButtonLink, Card, Checkbox, Dialog, EmptyState, Fieldset, Input, KpiTile, Skeleton, TaskCard, Textarea } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
 export default function Page() {
@@ -101,6 +104,8 @@ export default function Page() {
       <Fieldset legend="Group"><Checkbox label="Tick" name="tick" /></Fieldset>
       <Card title="Plan" description="Why" actions={<ButtonLink href="#top">Open</ButtonLink>}><Skeleton label="Loading" /></Card>
       <EmptyState data-case="state" icon="!" title="Empty" action={<Button>Add</Button>}>None yet.</EmptyState>
+      <KpiTile data-case="kpi" label="Open" value="128" />
+      <TaskCard data-case="task" taskId="TASK-1" priority="p0" due="Today" overdue="Late"><a href="#top">Task</a></TaskCard>
       {part && <Dialog defaultOpen container={part} title="Reject task" description="Why">Reason</Dialog>}
     </div>
     <Button variant="primary" data-case="outside">Create task</Button>

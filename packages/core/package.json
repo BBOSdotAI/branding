@@ -54,6 +54,14 @@
       "types": "./dist/input/index.d.ts",
       "default": "./dist/input/index.js"
     },
+    "./kpi-tile": {
+      "types": "./dist/kpi-tile/index.d.ts",
+      "default": "./dist/kpi-tile/index.js"
+    },
+    "./priority-tag": {
+      "types": "./dist/priority-tag/index.d.ts",
+      "default": "./dist/priority-tag/index.js"
+    },
     "./radio": {
       "types": "./dist/radio/index.d.ts",
       "default": "./dist/radio/index.js"
@@ -65,6 +73,10 @@
     "./skeleton": {
       "types": "./dist/skeleton/index.d.ts",
       "default": "./dist/skeleton/index.js"
+    },
+    "./task-card": {
+      "types": "./dist/task-card/index.d.ts",
+      "default": "./dist/task-card/index.js"
     },
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",

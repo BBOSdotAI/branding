@@ -1,7 +1,8 @@
 import * as stylex from '@stylexjs/stylex'
-import { Children, cloneElement, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from 'react'
+import { cloneElement, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 import { buttonStyles } from '../button-styles.ts'
 import { classNames } from '../class-names.ts'
+import { elementOf } from '../element-of.ts'
 import { hasContent } from '../has-content.ts'
 
 export type ButtonLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
@@ -27,8 +28,7 @@ export function ButtonLink({ variant = 'secondary', render, className, children,
 }
 
 function withLook(render: ReactElement, look: string | undefined, className: string | undefined, children: ReactNode, props: object) {
-  // An element made on the server can arrive as a lazy node, which has no props until it is unwrapped.
-  const element = (isValidElement(render) ? render : Children.toArray(render)[0]) as ReactElement<{ className?: string }>
+  const element = elementOf(render)
   // What ButtonLink was not given must not erase what the element has.
   const given: Record<string, unknown> = Object.fromEntries(Object.entries(props).filter(([, value]) => value !== undefined))
   if (hasContent(children)) given.children = children

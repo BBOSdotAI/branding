@@ -25,5 +25,6 @@ export const cardStyles = stylex.create({
     overflowWrap: 'anywhere',
   },
   heading: { boxSizing: 'border-box', margin: 0, fontFamily: type['--os-font-sans'], fontSize: type['--os-size-body'], fontWeight: 600 },
+  mono: { boxSizing: 'border-box', margin: 0, color: color['--os-muted'], fontFamily: type['--os-font-mono'], fontSize: type['--os-size-small'] },
   muted: { boxSizing: 'border-box', margin: 0, color: color['--os-muted'], fontSize: type['--os-size-ui'] },
 })

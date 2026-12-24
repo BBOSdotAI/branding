@@ -13,6 +13,9 @@ const PARTS = {
   empty: STATE,
   error: STATE,
   loading: [[':scope', ':scope'], ['span', 'span'], ['[role="status"] > div', ':scope > div']],
+  kpi: [[':scope', ':scope'], ...[1, 2, 3].map((n) => [`:scope > div:nth-child(${n})`, `:scope > p:nth-child(${n})`])],
+  tags: [[':scope > span', ':scope > span']],
+  task: [[':scope', ':scope'], [':scope > div:first-child', '.os-row'], [':scope > div:first-child > span', '.os-row > span'], ['h3', 'h3'], ['h3 a', 'h3 a'], [':scope > h3 + div', 'p'], [':scope > span', ':scope > span']],
 }
 // Kept on purpose. The space above the action is on the element around it. The bars are in one Skeleton, not in the card itself,
 // so the card has one row and the hidden label is placed from there. A pulse has no fixed opacity.
@@ -61,7 +64,7 @@ test('cards: with styles.css alone, without base.css, they look the same', async
   const [page, bare] = await Promise.all([openPage(t, '/cards', { reducedMotion: 'reduce' }), openPage(t, null, { reducedMotion: 'reduce' })])
   const styles = await readFile(new URL('../dist/styles.css', import.meta.url), 'utf8')
   await bare.setContent(`<!doctype html><html lang="en"><style>body { margin: 0 } ${styles}</style><body><main>${await page.locator('main').innerHTML()}</main>`)
-  const [now, before] = [bare, page].map((target) => target.locator('main :not(path)'))
+  const [now, before] = [bare, page].map((target) => target.locator('main :not(path, [data-case="tags"])')) // the wrapper is not a component
   assert.equal(await now.count(), await before.count())
   const all = []
   for (let index = 0; index < await before.count(); index++) {
@@ -91,11 +94,57 @@ test('cards: a theme on a part of the page reaches every card and state in it', 
   await pick('[data-case="state"] > div:first-child', { color: probe('muted') })
   await pick('[data-case="state"] > div:last-child', { 'margin-top': probe('space-2') })
   await pick('[role="status"] > div', { 'background-color': probe('surface-raised'), 'border-top-left-radius': probe('radius-sm') })
+  await pick('[data-case="kpi"] > div:nth-child(1)', { color: probe('muted'), 'font-family': font(probe('font-mono')), 'font-size': probe('size-small') })
+  await pick('[data-case="kpi"] > div:nth-child(2)', { 'font-size': probe('size-h2') })
+  await pick('[data-case="task"]', { 'background-color': probe('bg'), 'border-top-color': probe('border') })
+  await pick('[data-case="task"] h3', { 'font-size': probe('size-ui') })
+  await pick('[data-case="task"] > div:first-child > span:last-child', { color: probe('priority-p0'), 'background-color': probe('surface-raised'), 'font-size': probe('size-small') })
+  await pick('[data-case="task"] > span', { color: probe('bg'), 'background-color': probe('text') })
 })
 
-test('cards: ButtonLink takes a link made on the server and passed through a client component', async (t) => {
+test('cards: a task card hovers like the old kit, and its focus ring goes around the card', async (t) => {
+  const [page, old] = await Promise.all([openPage(t, '/cards'), openOldKit(t, OLD_CARDS)])
+  const [card, was] = [page, old].map((target) => target.locator('[data-case="task"]').first())
+  await Promise.all([card, was].map((target) => target.hover({ position: { x: 5, y: 5 } })))
+  assert.deepEqual(await compareElements('on hover', card, was), [])
+  await Promise.all([page, old].map((target) => target.keyboard.press('Shift')))
+  await Promise.all([card, was].map((target) => target.locator('a').focus()))
+  const [ring, oldRing] = await Promise.all([readStyles(card), readStyles(was.locator('a'), '::after')])
+  for (const name of ['outline-style', 'outline-width', 'outline-color']) assert.equal(ring[name], oldRing[name], name)
+  // The old ring is 2px off the inside of the 1px border.
+  assert.deepEqual([ring['outline-offset'], oldRing['outline-offset'], (await readStyles(card.locator('a')))['outline-style']], ['1px', '2px', 'none'])
+})
+
+test('cards: the dots of the statuses have the look of the old kit', async (t) => {
+  const [page, old] = await Promise.all([openPage(t, '/cards'), openOldKit(t, OLD_CARDS)])
+  const dots = await Promise.all([page, old].map(async (target) => Promise.all([0, 1, 2, 3, 4, 5].map((index) => readStyles(target.locator('[data-case="tags"] > span').nth(index), '::before')))))
+  assert.deepEqual(dots[0].flatMap((dot, index) => differences(dot, dots[1][index])), [])
+})
+
+test('cards: the ring of a task card shows also when the child is a button', async (t) => {
   const page = await openPage(t, '/passed')
-  assert.equal(await page.getByRole('link', { name: 'Open task' }).getAttribute('href'), '/forms')
+  await page.keyboard.press('Shift')
+  const button = page.getByRole('button', { name: 'Open panel' })
+  await button.focus()
+  assert.equal((await readStyles(page.locator('article').filter({ has: button })))['outline-style'], 'solid')
+})
+
+test('cards: a task card is one tab stop, and a press anywhere on it follows the link', async (t) => {
+  const page = await openPage(t, '/cards')
+  const [first, second] = [0, 1].map((index) => page.locator('[data-case="task"]').nth(index))
+  await first.locator('a').focus()
+  await page.keyboard.press('Tab')
+  assert.equal(await second.locator('a').evaluate((element) => element === document.activeElement), true)
+  await page.evaluate(() => { window.stayed = true })
+  const { width, height } = await first.boundingBox()
+  await first.click({ position: { x: width - 10, y: height - 10 } })
+  await page.waitForURL('**/forms')
+  assert.equal(await page.evaluate(() => window.stayed), true)
+})
+
+test('cards: ButtonLink and TaskCard take links made on the server and passed through a client component', async (t) => {
+  const page = await openPage(t, '/passed')
+  for (const name of ['Open task', 'Passed task']) assert.equal(await page.getByRole('link', { name }).getAttribute('href'), '/forms')
 })
 
 test('cards: a long address in an empty state does not make a narrow page scroll sideways', async (t) => {
