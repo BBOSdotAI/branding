@@ -1,0 +1,98 @@
+{
+  "site": {
+    "openGraphLocale": "en_US",
+    "description": "The components, tokens and brand rules of 88OS. People and AI read the same source and build the right interface.",
+    "skip": "Skip to content",
+    "getStarted": "Get started"
+  },
+  "nav": {
+    "main": "Main",
+    "menu": "Menu",
+    "footer": "Footer",
+    "language": "Language"
+  },
+  "sections": {
+    "docs": {
+      "title": "Docs",
+      "description": "Use the package, load the fonts and read the brand rules section by section, with prompts that are ready to give to an AI."
+    },
+    "components": {
+      "title": "Components",
+      "description": "Every component live, with the code to copy and the rules for using it."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "There is no page at this address, or the page has moved.",
+    "home": "Go to home"
+  },
+  "home": {
+    "text": "Components, tokens and brand rules. Give them to a person or an AI, and the interface they build is on brand.",
+    "browse": "Browse components"
+  },
+  "docs": {
+    "nav": "Docs pages",
+    "groups": {
+      "start": "Start",
+      "foundations": "Foundations",
+      "guidelines": "Guidelines"
+    },
+    "pages": {
+      "start": {
+        "title": "Getting started",
+        "description": "Three steps to get a new project on brand without explaining the brand again."
+      },
+      "overview": {
+        "title": "Overview",
+        "description": "What 88OS is, how to use the package, and the steps for every UI task."
+      },
+      "colors": {
+        "title": "Colors",
+        "description": "Black, white and grey. Colour is only for status, agent state and priority."
+      },
+      "typography": {
+        "title": "Typography",
+        "description": "Three typefaces, what each one is for, the text sizes and how to write numbers."
+      },
+      "layout": {
+        "title": "Layout",
+        "description": "An 8px grid, 44px touch targets, and layouts that work from 360px up."
+      },
+      "elevation-depth": {
+        "title": "Elevation & Depth",
+        "description": "Depth comes from three background levels and a 1px border, not from shadows."
+      },
+      "shapes": {
+        "title": "Shapes",
+        "description": "Corners, borders, icons by meaning, the shapes of agent roles and how to use the logo."
+      },
+      "icons": {
+        "title": "Icons",
+        "description": "One Lucide icon for each meaning. The name of the icon is its name in lucide-react."
+      },
+      "tokens": {
+        "title": "Tokens",
+        "description": "Every value is an --os-* variable. Press Copy to get it."
+      },
+      "motion-micro-interaction": {
+        "title": "Motion & Micro-interaction",
+        "description": "Motion explains a change and never decorates. You can try the five particle modes."
+      },
+      "voice-content-strategy": {
+        "title": "Voice & Content Strategy",
+        "description": "One language on a screen, how to write buttons and errors, and the messages of the Telegram bot."
+      },
+      "components": {
+        "title": "Components",
+        "description": "Rules for using the components, and the accessibility points to check."
+      },
+      "dos-and-donts": {
+        "title": "Do's and Don'ts",
+        "description": "What to do and what not to do, for a quick check before you finish."
+      }
+    }
+  },
+  "components": {
+    "nav": "All components"
+  }
+}

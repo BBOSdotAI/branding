@@ -10,3 +10,6 @@ plans/
 /site/next-env.d.ts
 /site/tsconfig.tsbuildinfo
 .broken-*/
+apps/*/.next/
+apps/*/next-env.d.ts
+apps/*/tsconfig.tsbuildinfo

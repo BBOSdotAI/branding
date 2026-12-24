@@ -1,0 +1,98 @@
+{
+  "site": {
+    "openGraphLocale": "zh_CN",
+    "description": "88OS 的组件、Token 和品牌规则。人和 AI 读同一个来源，做出正确的界面。",
+    "skip": "跳到正文",
+    "getStarted": "开始使用"
+  },
+  "nav": {
+    "main": "主导航",
+    "menu": "菜单",
+    "footer": "页脚",
+    "language": "语言"
+  },
+  "sections": {
+    "docs": {
+      "title": "文档",
+      "description": "使用软件包、加载字体、逐节阅读品牌规则，还有可以直接交给 AI 的提示词。"
+    },
+    "components": {
+      "title": "组件",
+      "description": "每个组件都能实际运行，附有可复制的代码和使用规则。"
+    }
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "text": "这个地址没有页面，或者页面已经移走。",
+    "home": "返回首页"
+  },
+  "home": {
+    "text": "组件、Token 和品牌规则。交给人或 AI，做出来的界面就符合品牌。",
+    "browse": "浏览组件"
+  },
+  "docs": {
+    "nav": "文档页面",
+    "groups": {
+      "start": "入门",
+      "foundations": "基础",
+      "guidelines": "指南"
+    },
+    "pages": {
+      "start": {
+        "title": "开始使用",
+        "description": "三步让新项目符合品牌规范，不必再把品牌解释一遍。"
+      },
+      "overview": {
+        "title": "概览",
+        "description": "88OS 是什么、如何使用软件包，以及每项界面工作的步骤。"
+      },
+      "colors": {
+        "title": "颜色",
+        "description": "黑、白、灰。彩色只用于任务状态、Agent 状态和优先级。"
+      },
+      "typography": {
+        "title": "文字排版",
+        "description": "三种字体各自的用途、字号，以及数字的写法。"
+      },
+      "layout": {
+        "title": "布局",
+        "description": "8px 网格、44px 触控区域，以及从 360px 起都能正常显示的布局。"
+      },
+      "elevation-depth": {
+        "title": "层次与深度",
+        "description": "深度来自三级背景和 1px 边框，不用阴影。"
+      },
+      "shapes": {
+        "title": "形状",
+        "description": "圆角、边框、按含义选用的图标、Agent 角色的形状，以及 Logo 的用法。"
+      },
+      "icons": {
+        "title": "图标",
+        "description": "每个含义对应一个 Lucide 图标。图标名就是它在 lucide-react 中的名称。"
+      },
+      "tokens": {
+        "title": "Token",
+        "description": "每个值都是一个 --os-* 变量。点击“复制”即可得到它。"
+      },
+      "motion-micro-interaction": {
+        "title": "动效与微交互",
+        "description": "动效用来解释变化，从不用作装饰。五种粒子模式都可以在这里试用。"
+      },
+      "voice-content-strategy": {
+        "title": "语气与内容策略",
+        "description": "一个屏幕只用一种语言、按钮和错误信息的写法，以及 Telegram 机器人的消息。"
+      },
+      "components": {
+        "title": "组件",
+        "description": "组件的使用规则，以及需要检查的无障碍要点。"
+      },
+      "dos-and-donts": {
+        "title": "该做与不该做",
+        "description": "哪些该做、哪些不该做，供完成前快速核对。"
+      }
+    }
+  },
+  "components": {
+    "nav": "全部组件"
+  }
+}

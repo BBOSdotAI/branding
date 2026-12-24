@@ -1,0 +1,98 @@
+{
+  "site": {
+    "openGraphLocale": "vi_VN",
+    "description": "Thành phần, token và luật thương hiệu của 88OS. Người và AI đọc cùng một nguồn và làm ra đúng giao diện.",
+    "skip": "Tới nội dung chính",
+    "getStarted": "Bắt đầu"
+  },
+  "nav": {
+    "main": "Điều hướng chính",
+    "menu": "Menu",
+    "footer": "Cuối trang",
+    "language": "Ngôn ngữ"
+  },
+  "sections": {
+    "docs": {
+      "title": "Tài liệu",
+      "description": "Dùng gói, nạp phông chữ và đọc từng phần của luật thương hiệu. Có sẵn câu lệnh mẫu để giao việc cho AI."
+    },
+    "components": {
+      "title": "Thành phần",
+      "description": "Từng thành phần chạy thật, kèm mã để chép và luật sử dụng."
+    }
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "text": "Địa chỉ này không có trang nào, hoặc trang đã được chuyển đi.",
+    "home": "Về trang chủ"
+  },
+  "home": {
+    "text": "Thành phần, token và luật thương hiệu. Giao cho người hoặc AI, giao diện làm ra sẽ đúng thương hiệu.",
+    "browse": "Xem các thành phần"
+  },
+  "docs": {
+    "nav": "Các trang tài liệu",
+    "groups": {
+      "start": "Bắt đầu",
+      "foundations": "Nền tảng",
+      "guidelines": "Hướng dẫn"
+    },
+    "pages": {
+      "start": {
+        "title": "Bắt đầu sử dụng",
+        "description": "Ba bước để một dự án mới làm đúng thương hiệu mà không phải giải thích lại."
+      },
+      "overview": {
+        "title": "Tổng quan",
+        "description": "88OS là gì, cách dùng gói, và các bước cho mỗi việc làm giao diện."
+      },
+      "colors": {
+        "title": "Màu sắc",
+        "description": "Đen, trắng và xám. Màu chỉ dành cho trạng thái công việc, trạng thái agent và mức ưu tiên."
+      },
+      "typography": {
+        "title": "Kiểu chữ",
+        "description": "Ba bộ chữ, mỗi bộ dùng cho việc gì, cỡ chữ và cách viết số."
+      },
+      "layout": {
+        "title": "Bố cục",
+        "description": "Lưới 8px, vùng chạm 44px và bố cục chạy tốt từ 360px trở lên."
+      },
+      "elevation-depth": {
+        "title": "Lớp và chiều sâu",
+        "description": "Chiều sâu đến từ ba mức nền và viền 1px, không có bóng đổ."
+      },
+      "shapes": {
+        "title": "Hình dạng",
+        "description": "Góc bo, viền, biểu tượng theo nghĩa, hình của vai trò agent và cách dùng logo."
+      },
+      "icons": {
+        "title": "Biểu tượng",
+        "description": "Mỗi nghĩa một biểu tượng Lucide. Tên biểu tượng là tên của nó trong lucide-react."
+      },
+      "tokens": {
+        "title": "Token",
+        "description": "Mọi giá trị là một biến --os-*. Bấm Sao chép để lấy tên biến."
+      },
+      "motion-micro-interaction": {
+        "title": "Chuyển động và tương tác nhỏ",
+        "description": "Chuyển động giải thích một thay đổi, không để trang trí. Có thể bấm thử năm kiểu hạt."
+      },
+      "voice-content-strategy": {
+        "title": "Giọng văn và chiến lược nội dung",
+        "description": "Mỗi màn hình một ngôn ngữ, cách viết nút và báo lỗi, và tin nhắn của bot Telegram."
+      },
+      "components": {
+        "title": "Thành phần",
+        "description": "Luật dùng thành phần, và các điểm về khả năng tiếp cận cần kiểm tra."
+      },
+      "dos-and-donts": {
+        "title": "Nên và không nên",
+        "description": "Những điều nên và không nên làm, để đối chiếu nhanh trước khi báo xong."
+      }
+    }
+  },
+  "components": {
+    "nav": "Tất cả thành phần"
+  }
+}

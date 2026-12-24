@@ -1,0 +1,45 @@
+@stylex;
+
+/* The layer of base.css: every component of the package and every StyleX style of the site wins over it. */
+@layer components.os.base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  h1, h2, h3, p {
+    margin: 0;
+  }
+
+  h1, h2 {
+    font-family: var(--os-font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--os-size-h1);
+    letter-spacing: var(--os-tracking-h1);
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: var(--os-size-h2);
+    line-height: 1.2;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+html {
+  color-scheme: dark;
+  scroll-padding-top: 72px; /* keeps a focused element and a jump target below the sticky header */
+}
+
+/* Windows has no Chinese font for "monospace" but NSimSun, which has serifs. */
+html:lang(zh) {
+  --os-font-mono: var(--font-plex-mono), "PingFang SC", "Microsoft YaHei", monospace;
+}

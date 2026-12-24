@@ -1,0 +1,9 @@
+{
+  "presets": ["next/babel"],
+  "plugins": [["@stylexjs/babel-plugin", {
+    "classNamePrefix": "site-",
+    "runtimeInjection": false,
+    "treeshakeCompensation": true,
+    "propertyValidationMode": "throw"
+  }]]
+}

@@ -1,3 +1,8 @@
 # site/ is not here: it keeps npm and its own lockfile.
 packages:
   - packages/*
+  - apps/*
+# Of next-intl. Both come with prebuilt binaries, so their install scripts do not have to run.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false

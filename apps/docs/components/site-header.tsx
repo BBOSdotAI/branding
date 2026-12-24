@@ -1,0 +1,39 @@
+import { ButtonLink, Logo, TopBar } from '@88os/core'
+import * as stylex from '@stylexjs/stylex'
+import { useTranslations } from 'next-intl'
+import { LanguageMenu } from '@/components/language-menu'
+import { MobileMenu } from '@/components/mobile-menu'
+import { SectionLinks } from '@/components/section-links'
+import { Link } from '@/i18n/navigation'
+import { GET_STARTED } from '@/lib/site'
+
+const wide = '@media (min-width: 640px)'
+const styles = stylex.create({
+  bar: {
+    position: 'sticky',
+    top: 0,
+    zIndex: 10,
+    paddingInline: { default: null, [wide]: 'var(--os-space-8)' },
+    backgroundColor: 'var(--os-bg)',
+  },
+  sections: { display: { default: 'none', [wide]: 'flex' } },
+  actions: { display: 'flex', gap: 'var(--os-space-2)' },
+  // No room for it beside the two menus; the mobile menu has the same page under "Docs".
+  start: { display: { default: null, '@media (max-width: 399.98px)': 'none' } },
+})
+
+export function SiteHeader() {
+  const t = useTranslations()
+  return (
+    <TopBar brand={{ label: <Logo />, render: <Link href="/" /> }} {...stylex.props(styles.bar)}>
+      <nav aria-label={t('nav.main')} {...stylex.props(styles.sections)}>
+        <SectionLinks />
+      </nav>
+      <div {...stylex.props(styles.actions)}>
+        <ButtonLink render={<Link href={GET_STARTED} />} {...stylex.props(styles.start)}>{t('site.getStarted')}</ButtonLink>
+        <LanguageMenu />
+        <MobileMenu />
+      </div>
+    </TopBar>
+  )
+}

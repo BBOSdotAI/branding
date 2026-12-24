@@ -1,0 +1,33 @@
+{
+  "name": "@88os/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "pnpm --filter @88os/core build",
+    "dev": "next dev",
+    "prebuild": "pnpm --filter @88os/core build",
+    "build": "next build",
+    "start": "next start",
+    "check": "next typegen && tsc",
+    "check:browser": "pnpm build && node --test checks/*.check.mjs"
+  },
+  "dependencies": {
+    "@88os/core": "workspace:*",
+    "@stylexjs/stylex": "0.19.2",
+    "lucide-react": "1.95.0",
+    "next": "16.5.3",
+    "next-intl": "4.17.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@stylexjs/babel-plugin": "0.19.2",
+    "@stylexjs/postcss-plugin": "0.19.2",
+    "@types/node": "24.10.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}
