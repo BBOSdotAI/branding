@@ -12,6 +12,7 @@ import { CARDS_PAGE, PASSED_FILES } from './consumer-cards-page.mjs'
 import { COLOUR_FIELD, FORMS_PAGE, NAV_FILES } from './consumer-forms-page.mjs'
 import { NAVIGATION_PAGE } from './consumer-navigation-page.mjs'
 import { OVERLAY_FILES } from './consumer-overlays-page.mjs'
+import { PALETTE_FILES } from './consumer-palette-page.mjs'
 import { PROBE_FILES } from './consumer-probe-page.mjs'
 
 export { PROBE } from './consumer-probe-page.mjs'
@@ -60,6 +61,7 @@ export default function Page() {
   'app/navigation/page.tsx': NAVIGATION_PAGE,
   ...APPROVAL_FILES,
   ...OVERLAY_FILES,
+  ...PALETTE_FILES,
   ...PASSED_FILES,
   'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, EmptyState, Fieldset, Input, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, Tabs, Tag, TaskCard, TaskProgress, TopBar } from '@88os/core'
 export default function Page() {

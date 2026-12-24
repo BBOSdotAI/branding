@@ -58,6 +58,10 @@
       "types": "./dist/cloud-computer-card/index.d.ts",
       "default": "./dist/cloud-computer-card/index.js"
     },
+    "./command-palette": {
+      "types": "./dist/command-palette/index.d.ts",
+      "default": "./dist/command-palette/index.js"
+    },
     "./dialog": {
       "types": "./dist/dialog/index.d.ts",
       "default": "./dist/dialog/index.js"

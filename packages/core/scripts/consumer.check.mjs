@@ -10,6 +10,8 @@ import './consumer-cards.mjs'
 import './consumer-forms.mjs'
 import './consumer-navigation.mjs'
 import './consumer-overlays.mjs'
+import './consumer-palette-keys.mjs'
+import './consumer-palette.mjs'
 
 const OLD_CLASS = { primary: 'os-btn-primary', secondary: '', ghost: 'os-btn-ghost', danger: 'os-btn-danger' }
 const OLD_STATE = { '': '', disabled: 'disabled', loading: 'aria-busy="true" aria-disabled="true"' }
