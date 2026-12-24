@@ -29,5 +29,7 @@ export const cardStyles = stylex.create({
   // A heading with an icon, and a head row with something at its end.
   title: { display: 'flex', alignItems: 'center', gap: size['--os-space-2'], minWidth: 0 },
   between: { boxSizing: 'border-box', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: size['--os-space-2'] },
+  row: { boxSizing: 'border-box', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: size['--os-space-2'] },
+  eyebrow: { fontWeight: 400, textTransform: 'uppercase' },
   muted: { boxSizing: 'border-box', margin: 0, color: color['--os-muted'], fontSize: type['--os-size-ui'] },
 })

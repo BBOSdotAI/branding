@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { tokens } from '../../tokens/generate.mjs'
 import { AGENTS_PAGE } from './consumer-agents-page.mjs'
+import { APPROVAL_FILES } from './consumer-approvals-page.mjs'
 import { CARDS_PAGE, PASSED_FILES } from './consumer-cards-page.mjs'
 import { COLOUR_FIELD, FORMS_PAGE, NAV_FILES } from './consumer-forms-page.mjs'
 
@@ -62,8 +63,9 @@ export default function Page() {
   ...NAV_FILES,
   'app/cards/page.tsx': CARDS_PAGE,
   'app/agents/page.tsx': AGENTS_PAGE,
+  ...APPROVAL_FILES,
   ...PASSED_FILES,
-  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, EmptyState, Fieldset, Input, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, Tag, TaskCard, TaskProgress } from '@88os/core'
+  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, EmptyState, Fieldset, Input, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, Tag, TaskCard, TaskProgress } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -86,6 +88,7 @@ export default function Page() {
       <CloudComputerCard name="Box" cpu={1} memory={2} storage={3} hidden />
       <ArtifactList hidden />
       <ArtifactRow name="a" author="b" version={1} href="#top" hidden />
+      <ApprovalCard requestId="r" revision={1} action="a" requestedBy="b" permission="c" expires="d" hidden />
   </main>
 }`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'
@@ -99,7 +102,7 @@ export default function Page() { return <><Button data-case="themed">Create task
   'app/themed/theme.css': '@layer base { :root { --os-text: rgb(1, 2, 3); --os-radius: 2px; --os-control: 30px; --os-size-body: 12px; --os-duration-fast: 1s; --os-duration-slow: 1s } }',
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { AgentCard, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, Dialog, EmptyState, Fieldset, Input, KpiTile, Skeleton, Tag, TaskCard, TaskProgress, Textarea } from '@88os/core'
+import { AgentCard, ApprovalCard, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, Dialog, EmptyState, Fieldset, Input, KpiTile, Skeleton, Tag, TaskCard, TaskProgress, Textarea } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
 export default function Page() {
@@ -121,6 +124,7 @@ export default function Page() {
       <TaskProgress data-case="progress" title="Probe run" done={1} total={2} />
       <CloudComputerCard data-case="computer" name="Probe" cpu={50} memory={null} storage={null} />
       <ArtifactList data-case="files"><ArtifactRow name="f" author="a" version={1} href="#top" /></ArtifactList>
+      <ApprovalCard data-case="approval" requestId="r" revision={1} action="Act" requestedBy="b" permission="c" expires="d" container={part} onReject={async () => {}}>x</ApprovalCard>
       {part && <Dialog defaultOpen container={part} title="Reject task" description="Why">Reason</Dialog>}
     </div>
     <Button variant="primary" data-case="outside">Create task</Button>

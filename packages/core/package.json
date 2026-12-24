@@ -22,6 +22,10 @@
       "types": "./dist/agent-status/index.d.ts",
       "default": "./dist/agent-status/index.js"
     },
+    "./approval-card": {
+      "types": "./dist/approval-card/index.d.ts",
+      "default": "./dist/approval-card/index.js"
+    },
     "./artifact-row": {
       "types": "./dist/artifact-row/index.d.ts",
       "default": "./dist/artifact-row/index.js"

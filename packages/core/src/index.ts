@@ -1,5 +1,6 @@
 export * from './agent-card/index.ts'
 export * from './agent-status/index.ts'
+export * from './approval-card/index.ts'
 export * from './artifact-row/index.ts'
 export * from './badge/index.ts'
 export * from './button/index.ts'
