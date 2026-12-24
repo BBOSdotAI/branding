@@ -1,36 +1,18 @@
 import * as stylex from '@stylexjs/stylex'
-import { cloneElement, type ComponentProps, type ReactElement } from 'react'
-import { badgeStyles } from '../badge-styles.ts'
+import type { ComponentProps, ReactElement } from 'react'
 import { StatusBadge, type Status } from '../badge/badge.tsx'
+import { cardLinkStyles, coverCard } from '../card-link.ts'
 import { cardStyles } from '../card-styles.ts'
 import { classNames } from '../class-names.ts'
 import { elementOf } from '../element-of.ts'
 import { PriorityTag, type Priority } from '../priority-tag/priority-tag.tsx'
-import { color, motion, size, type } from '../theme/tokens.stylex.ts'
+import { Tag } from '../tag/tag.tsx'
+import { color, size, type } from '../theme/tokens.stylex.ts'
 
 const styles = stylex.create({
-  card: {
-    position: 'relative', // the title link covers the card
-    backgroundColor: color['--os-bg'],
-    borderColor: { default: color['--os-border'], ':hover': color['--os-border-strong'] },
-    // The link covers the card, so the card wears its focus ring, 2px off the inside of the border.
-    outline: { default: null, ':has(:focus-visible)': `2px solid ${color['--os-text']}` },
-    outlineOffset: { default: null, ':has(:focus-visible)': `calc(2px - ${size['--os-stroke']})` },
-    transitionProperty: 'border-color',
-    transitionDuration: { default: motion['--os-duration-fast'], '@media (prefers-reduced-motion: reduce)': '0s' },
-    transitionTimingFunction: motion['--os-ease'],
-  },
+  card: { backgroundColor: color['--os-bg'] },
   head: { boxSizing: 'border-box', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: size['--os-space-2'] },
   heading: { fontSize: type['--os-size-ui'] },
-  link: {
-    boxSizing: 'border-box',
-    color: 'inherit',
-    textDecoration: 'none',
-    outline: { default: null, ':focus-visible': 'none' },
-    '::after': { content: '""', position: 'absolute', inset: 0, borderRadius: size['--os-radius'] },
-  },
-  // Neither a status nor a priority, so inverted instead of coloured.
-  overdue: { borderColor: color['--os-text'], backgroundColor: color['--os-text'], color: color['--os-bg'] },
 })
 
 export type TaskCardProps = Omit<ComponentProps<'article'>, 'title' | 'children'> & {
@@ -53,18 +35,17 @@ export type TaskCardProps = Omit<ComponentProps<'article'>, 'title' | 'children'
 }
 
 export function TaskCard({ taskId, priority, due, overdue, owner, status, priorityLabel, statusLabel, titleAs: Heading = 'h3', className, children, ...props }: TaskCardProps) {
-  const link = elementOf(children)
   return (
-    <article {...props} className={classNames(stylex.props(cardStyles.card, styles.card).className, className)}>
+    <article {...props} className={classNames(stylex.props(cardStyles.card, cardLinkStyles.card, styles.card).className, className)}>
       <div {...stylex.props(styles.head)}>
         <span {...stylex.props(cardStyles.mono)}>{taskId}</span>
         <PriorityTag priority={priority}>{priorityLabel}</PriorityTag>
       </div>
       <Heading {...stylex.props(cardStyles.heading, styles.heading)}>
-        {cloneElement(link, { className: classNames(stylex.props(styles.link).className, link.props.className) })}
+        {coverCard(elementOf(children))}
       </Heading>
       <div {...stylex.props(cardStyles.muted)}>{owner ? `${owner} · ${due}` : due}</div>
-      {overdue && <span {...stylex.props(badgeStyles.pill, styles.overdue)}>{overdue}</span>}
+      {overdue && <Tag overdue>{overdue}</Tag>}
       {status && <StatusBadge status={status}>{statusLabel}</StatusBadge>}
     </article>
   )

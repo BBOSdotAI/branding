@@ -7,6 +7,7 @@ export const doc = {
   props: {
     title: { type: 'ReactNode', description: 'The heading of the card.' },
     titleAs: { type: "'h2' | 'h3'", default: "'h3'", description: 'The level of the heading. The look stays the same.' },
+    status: { type: 'ReactNode', description: 'Above the title, such as an AgentStatus.' },
     description: { type: 'ReactNode', description: 'A short muted text under the heading.' },
     actions: { type: 'ReactNode', description: 'The row of buttons and links at the bottom.' },
     as: { type: "'article' | 'div' | 'section'", default: "'article'", description: 'The element of the card.' },

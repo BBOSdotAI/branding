@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { tokens } from '../../tokens/generate.mjs'
+import { AGENTS_PAGE } from './consumer-agents-page.mjs'
 import { CARDS_PAGE, PASSED_FILES } from './consumer-cards-page.mjs'
 import { COLOUR_FIELD, FORMS_PAGE, NAV_FILES } from './consumer-forms-page.mjs'
 
@@ -38,6 +39,7 @@ const FILES = {
 import './globals.css'
 import '@88os/core/base.css'
 import '@88os/core/styles.css'
+export const metadata = { title: '88OS check' }
 export default function Layout({ children }: { children: ReactNode }) { return <html lang="en"><body>{children}</body></html> }`,
   // The layers of Tailwind: its reset of a button in "base", a class in "utilities". Imported first, the order that is easy to get wrong.
   'app/globals.css': `@layer properties; @layer theme, base, components, utilities;
@@ -59,8 +61,9 @@ export default function Page() {
   'app/forms/colour-field.tsx': COLOUR_FIELD,
   ...NAV_FILES,
   'app/cards/page.tsx': CARDS_PAGE,
+  'app/agents/page.tsx': AGENTS_PAGE,
   ...PASSED_FILES,
-  'app/hidden/page.tsx': `import { Button, ButtonLink, Card, Checkbox, EmptyState, Fieldset, Input, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, TaskCard } from '@88os/core'
+  'app/hidden/page.tsx': `import { AgentCard, AgentStatus, Button, ButtonLink, Card, Checkbox, EmptyState, Fieldset, Input, KpiTile, PriorityTag, Radio, Skeleton, StatusBadge, Tag, TaskCard } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -76,6 +79,9 @@ export default function Page() {
       <PriorityTag priority="p1" hidden />
       <KpiTile label="Open" value={1} hidden />
       <TaskCard taskId="TASK-1" priority="p1" due="Today" hidden><a href="#top">Hidden task</a></TaskCard>
+      <AgentStatus state="idle" hidden />
+      <Tag hidden>Old</Tag>
+      <AgentCard name="Hidden agent" agentRole="task" state="idle" hidden />
   </main>
 }`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'
@@ -89,7 +95,7 @@ export default function Page() { return <><Button data-case="themed">Create task
   'app/themed/theme.css': '@layer base { :root { --os-text: rgb(1, 2, 3); --os-radius: 2px; --os-control: 30px; --os-size-body: 12px; --os-duration-fast: 1s; --os-duration-slow: 1s } }',
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { Button, ButtonLink, Card, Checkbox, Dialog, EmptyState, Fieldset, Input, KpiTile, Skeleton, TaskCard, Textarea } from '@88os/core'
+import { AgentCard, Button, ButtonLink, Card, Checkbox, Dialog, EmptyState, Fieldset, Input, KpiTile, Skeleton, Tag, TaskCard, Textarea } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
 export default function Page() {
@@ -106,6 +112,8 @@ export default function Page() {
       <EmptyState data-case="state" icon="!" title="Empty" action={<Button>Add</Button>}>None yet.</EmptyState>
       <KpiTile data-case="kpi" label="Open" value="128" />
       <TaskCard data-case="task" taskId="TASK-1" priority="p0" due="Today" overdue="Late"><a href="#top">Task</a></TaskCard>
+      <AgentCard data-case="agent" name="Probe" agentRole="task" state="approval" />
+      <Tag data-case="tag">Team</Tag><Tag data-case="late" overdue>Late</Tag>
       {part && <Dialog defaultOpen container={part} title="Reject task" description="Why">Reason</Dialog>}
     </div>
     <Button variant="primary" data-case="outside">Create task</Button>

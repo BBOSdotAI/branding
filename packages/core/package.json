@@ -14,6 +14,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./agent-card": {
+      "types": "./dist/agent-card/index.d.ts",
+      "default": "./dist/agent-card/index.js"
+    },
+    "./agent-status": {
+      "types": "./dist/agent-status/index.d.ts",
+      "default": "./dist/agent-status/index.js"
+    },
     "./badge": {
       "types": "./dist/badge/index.d.ts",
       "default": "./dist/badge/index.js"
@@ -74,6 +82,10 @@
       "types": "./dist/skeleton/index.d.ts",
       "default": "./dist/skeleton/index.js"
     },
+    "./tag": {
+      "types": "./dist/tag/index.d.ts",
+      "default": "./dist/tag/index.js"
+    },
     "./task-card": {
       "types": "./dist/task-card/index.d.ts",
       "default": "./dist/task-card/index.js"
@@ -111,6 +123,7 @@
     "@types/node": "24.10.1",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
     "jsdom": "31.3.0",
     "playwright-core": "1.66.1",
     "react": "19.3.1",

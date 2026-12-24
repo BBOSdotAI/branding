@@ -6,6 +6,7 @@ export const doc = {
   props: {
     title: '卡片的标题。',
     titleAs: '标题级别。外观保持不变。',
+    status: '位于标题上方，例如一个 AgentStatus。',
     description: '标题下方简短的浅色文字。',
     actions: '卡片底部的按钮和链接行。',
     as: '卡片使用的元素。',

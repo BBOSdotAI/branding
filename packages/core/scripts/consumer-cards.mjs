@@ -1,9 +1,8 @@
 // The cards and states next to the old kit. consumer.check.mjs imports it, so that one app serves all.
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
-import { compareElements, differences, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
+import { bareDifferences, compareElements, differences, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
 import { OLD_CARDS } from './consumer-cards-page.mjs'
 
 // [here, in the old kit], inside the element of the case.
@@ -61,18 +60,7 @@ test('cards: the link of the router passed to ButtonLink by a Server Component c
 })
 
 test('cards: with styles.css alone, without base.css, they look the same', async (t) => {
-  const [page, bare] = await Promise.all([openPage(t, '/cards', { reducedMotion: 'reduce' }), openPage(t, null, { reducedMotion: 'reduce' })])
-  const styles = await readFile(new URL('../dist/styles.css', import.meta.url), 'utf8')
-  await bare.setContent(`<!doctype html><html lang="en"><style>body { margin: 0 } ${styles}</style><body><main>${await page.locator('main').innerHTML()}</main>`)
-  const [now, before] = [bare, page].map((target) => target.locator('main :not(path, [data-case="tags"])')) // the wrapper is not a component
-  assert.equal(await now.count(), await before.count())
-  const all = []
-  for (let index = 0; index < await before.count(); index++) {
-    // base.css sets the text size adjust of the page.
-    const found = differences(await readStyles(now.nth(index)), await readStyles(before.nth(index))).filter((line) => !line.includes('text-size-adjust'))
-    if (found.length) all.push(`${index} -> ${found.join('; ')}`)
-  }
-  assert.deepEqual(all, [])
+  assert.deepEqual(await bareDifferences(t, '/cards', 'main :not(path, [data-case="tags"])'), []) // the wrapper is not a component
 })
 
 test('cards: a theme on a part of the page reaches every card and state in it', async (t) => {
@@ -144,7 +132,7 @@ test('cards: a task card is one tab stop, and a press anywhere on it follows the
 
 test('cards: ButtonLink and TaskCard take links made on the server and passed through a client component', async (t) => {
   const page = await openPage(t, '/passed')
-  for (const name of ['Open task', 'Passed task']) assert.equal(await page.getByRole('link', { name }).getAttribute('href'), '/forms')
+  for (const name of ['Open task', 'Passed task', 'Passed agent']) assert.equal(await page.getByRole('link', { name }).getAttribute('href'), '/forms')
 })
 
 test('cards: a long address in an empty state does not make a narrow page scroll sideways', async (t) => {

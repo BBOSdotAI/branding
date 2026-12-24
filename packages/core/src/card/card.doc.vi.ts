@@ -6,6 +6,7 @@ export const doc = {
   props: {
     title: 'Tiêu đề của thẻ.',
     titleAs: 'Cấp của tiêu đề. Hình thức giữ nguyên.',
+    status: 'Nằm trên tiêu đề, ví dụ một AgentStatus.',
     description: 'Đoạn chữ mờ, ngắn, dưới tiêu đề.',
     actions: 'Hàng nút và liên kết ở cuối thẻ.',
     as: 'Thẻ HTML của thẻ nội dung.',

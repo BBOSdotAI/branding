@@ -64,9 +64,9 @@ export const PASSED_FILES = {
   'app/passed/page.tsx': `import Link from 'next/link'
 import { Panel } from './panel'
 export const dynamic = 'force-dynamic'
-export default function Page() { return <Panel notes={'Note. '.repeat(700)} link={<Link href="/forms" />} title={<Link href="/forms">Passed task</Link>} /> }`,
+export default function Page() { return <Panel notes={'Note. '.repeat(700)} link={<Link href="/forms" />} title={<Link href="/forms">Passed task</Link>} agent={<Link href="/forms">Passed agent</Link>} /> }`,
   'app/passed/panel.tsx': `'use client'
-import { ButtonLink, TaskCard } from '@88os/core'
+import { AgentCard, ButtonLink, TaskCard } from '@88os/core'
 import type { ReactElement } from 'react'
-export function Panel({ notes, link, title }: { notes: string; link: ReactElement; title: ReactElement }) { return <main><p>{notes}</p><ButtonLink render={link}>Open task</ButtonLink><TaskCard taskId="TASK-031" priority="p0" due="Today">{title}</TaskCard><TaskCard taskId="TASK-029" priority="p1" due="Today"><button type="button">Open panel</button></TaskCard></main> }`,
+export function Panel({ notes, link, title, agent }: { notes: string; link: ReactElement; title: ReactElement; agent: ReactElement }) { return <main><p>{notes}</p><ButtonLink render={link}>Open task</ButtonLink><TaskCard taskId="TASK-031" priority="p0" due="Today">{title}</TaskCard><TaskCard taskId="TASK-029" priority="p1" due="Today"><button type="button" style={{ background: 'none' }}>Open panel</button></TaskCard><AgentCard name={agent} agentRole="task" state="idle" /></main> }`,
 }

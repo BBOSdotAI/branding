@@ -1,6 +1,7 @@
 // The browser side of consumer.check.mjs: one app, one Chrome, and how to compare what they show.
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { after, before } from 'node:test'
 import { chromium } from 'playwright-core'
 import { startConsumerApp } from './consumer-app.mjs'
@@ -68,6 +69,31 @@ export async function compareElements(label, now, before, kept) {
     const boxes = await Promise.all([box(now.nth(index)), box(before.nth(index))])
     if (boxes[0].join() !== boxes[1].join()) found.push(`box: ${boxes[0]}, was ${boxes[1]}`)
     if (found.length) all.push(`${label} ${index} -> ${found.join('; ')}`)
+  }
+  return all
+}
+
+const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
+
+/** The WCAG 2.x A and AA violations of the page, as "rule: elements". */
+export async function axeViolations(page) {
+  await page.addScriptTag({ path: axe })
+  const found = await page.evaluate(async () => (await window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations)
+  return found.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(' ')).join(', ')}`)
+}
+
+/** What differs on a page when only styles.css is loaded. */
+export async function bareDifferences(t, path, selector) {
+  const [page, bare] = await Promise.all([openPage(t, path, { reducedMotion: 'reduce' }), openPage(t, null, { reducedMotion: 'reduce' })])
+  const styles = await readFile(new URL('../dist/styles.css', import.meta.url), 'utf8')
+  await bare.setContent(`<!doctype html><html lang="en"><style>body { margin: 0 } ${styles}</style><body><main>${await page.locator('main').innerHTML()}</main>`)
+  const [now, before] = [bare, page].map((target) => target.locator(selector))
+  assert.equal(await now.count(), await before.count())
+  const all = []
+  for (let index = 0; index < await before.count(); index++) {
+    // base.css sets the text size adjust of the page.
+    const found = differences(await readStyles(now.nth(index)), await readStyles(before.nth(index))).filter((line) => !line.includes('text-size-adjust'))
+    if (found.length) all.push(`${index} -> ${found.join('; ')}`)
   }
   return all
 }
