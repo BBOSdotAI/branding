@@ -22,6 +22,10 @@
       "types": "./dist/agent-status/index.d.ts",
       "default": "./dist/agent-status/index.js"
     },
+    "./app-dock": {
+      "types": "./dist/app-dock/index.d.ts",
+      "default": "./dist/app-dock/index.js"
+    },
     "./approval-card": {
       "types": "./dist/approval-card/index.d.ts",
       "default": "./dist/approval-card/index.js"
@@ -109,6 +113,10 @@
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",
       "default": "./dist/textarea/index.js"
+    },
+    "./top-bar": {
+      "types": "./dist/top-bar/index.d.ts",
+      "default": "./dist/top-bar/index.js"
     },
     "./styles.css": "./dist/styles.css",
     "./base.css": "./dist/base.css",
