@@ -3,14 +3,8 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
-import { differences, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
+import { compareElements, differences, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
 import { CHOICES, FIELDS } from './consumer-forms-page.mjs'
-
-/** In the page, not in the window: a hover may scroll, and the two pages do not have the same height. */
-const box = (locator) => locator.evaluate((element) => {
-  const { x, y, width, height } = element.getBoundingClientRect()
-  return [x + scrollX, y + scrollY, width, height].map(Math.round)
-})
 
 for (const [device, options] of Object.entries({
   desktop: {},
@@ -21,16 +15,7 @@ for (const [device, options] of Object.entries({
     const all = []
     for (const name of Object.keys(FIELDS)) {
       const controls = [page, old].map((target) => target.locator(`[data-case="${name}"]`))
-      const compare = async (state, select) => {
-        const [now, before] = controls.map(select)
-        assert.equal(await now.count(), await before.count(), `${name} ${state}`)
-        for (let index = 0; index < await now.count(); index++) {
-          const found = differences(await readStyles(now.nth(index)), await readStyles(before.nth(index)))
-          const boxes = await Promise.all([box(now.nth(index)), box(before.nth(index))])
-          if (boxes[0].join() !== boxes[1].join()) found.push(`box: ${boxes[0]}, was ${boxes[1]}`)
-          if (found.length) all.push(`${name} ${state} ${index} -> ${found.join('; ')}`)
-        }
-      }
+      const compare = async (state, select) => all.push(...await compareElements(`${name} ${state}`, ...controls.map(select)))
       await compare('wrapper', (control) => control.locator('..'))
       await compare('label and messages', (control) => control.locator('..').locator(':scope > :not(input, select, textarea)'))
       await compare('at rest', (control) => control)

@@ -51,3 +51,23 @@ export function differences(now, old) {
   const ignored = (name) => name.startsWith('--') || name === 'animation-name' || (animated[0] ? name === 'transform' : name.startsWith('animation-'))
   return Object.keys(old).filter((name) => !ignored(name) && once(now[name]) !== once(old[name])).map((name) => `${name}: ${now[name]}, was ${old[name]}`)
 }
+
+/** In the page, not in the window: a hover may scroll, and two pages may differ in height. */
+export const box = (locator) => locator.evaluate((element) => {
+  const { x, y, width, height } = element.getBoundingClientRect()
+  return [x + scrollX, y + scrollY, width, height].map(Math.round)
+})
+
+/** What differs between the elements of two locators, in computed styles and boxes. "kept" names what differs on purpose. */
+export async function compareElements(label, now, before, kept) {
+  const count = await before.count()
+  assert.equal(await now.count(), count, label)
+  const all = []
+  for (let index = 0; index < count; index++) {
+    const found = differences(await readStyles(now.nth(index)), await readStyles(before.nth(index))).filter((line) => !kept?.test(line))
+    const boxes = await Promise.all([box(now.nth(index)), box(before.nth(index))])
+    if (boxes[0].join() !== boxes[1].join()) found.push(`box: ${boxes[0]}, was ${boxes[1]}`)
+    if (found.length) all.push(`${label} ${index} -> ${found.join('; ')}`)
+  }
+  return all
+}

@@ -2,8 +2,9 @@
 
 // Not for the state, it has none: useId in a Server Component starts again on a client navigation, and ids then repeat.
 import * as stylex from '@stylexjs/stylex'
-import { Children, type ComponentProps, type CSSProperties, type ReactNode, useId } from 'react'
+import { type ComponentProps, type CSSProperties, type ReactNode, useId } from 'react'
 import { classNames } from '../class-names.ts'
+import { hasContent } from '../has-content.ts'
 import { color, size, type } from '../theme/tokens.stylex.ts'
 
 const styles = stylex.create({
@@ -21,9 +22,6 @@ const styles = stylex.create({
   message: { boxSizing: 'border-box', margin: 0, color: color['--os-muted'], fontSize: type['--os-size-ui'] },
   error: { color: color['--os-priority-p0'] },
 })
-
-/** false, [] and '' render nothing, so they are no message. */
-const shown = (message: ReactNode) => Children.toArray(message).some((child) => child !== '')
 
 /** What the control needs to be named and described. Spread it on the control. */
 export type FieldControl = {
@@ -51,8 +49,8 @@ export type FieldProps = Pick<ComponentProps<'div'>, 'hidden'> & {
 export function Field({ label, hint, error, id, className, style, hidden, children, ...aria }: FieldProps) {
   const ownId = useId()
   const controlId = id ?? ownId
-  const errorId = shown(error) ? `${controlId}-error` : undefined
-  const hintId = shown(hint) ? `${controlId}-hint` : undefined
+  const errorId = hasContent(error) ? `${controlId}-error` : undefined
+  const hintId = hasContent(hint) ? `${controlId}-hint` : undefined
   return (
     <div className={classNames(stylex.props(styles.field).className, className)} style={style} hidden={hidden}>
       <label className={stylex.props(styles.label).className} htmlFor={controlId}>{label}</label>

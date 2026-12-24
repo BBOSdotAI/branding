@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { tokens } from '../../tokens/generate.mjs'
+import { CARDS_PAGE, PASSED_FILES } from './consumer-cards-page.mjs'
 import { COLOUR_FIELD, FORMS_PAGE, NAV_FILES } from './consumer-forms-page.mjs'
 
 const core = fileURLToPath(new URL('..', import.meta.url))
@@ -57,7 +58,9 @@ export default function Page() {
   'app/forms/page.tsx': FORMS_PAGE,
   'app/forms/colour-field.tsx': COLOUR_FIELD,
   ...NAV_FILES,
-  'app/hidden/page.tsx': `import { Button, Checkbox, Fieldset, Input, Radio, StatusBadge } from '@88os/core'
+  'app/cards/page.tsx': CARDS_PAGE,
+  ...PASSED_FILES,
+  'app/hidden/page.tsx': `import { Button, ButtonLink, Card, Checkbox, EmptyState, Fieldset, Input, Radio, Skeleton, StatusBadge } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -66,6 +69,10 @@ export default function Page() {
       <Checkbox label="Tick" hidden />
       <Radio label="Mine" name="scope" hidden />
       <Fieldset legend="Group" hidden>x</Fieldset>
+      <ButtonLink href="#top" hidden>Open</ButtonLink>
+      <Card title="Plan" hidden />
+      <EmptyState title="Empty" hidden />
+      <Skeleton label="Loading" hidden />
   </main>
 }`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'
@@ -79,7 +86,7 @@ export default function Page() { return <><Button data-case="themed">Create task
   'app/themed/theme.css': '@layer base { :root { --os-text: rgb(1, 2, 3); --os-radius: 2px; --os-control: 30px; --os-size-body: 12px; --os-duration-fast: 1s; --os-duration-slow: 1s } }',
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { Button, Checkbox, Dialog, Fieldset, Input, Textarea } from '@88os/core'
+import { Button, ButtonLink, Card, Checkbox, Dialog, EmptyState, Fieldset, Input, Skeleton, Textarea } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
 export default function Page() {
@@ -92,6 +99,8 @@ export default function Page() {
       <Input label="Due" hint="Day first." error="Wrong." name="wrong" />
       <Textarea label="Reason" name="area" />
       <Fieldset legend="Group"><Checkbox label="Tick" name="tick" /></Fieldset>
+      <Card title="Plan" description="Why" actions={<ButtonLink href="#top">Open</ButtonLink>}><Skeleton label="Loading" /></Card>
+      <EmptyState data-case="state" icon="!" title="Empty" action={<Button>Add</Button>}>None yet.</EmptyState>
       {part && <Dialog defaultOpen container={part} title="Reject task" description="Why">Reason</Dialog>}
     </div>
     <Button variant="primary" data-case="outside">Create task</Button>

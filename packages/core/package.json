@@ -22,6 +22,14 @@
       "types": "./dist/button/index.d.ts",
       "default": "./dist/button/index.js"
     },
+    "./button-link": {
+      "types": "./dist/button-link/index.d.ts",
+      "default": "./dist/button-link/index.js"
+    },
+    "./card": {
+      "types": "./dist/card/index.d.ts",
+      "default": "./dist/card/index.js"
+    },
     "./checkbox": {
       "types": "./dist/checkbox/index.d.ts",
       "default": "./dist/checkbox/index.js"
@@ -29,6 +37,10 @@
     "./dialog": {
       "types": "./dist/dialog/index.d.ts",
       "default": "./dist/dialog/index.js"
+    },
+    "./empty-state": {
+      "types": "./dist/empty-state/index.d.ts",
+      "default": "./dist/empty-state/index.js"
     },
     "./field": {
       "types": "./dist/field/index.d.ts",
@@ -49,6 +61,10 @@
     "./select": {
       "types": "./dist/select/index.d.ts",
       "default": "./dist/select/index.js"
+    },
+    "./skeleton": {
+      "types": "./dist/skeleton/index.d.ts",
+      "default": "./dist/skeleton/index.js"
     },
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",
