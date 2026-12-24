@@ -93,6 +93,85 @@
     }
   },
   "components": {
-    "nav": "All components"
+    "nav": "All components",
+    "search": "Search components",
+    "count": "{count, plural, one {# component} other {# components}}",
+    "none": "No component found",
+    "noneText": "No component matches “{query}”. Try another word.",
+    "clear": "Clear search",
+    "groups": {
+      "logo": {
+        "title": "Logo",
+        "description": "The dot mark and the word 88OS."
+      },
+      "patterns": {
+        "title": "Patterns",
+        "description": "Six pixel patterns for covers, slides and section titles."
+      },
+      "motion": {
+        "title": "Motion",
+        "description": "Particles and motion for marketing pages."
+      },
+      "buttons": {
+        "title": "Buttons",
+        "description": "Actions that a person can take."
+      },
+      "forms": {
+        "title": "Forms",
+        "description": "Enter and choose data."
+      },
+      "badges": {
+        "title": "Badges",
+        "description": "Status, priority, overdue and neutral tags."
+      },
+      "cards": {
+        "title": "Cards",
+        "description": "Tasks, KPIs and blocks of content."
+      },
+      "data": {
+        "title": "Data",
+        "description": "Tables, lists, a kanban board and a chart."
+      },
+      "overlays": {
+        "title": "Overlays",
+        "description": "Dialog, toast and command palette."
+      },
+      "navigation": {
+        "title": "Navigation",
+        "description": "Top bar, tabs and app dock."
+      },
+      "fabric": {
+        "title": "Fabric",
+        "description": "Agent nodes and workflow diagrams, the part that only 88OS has."
+      },
+      "agents": {
+        "title": "Agents",
+        "description": "Agents, progress, a failed run, approval requests, cloud computers and the files that agents make."
+      },
+      "states": {
+        "title": "States",
+        "description": "Empty, loading, error and agent state."
+      }
+    },
+    "page": {
+      "import": "Import",
+      "examples": "Examples",
+      "preview": "Preview",
+      "code": "Code",
+      "props": "Props",
+      "name": "Name",
+      "type": "Type",
+      "default": "Default",
+      "description": "Description",
+      "noProps": "It has no props of its own.",
+      "do": "Do",
+      "dont": "Don't",
+      "a11y": "Accessibility"
+    }
+  },
+  "copy": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "select": "Select the text to copy"
   }
 }

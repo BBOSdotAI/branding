@@ -18,4 +18,8 @@ export const doc = {
     all: 'Agent 状态',
     translated: '其他语言',
   },
+  previews: {
+    all: '<><AgentStatus state="idle">空闲</AgentStatus><AgentStatus state="running">运行中</AgentStatus><AgentStatus state="approval">待批准</AgentStatus><AgentStatus state="failed">失败</AgentStatus></>',
+    translated: '<AgentStatus state="waiting">等待中</AgentStatus>',
+  },
 } satisfies Translation<typeof english>

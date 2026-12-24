@@ -22,4 +22,7 @@ export const doc = {
   examples: {
     sprint: 'Sprint 看板',
   },
+  previews: {
+    sprint: '<KanbanBoard label="Sprint 看板" columns={[{ status: \'todo\', statusLabel: \'待办\', cards: [<TaskCard key="42" taskId="TASK-042" priority="p1" priorityLabel="P1 高" due="12/24 截止" owner="@member"><a href="#task-042">Telegram 任务 UX</a></TaskCard>] }, { status: \'done\', statusLabel: \'已完成\', cards: [] }]} />',
+  },
 } satisfies Translation<typeof english>

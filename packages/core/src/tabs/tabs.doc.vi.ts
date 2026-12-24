@@ -24,4 +24,7 @@ export const doc = {
   examples: {
     views: 'Các cách xem công việc',
   },
+  previews: {
+    views: '<Tabs label="Cách xem công việc" tabs={[{ value: \'board\', label: \'Bảng\', content: \'Nội dung bảng\' }, { value: \'list\', label: \'Danh sách\', content: \'Nội dung danh sách\' }]} />',
+  },
 } satisfies Translation<typeof english>

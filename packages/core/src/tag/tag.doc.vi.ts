@@ -17,4 +17,7 @@ export const doc = {
     labels: 'Các nhãn',
     overdue: 'Quá hạn',
   },
+  previews: {
+    overdue: '<Tag overdue>Quá hạn 2 ngày</Tag>',
+  },
 } satisfies Translation<typeof english>

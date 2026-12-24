@@ -23,4 +23,7 @@ export const doc = {
   examples: {
     saved: '保存之后',
   },
+  previews: {
+    saved: '<><Toaster dismissLabel="关闭" label="通知" /><Button onClick={() => toast({ title: \'任务已创建\', description: \'TASK-043 在“待规划”中。\' })}>创建任务</Button></>',
+  },
 } satisfies Translation<typeof english>

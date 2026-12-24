@@ -78,6 +78,17 @@ const stringKeys = (doc) => [
   ...keys({ props: doc.props, 'guidelines.do': doc.guidelines?.do, 'guidelines.dont': doc.guidelines?.dont, a11y: doc.a11y, examples: doc.examples }),
 ]
 
+/** The JSX elements of a snippet, in order. */
+function elementsOf(code) {
+  const names = []
+  const visit = (node) => {
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) names.push(node.tagName.getText())
+    ts.forEachChild(node, visit)
+  }
+  visit(ts.createSourceFile('example.tsx', code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX))
+  return names.join(' ')
+}
+
 /** At run time, so that a translation or an English doc written without "satisfies" is caught too. */
 async function loadDocs(src, folders, report) {
   const load = async (folder, suffix) => {
@@ -91,7 +102,8 @@ async function loadDocs(src, folders, report) {
   for (const folder of folders) {
     const doc = await load(folder, '')
     if (!doc) continue
-    docs.push({ folder, doc })
+    const previews = []
+    docs.push({ folder, doc, previews })
     if (!Object.keys(doc.examples ?? {}).length) report(`src/${folder}`, 'the doc has no example')
     for (const language of ['vi', 'zh']) {
       const translation = await load(folder, `.${language}`)
@@ -101,6 +113,12 @@ async function loadDocs(src, folders, report) {
       const where = `src/${folder}/${folder}.doc.${language}.ts`
       for (const key of english) if (!translated.includes(key)) report(where, `no "${key}"`)
       for (const key of translated) if (!english.includes(key)) report(where, `"${key}" is not in the English doc`)
+      for (const [key, code] of Object.entries(translation.previews ?? {})) {
+        const example = doc.examples?.[key]
+        if (!example) report(where, `preview "${key}" has no example of that name`)
+        else if (elementsOf(code) !== elementsOf(example.code)) report(where, `preview "${key}" does not have the elements of the English example`)
+        previews.push({ name: `preview--${folder}--${language}--${key}`, code })
+      }
     }
   }
   return docs
@@ -117,8 +135,10 @@ export async function checkComponents(root) {
 
   const sources = createProgram(root)
   const names = [...exportsOf(sources, join(src, 'index.ts'))].filter(([, symbol]) => symbol.flags & ts.SymbolFlags.Value).map(([name]) => name)
-  const examples = new Map(docs.flatMap(({ folder, doc }) => Object.entries(doc.examples ?? {}).map(([key, { code }]) =>
-    [resolve(src, `example--${folder}--${key}.tsx`), `import { ${names.join(', ')} } from './index.ts'\nexport const Example = () => ${code}\n`])))
+  const snippets = docs.flatMap(({ folder, doc, previews }) =>
+    [...Object.entries(doc.examples ?? {}).map(([key, { code }]) => ({ name: `example--${folder}--${key}`, code })), ...previews])
+  const examples = new Map(snippets.map(({ name, code }) =>
+    [resolve(src, `${name}.tsx`), `import { ${names.join(', ')} } from './index.ts'\nexport const Example = () => ${code}\n`]))
   const program = createProgram(root, examples)
   const checker = program.getTypeChecker()
 

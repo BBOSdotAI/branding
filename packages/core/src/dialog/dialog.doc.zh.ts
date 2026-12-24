@@ -32,4 +32,7 @@ export const doc = {
   examples: {
     reject: '询问原因',
   },
+  previews: {
+    reject: '<Dialog title="拒绝任务" description="任务会回到“进行中”。" trigger={<Button>拒绝</Button>} actions={<><Button variant="primary">退回</Button><DialogClose render={<Button variant="ghost" />}>取消</DialogClose></>}><input aria-label="理由" /></Dialog>',
+  },
 } satisfies Translation<typeof english>

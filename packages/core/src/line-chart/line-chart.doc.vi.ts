@@ -25,4 +25,8 @@ export const doc = {
     week: 'Một tuần',
     gap: 'Một ngày không có số liệu',
   },
+  previews: {
+    week: '<LineChart title="Số việc hoàn thành" summary="17 việc hoàn thành vào Chủ nhật" label="Số việc hoàn thành mỗi ngày, từ 8 vào Thứ hai đến 17 vào Chủ nhật" labelHeader="Ngày" valueHeader="Hoàn thành" dataLabel="Xem số liệu" points={[{ label: \'T2\', value: 8 }, { label: \'T3\', value: 11 }, { label: \'T4\', value: 10 }, { label: \'T5\', value: 14 }, { label: \'T6\', value: 13 }, { label: \'T7\', value: 6 }, { label: \'CN\', value: 17 }]} />',
+    gap: '<LineChart title="Tỷ lệ thành công" label="Tỷ lệ thành công mỗi ngày, thiếu số liệu Thứ ba" dataLabel="Xem số liệu" labelHeader="Mốc" valueHeader="Giá trị" max={100} points={[{ label: \'T2\', value: 92 }, { label: \'T3\', value: null }, { label: \'T4\', value: 97 }]} />',
+  },
 } satisfies Translation<typeof english>

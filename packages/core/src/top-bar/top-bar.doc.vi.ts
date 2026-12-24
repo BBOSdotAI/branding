@@ -19,4 +19,7 @@ export const doc = {
   examples: {
     bar: 'Thanh trên cùng',
   },
+  previews: {
+    bar: '<TopBar brand={{ label: \'88OS\', href: \'#home\' }} crumbsLabel="Vị trí trang" crumbs={[{ label: \'Dự án\', href: \'#projects\' }, { label: \'Task OS\', href: \'#task-os\' }]}><Button variant="primary">Tạo công việc</Button></TopBar>',
+  },
 } satisfies Translation<typeof english>

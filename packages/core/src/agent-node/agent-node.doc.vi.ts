@@ -22,4 +22,8 @@ export const doc = {
     states: 'Các trạng thái',
     step: 'Một bước không có trạng thái',
   },
+  previews: {
+    states: '<div><AgentNode name="Research Agent" stateLabel="Đang chạy" state="running" /> <AgentNode name="Review Agent" stateLabel="Xong" state="done" /></div>',
+    step: '<AgentNode name="Kích hoạt" detail="Khách tiềm năng mới" />',
+  },
 } satisfies Translation<typeof english>

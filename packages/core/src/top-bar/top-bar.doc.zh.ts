@@ -19,4 +19,7 @@ export const doc = {
   examples: {
     bar: '顶部栏',
   },
+  previews: {
+    bar: '<TopBar brand={{ label: \'88OS\', href: \'#home\' }} crumbsLabel="当前位置" crumbs={[{ label: \'项目\', href: \'#projects\' }, { label: \'Task OS\', href: \'#task-os\' }]}><Button variant="primary">创建任务</Button></TopBar>',
+  },
 } satisfies Translation<typeof english>

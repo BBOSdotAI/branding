@@ -21,4 +21,7 @@ export const doc = {
   examples: {
     group: '一组复选框',
   },
+  previews: {
+    group: '<Fieldset legend="通知"><Checkbox label="明天到期" defaultChecked /><Checkbox label="待审核" /></Fieldset>',
+  },
 } satisfies Translation<typeof english>

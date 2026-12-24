@@ -21,4 +21,7 @@ export const doc = {
   examples: {
     group: 'Nhóm hộp kiểm',
   },
+  previews: {
+    group: '<Fieldset legend="Thông báo"><Checkbox label="Đến hạn ngày mai" defaultChecked /><Checkbox label="Chờ duyệt" /></Fieldset>',
+  },
 } satisfies Translation<typeof english>

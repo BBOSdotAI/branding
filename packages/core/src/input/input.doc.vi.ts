@@ -27,4 +27,8 @@ export const doc = {
     hint: 'Ô nhập chữ',
     error: 'Ô nhập có lỗi',
   },
+  previews: {
+    hint: '<Input label="Tên công việc" name="title" placeholder="MCP Sync Server" hint="Viết ngắn gọn." />',
+    error: '<Input label="Hạn hoàn thành" name="due" defaultValue="31/02/2026" error="Ngày này không tồn tại. Nhập theo ngày/tháng/năm, ví dụ 28/02/2026." />',
+  },
 } satisfies Translation<typeof english>

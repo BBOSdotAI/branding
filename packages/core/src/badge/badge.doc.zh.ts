@@ -18,4 +18,8 @@ export const doc = {
     all: '任务状态',
     translated: '其他语言',
   },
+  previews: {
+    all: '<><StatusBadge status="backlog">待规划</StatusBadge><StatusBadge status="progress">进行中</StatusBadge><StatusBadge status="done">已完成</StatusBadge></>',
+    translated: '<StatusBadge status="review">审核中</StatusBadge>',
+  },
 } satisfies Translation<typeof english>

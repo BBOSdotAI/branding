@@ -19,7 +19,7 @@ export const doc = {
   examples: {
     dock: {
       title: 'App dock',
-      code: '<AppDock items={[{ label: \'Home\', href: \'#home\', current: true, icon: <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg> }, { label: \'Tasks\', href: \'#tasks\', icon: <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z" /></svg> }, { label: \'Team\', href: \'#team\', icon: <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 16H4z" /></svg> }]} />',
+      code: '<AppDock items={[{ label: \'Home\', href: \'#home\', current: true, icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg> }, { label: \'Tasks\', href: \'#tasks\', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h14v14H5z" /></svg> }, { label: \'Team\', href: \'#team\', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l8 16H4z" /></svg> }]} />',
     },
   },
 } satisfies ComponentDoc

@@ -26,4 +26,8 @@ export const doc = {
     basic: 'Thẻ công việc',
     late: 'Quá hạn, trên bảng kanban',
   },
+  previews: {
+    basic: '<TaskCard taskId="TASK-031" priority="p0" priorityLabel="P0 Nghiêm trọng" statusLabel="Đang làm" due="Hạn 14:00 hôm nay" owner="@member" status="progress"><a href="#task-031">MCP Sync Server</a></TaskCard>',
+    late: '<TaskCard taskId="TASK-029" priority="p1" priorityLabel="P1 Cao" due="Hạn 22/12" owner="@member" overdue="Quá hạn 2 ngày"><a href="#task-029">Xuất dữ liệu thanh toán</a></TaskCard>',
+  },
 } satisfies Translation<typeof english>

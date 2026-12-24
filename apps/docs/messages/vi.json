@@ -93,6 +93,85 @@
     }
   },
   "components": {
-    "nav": "Tất cả thành phần"
+    "nav": "Tất cả thành phần",
+    "search": "Tìm thành phần",
+    "count": "{count} thành phần",
+    "none": "Không tìm thấy thành phần nào",
+    "noneText": "Không có thành phần nào khớp với “{query}”. Hãy thử một từ khác.",
+    "clear": "Xóa tìm kiếm",
+    "groups": {
+      "logo": {
+        "title": "Logo",
+        "description": "Cầu chấm và chữ 88OS."
+      },
+      "patterns": {
+        "title": "Họa tiết",
+        "description": "Sáu họa tiết pixel cho ảnh bìa, slide và đầu mục."
+      },
+      "motion": {
+        "title": "Chuyển động",
+        "description": "Hiệu ứng hạt và chuyển động cho trang tiếp thị."
+      },
+      "buttons": {
+        "title": "Nút",
+        "description": "Những việc người dùng có thể làm."
+      },
+      "forms": {
+        "title": "Biểu mẫu",
+        "description": "Nhập và chọn dữ liệu."
+      },
+      "badges": {
+        "title": "Nhãn",
+        "description": "Trạng thái, mức ưu tiên, quá hạn và nhãn phân loại."
+      },
+      "cards": {
+        "title": "Thẻ",
+        "description": "Công việc, KPI và khối nội dung."
+      },
+      "data": {
+        "title": "Dữ liệu",
+        "description": "Bảng, danh sách, bảng kanban và biểu đồ."
+      },
+      "overlays": {
+        "title": "Lớp phủ",
+        "description": "Hộp thoại, thông báo nhanh và bảng lệnh."
+      },
+      "navigation": {
+        "title": "Điều hướng",
+        "description": "Thanh trên cùng, tab và thanh ứng dụng."
+      },
+      "fabric": {
+        "title": "Fabric",
+        "description": "Khối agent và sơ đồ quy trình, phần chỉ 88OS có."
+      },
+      "agents": {
+        "title": "Agent",
+        "description": "Agent, tiến độ, lượt chạy lỗi, yêu cầu duyệt, máy tính đám mây và file agent làm ra."
+      },
+      "states": {
+        "title": "Trạng thái",
+        "description": "Trống, đang tải, lỗi và trạng thái của agent."
+      }
+    },
+    "page": {
+      "import": "Khai báo import",
+      "examples": "Ví dụ",
+      "preview": "Xem trước",
+      "code": "Mã",
+      "props": "Thuộc tính",
+      "name": "Tên",
+      "type": "Kiểu",
+      "default": "Mặc định",
+      "description": "Mô tả",
+      "noProps": "Không có thuộc tính riêng.",
+      "do": "Nên",
+      "dont": "Không nên",
+      "a11y": "Trợ năng"
+    }
+  },
+  "copy": {
+    "copy": "Sao chép",
+    "copied": "Đã chép",
+    "select": "Hãy bôi đen chữ để chép"
   }
 }

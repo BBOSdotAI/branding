@@ -23,4 +23,8 @@ export const doc = {
     linked: '有独立页面的 Agent',
     plain: '没有页面的 Agent',
   },
+  previews: {
+    linked: '<AgentCard name={<a href="#agent-3">Research Agent</a>} agentRole="specialist" roleLabel="专家" stateLabel="运行中" state="running" />',
+    plain: '<AgentCard name="Lookup Agent" agentRole="atomic" roleLabel="原子" stateLabel="空闲" state="idle" />',
+  },
 } satisfies Translation<typeof english>

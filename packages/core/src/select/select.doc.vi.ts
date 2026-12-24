@@ -23,4 +23,7 @@ export const doc = {
   examples: {
     priority: 'Ô chọn',
   },
+  previews: {
+    priority: '<Select label="Mức ưu tiên" name="priority" defaultValue="P2"><option value="P0">P0 Nghiêm trọng</option><option value="P1">P1 Cao</option><option value="P2">P2 Bình thường</option><option value="P3">P3 Thấp</option></Select>',
+  },
 } satisfies Translation<typeof english>

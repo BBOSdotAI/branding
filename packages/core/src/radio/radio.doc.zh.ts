@@ -23,4 +23,7 @@ export const doc = {
   examples: {
     scope: '单选按钮',
   },
+  previews: {
+    scope: '<Fieldset legend="显示任务"><Radio label="我的任务" name="scope" value="mine" defaultChecked /><Radio label="整个团队" name="scope" value="team" /></Fieldset>',
+  },
 } satisfies Translation<typeof english>

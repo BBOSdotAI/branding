@@ -19,4 +19,7 @@ export const doc = {
     hero: '首屏',
     waiting: '等待智能体',
   },
+  previews: {
+    waiting: '<EmptyState title="Agent 正在工作" icon={<ParticleCanvas mode="sphere" style={{ width: 160, height: 160 }} />}>报告会显示在这里。</EmptyState>',
+  },
 } satisfies Translation<typeof english>

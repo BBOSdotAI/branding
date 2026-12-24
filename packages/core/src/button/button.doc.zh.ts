@@ -28,4 +28,9 @@ export const doc = {
     loading: '请求进行时',
     icon: '仅图标',
   },
+  previews: {
+    variants: '<><Button variant="primary">创建任务</Button><Button>查看详情</Button><Button variant="ghost">取消</Button><Button variant="danger">删除</Button></>',
+    loading: '<Button variant="primary" loading>正在保存</Button>',
+    icon: '<Button iconOnly aria-label="关闭">×</Button>',
+  },
 } satisfies Translation<typeof english>

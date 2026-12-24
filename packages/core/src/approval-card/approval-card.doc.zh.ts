@@ -42,4 +42,8 @@ export const doc = {
     pending: '等待决定',
     rejected: '过去的决定',
   },
+  previews: {
+    pending: '<ApprovalCard requestId="r12" revision={7} action="在公司主页发布 12 篇帖子" requestedBy="Publish Agent" permission="发布到 Facebook" expires="12月24日 17:00" labels={{ pending: \'待批准\', approved: \'已批准\', rejected: \'已拒绝\', expired: \'已过期\', requestedBy: \'请求方\', permission: \'权限\', expires: \'到期时间\', decidedBy: \'审批人\', reason: \'理由\', prepared: \'Agent 准备的内容\', approve: \'批准\', approving: \'正在批准\', reject: \'拒绝\', rejecting: \'正在拒绝\', rejectTitle: \'拒绝请求\', rejectHint: \'Agent 不会执行此操作，并会收到你的理由。\', cancel: \'取消\', error: \'决定未能发送。请检查网络后重试。\' }} onApprove={async () => {}} onReject={async () => {}}><ArtifactList><ArtifactRow name="第 52 周帖子.docx" author="Content Agent" version={3} versionLabel="版本" openLabel="打开" href="#posts" /></ArtifactList></ApprovalCard>',
+    rejected: '<ApprovalCard labels={{ pending: \'待批准\', approved: \'已批准\', rejected: \'已拒绝\', expired: \'已过期\', requestedBy: \'请求方\', permission: \'权限\', expires: \'到期时间\', decidedBy: \'审批人\', reason: \'理由\', prepared: \'Agent 准备的内容\', approve: \'批准\', approving: \'正在批准\', reject: \'拒绝\', rejecting: \'正在拒绝\', rejectTitle: \'拒绝请求\', rejectHint: \'Agent 不会执行此操作，并会收到你的理由。\', cancel: \'取消\', error: \'决定未能发送。请检查网络后重试。\' }} requestId="r9" revision={2} status="rejected" action="删除 340 条旧线索" requestedBy="Cleanup Agent" permission="删除 CRM 记录" expires="12月23日 18:00" decidedBy="@admin · 12月23日 09:40" reason="还没有备份。" />',
+  },
 } satisfies Translation<typeof english>

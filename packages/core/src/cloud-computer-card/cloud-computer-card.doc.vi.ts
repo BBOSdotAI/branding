@@ -23,4 +23,8 @@ export const doc = {
     basic: 'Máy tính đám mây',
     unknown: 'Có một giá trị chưa biết',
   },
+  previews: {
+    basic: '<CloudComputerCard labels={{ cpu: \'CPU\', memory: \'Bộ nhớ\', storage: \'Lưu trữ\', unknown: \'không rõ\' }} name="Cloud Computer 01" cpu={32} memory={68} storage={24} />',
+    unknown: '<CloudComputerCard labels={{ cpu: \'CPU\', memory: \'Bộ nhớ\', storage: \'Lưu trữ\', unknown: \'không rõ\' }} name="Cloud Computer 02" cpu={6} memory={100} storage={null} />',
+  },
 } satisfies Translation<typeof english>

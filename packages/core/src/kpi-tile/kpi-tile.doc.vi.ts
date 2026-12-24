@@ -19,4 +19,8 @@ export const doc = {
     basic: 'Con số và mức thay đổi',
     alone: 'Chỉ có con số',
   },
+  previews: {
+    basic: '<KpiTile label="Việc đang mở" value="128" change="+8 so với tuần trước" />',
+    alone: '<KpiTile label="Bị chặn" value={6} />',
+  },
 } satisfies Translation<typeof english>

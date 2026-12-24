@@ -19,4 +19,7 @@ export const doc = {
     hero: 'Hero',
     waiting: 'Đang chờ agent',
   },
+  previews: {
+    waiting: '<EmptyState title="Các agent đang làm việc" icon={<ParticleCanvas mode="sphere" style={{ width: 160, height: 160 }} />}>Báo cáo sẽ hiện ở đây.</EmptyState>',
+  },
 } satisfies Translation<typeof english>

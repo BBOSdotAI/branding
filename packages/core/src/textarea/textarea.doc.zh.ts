@@ -23,4 +23,7 @@ export const doc = {
   examples: {
     reason: '多行输入框',
   },
+  previews: {
+    reason: '<Textarea label="拒绝理由" name="reason" placeholder="还没有针对断网情况的测试。" />',
+  },
 } satisfies Translation<typeof english>

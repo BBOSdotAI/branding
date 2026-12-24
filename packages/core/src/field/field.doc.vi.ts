@@ -28,4 +28,7 @@ export const doc = {
   examples: {
     colour: 'Ô điều khiển của riêng bạn',
   },
+  previews: {
+    colour: '<Field label="Màu dự án" hint="Hiện trên bảng.">{(control) => <input type="color" {...control} />}</Field>',
+  },
 } satisfies Translation<typeof english>

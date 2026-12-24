@@ -18,4 +18,7 @@ export const doc = {
     all: 'Trạng thái agent',
     translated: 'Bằng ngôn ngữ khác',
   },
+  previews: {
+    all: '<><AgentStatus state="idle">Rảnh</AgentStatus><AgentStatus state="running">Đang chạy</AgentStatus><AgentStatus state="approval">Cần duyệt</AgentStatus><AgentStatus state="failed">Lỗi</AgentStatus></>',
+  },
 } satisfies Translation<typeof english>

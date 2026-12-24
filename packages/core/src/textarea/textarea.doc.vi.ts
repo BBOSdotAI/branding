@@ -23,4 +23,7 @@ export const doc = {
   examples: {
     reason: 'Ô nhập nhiều dòng',
   },
+  previews: {
+    reason: '<Textarea label="Lý do từ chối" name="reason" placeholder="Chưa có bài test cho trường hợp mất kết nối." />',
+  },
 } satisfies Translation<typeof english>

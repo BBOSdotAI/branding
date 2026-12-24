@@ -18,4 +18,8 @@ export const doc = {
     tasks: 'Công việc',
     approvals: 'Dòng thứ hai và hàng đang chọn',
   },
+  previews: {
+    tasks: '<DenseList aria-label="Công việc" items={[{ href: \'#task-042\', lead: \'TASK-042\', title: \'UX giao việc trên Telegram\', badge: <StatusBadge status="todo">Cần làm</StatusBadge> }, { href: \'#task-031\', lead: \'TASK-031\', title: \'MCP Sync Server\', badge: <StatusBadge status="progress">Đang làm</StatusBadge> }]} />',
+    approvals: '<DenseList aria-label="Đang chờ duyệt" items={[{ href: \'#r12\', title: \'Đăng 12 bài lên trang công ty\', note: \'Publish Agent · Hết hạn 17:00, 24/12\', current: true }, { href: \'#r15\', title: \'Gửi 80 email gia hạn\', note: \'Sales Agent · Hết hạn 09:00, 26/12\' }]} />',
+  },
 } satisfies Translation<typeof english>

@@ -25,4 +25,8 @@ export const doc = {
     week: '一周',
     gap: '某天没有数据',
   },
+  previews: {
+    week: '<LineChart title="任务完成量" summary="周日完成 17 个" label="每天完成的任务数，从周一的 8 个到周日的 17 个" labelHeader="星期" valueHeader="已完成" dataLabel="查看数据" points={[{ label: \'周一\', value: 8 }, { label: \'周二\', value: 11 }, { label: \'周三\', value: 10 }, { label: \'周四\', value: 14 }, { label: \'周五\', value: 13 }, { label: \'周六\', value: 6 }, { label: \'周日\', value: 17 }]} />',
+    gap: '<LineChart title="成功率" label="每天的成功率，缺少周二的数据" dataLabel="查看数据" labelHeader="项目" valueHeader="数值" max={100} points={[{ label: \'周一\', value: 92 }, { label: \'周二\', value: null }, { label: \'周三\', value: 97 }]} />',
+  },
 } satisfies Translation<typeof english>

@@ -17,4 +17,8 @@ export const doc = {
     all: '任务优先级',
     translated: '其他语言',
   },
+  previews: {
+    all: '<><PriorityTag priority="p0">P0 严重</PriorityTag><PriorityTag priority="p1">P1 高</PriorityTag><PriorityTag priority="p2">P2 普通</PriorityTag><PriorityTag priority="p3">P3 低</PriorityTag></>',
+    translated: '<PriorityTag priority="p1">P1 高</PriorityTag>',
+  },
 } satisfies Translation<typeof english>

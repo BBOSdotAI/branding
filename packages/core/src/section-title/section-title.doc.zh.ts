@@ -20,4 +20,7 @@ export const doc = {
   examples: {
     part: '幻灯片的一个部分',
   },
+  previews: {
+    part: '<SectionTitle eyebrow="第 2 部分" title="一个 Agent 指挥整个团队" pattern="orbital" />',
+  },
 } satisfies Translation<typeof english>

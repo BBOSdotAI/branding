@@ -23,4 +23,7 @@ export const doc = {
   examples: {
     list: '文件列表',
   },
+  previews: {
+    list: '<ArtifactList><ArtifactRow name="市场分析.pdf" author="Research Agent" version="1.2" versionLabel="版本" openLabel="打开" href="#a1" /><ArtifactRow name="第 52 周帖子.docx" author="Content Agent" version={3} versionLabel="版本" openLabel="打开" href="#a2" /></ArtifactList>',
+  },
 } satisfies Translation<typeof english>

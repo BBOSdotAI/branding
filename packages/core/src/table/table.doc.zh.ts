@@ -20,4 +20,7 @@ export const doc = {
   examples: {
     tasks: '任务',
   },
+  previews: {
+    tasks: '<Table label="任务" columns={[{ key: \'id\', header: \'ID\', mono: true }, { key: \'title\', header: \'标题\', wrap: true }, { key: \'status\', header: \'状态\' }, { key: \'hours\', header: \'工时\', numeric: true }]} rows={[{ id: \'31\', cells: { id: \'TASK-031\', title: \'MCP Sync Server\', status: <StatusBadge status="progress">进行中</StatusBadge>, hours: \'12.5\' } }]} />',
+  },
 } satisfies Translation<typeof english>

@@ -25,4 +25,8 @@ export const doc = {
     empty: '空状态',
     error: '错误',
   },
+  previews: {
+    empty: '<EmptyState title="还没有任务" action={<Button variant="primary">创建任务</Button>}>创建第一个任务，或向 Telegram 机器人发送一个。</EmptyState>',
+    error: '<EmptyState role="alert" title="任务未能加载" action={<Button>重试</Button>}>无法连接服务器。你的数据是安全的。</EmptyState>',
+  },
 } satisfies Translation<typeof english>

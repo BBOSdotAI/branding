@@ -22,4 +22,7 @@ export const doc = {
   examples: {
     card: '加载中',
   },
+  previews: {
+    card: '<Card><Skeleton label="正在加载任务" /></Card>',
+  },
 } satisfies Translation<typeof english>

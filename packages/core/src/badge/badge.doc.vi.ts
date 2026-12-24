@@ -18,4 +18,7 @@ export const doc = {
     all: 'Trạng thái công việc',
     translated: 'Bằng ngôn ngữ khác',
   },
+  previews: {
+    all: '<><StatusBadge status="backlog">Chờ xếp lịch</StatusBadge><StatusBadge status="progress">Đang làm</StatusBadge><StatusBadge status="done">Hoàn thành</StatusBadge></>',
+  },
 } satisfies Translation<typeof english>

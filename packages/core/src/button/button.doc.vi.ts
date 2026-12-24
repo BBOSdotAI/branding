@@ -28,4 +28,9 @@ export const doc = {
     loading: 'Trong lúc xử lý',
     icon: 'Chỉ có biểu tượng',
   },
+  previews: {
+    variants: '<><Button variant="primary">Tạo công việc</Button><Button>Xem chi tiết</Button><Button variant="ghost">Hủy</Button><Button variant="danger">Xóa</Button></>',
+    loading: '<Button variant="primary" loading>Đang lưu</Button>',
+    icon: '<Button iconOnly aria-label="Đóng">×</Button>',
+  },
 } satisfies Translation<typeof english>

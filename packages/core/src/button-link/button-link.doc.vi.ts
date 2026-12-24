@@ -25,4 +25,8 @@ export const doc = {
     link: 'Liên kết dạng nút',
     render: 'Dùng liên kết của router',
   },
+  previews: {
+    link: '<ButtonLink href="#tasks">Xem công việc</ButtonLink>',
+    render: '<ButtonLink variant="primary" render={<a href="#new" />}>Tạo công việc</ButtonLink>',
+  },
 } satisfies Translation<typeof english>

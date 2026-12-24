@@ -15,4 +15,7 @@ export const doc = {
   examples: {
     cards: 'Ba thẻ',
   },
+  previews: {
+    cards: '<Reveal style={{ display: \'grid\', gap: 16 }}><Card title="Giao việc">Giao việc cho người hoặc agent.</Card><Card title="Duyệt">Quản trị viên duyệt công việc.</Card><Card title="Báo cáo">Báo cáo gửi về Telegram.</Card></Reveal>',
+  },
 } satisfies Translation<typeof english>

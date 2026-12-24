@@ -26,4 +26,8 @@ export const doc = {
     basic: '任务卡片',
     late: '看板上的逾期任务',
   },
+  previews: {
+    basic: '<TaskCard taskId="TASK-031" priority="p0" priorityLabel="P0 严重" statusLabel="进行中" due="今天 14:00 截止" owner="@member" status="progress"><a href="#task-031">MCP Sync Server</a></TaskCard>',
+    late: '<TaskCard taskId="TASK-029" priority="p1" priorityLabel="P1 高" due="12/22 截止" owner="@member" overdue="已逾期 2 天"><a href="#task-029">账单导出</a></TaskCard>',
+  },
 } satisfies Translation<typeof english>

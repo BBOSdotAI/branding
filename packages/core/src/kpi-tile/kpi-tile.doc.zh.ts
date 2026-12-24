@@ -19,4 +19,8 @@ export const doc = {
     basic: '数字和变化',
     alone: '只有数字',
   },
+  previews: {
+    basic: '<KpiTile label="未完成任务" value="128" change="较上周 +8" />',
+    alone: '<KpiTile label="受阻" value={6} />',
+  },
 } satisfies Translation<typeof english>

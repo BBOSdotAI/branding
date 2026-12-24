@@ -18,4 +18,8 @@ export const doc = {
     tasks: '任务',
     approvals: '第二行与选中行',
   },
+  previews: {
+    tasks: '<DenseList aria-label="任务" items={[{ href: \'#task-042\', lead: \'TASK-042\', title: \'Telegram 任务 UX\', badge: <StatusBadge status="todo">待办</StatusBadge> }, { href: \'#task-031\', lead: \'TASK-031\', title: \'MCP Sync Server\', badge: <StatusBadge status="progress">进行中</StatusBadge> }]} />',
+    approvals: '<DenseList aria-label="等待批准" items={[{ href: \'#r12\', title: \'在公司主页发布 12 篇帖子\', note: \'Publish Agent · 12月24日 17:00 到期\', current: true }, { href: \'#r15\', title: \'发送 80 封续约邮件\', note: \'Sales Agent · 12月26日 09:00 到期\' }]} />',
+  },
 } satisfies Translation<typeof english>

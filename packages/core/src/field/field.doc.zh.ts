@@ -28,4 +28,7 @@ export const doc = {
   examples: {
     colour: '自定义控件',
   },
+  previews: {
+    colour: '<Field label="项目颜色" hint="显示在看板上。">{(control) => <input type="color" {...control} />}</Field>',
+  },
 } satisfies Translation<typeof english>

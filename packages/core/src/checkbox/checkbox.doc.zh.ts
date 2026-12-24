@@ -22,4 +22,7 @@ export const doc = {
   examples: {
     notify: '复选框',
   },
+  previews: {
+    notify: '<Checkbox label="通过 Telegram 通知负责人" name="notify" defaultChecked />',
+  },
 } satisfies Translation<typeof english>

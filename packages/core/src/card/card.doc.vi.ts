@@ -27,4 +27,7 @@ export const doc = {
   examples: {
     content: 'Thẻ nội dung',
   },
+  previews: {
+    content: '<Card title="AgentOS" description="Một nơi để ra lệnh. Các agent chạy trên đám mây phía sau." actions={<ButtonLink href="#agentos">Xem chi tiết</ButtonLink>} />',
+  },
 } satisfies Translation<typeof english>

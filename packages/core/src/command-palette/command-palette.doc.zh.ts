@@ -35,4 +35,7 @@ export const doc = {
   examples: {
     commands: '命令和任务',
   },
+  previews: {
+    commands: '<CommandPalette label="命令" placeholder="搜索命令" emptyLabel="没有结果" closeLabel="关闭" trigger={<Button>搜索</Button>} groups={[{ label: \'操作\', items: [{ id: \'create\', label: \'创建任务\', shortcut: \'C\' }] }, { label: \'任务\', items: [{ id: \'task-031\', label: \'MCP Sync Server\', detail: \'TASK-031\' }] }]} onSelect={(id) => console.log(id)} />',
+  },
 } satisfies Translation<typeof english>

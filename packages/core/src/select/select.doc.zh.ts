@@ -23,4 +23,7 @@ export const doc = {
   examples: {
     priority: '下拉框',
   },
+  previews: {
+    priority: '<Select label="优先级" name="priority" defaultValue="P2"><option value="P0">P0 严重</option><option value="P1">P1 高</option><option value="P2">P2 普通</option><option value="P3">P3 低</option></Select>',
+  },
 } satisfies Translation<typeof english>

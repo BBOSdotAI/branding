@@ -35,4 +35,7 @@ export const doc = {
   examples: {
     commands: 'Lệnh và công việc',
   },
+  previews: {
+    commands: '<CommandPalette label="Danh sách lệnh" placeholder="Tìm lệnh" emptyLabel="Không có kết quả" closeLabel="Đóng" trigger={<Button>Tìm</Button>} groups={[{ label: \'Hành động\', items: [{ id: \'create\', label: \'Tạo công việc\', shortcut: \'C\' }] }, { label: \'Công việc\', items: [{ id: \'task-031\', label: \'MCP Sync Server\', detail: \'TASK-031\' }] }]} onSelect={(id) => console.log(id)} />',
+  },
 } satisfies Translation<typeof english>

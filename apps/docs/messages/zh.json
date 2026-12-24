@@ -93,6 +93,85 @@
     }
   },
   "components": {
-    "nav": "全部组件"
+    "nav": "全部组件",
+    "search": "搜索组件",
+    "count": "{count} 个组件",
+    "none": "没有找到组件",
+    "noneText": "没有与“{query}”匹配的组件。请换一个词试试。",
+    "clear": "清除搜索",
+    "groups": {
+      "logo": {
+        "title": "Logo",
+        "description": "点阵球标志和 88OS 字样。"
+      },
+      "patterns": {
+        "title": "图案",
+        "description": "六种像素图案，用于封面、幻灯片和章节标题。"
+      },
+      "motion": {
+        "title": "动效",
+        "description": "用于营销页面的粒子和动效。"
+      },
+      "buttons": {
+        "title": "按钮",
+        "description": "用户可以执行的操作。"
+      },
+      "forms": {
+        "title": "表单",
+        "description": "输入和选择数据。"
+      },
+      "badges": {
+        "title": "徽章",
+        "description": "状态、优先级、逾期和中性标签。"
+      },
+      "cards": {
+        "title": "卡片",
+        "description": "任务、KPI 和内容块。"
+      },
+      "data": {
+        "title": "数据",
+        "description": "表格、列表、看板和图表。"
+      },
+      "overlays": {
+        "title": "浮层",
+        "description": "对话框、轻提示和命令面板。"
+      },
+      "navigation": {
+        "title": "导航",
+        "description": "顶部栏、标签页和底部导航栏。"
+      },
+      "fabric": {
+        "title": "Fabric",
+        "description": "Agent 节点和工作流图，88OS 独有的部分。"
+      },
+      "agents": {
+        "title": "Agent",
+        "description": "Agent、进度、失败的运行、审批请求、云电脑，以及 Agent 生成的文件。"
+      },
+      "states": {
+        "title": "状态",
+        "description": "空、加载中、错误和 Agent 状态。"
+      }
+    },
+    "page": {
+      "import": "导入",
+      "examples": "示例",
+      "preview": "预览",
+      "code": "代码",
+      "props": "属性",
+      "name": "名称",
+      "type": "类型",
+      "default": "默认值",
+      "description": "说明",
+      "noProps": "没有自己的属性。",
+      "do": "应该",
+      "dont": "不应该",
+      "a11y": "无障碍"
+    }
+  },
+  "copy": {
+    "copy": "复制",
+    "copied": "已复制",
+    "select": "请手动选中文字复制"
   }
 }

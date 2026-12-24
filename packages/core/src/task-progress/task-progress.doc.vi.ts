@@ -22,4 +22,7 @@ export const doc = {
     basic: 'Tiến độ công việc',
     unit: 'Với chữ của bạn',
   },
+  previews: {
+    basic: '<TaskProgress title="Báo cáo về đối thủ" unit="bước" done={3} total={5} />',
+  },
 } satisfies Translation<typeof english>

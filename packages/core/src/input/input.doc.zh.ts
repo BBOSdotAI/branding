@@ -27,4 +27,8 @@ export const doc = {
     hint: '文本输入框',
     error: '有错误的输入框',
   },
+  previews: {
+    hint: '<Input label="任务标题" name="title" placeholder="MCP Sync Server" hint="尽量简短。" />',
+    error: '<Input label="截止日期" name="due" defaultValue="31/02/2026" error="该日期不存在。请按 日/月/年 输入，例如 28/02/2026。" />',
+  },
 } satisfies Translation<typeof english>

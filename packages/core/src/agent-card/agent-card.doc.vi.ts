@@ -23,4 +23,8 @@ export const doc = {
     linked: 'Agent có trang riêng',
     plain: 'Agent không có trang',
   },
+  previews: {
+    linked: '<AgentCard name={<a href="#agent-3">Research Agent</a>} agentRole="specialist" roleLabel="Chuyên môn" stateLabel="Đang chạy" state="running" />',
+    plain: '<AgentCard name="Lookup Agent" agentRole="atomic" roleLabel="Đơn lẻ" stateLabel="Rảnh" state="idle" />',
+  },
 } satisfies Translation<typeof english>

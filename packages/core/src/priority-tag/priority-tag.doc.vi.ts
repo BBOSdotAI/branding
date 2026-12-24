@@ -17,4 +17,7 @@ export const doc = {
     all: 'Mức ưu tiên của công việc',
     translated: 'Bằng ngôn ngữ khác',
   },
+  previews: {
+    all: '<><PriorityTag priority="p0">P0 Nghiêm trọng</PriorityTag><PriorityTag priority="p1">P1 Cao</PriorityTag><PriorityTag priority="p2">P2 Bình thường</PriorityTag><PriorityTag priority="p3">P3 Thấp</PriorityTag></>',
+  },
 } satisfies Translation<typeof english>

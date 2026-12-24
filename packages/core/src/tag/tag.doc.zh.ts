@@ -17,4 +17,7 @@ export const doc = {
     labels: '标签',
     overdue: '逾期',
   },
+  previews: {
+    overdue: '<Tag overdue>已逾期 2 天</Tag>',
+  },
 } satisfies Translation<typeof english>

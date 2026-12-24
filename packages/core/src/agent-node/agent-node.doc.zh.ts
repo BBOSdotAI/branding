@@ -22,4 +22,8 @@ export const doc = {
     states: '各种状态',
     step: '没有状态的步骤',
   },
+  previews: {
+    states: '<div><AgentNode name="Research Agent" stateLabel="运行中" state="running" /> <AgentNode name="Review Agent" stateLabel="已结束" state="done" /></div>',
+    step: '<AgentNode name="触发器" detail="新线索" />',
+  },
 } satisfies Translation<typeof english>

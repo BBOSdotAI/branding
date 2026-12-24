@@ -37,6 +37,9 @@ const CASES = {
   'a prop that is not documented': [({ edit }) => edit('src/button/button.tsx', '  loading?: boolean', '  loading?: boolean\n  extra?: boolean'), /prop "extra" is not documented/],
   'a documented prop that does not exist': [({ edit }) => edit('src/button/button.doc.ts', "  props: {", "  props: {\n    size: { type: 'string', description: 'x' },"), /documents "size", which Button does not have/],
   'a translation without a key': [({ edit }) => edit('src/button/button.doc.zh.ts', "    icon: '仅图标',\n", ''), /button\.doc\.zh\.ts: .*icon/],
+  'a preview that does not compile': [({ edit }) => edit('src/badge/badge.doc.vi.ts', 'status="backlog"', 'status="loud"'), /preview--badge--vi--all\.tsx: .*loud/],
+  'a preview with other elements': [({ edit }) => edit('src/badge/badge.doc.zh.ts', "all: '<>", "all: '<><hr />"), /badge\.doc\.zh\.ts: preview "all" does not have the elements of the English example/],
+  'a preview of an example that does not exist': [({ edit }) => edit('src/badge/badge.doc.vi.ts', '  previews: {', `  previews: {\n    none: '<StatusBadge status="done" />',`), /badge\.doc\.vi\.ts: .*none/],
   'an example that does not compile': [({ edit }) => edit('src/button/button.doc.ts', 'variant="primary" loading', 'variant="loud" loading'), /example--button--loading\.tsx: .*loud/],
 }
 

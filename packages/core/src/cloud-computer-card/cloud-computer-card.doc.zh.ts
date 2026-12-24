@@ -23,4 +23,8 @@ export const doc = {
     basic: '云电脑',
     unknown: '含未知数值',
   },
+  previews: {
+    basic: '<CloudComputerCard labels={{ cpu: \'CPU\', memory: \'内存\', storage: \'存储\', unknown: \'无数据\' }} name="Cloud Computer 01" cpu={32} memory={68} storage={24} />',
+    unknown: '<CloudComputerCard labels={{ cpu: \'CPU\', memory: \'内存\', storage: \'存储\', unknown: \'无数据\' }} name="Cloud Computer 02" cpu={6} memory={100} storage={null} />',
+  },
 } satisfies Translation<typeof english>

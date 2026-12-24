@@ -20,4 +20,7 @@ export const doc = {
   examples: {
     tasks: 'Công việc',
   },
+  previews: {
+    tasks: '<Table label="Công việc" columns={[{ key: \'id\', header: \'ID\', mono: true }, { key: \'title\', header: \'Tên\', wrap: true }, { key: \'status\', header: \'Trạng thái\' }, { key: \'hours\', header: \'Số giờ\', numeric: true }]} rows={[{ id: \'31\', cells: { id: \'TASK-031\', title: \'MCP Sync Server\', status: <StatusBadge status="progress">Đang làm</StatusBadge>, hours: \'12.5\' } }]} />',
+  },
 } satisfies Translation<typeof english>

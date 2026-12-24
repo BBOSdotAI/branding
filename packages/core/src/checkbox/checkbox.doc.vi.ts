@@ -22,4 +22,7 @@ export const doc = {
   examples: {
     notify: 'Hộp kiểm',
   },
+  previews: {
+    notify: '<Checkbox label="Báo cho người làm qua Telegram" name="notify" defaultChecked />',
+  },
 } satisfies Translation<typeof english>

@@ -20,4 +20,7 @@ export const doc = {
   examples: {
     leads: '线索受理',
   },
+  previews: {
+    leads: '<Workflow label="线索接收" start={{ name: \'触发器\', detail: \'新线索\' }} agents={[{ name: \'Research Agent\', state: \'done\', stateLabel: \'已结束\' }, { name: \'Content Agent\', state: \'running\', stateLabel: \'运行中\' }, { name: \'Publish Agent\', state: \'idle\', stateLabel: \'空闲\' }]} end={{ name: \'报告\', detail: \'Telegram\' }} />',
+  },
 } satisfies Translation<typeof english>

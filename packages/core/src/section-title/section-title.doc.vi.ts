@@ -20,4 +20,7 @@ export const doc = {
   examples: {
     part: 'Một phần của bộ slide',
   },
+  previews: {
+    part: '<SectionTitle eyebrow="Phần 2" title="Một agent điều phối cả nhóm" pattern="orbital" />',
+  },
 } satisfies Translation<typeof english>

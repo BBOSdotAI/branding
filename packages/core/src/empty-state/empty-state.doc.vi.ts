@@ -25,4 +25,8 @@ export const doc = {
     empty: 'Trống',
     error: 'Lỗi',
   },
+  previews: {
+    empty: '<EmptyState title="Chưa có công việc nào" action={<Button variant="primary">Tạo công việc</Button>}>Tạo công việc đầu tiên, hoặc gửi một việc cho bot Telegram.</EmptyState>',
+    error: '<EmptyState role="alert" title="Chưa tải được công việc" action={<Button>Thử lại</Button>}>Không kết nối được máy chủ. Dữ liệu của bạn vẫn an toàn.</EmptyState>',
+  },
 } satisfies Translation<typeof english>

@@ -22,4 +22,8 @@ export const doc = {
     basic: '任务进度',
     unit: '使用自定义单位',
   },
+  previews: {
+    basic: '<TaskProgress title="竞品报告" unit="步" done={3} total={5} />',
+    unit: '<TaskProgress title="发送发票" done={4} total={6} unit="张发票" />',
+  },
 } satisfies Translation<typeof english>

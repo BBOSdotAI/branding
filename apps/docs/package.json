@@ -3,12 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "pnpm --filter @88os/core build",
+    "generate": "pnpm --filter @88os/core build && node scripts/generate-previews.mjs",
+    "predev": "pnpm generate",
     "dev": "next dev",
-    "prebuild": "pnpm --filter @88os/core build",
+    "prebuild": "pnpm generate",
     "build": "next build",
     "start": "next start",
-    "check": "next typegen && tsc",
+    "precheck": "pnpm generate",
+    "check": "next typegen && tsc && node --test scripts/*.test.mjs",
     "check:browser": "pnpm build && node --test checks/*.check.mjs"
   },
   "dependencies": {
@@ -28,6 +30,7 @@
     "@types/react-dom": "19.3.0",
     "axe-core": "4.14.1",
     "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
     "typescript": "5.9.3"
   }
 }

@@ -23,4 +23,7 @@ export const doc = {
   examples: {
     saved: 'Sau khi lưu',
   },
+  previews: {
+    saved: '<><Toaster dismissLabel="Đóng" label="Thông báo" /><Button onClick={() => toast({ title: \'Đã tạo công việc\', description: \'TASK-043 đang ở mục “Chờ xếp lịch”.\' })}>Tạo công việc</Button></>',
+  },
 } satisfies Translation<typeof english>

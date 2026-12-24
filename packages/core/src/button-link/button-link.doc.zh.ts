@@ -25,4 +25,8 @@ export const doc = {
     link: '按钮样式的链接',
     render: '使用路由链接',
   },
+  previews: {
+    link: '<ButtonLink href="#tasks">查看任务</ButtonLink>',
+    render: '<ButtonLink variant="primary" render={<a href="#new" />}>创建任务</ButtonLink>',
+  },
 } satisfies Translation<typeof english>

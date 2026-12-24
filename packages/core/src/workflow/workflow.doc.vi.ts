@@ -20,4 +20,7 @@ export const doc = {
   examples: {
     leads: 'Tiếp nhận lead',
   },
+  previews: {
+    leads: '<Workflow label="Tiếp nhận khách tiềm năng" start={{ name: \'Kích hoạt\', detail: \'Khách tiềm năng mới\' }} agents={[{ name: \'Research Agent\', state: \'done\', stateLabel: \'Xong\' }, { name: \'Content Agent\', state: \'running\', stateLabel: \'Đang chạy\' }, { name: \'Publish Agent\', state: \'idle\', stateLabel: \'Rảnh\' }]} end={{ name: \'Báo cáo\', detail: \'Telegram\' }} />',
+  },
 } satisfies Translation<typeof english>

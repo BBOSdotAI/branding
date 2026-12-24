@@ -8,6 +8,8 @@ export const shared = stylex.create({
     paddingInline: { default: 'var(--os-space-4)', '@media (min-width: 640px)': 'var(--os-space-8)' },
   },
   muted: { color: 'var(--os-muted)' },
+  // Read by screen readers only.
+  hidden: { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' },
   eyebrow: {
     color: 'var(--os-muted)',
     fontFamily: 'var(--os-font-mono)',

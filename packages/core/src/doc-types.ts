@@ -19,4 +19,6 @@ export type Translation<Doc extends ComponentDoc> = {
   guidelines: { do: Record<keyof Doc['guidelines']['do'], string>; dont: Record<keyof Doc['guidelines']['dont'], string> }
   a11y: Record<keyof Doc['a11y'], string>
   examples: Record<keyof Doc['examples'], string>
+  /** For an example that shows words: the same code with them translated, also those a component writes by itself. The docs show it, next to the English code. */
+  previews?: Partial<Record<keyof Doc['examples'], string>>
 }

@@ -18,4 +18,7 @@ export const doc = {
   examples: {
     dock: 'Thanh ứng dụng',
   },
+  previews: {
+    dock: '<AppDock label="Ứng dụng" items={[{ label: \'Trang chủ\', href: \'#home\', current: true, icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg> }, { label: \'Công việc\', href: \'#tasks\', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h14v14H5z" /></svg> }, { label: \'Nhóm\', href: \'#team\', icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4l8 16H4z" /></svg> }]} />',
+  },
 } satisfies Translation<typeof english>

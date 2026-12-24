@@ -15,4 +15,7 @@ export const doc = {
   examples: {
     cards: '三张卡片',
   },
+  previews: {
+    cards: '<Reveal style={{ display: \'grid\', gap: 16 }}><Card title="分配">把工作交给人或 Agent。</Card><Card title="审核">管理员批准工作。</Card><Card title="报告">报告发送到 Telegram。</Card></Reveal>',
+  },
 } satisfies Translation<typeof english>

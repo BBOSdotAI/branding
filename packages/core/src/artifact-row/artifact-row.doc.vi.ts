@@ -23,4 +23,7 @@ export const doc = {
   examples: {
     list: 'Danh sách file',
   },
+  previews: {
+    list: '<ArtifactList><ArtifactRow name="Phân tích thị trường.pdf" author="Research Agent" version="1.2" versionLabel="Phiên bản" openLabel="Mở" href="#a1" /><ArtifactRow name="Bài đăng tuần 52.docx" author="Content Agent" version={3} versionLabel="Phiên bản" openLabel="Mở" href="#a2" /></ArtifactList>',
+  },
 } satisfies Translation<typeof english>
