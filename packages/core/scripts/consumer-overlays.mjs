@@ -1,10 +1,10 @@
-// The tabs and the toast next to the old kit. consumer.check.mjs imports it.
+// The tabs and the toast. consumer.check.mjs imports it.
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
-import { axeViolations, bareDifferences, box, compareElements, differences, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
-import { OLD_TABS, OLD_TOAST, TEXT, TITLE } from './consumer-overlays-page.mjs'
+import { axeViolations, bareDifferences, differences, openPage, readStyles } from './consumer-browser.mjs'
+import { TITLE } from './consumer-overlays-page.mjs'
 
 const touch = { hasTouch: true, isMobile: true, reducedMotion: 'reduce' }
 const tabs = (page) => page.getByRole('tab')
@@ -20,37 +20,13 @@ for (const [device, options] of Object.entries({
   'touch, reduced motion': touch,
   'narrow screen': { viewport: { width: 320, height: 700 } },
 })) {
-  test(`${device}: the tabs have the computed styles and the boxes of the old kit`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/overlays', options), openOldKit(t, OLD_TABS, options)])
-    assert.deepEqual([
-      ...await compareElements('list', page.getByRole('tablist'), old.getByRole('tablist')),
-      ...await compareElements('tab', tabs(page), tabs(old)),
-    ], [])
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    if (options.hasTouch) for (const tab of await tabs(page).all()) assert.ok((await tab.boundingBox()).height >= 44)
-  })
-
-  test(`${device}: the toast has the place, size and look of the old kit`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/overlays', options), openOldKit(t, OLD_TOAST, options)])
+  test(`${device}: the toast is on the screen`, async (t) => {
+    const page = await openPage(t, '/overlays', options)
     await save(page)
-    await item(page).hover() // holds it
-    await old.locator('.os-toast').evaluate((element) => element.showPopover())
-    const text = ['font-family', 'font-size', 'line-height', 'color', 'margin-top']
-    const read = async (root, parts) => {
-      const all = []
-      for (const [locator, names] of parts(root)) {
-        const styles = await readStyles(locator)
-        all.push([await box(locator), ...names.map((name) => `${name}: ${styles[name]}`)])
-      }
-      return all
-    }
-    const surface = [...text.slice(0, 4), 'padding-left', 'border-top', 'border-top-left-radius', 'background-color', 'row-gap', 'opacity', 'transition-duration']
-    const parts = (title) => (root) => [[root, surface], [root.locator(title), [...text, 'font-weight']], [root.getByText(TEXT), text],
-      [root.getByRole('button'), [...text, 'border-top-color', 'background-color', 'min-height']]]
-    // strong is inline in the old kit: the paragraph around it is the box to compare with.
-    const before = await read(old.locator('.os-toast'), parts('p:first-child'))
-    before[1] = [before[1][0], ...(await read(old.locator('.os-toast'), (root) => [[root.locator('strong'), [...text, 'font-weight']]]))[0].slice(1)]
-    assert.deepEqual(await read(item(page), parts(':scope > :first-child')), before)
+    await page.waitForTimeout(600) // longer than the motion that brings it in
+    const { x, y, width, height } = await item(page).boundingBox()
+    const screen = page.viewportSize()
+    assert.ok(x >= 0 && y >= 0 && x + width <= screen.width && y + height <= screen.height, JSON.stringify({ x, y, width, height }))
   })
 }
 

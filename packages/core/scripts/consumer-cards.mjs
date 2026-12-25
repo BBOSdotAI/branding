@@ -1,55 +1,8 @@
-// The cards and states next to the old kit. consumer.check.mjs imports it, so that one app serves all.
+// The cards and states. consumer.check.mjs imports it, so that one app serves all.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
-import { bareDifferences, compareElements, differences, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
-import { OLD_CARDS } from './consumer-cards-page.mjs'
-
-// [here, in the old kit], inside the element of the case.
-const STATE = [[':scope', ':scope'], ['svg', 'svg'], ['h3', 'h3'], [':scope > h3 + div', 'p'], ['button', 'button']]
-const PARTS = {
-  content: [[':scope', ':scope'], ['h3', 'h3'], [':scope > h3 + div', 'p'], [':scope > div:last-child', '.os-row'], ['a', 'a']],
-  empty: STATE,
-  error: STATE,
-  loading: [[':scope', ':scope'], ['span', 'span'], ['[role="status"] > div', ':scope > div']],
-  kpi: [[':scope', ':scope'], ...[1, 2, 3].map((n) => [`:scope > div:nth-child(${n})`, `:scope > p:nth-child(${n})`])],
-  tags: [[':scope > span', ':scope > span']],
-  task: [[':scope', ':scope'], [':scope > div:first-child', '.os-row'], [':scope > div:first-child > span', '.os-row > span'], ['h3', 'h3'], ['h3 a', 'h3 a'], [':scope > h3 + div', 'p'], [':scope > span', ':scope > span']],
-}
-// Kept on purpose. The space above the action is on the element around it. The bars are in one Skeleton, not in the card itself,
-// so the card has one row and the hidden label is placed from there. A pulse has no fixed opacity.
-const SPACE = /^(margin-top|margin-block-start): 0px/
-const WRAPPED = /^((margin-top|margin-block-start): 0px|overflow-wrap:|grid-template-columns:)/
-const KEPT = { empty: WRAPPED, error: WRAPPED, loading: /^(opacity|grid-template-rows|top|right|bottom|left|inset-[a-z-]+):/ }
-
-for (const [device, options] of Object.entries({
-  desktop: {},
-  'touch, reduced motion': { hasTouch: true, isMobile: true, reducedMotion: 'reduce' },
-  'narrow screen': { viewport: { width: 320, height: 700 } },
-})) {
-  test(`${device}: the cards and states have the computed styles and the boxes of the old kit, at rest, on hover and with the focus`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/cards', options), openOldKit(t, OLD_CARDS, options)])
-    const all = []
-    for (const [name, parts] of Object.entries(PARTS)) {
-      const compare = async (state, [here, there]) => {
-        all.push(...await compareElements(`${name} ${here} ${state}`, page.locator(`[data-case="${name}"]`).locator(here), old.locator(`[data-case="${name}"]`).locator(there), KEPT[name]))
-      }
-      for (const pair of parts) await compare('at rest', pair)
-      for (const pair of parts.filter(([here]) => here === 'a' || here === 'button')) {
-        const controls = [page, old].map((target, index) => target.locator(`[data-case="${name}"]`).locator(pair[index]))
-        await Promise.all(controls.map((locator) => locator.hover()))
-        await compare('on hover', pair)
-        await Promise.all([page, old].map((target) => target.mouse.move(999, 699)))
-        await Promise.all([page, old].map((target) => target.keyboard.press('Shift')))
-        await Promise.all(controls.map((locator) => locator.focus()))
-        await compare('with the focus', pair)
-        await Promise.all(controls.map((locator) => locator.blur()))
-      }
-    }
-    assert.deepEqual(all, [])
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  })
-}
+import { bareDifferences, openPage, readStyles } from './consumer-browser.mjs'
 
 test('cards: the link of the router passed to ButtonLink by a Server Component changes the page without a reload', async (t) => {
   const page = await openPage(t, '/cards')
@@ -90,23 +43,13 @@ test('cards: a theme on a part of the page reaches every card and state in it', 
   await pick('[data-case="task"] > span', { color: probe('bg'), 'background-color': probe('text') })
 })
 
-test('cards: a task card hovers like the old kit, and its focus ring goes around the card', async (t) => {
-  const [page, old] = await Promise.all([openPage(t, '/cards'), openOldKit(t, OLD_CARDS)])
-  const [card, was] = [page, old].map((target) => target.locator('[data-case="task"]').first())
-  await Promise.all([card, was].map((target) => target.hover({ position: { x: 5, y: 5 } })))
-  assert.deepEqual(await compareElements('on hover', card, was), [])
-  await Promise.all([page, old].map((target) => target.keyboard.press('Shift')))
-  await Promise.all([card, was].map((target) => target.locator('a').focus()))
-  const [ring, oldRing] = await Promise.all([readStyles(card), readStyles(was.locator('a'), '::after')])
-  for (const name of ['outline-style', 'outline-width', 'outline-color']) assert.equal(ring[name], oldRing[name], name)
-  // The old ring is 2px off the inside of the 1px border.
-  assert.deepEqual([ring['outline-offset'], oldRing['outline-offset'], (await readStyles(card.locator('a')))['outline-style']], ['1px', '2px', 'none'])
-})
-
-test('cards: the dots of the statuses have the look of the old kit', async (t) => {
-  const [page, old] = await Promise.all([openPage(t, '/cards'), openOldKit(t, OLD_CARDS)])
-  const dots = await Promise.all([page, old].map(async (target) => Promise.all([0, 1, 2, 3, 4, 5].map((index) => readStyles(target.locator('[data-case="tags"] > span').nth(index), '::before')))))
-  assert.deepEqual(dots[0].flatMap((dot, index) => differences(dot, dots[1][index])), [])
+test('cards: the focus ring of a task card goes around the card', async (t) => {
+  const page = await openPage(t, '/cards')
+  const card = page.locator('[data-case="task"]').first()
+  await page.keyboard.press('Shift')
+  await card.locator('a').focus()
+  const ring = await readStyles(card)
+  assert.deepEqual([ring['outline-style'], ring['outline-offset'], (await readStyles(card.locator('a')))['outline-style']], ['solid', '1px', 'none'])
 })
 
 test('cards: the ring of a task card shows also when the child is a button', async (t) => {

@@ -1,68 +1,8 @@
-// The agent components next to the old kit. consumer.check.mjs imports it.
+// The agent components. consumer.check.mjs imports it.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
-import { OLD_AGENTS } from './consumer-agents-page.mjs'
-import { bareDifferences, coloursAt, compareElements, differences, mostOff, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
-
-// [here, in the old kit], inside the element of the case.
-const PARTS = {
-  agent: [[':scope', ':scope'], [':scope > div', ':scope > div'], ['h3', 'h3'], ['h3 a', 'h3 a'], [':scope > div > h3 + div', 'p'], [':scope > div > span', 'span']],
-  failed: [[':scope', ':scope'], [':scope > div:first-child', ':scope > div:first-child'], [':scope > div:first-child > span', 'span'], ['h3', 'h3'],
-    [':scope > h3 + div', 'h3 + p'], [':scope > h3 + div + div', 'h3 + p + p'], ['button', 'button'], [':scope > div:last-child', ':scope > div:last-child']],
-  states: [[':scope > span', ':scope > span']],
-  marks: [[':scope > span', ':scope > span']],
-  progress: [[':scope', ':scope'], [':scope > div', '.os-row'], ['h3', 'h3'], ['h3 svg', 'h3 svg'], [':scope > div > span', '.os-row > span'], ['progress', 'progress']],
-  computer: [[':scope', ':scope'], ['h3', 'h3'], ['h3 svg', 'h3 svg'], ['dl', 'dl'], ['dt', 'dt'], ['dd', 'dd'], ['meter', 'meter'], ['dd > span', 'dd > span']],
-  files: [[':scope', ':scope'], ['li', 'li'], ['a', 'a'], ['a > span', 'a > span'], ['small', 'small'], ['a > svg', 'a > svg']],
-}
-
-for (const [device, options] of Object.entries({
-  desktop: {},
-  'touch, reduced motion': { hasTouch: true, isMobile: true, reducedMotion: 'reduce' },
-  'narrow screen': { viewport: { width: 320, height: 700 } },
-})) {
-  test(`${device}: the agent cards, the failed run and the marks have the computed styles and the boxes of the old kit`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/agents', options), openOldKit(t, OLD_AGENTS, options)])
-    const all = []
-    for (const [name, parts] of Object.entries(PARTS)) {
-      for (const [here, there] of parts) {
-        all.push(...await compareElements(`${name} ${here}`, page.locator(`[data-case="${name}"]`).locator(here), old.locator(`[data-case="${name}"]`).locator(there)))
-      }
-    }
-    assert.deepEqual(all, [])
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  })
-}
-
-test('agents: the cards look the same in the pixels, shapes included, and so do the dots', async (t) => {
-  const options = { reducedMotion: 'reduce' }
-  const [page, old] = await Promise.all([openPage(t, '/agents', options), openOldKit(t, OLD_AGENTS, options)])
-  for (let index = 0; index < 5; index++) {
-    const shots = await Promise.all([page, old].map((target) => target.locator('[data-case="agent"]').nth(index).screenshot()))
-    const off = await mostOff(old, shots)
-    assert.ok(off >= 0 && off <= 8, `agent card ${index} differs by ${off}`) // anti-aliasing only
-  }
-  const dots = await Promise.all([page, old].map((target) => Promise.all([0, 1, 2, 3, 4, 5, 6].map((index) => readStyles(target.locator('[data-case="states"] > span').nth(index), '::before')))))
-  assert.deepEqual(dots[0].flatMap((dot, index) => differences(dot, dots[1][index])), [])
-})
-
-test('agents: the bars look the same in the pixels, and a row of a file on hover and with the focus', async (t) => {
-  const options = { reducedMotion: 'reduce' }
-  const [page, old] = await Promise.all([openPage(t, '/agents', options), openOldKit(t, OLD_AGENTS, options)])
-  for (const [name, index] of [['progress', 0], ['computer', 0], ['computer', 1]]) {
-    const shots = await Promise.all([page, old].map((target) => target.locator(`[data-case="${name}"]`).nth(index).screenshot()))
-    const off = await mostOff(old, shots)
-    assert.ok(off >= 0 && off <= 8, `${name} ${index} differs by ${off}`)
-  }
-  const rows = [page, old].map((target) => target.locator('[data-case="files"] a').first())
-  await Promise.all(rows.map((row) => row.hover()))
-  assert.deepEqual(await compareElements('on hover', ...rows), [])
-  await Promise.all([page, old].map((target) => target.mouse.move(999, 699)))
-  await Promise.all([page, old].map((target) => target.keyboard.press('Shift')))
-  await Promise.all(rows.map((row) => row.focus()))
-  assert.deepEqual(await compareElements('with the focus', ...rows), [])
-})
+import { bareDifferences, coloursAt, openPage, readStyles } from './consumer-browser.mjs'
 
 test('agents: a screen reader gets the name and the value of each bar', async (t) => {
   const page = await openPage(t, '/agents')

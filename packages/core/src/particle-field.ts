@@ -1,4 +1,4 @@
-// Animates the dots on one canvas, ported from kit/particle-field.js.
+// Animates the dots on one canvas.
 import { particleModes, type Dot, type ParticleMode } from './particle-modes.ts'
 
 const MORPH_MS = 1200

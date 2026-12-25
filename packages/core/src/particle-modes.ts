@@ -1,4 +1,4 @@
-// Where each dot is, ported from kit/particle-field.js. The unit tests compare the two while the kit is there.
+// Where each dot is.
 const TURN = Math.PI * 2
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
 

@@ -1,18 +1,29 @@
 import { render } from '@testing-library/react'
 import { createRef } from 'react'
 import { expect, test } from 'vitest'
-import { PARTICLE_MODES as OLD_MODES, particlePosition } from '../../../../kit/particle-field.js'
 import { PARTICLE_MODES, particleModes } from '../particle-modes.ts'
 import { ParticleCanvas } from './particle-canvas.tsx'
 
-test('the five modes of the kit', () => {
-  expect(PARTICLE_MODES).toEqual(OLD_MODES)
+const SIZES = [[1440, 900], [1080, 1350], [390, 120], [96, 96], [1440, 200]]
+
+test('has the five brand modes', () => {
+  expect(PARTICLE_MODES).toEqual(['wave', 'attract', 'disperse', 'orbit', 'sphere'])
 })
 
-test.each(PARTICLE_MODES)('%s puts its dots where the kit puts them', (mode) => {
-  for (const time of [0, 4, 61.5]) {
-    for (let index = 0; index < 50; index++) expect(particleModes[mode](index, 50, time, 640, 200)).toEqual(particlePosition(mode, index, 50, time, 640, 200))
+test.each(PARTICLE_MODES)('%s keeps every dot inside the canvas at any size and time', (mode) => {
+  const outside: string[] = []
+  for (const [width, height] of SIZES) {
+    for (const count of [1, 7, 650]) {
+      for (const time of [0, 3.7, 1000]) {
+        for (let index = 0; index < count; index++) {
+          const { x, y, radius, alpha } = particleModes[mode](index, count, time, width, height)
+          const inside = x - radius >= 0 && x + radius <= width && y - radius >= 0 && y + radius <= height
+          if (!(inside && radius > 0 && alpha >= 0 && alpha <= 1)) outside.push(`${width}x${height} n=${count} t=${time} i=${index}`)
+        }
+      }
+    }
   }
+  expect(outside).toEqual([])
 })
 
 test('a canvas a screen reader skips, with the props and the ref of the project', () => {

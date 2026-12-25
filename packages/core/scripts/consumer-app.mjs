@@ -123,6 +123,8 @@ export default function Page() { return <><Button data-case="themed">Create task
   // In "base", as Tailwind projects write it, with values that must not beat a touch screen or reduced motion.
   'app/themed/theme.css': '@layer base { :root { --os-text: rgb(1, 2, 3); --os-radius: 2px; --os-control: 30px; --os-size-body: 12px; --os-duration-fast: 1s; --os-duration-slow: 1s } }',
   ...PROBE_FILES,
+  // Chrome asks for it once, and the 404 would fail whichever test loads the first page.
+  'public/favicon.ico': '',
 }
 
 const freePort = async () => {

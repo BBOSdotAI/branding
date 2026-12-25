@@ -1,36 +1,12 @@
-// The top bar and the dock next to the old kit. consumer.check.mjs imports it.
+// The top bar and the dock. consumer.check.mjs imports it.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
-import { bareDifferences, compareElements, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
-import { OLD_NAVIGATION } from './consumer-navigation-page.mjs'
+import { bareDifferences, openPage, readStyles } from './consumer-browser.mjs'
 
-// Kept: no mark, so the brand needs no gap; the box around the right side takes the auto margin, not the button in it.
-const BAR = [[':scope', ':scope'], [':scope > :first-child', ':scope > .os-logo', /^(column|row)-gap:/], ['nav', 'nav'], ['ol', 'ol'], ['li', 'li'], ['li a', 'li a'], [':scope > div > *', ':scope > :last-child', /^margin-(left|inline-start):/]]
-// [here, in the old kit, what differs on purpose], inside the element of the case.
-const PARTS = { bar: BAR, linked: BAR, dock: [[':scope', ':scope'], ['a', 'a']] }
 const inCase = (page, name) => page.locator(`[data-case="${name}"]`)
 const heights = (locator) => locator.evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height))
 const touch = { hasTouch: true, isMobile: true, reducedMotion: 'reduce' }
-
-for (const [device, options] of Object.entries({
-  desktop: {},
-  'touch, reduced motion': touch,
-  'narrow screen': { viewport: { width: 320, height: 700 } },
-})) {
-  test(`${device}: the top bar and the dock have the computed styles and the boxes of the old kit`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/navigation', options), openOldKit(t, OLD_NAVIGATION, options)])
-    const all = []
-    for (const [name, parts] of Object.entries(PARTS)) {
-      for (const [here, there, kept] of parts) all.push(...await compareElements(`${name} ${here}`, inCase(page, name).locator(here), inCase(old, name).locator(there), kept))
-    }
-    assert.deepEqual(all, [])
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    if (options.hasTouch) {
-      for (const height of await heights(page.locator('header a, nav a'))) assert.ok(height >= 44, `${height}`)
-    }
-  })
-}
 
 test('navigation: a narrow screen shows the current page only, a long name cut with an ellipsis, and no sideways scroll', async (t) => {
   const page = await openPage(t, '/navigation', { viewport: { width: 320, height: 700 } })

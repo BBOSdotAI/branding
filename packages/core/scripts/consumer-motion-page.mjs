@@ -1,16 +1,7 @@
-// The /particles, /particles-below and /reveal pages, next to kit/particle-field.js and the example "Reveal on scroll" of motion.html.
+// The /particles, /particles-below and /reveal pages of the consumer app.
 export const MODES = ['wave', 'attract', 'disperse', 'orbit', 'sphere']
 
-// window.field runs the first canvas, to compare a change of mode.
-export const OLD_PARTICLES = `<main><div class="os-stack">${MODES.map((mode) => `<canvas data-case="${mode}" aria-hidden="true" style="width: 100%; height: 200px"></canvas>`).join('')}</div></main>
-<script type="module">
-  import { createParticleField } from 'https://kit.test/particle-field.js'
-  for (const canvas of document.querySelectorAll('canvas')) createParticleField(canvas, { mode: canvas.dataset.case })
-  window.started = true
-</script>`
-
 const CARDS = [['Assign', 'Give work to a person or an agent.'], ['Review', 'An admin approves the work before it is completed.'], ['Report', 'Reports go straight to Telegram.']]
-export const OLD_REVEAL = `<main><div class="os-stack"><div class="os-grid" data-case="top">${CARDS.map(([title, text]) => `<article class="os-card"><h3>${title}</h3><p class="os-muted os-text-ui">${text}</p></article>`).join('')}</div></div></main>`
 
 const grid = "style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 16 }}"
 const stack = "style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}"

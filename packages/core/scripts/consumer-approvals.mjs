@@ -1,54 +1,10 @@
-// The approval card next to the old kit, and with Server Actions. consumer.check.mjs imports it.
+// The approval card with Server Actions. consumer.check.mjs imports it.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
-import { OLD_APPROVALS, OLD_REJECT } from './consumer-approvals-page.mjs'
-import { axeViolations, bareDifferences, compareElements, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
+import { axeViolations, bareDifferences, openPage, readStyles } from './consumer-browser.mjs'
 
-const SHARED = [[':scope', ':scope'], [':scope > [role="status"]', ':scope > [role="status"]'], ['h3', 'h3'], ['dl', 'dl'], ['dt', 'dt'], ['dd', 'dd']]
-const DECIDED = [...SHARED, ['[role="status"] > strong', 'strong'], ['[role="status"] > svg', '[role="status"] > svg']]
-// [here, in the old kit], inside the element of the case.
-const PARTS = {
-  pending: [...SHARED, ['[role="status"] > span', '[role="status"] > span'], ['h4', 'h4'], ['li a', 'li a'], [':scope > div:last-child', ':scope > .os-row:last-child'], [':scope > div:last-child > button', ':scope > .os-row:last-child > button']],
-  approved: DECIDED,
-  rejected: DECIDED,
-  expired: DECIDED,
-}
 const inCase = (page, name) => page.locator(`[data-case="${name}"]`)
-
-for (const [device, options] of Object.entries({
-  desktop: {},
-  'touch, reduced motion': { hasTouch: true, isMobile: true, reducedMotion: 'reduce' },
-  'narrow screen': { viewport: { width: 320, height: 700 } },
-})) {
-  test(`${device}: the approval cards have the computed styles and the boxes of the old kit`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/approvals', options), openOldKit(t, OLD_APPROVALS, options)])
-    const all = []
-    for (const [name, parts] of Object.entries(PARTS)) {
-      for (const [here, there] of parts) all.push(...await compareElements(`${name} ${here}`, inCase(page, name).locator(here), inCase(old, name).locator(there)))
-    }
-    assert.deepEqual(all, [])
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    if (options.hasTouch) {
-      for (const button of await page.getByRole('button').all()) assert.ok((await button.boundingBox()).height >= 44)
-    }
-  })
-}
-
-test('approvals: the fields of the reject dialog look as in the old kit', async (t) => {
-  const options = { reducedMotion: 'reduce' }
-  const [page, old] = await Promise.all([openPage(t, '/approvals', options), openOldKit(t, OLD_REJECT, options)])
-  await old.evaluate(() => document.querySelector('dialog').showModal())
-  await inCase(page, 'pending').getByRole('button', { name: 'Reject' }).click()
-  await page.getByRole('dialog').waitFor()
-  await page.mouse.move(999, 699)
-  const all = []
-  for (const part of ['h2', 'p', 'label', 'textarea', 'button[type="submit"]', 'button[type="button"]']) {
-    // Kept: a native <dialog> sets user-select, and a heading or a paragraph without padding has no use for box-sizing.
-    all.push(...await compareElements(part, page.getByRole('dialog').locator(part), old.locator('dialog').locator(part), /^(user-select|box-sizing):/))
-  }
-  assert.deepEqual(all, [])
-})
 
 test('approvals: a Server Action that accepts gets one decision, even on a double click, and the card stays locked', async (t) => {
   const page = await openPage(t, '/approvals')

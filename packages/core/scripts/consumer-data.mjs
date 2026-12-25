@@ -1,46 +1,19 @@
-// The table, the dense list and the board next to the old kit. consumer.check.mjs imports it.
+// The table, the dense list and the board. consumer.check.mjs imports it.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
-import { bareDifferences, compareElements, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
-import { OLD_DATA } from './consumer-data-page.mjs'
+import { bareDifferences, openPage, readStyles } from './consumer-browser.mjs'
 
-const touch = { hasTouch: true, isMobile: true, reducedMotion: 'reduce' }
 const inCase = (page, name) => page.locator(`[data-case="${name}"]`)
-// [case, selector here and in the old kit, what differs on purpose]
-const PARTS = [
-  ['table', ':scope'], ['table', 'table'], ['table', 'thead'], ['table', 'tbody'], ['table', 'tr'], ['table', 'th'], ['table', 'td'],
-  ['list', ':scope'], ['list', 'li'], ['list', 'a'], ['list', 'a > span'],
-  // Kept: a long word in a row with a second line breaks, where the old one stuck out.
-  ['approvals', 'li'], ['approvals', 'a'], ['approvals', 'a > span', /^(overflow-wrap|word-wrap):/], ['approvals', 'a > span > span', /^(overflow-wrap|word-wrap):/],
-  ['board', ':scope'], ['board', 'section'], ['board', 'header'], ['board', 'h2'], ['board', 'header > span'], ['board', 'article'],
-]
 const noSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
 
-for (const [device, options] of Object.entries({
-  desktop: {},
-  'touch, reduced motion': touch,
-  'narrow screen': { viewport: { width: 320, height: 700 } },
-})) {
-  test(`${device}: the table, the dense list and the board have the computed styles and the boxes of the old kit`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/data', options), openOldKit(t, `<main>${OLD_DATA}</main>`, options)])
-    const all = []
-    for (const [name, part, kept] of PARTS) all.push(...await compareElements(`${name} ${part}`, inCase(page, name).locator(part), inCase(old, name).locator(part), kept))
-    assert.deepEqual(all, [])
-    assert.ok(await noSideways(page))
-    for (const link of await inCase(page, 'list').locator('a').all()) assert.ok((await link.boundingBox()).height >= 44)
-  })
-}
-
-test('data: a row under the pointer has the background of the old kit', async (t) => {
-  const [page, old] = await Promise.all([openPage(t, '/data'), openOldKit(t, `<main>${OLD_DATA}</main>`)])
-  for (const [name, row] of [['table', 'tbody tr'], ['list', 'a'], ['approvals', '[aria-current]']]) {
-    const found = []
-    for (const target of [page, old]) {
-      await inCase(target, name).locator(row).first().hover()
-      found.push((await readStyles(inCase(target, name).locator(row).first()))['background-color'])
-    }
-    assert.equal(found[0], found[1], name)
+test('data: a row under the pointer stands out', async (t) => {
+  const page = await openPage(t, '/data', { reducedMotion: 'reduce' })
+  for (const [name, row] of [['table', 'tbody tr'], ['list', 'a']]) {
+    const target = inCase(page, name).locator(row).first()
+    const before = (await readStyles(target))['background-color']
+    await target.hover()
+    assert.notEqual((await readStyles(target))['background-color'], before, name)
   }
 })
 

@@ -1,18 +1,13 @@
-// The dot field next to kit/particle-field.js. consumer.check.mjs imports it.
+// The dot field. consumer.check.mjs imports it.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
-import { app, compareElements, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
-import { MODES, OLD_PARTICLES } from './consumer-motion-page.mjs'
+import { app, openPage, readStyles } from './consumer-browser.mjs'
+import { MODES } from './consumer-motion-page.mjs'
 
 const still = { reducedMotion: 'reduce' }
 const inCase = (page, name) => page.locator(`[data-case="${name}"]`)
 const pixels = (canvas) => canvas.evaluate((element) => element.toDataURL())
-const openOld = async (t, options) => {
-  const page = await openOldKit(t, OLD_PARTICLES, options)
-  await page.waitForFunction(() => window.started)
-  return page
-}
 /** The width in CSS pixels between the leftmost and the rightmost dot, and the mean colour of the drawn pixels. */
 const dots = (canvas) => canvas.evaluate((element) => {
   // Read through a copy: reading the canvas itself makes Chrome warn.
@@ -31,23 +26,23 @@ const dots = (canvas) => canvas.evaluate((element) => {
 })
 
 for (const [device, options] of Object.entries({ desktop: still, 'narrow screen': { viewport: { width: 320, height: 700 }, ...still } })) {
-  test(`${device}: the still frame of each mode has the pixels and the box of the old kit`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/particles', options), openOld(t, options)])
-    const all = []
+  test(`${device}: each mode draws a still frame with reduced motion`, async (t) => {
+    const page = await openPage(t, '/particles', options)
     for (const mode of MODES) {
-      all.push(...await compareElements(mode, inCase(page, mode), inCase(old, mode)))
-      assert.ok((await dots(inCase(page, mode))).count > 100, mode)
-      assert.ok(await pixels(inCase(page, mode)) === await pixels(inCase(old, mode)), `${mode}: other pixels`)
+      const canvas = inCase(page, mode)
+      assert.ok((await dots(canvas)).count > 100, mode)
+      const first = await pixels(canvas)
+      await page.waitForTimeout(150)
+      assert.ok(first === await pixels(canvas), `${mode}: moved`)
     }
-    assert.deepEqual(all, [])
   })
 }
 
 test('particles: with reduced motion a new mode is drawn at once, as a still frame', async (t) => {
-  const [page, old] = await Promise.all([openPage(t, '/particles', still), openOld(t, still)])
+  const page = await openPage(t, '/particles', still)
   await page.getByRole('button', { name: 'Change mode' }).click()
   await page.waitForTimeout(100)
-  assert.ok(await pixels(inCase(page, 'live')) === await pixels(inCase(old, 'sphere')))
+  assert.ok(await pixels(inCase(page, 'live')) === await pixels(inCase(page, 'sphere')))
 })
 
 test('particles: the dots move, and a new mode moves over from the old one', async (t) => {

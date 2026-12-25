@@ -1,46 +1,11 @@
-// The line chart next to the old kit. consumer.check.mjs imports it.
+// The line chart. consumer.check.mjs imports it.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
-import { compareElements, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
-import { OLD_CHART } from './consumer-data-page.mjs'
+import { openPage, readStyles } from './consumer-browser.mjs'
 
-// In a grid, as the page of the components: it changes the minimum size of the figure.
-const old = `<main><div class="os-stack">${OLD_CHART}</div></main>`
 const chart = (page, name = 'chart') => page.locator(`[data-case="${name}"]`)
 const narrow = { viewport: { width: 320, height: 700 } }
-// Kept: each day stands under its own point, where the old row only spread the days out.
-const ROW = /^(display|justify-content|grid-template-(rows|columns)):/
-const DAY = /^(box|position|left|right|top|bottom|inset[a-z-]*|transform|transform-origin|justify-self|grid-(row|column)-(start|end)|white-space-collapse|text-wrap-mode):/
-const PARTS = [
-  ':scope', 'figcaption', 'figcaption > span', ':scope > div', ':scope > div > div:first-child', ':scope > div > div:first-child > span',
-  'svg', 'svg path', 'details', 'summary',
-]
-
-for (const [device, options] of Object.entries({
-  desktop: {},
-  'touch, reduced motion': { hasTouch: true, isMobile: true, reducedMotion: 'reduce' },
-  'narrow screen': narrow,
-})) {
-  test(`${device}: the line chart has the computed styles and the boxes of the old kit, closed and open`, async (t) => {
-    const [page, before] = await Promise.all([openPage(t, '/data', options), openOldKit(t, old, options)])
-    // The charts below the others start where the old example, alone on its page, does not.
-    for (const name of ['table', 'list', 'approvals', 'board', 'router', 'empty']) await chart(page, name).evaluate((element) => element.remove())
-    const compare = async (parts) => {
-      const all = []
-      for (const [part, kept] of parts) all.push(...await compareElements(part, chart(page).locator(part), chart(before).locator(part), kept))
-      assert.deepEqual(all, [])
-    }
-    const closed = [...PARTS.map((part) => [part]), [':scope > div > div:last-child', ROW], [':scope > div > div:last-child > span', DAY]]
-    await compare(closed)
-    for (const target of [page, before]) {
-      await chart(target).locator('summary').focus()
-      await target.keyboard.press('Enter')
-    }
-    await compare([...closed, ['table'], ['thead'], ['tbody'], ['tr'], ['th'], ['td']])
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  })
-}
 
 for (const [device, options] of Object.entries({ desktop: {}, 'narrow screen': narrow })) {
   test(`${device}: each day stands under its point, and no two days touch`, async (t) => {

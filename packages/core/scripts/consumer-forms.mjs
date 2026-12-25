@@ -1,34 +1,9 @@
-// The form fields next to the old kit. consumer.check.mjs imports it, so that one app serves both.
+// The form fields. consumer.check.mjs imports it, so that one app serves both.
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { PROBE } from './consumer-app.mjs'
-import { compareElements, differences, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
-import { CHOICES, FIELDS } from './consumer-forms-page.mjs'
-
-for (const [device, options] of Object.entries({
-  desktop: {},
-  'touch, reduced motion': { hasTouch: true, isMobile: true, reducedMotion: 'reduce' },
-})) {
-  test(`${device}: every field has the computed styles and the box of the old kit, at rest, on hover and with the focus`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/forms', options), openOldKit(t, Object.values(FIELDS).map(([, markup]) => markup).join(''), options)])
-    const all = []
-    for (const name of Object.keys(FIELDS)) {
-      const controls = [page, old].map((target) => target.locator(`[data-case="${name}"]`))
-      const compare = async (state, select) => all.push(...await compareElements(`${name} ${state}`, ...controls.map(select)))
-      await compare('wrapper', (control) => control.locator('..'))
-      await compare('label and messages', (control) => control.locator('..').locator(':scope > :not(input, select, textarea)'))
-      await compare('at rest', (control) => control)
-      await Promise.all(controls.map((locator) => locator.hover({ force: true })))
-      await compare('on hover', (control) => control)
-      await Promise.all([page, old].map((target) => target.mouse.move(999, 699)))
-      await Promise.all([page, old].map((target) => target.keyboard.press('Shift')))
-      await Promise.all(controls.map((locator) => locator.focus()))
-      await compare('with the focus', (control) => control)
-    }
-    assert.deepEqual(all, [])
-  })
-}
+import { differences, openPage, readStyles } from './consumer-browser.mjs'
 
 test('forms: from a Server Component, every control is named by its label and described by its messages', async (t) => {
   const page = await openPage(t, '/forms')
@@ -71,42 +46,6 @@ test('forms: a field of the next page does not take the id of a field that stays
   assert.equal(await page.evaluate(() => document.activeElement.labels?.[0]?.textContent), 'Task title')
   await page.getByRole('textbox', { name: 'Task title', description: 'Keep it short.' }).waitFor()
 })
-
-for (const [device, options] of Object.entries({
-  desktop: {},
-  'touch, reduced motion': { hasTouch: true, isMobile: true, reducedMotion: 'reduce' },
-  'narrow screen': { viewport: { width: 320, height: 700 } },
-})) {
-  test(`${device}: checkboxes, radios and their groups have the computed styles and the boxes of the old kit`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/forms', options), openOldKit(t, `<div data-choices style="display: grid">${CHOICES[1]}</div>`, options)])
-    const [now, before] = [page, old].map((target) => target.locator('[data-choices] *'))
-    const count = await before.count()
-    assert.equal(await now.count(), count)
-    // The forms above push the group down on the new page: boxes are compared from the corner of the group.
-    const place = (locator) => locator.evaluate((element) => {
-      const [own, group] = [element, element.closest('[data-choices]')].map((node) => node.getBoundingClientRect())
-      return [own.x - group.x, own.y - group.y, own.width, own.height].map(Math.round)
-    })
-    const all = []
-    const compare = async (index, state) => {
-      const tag = await now.nth(index).evaluate((element) => element.tagName)
-      // The text is in a span the kit does not have a class for: only base.css of the kit sets its box sizing.
-      const found = differences(await readStyles(now.nth(index)), await readStyles(before.nth(index))).filter((line) => tag !== 'SPAN' || !line.startsWith('box-sizing: content-box'))
-      const boxes = await Promise.all([place(now.nth(index)), place(before.nth(index))])
-      if (boxes[0].join() !== boxes[1].join()) found.push(`box: ${boxes[0]}, was ${boxes[1]}`)
-      if (found.length) all.push(`${index} ${tag} ${state} -> ${found.join('; ')}`)
-    }
-    for (let index = 0; index < count; index++) await compare(index, 'at rest')
-    await Promise.all([page, old].map((target) => target.keyboard.press('Shift')))
-    for (let index = 0; index < count; index++) {
-      if (!await before.nth(index).evaluate((element) => element.matches('input:enabled'))) continue
-      await Promise.all([now.nth(index).focus(), before.nth(index).focus()])
-      await compare(index, 'with the focus')
-    }
-    assert.deepEqual(all, [])
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  })
-}
 
 test('forms: a theme on a part of the page reaches every form control in it', async (t) => {
   const page = await openPage(t, '/probe')

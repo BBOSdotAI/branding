@@ -1,7 +1,7 @@
 // Run with "pnpm check:consumer". Needs Chrome on this computer.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { app, differences, openOldKit, openPage, readStyles } from './consumer-browser.mjs'
+import { app, openPage, readStyles } from './consumer-browser.mjs'
 import './consumer-agents.mjs'
 import './consumer-approvals.mjs'
 import './consumer-axe.mjs'
@@ -10,6 +10,7 @@ import './consumer-cards.mjs'
 import './consumer-chart.mjs'
 import './consumer-data.mjs'
 import './consumer-forms.mjs'
+import './consumer-layout.mjs'
 import './consumer-navigation.mjs'
 import './consumer-overlays.mjs'
 import './consumer-palette-keys.mjs'
@@ -18,45 +19,6 @@ import './consumer-particles.mjs'
 import './consumer-reveal.mjs'
 import './consumer-theme.mjs'
 import './consumer-workflow.mjs'
-
-const OLD_CLASS = { primary: 'os-btn-primary', secondary: '', ghost: 'os-btn-ghost', danger: 'os-btn-danger' }
-const OLD_STATE = { '': '', disabled: 'disabled', loading: 'aria-busy="true" aria-disabled="true"' }
-const CASES = Object.keys(OLD_CLASS).flatMap((variant) => Object.keys(OLD_STATE).map((state) => ({
-  name: `${variant} ${state}`,
-  old: `<button type="button" class="os-btn ${OLD_CLASS[variant]}" ${OLD_STATE[state]} data-case="${variant} ${state}">Create task</button>`,
-})))
-CASES.push(
-  { name: 'aria-disabled', old: '<button type="button" class="os-btn" aria-disabled="true" data-case="aria-disabled">Create task</button>' },
-  { name: 'icon', old: '<button type="button" class="os-btn os-btn-icon" aria-label="Notifications" data-case="icon">N</button>' },
-  { name: 'fieldset', old: '<fieldset disabled><button type="button" class="os-btn" data-case="fieldset">Create task</button></fieldset>' },
-)
-
-for (const [device, options] of Object.entries({
-  desktop: {},
-  'touch, reduced motion': { hasTouch: true, isMobile: true, reducedMotion: 'reduce' },
-})) {
-  test(`${device}: every button has the computed styles of the old kit, at rest, on hover and with the focus`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/', options), openOldKit(t, CASES.map((entry) => entry.old).join(' '), options)])
-    const all = []
-    for (const { name } of CASES) {
-      const pair = [page, old].map((target) => target.locator(`[data-case="${name}"]`))
-      const compare = async (state, pseudo) => {
-        const [now, before] = await Promise.all(pair.map((locator) => readStyles(locator, pseudo)))
-        const found = differences(now, before)
-        if (found.length) all.push(`${name} ${state} ${pseudo ?? ''} -> ${found.join('; ')}`)
-      }
-      await compare('at rest')
-      if (name.endsWith('loading')) await compare('at rest', '::before')
-      await Promise.all(pair.map((locator) => locator.hover({ force: true })))
-      await compare('on hover')
-      await Promise.all([page, old].map((target) => target.mouse.move(999, 699)))
-      await Promise.all([page, old].map((target) => target.keyboard.press('Shift')))
-      await Promise.all(pair.map((locator) => locator.focus()))
-      await compare('with the focus')
-    }
-    assert.deepEqual(all, [])
-  })
-}
 
 test('the project wins with a class in "utilities", and its reset in "base" loses', async (t) => {
   const page = await openPage(t, '/')
@@ -111,26 +73,11 @@ test('dialog: fades in over 320 ms, and not at all with reduced motion', async (
   }
 })
 
-// max-width: the browser cuts a <dialog> to 322px on a 360px screen, and the kit asks for 328px.
-test('dialog: same place, size and look as the old kit', async (t) => {
-  for (const width of [1000, 360]) {
-    const options = { viewport: { width, height: 700 }, reducedMotion: 'reduce' }
-    const page = await openPage(t, '/', options)
-    await page.getByRole('button', { name: 'Reject' }).click()
-    const old = await openOldKit(t, `<dialog class="os-dialog" aria-label="old" style="max-width: none"><h2>Reject task</h2><p class="os-muted">The task goes back to In Progress.</p>
-      <div class="os-row"><button class="os-btn os-btn-primary">Send back</button><button class="os-btn os-btn-ghost">Cancel</button></div></dialog>`, options)
-    await old.locator('dialog').evaluate((element) => element.showModal())
-    const read = (target) => target.getByRole('dialog').evaluate((dialog) => {
-      const pick = (element, names) => names.map((name) => `${name}: ${getComputedStyle(element).getPropertyValue(name)}`)
-      const text = ['font-family', 'font-size', 'font-weight', 'line-height', 'color', 'margin-top', 'text-wrap']
-      return [
-        ...Object.values(dialog.getBoundingClientRect().toJSON()).map(Math.round),
-        ...pick(dialog, [...text.slice(0, 5), 'padding-left', 'border-top', 'border-top-left-radius', 'background-color', 'row-gap', 'overflow-y']),
-        ...pick(dialog.querySelector('h2'), text), ...pick(dialog.querySelector('p'), text), ...pick(dialog.querySelector('div'), ['display', 'column-gap']),
-      ]
-    })
-    assert.deepEqual(await read(page), await read(old), `at ${width}`)
-  }
+test('dialog: fits a 360px screen', async (t) => {
+  const page = await openPage(t, '/', { viewport: { width: 360, height: 700 }, reducedMotion: 'reduce' })
+  await page.getByRole('button', { name: 'Reject' }).click()
+  const { x, width } = await page.getByRole('dialog').boundingBox()
+  assert.deepEqual([x, width], [16, 328])
 })
 
 test('a theme cannot make a touch target smaller than 44px or bring motion back', async (t) => {
@@ -159,19 +106,13 @@ test('the hidden attribute hides a component, as a prop and set on the element',
   assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE', 'SPAN', 'DIV', 'DIV', 'DIV', 'DIV', 'CANVAS', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
 })
 
-test('base.css: the page and the focus ring look like the old kit', async (t) => {
-  const [page, old] = await Promise.all([openPage(t, '/'), openOldKit(t, '<a href="#">Link</a>')])
+test('base.css: a dark page with the brand font, and the ring on a link of the project', async (t) => {
+  const page = await openPage(t, '/')
   await page.locator('main').evaluate((main) => main.insertAdjacentHTML('beforeend', '<a href="#">Link</a>'))
-  const rings = await Promise.all([page, old].map(async (target) => {
-    await target.keyboard.press('Shift')
-    await target.getByRole('link').focus()
-    const styles = await readStyles(target.getByRole('link'))
-    return [styles['outline-style'], styles['outline-width'], styles['outline-color'], styles['outline-offset']]
-  }))
-  assert.deepEqual(rings[0], rings[1])
-  const names = ['color-scheme', 'background-color', 'color', 'font-family', 'font-size', 'font-variant-numeric', 'line-height', 'margin-top', 'text-size-adjust']
-  for (const element of ['html', 'body']) {
-    const [now, before] = await Promise.all([page, old].map((target) => readStyles(target.locator(element))))
-    assert.deepEqual(names.map((name) => now[name]), names.map((name) => before[name]), element)
-  }
+  await page.keyboard.press('Shift')
+  await page.getByRole('link').focus()
+  const pick = async (selector, names) => { const styles = await readStyles(page.locator(selector)); return names.map((name) => styles[name]) }
+  assert.deepEqual(await pick('a', ['outline-style', 'outline-width', 'outline-color', 'outline-offset']), ['solid', '2px', 'rgb(255, 255, 255)', '2px'])
+  assert.deepEqual(await pick('html', ['color-scheme', 'background-color', 'color']), ['dark', 'rgb(8, 8, 8)', 'rgb(255, 255, 255)'])
+  assert.deepEqual(await pick('body', ['margin-top', 'font-size', 'font-variant-numeric']), ['0px', '16px', 'tabular-nums'])
 })

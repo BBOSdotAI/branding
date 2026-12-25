@@ -1,4 +1,4 @@
-/* What the old kit set on the page. Optional: components bring their own styles. */
+/* For the whole page. Optional: components bring their own styles. */
 @layer components.os.base {
   html {
     background: var(--os-bg);

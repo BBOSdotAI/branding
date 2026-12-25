@@ -1,4 +1,4 @@
-// The /workflow page next to the two examples of kit/components/fabric.html.
+// The /workflow page of the consumer app.
 const ICONS = {
   search: '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
@@ -13,16 +13,6 @@ const NODES = [
 const START = ['Trigger', '', 'New lead', 'bolt']
 const AGENTS = [['Research Agent', 'done', 'Done'], ['Content Agent', 'running', 'Running'], ['Publish Agent', 'idle', 'Idle']]
 const END = ['Report', '', 'Telegram', 'check']
-
-const oldIcon = (name) => name ? `<svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>` : ''
-const oldNode = ([name, state, second, icon]) => `<div class="os-node"${state ? ` data-state="${state}"` : ''}>${oldIcon(icon)}<span>${name} <small>${second}</small></span></div>`
-const connector = (paths, running) => `<svg class="os-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths.map((d, index) => `<path d="${d}"${index === running ? ' data-state="running"' : ''}/>`).join('')}</svg>`
-
-export const OLD_WORKFLOW = `<div class="os-row" data-case="nodes">${NODES.map(oldNode).join('')}</div>
-<div class="os-fabric" data-case="flow"><div class="os-flow">${oldNode(START)}
-  ${connector(['M0 50C50 50 50 14 100 14', 'M0 50H100', 'M0 50C50 50 50 86 100 86'], 1)}
-  <div class="os-flow-branch">${AGENTS.map(oldNode).join('')}</div>
-  ${connector(['M0 14C50 14 50 50 100 50', 'M0 50H100', 'M0 86C50 86 50 50 100 50'])}${oldNode(END)}</div></div>`
 
 const icon = (name) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">${ICONS[name].replaceAll('/>', ' />')}</svg>`
 // A state says its own word; a step has only its detail.

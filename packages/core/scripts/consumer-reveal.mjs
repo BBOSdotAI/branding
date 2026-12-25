@@ -1,8 +1,7 @@
 // Reveal: what is held back, what shows, and when. consumer.check.mjs imports it.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { app, bareDifferences, compareElements, openOldKit, openPage } from './consumer-browser.mjs'
-import { OLD_REVEAL } from './consumer-motion-page.mjs'
+import { app, bareDifferences, openPage } from './consumer-browser.mjs'
 
 const still = { reducedMotion: 'reduce' }
 const items = (page, name) => page.locator(`[data-case="${name}"] > div`)
@@ -60,14 +59,6 @@ test('reveal: without script the content still appears', async (t) => {
   await page.waitForTimeout(1500)
   for (const name of ['top', 'below']) assert.ok((await read(page, name)).every(([opacity]) => opacity === 1), name)
 })
-
-for (const [device, options] of Object.entries({ desktop: still, 'narrow screen': { viewport: { width: 320, height: 700 }, ...still } })) {
-  test(`${device}: the cards inside Reveal have the computed styles and the boxes of the old kit`, async (t) => {
-    const [page, old] = await Promise.all([openPage(t, '/reveal', options), openOldKit(t, OLD_REVEAL, options)])
-    assert.deepEqual(await compareElements('cards', page.locator('[data-case="top"] article'), old.locator('[data-case="top"] article')), [])
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-  })
-}
 
 test('reveal: with styles.css alone, without base.css, the cards look the same', async (t) => {
   assert.deepEqual(await bareDifferences(t, '/reveal', 'main article, main article *'), [])
