@@ -61,6 +61,18 @@ const bad = [
   ['a.css', '.x { transition: all 200ms; }', 'warn:transition-all'],
   ['a.tsx', "<p style={{ transition: 'all 0.2s' }} />", 'warn:transition-all'],
   ['a.tsx', '<p className="transition-all" />', 'warn:transition-all'],
+  ['a.css', '.x { padding: 13px; }', 'warn:off-grid-space'],
+  ['a.css', '.x { margin-inline-start: 0.8rem; }', 'warn:off-grid-space'],
+  ['a.css', '.x { gap: 6px 8px; }', 'warn:off-grid-space'],
+  ['a.css', '.x { margin: -13px auto; }', 'warn:off-grid-space'],
+  ['a.tsx', "<p style={{ paddingTop: '10px' }} />", 'warn:off-grid-space'],
+  ['a.tsx', "const s = create({ a: { rowGap: '10px' } })", 'warn:off-grid-space'],
+  ['a.tsx', '<p className="p-[13px]" />', 'warn:off-grid-space'],
+  ['a.tsx', '<p className="md:gap-x-[7px]" />', 'warn:off-grid-space'],
+  ['a.css', '.x { font-size: 13px; }', 'warn:off-scale-type'],
+  ['a.css', '.x { font: 600 15px/1.5 var(--os-font-sans); }', 'warn:off-scale-type'],
+  ['a.tsx', "<p style={{ fontSize: '1.125rem' }} />", 'warn:off-scale-type'],
+  ['a.tsx', '<p className="text-[13px]" />', 'warn:off-scale-type'],
 ]
 for (const [path, text, expected] of bad) {
   test(`flags ${expected} in ${text}`, () => assert.ok(found(path, text).includes(expected), found(path, text).join()))
@@ -107,6 +119,14 @@ const good = [
   ['a.tsx', "const s = { fontFamily: 'Inter' }"],
   ['a.css', '.x { border: 1px solid var(--red); outline: none; }'],
   ['a.tsx', 'const s = { border: theme.red }'],
+  ['a.css', '.x { margin: -1px; padding: 2px; gap: 12px 1.25rem; }'],
+  ['a.css', '.x { padding: calc(var(--os-space-4) * 2) max(13px, 2vw); margin: 0 auto; }'],
+  ['a.css', '.x { width: 13px; top: 13px; scroll-margin: 13px; --card-gap: 13px; }'],
+  ['a.tsx', '<p style={{ margin: 0, width: "13px", gap: 13 }} />'],
+  ['a.tsx', '<a href="#section-13" className="p-4 gap-[var(--os-space-2)] w-[13px]" />'],
+  // 32px and 24px are the headings on a narrow screen.
+  ['a.css', '.x { font-size: 32px; } .y { font-size: 1.5rem; } .z { font-size: 1.1em; }'],
+  ['a.tsx', '<p className="text-[14px]" />'],
 ]
 for (const [path, text] of good) {
   test(`accepts ${text}`, () => assert.deepEqual(found(path, text), []))

@@ -19,6 +19,10 @@ const NAMES = 'white|black|gr[ae]y|silver|red|orange|yellow|gold|lime|green|teal
 const NAMED_COLOR = new RegExp(`(?<![\\w-])(?:color|background(?:-?color)?|border-?color|fill|stroke)["']?\\s*[:=][\\s"'\`{]*(?:${NAMES})(?![\\w-])`, 'i')
 // In a shorthand the colour follows the line style, which keeps "border: theme.red" out.
 const NAMED_LINE_COLOR = new RegExp(`(?<![\\w-])(?:border(?:-?(?:top|right|bottom|left))?|outline)["']?\\s*:\\s*["'\`]?[^;"'\`{}]*?\\b(?:solid|dashed|dotted|double)\\s+(?:${NAMES})(?![\\w-])`, 'i')
+// With the narrow-screen values, which data/ keeps beside the default: "@media (...): 32px".
+const TYPE_SIZES = new Set(DATA.tokens.filter(({ name }) => name.startsWith('--os-size-'))
+  .flatMap(({ value, media = [] }) => [value, ...media].map((text) => Number(text.match(/([\d.]+)px$/)?.[1]))))
+
 // Browser and Telegram chrome cannot read CSS variables, so the hex value of a token is right there.
 const NEEDS_LITERAL = /theme-?color|background_color|set(?:Header|Background|BottomBar)Color/i
 const PALETTE = /\b(?:bg|text|border(?:-[xytrblse])?|ring|ring-offset|inset-ring|fill|stroke|from|via|to|divide|outline|decoration|shadow|inset-shadow|accent|caret|placeholder)-(?:(?:slate|gray|zinc|neutral|stone|mauve|olive|mist|taupe|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)|white|black)(?![\w-])/
@@ -69,6 +73,36 @@ const FONT_SHORTHAND = /(?<![-\w])font\s*[:=]\s*["'`]?[^;"'`{}]*?\d(?:px|rem|em|
 const foreignFont = (line) => [FONT_FAMILY, FONT_SHORTHAND]
   .map((pattern) => line.match(pattern)?.[1]).find((family) => family && !BRAND_FONTS.has(family.toLowerCase()))
 
+// The value of a declaration ends before a comma or a quote: the next property of a JavaScript style starts there.
+const SPACING = /(?<![\w-])(?:(?:margin|padding)(?:-?(?:top|right|bottom|left|block|inline)(?:-?(?:start|end))?)?|(?:row-?|column-?)?gap)["']?\s*:\s*["'`]?([^;{}"'`,]+)/gi
+const UTILITY_SPACING = /(?<![\w-])-?(?:[pm][trblxyse]?|gap(?:-[xy])?|space-[xy])-\[([^\]]+)\]/g
+const TYPE_SIZE = [
+  /(?<![\w-])font-?size["']?\s*[:=]\s*["'`]?\s*((?:\d*\.)?\d+(?:px|rem))(?![\w-])/gi,
+  /(?<![\w-])font["']?\s*[:=]\s*["'`]?[^;"'`{}()]*?(?<![\w.])((?:\d*\.)?\d+(?:px|rem))(?![\w-])/gi,
+  /(?<![\w-])text-\[((?:\d*\.)?\d+(?:px|rem))\]/g,
+]
+
+// What var(), calc(), max() and the like hold is not a size written by hand.
+function withoutMath(line) {
+  const call = /\b(?:var|calc|min|max|clamp|env)\([^()]*\)/g
+  while (line.search(call) >= 0) line = line.replace(call, ' ')
+  return line
+}
+
+const pixels = (length) => parseFloat(length) * (length.endsWith('rem') ? 16 : 1)
+
+// 1px and 2px are hairlines.
+// shortcut: a unitless number in a React style is px too but is not read, `gap: 13` can be plain data.
+function offGrid(line) {
+  const css = withoutMath(line)
+  return [...css.matchAll(SPACING), ...css.matchAll(UTILITY_SPACING)]
+    .flatMap(([, value]) => value.match(/(?<![a-z\d.])(?:\d*\.)?\d+(?:px|rem)(?![a-z\d-])/gi) ?? [])
+    .find((length) => pixels(length) > 2 && pixels(length) % 4 !== 0)
+}
+
+const offScale = (line) => TYPE_SIZE.flatMap((pattern) => [...line.matchAll(pattern)])
+  .map(([, length]) => length).find((length) => !TYPE_SIZES.has(pixels(length)))
+
 const LINE_RULES = [
   ['raw-color', 'error', 'use an --os-* token', hasRawColor],
   ['unknown-name', 'error', 'is not an 88OS token: see "88os docs tokens"', unknownToken],
@@ -79,6 +113,8 @@ const LINE_RULES = [
   ['font', 'warn', 'is not an 88OS font: use --os-font-sans, --os-font-display or --os-font-mono', foreignFont],
   ['effect', 'warn', 'depth comes from surfaces and borders, not shadow or blur', (line) =>
     /\bshadow-(?:xs|sm|md|lg|xl|2xl)\b|\bdrop-shadow(?:\(|-(?!none))|\bbackdrop-(?:blur|filter)/.test(line) || castsShadow(line)],
+  ['off-grid-space', 'warn', 'is off the 4px grid: use an --os-space-* token', offGrid],
+  ['off-scale-type', 'warn', 'is not an 88OS type size: use an --os-size-* token', offScale],
   ['transition-all', 'warn', 'name the properties that change', (line) =>
     /\btransition(?:-?property)?["']?\s*:\s*["'`]?all\b|\btransition-all\b/i.test(line)],
 ]

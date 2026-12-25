@@ -25,7 +25,7 @@ const sections = [
   }),
   { slug: 'tokens', title: 'Tokens', markdown: tokenSection() },
 ]
-const tokens = TOKEN_GROUPS.flatMap((group) => group.tokens.map(({ name, value }) => ({ name, value })))
+const tokens = TOKEN_GROUPS.flatMap((group) => group.tokens.map(({ name, value, media }) => ({ name, value, ...(media.length && { media }) })))
 
 await mkdir(out, { recursive: true })
 await writeFile(new URL('docs.json', out), JSON.stringify({ version, components, sections, tokens }))

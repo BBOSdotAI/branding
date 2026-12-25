@@ -2,10 +2,9 @@
 // ships with this package: none reads or writes a file of the machine. All use of the SDK stays here.
 import { McpServer } from '@modelcontextprotocol/server'
 import { serveStdio } from '@modelcontextprotocol/server/stdio'
-import { readFileSync } from 'node:fs'
 import { extname } from 'node:path'
 import * as z from 'zod'
-import { findTemplate, templateDocs, TEMPLATES } from './add.mjs'
+import { findTemplate, templateDocs, templateFiles, TEMPLATES } from './add.mjs'
 import { checkSource } from './check-rules.mjs'
 import { EXTENSIONS, findingLine } from './check.mjs'
 import { run } from './commands.mjs'
@@ -30,11 +29,7 @@ function command(args) {
 function getTemplate(query) {
   const found = findTemplate(query)
   if (!found) return refusal(`No template named "${query}". Did you mean ${closest(query, Object.keys(TEMPLATES), []).join(', ')}?`)
-  const files = ['tsx', 'css'].map((type) => {
-    const file = `${found}.${type}`
-    return `${file}\n\n\`\`\`${type}\n${readFileSync(new URL(`../templates/${found}/${file}`, import.meta.url), 'utf8')}\`\`\``
-  })
-  return answer(`${templateDocs(found)}\n\nOr write the two files below into the project yourself.`, ...files)
+  return answer(`${templateDocs(found)}\n\nOr write the two files below into the project yourself.`, ...templateFiles(found))
 }
 
 function check(filename, content) {

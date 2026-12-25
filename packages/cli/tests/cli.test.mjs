@@ -55,6 +55,19 @@ test('add writes nothing when a file is already there, or the template does not 
   }
 })
 
+test('add --print gives the source of both files and writes nothing', () => {
+  for (const args of [['add', 'run-history', '--print'], ['add', '--print', 'Run-History', 'ui']]) {
+    const { status, stdout, files } = run(args, {}, { read: ['components/run-history.tsx', 'ui/run-history.tsx'] })
+    assert.equal(status, 0, stdout)
+    assert.deepEqual(files, {})
+    for (const type of ['tsx', 'css']) {
+      const source = readFileSync(new URL(`../templates/run-history/run-history.${type}`, import.meta.url), 'utf8')
+      assert.ok(stdout.includes(`run-history.${type}\n\n\`\`\`${type}\n${source}\`\`\``), type)
+    }
+  }
+  assert.equal(run(['add', 'signup', '--print']).status, 1)
+})
+
 test('list and docs know the templates, and every template folder is one of them', () => {
   const folders = readdirSync(new URL('../templates/', import.meta.url)).sort()
   const listed = JSON.parse(run(['list', '--json']).stdout).filter(({ kind }) => kind === 'template').map(({ name }) => name).sort()
