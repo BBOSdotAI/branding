@@ -1,5 +1,14 @@
 # @88os/core
 
+## 0.2.0
+
+### Minor Changes
+
+- Two new agent states for runs, `queued` and `cancelled`, in `AgentStatus`, `AgentCard` and `AgentNode`.
+- New template `run-history`: a list of agent runs with a status filter and its loading, error and empty states.
+- New rules: the page shell, a filtered list, what a failed run shows, and how to write dates, times and money.
+- `88os <command> --help` explains that command, and `88os init` says to install the CLI in the project.
+
 ## 0.1.2
 
 ### Patch Changes

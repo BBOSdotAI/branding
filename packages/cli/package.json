@@ -1,6 +1,6 @@
 {
   "name": "@88os/cli",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Look up the 88OS components and rules, copy screen templates, prepare a project for an agent, and check its code. Also an MCP server.",
   "license": "Apache-2.0",
   "homepage": "https://branding.88os.ai",
