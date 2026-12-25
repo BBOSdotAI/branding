@@ -1,7 +1,7 @@
 // A new Next app outside the repo that installs the packed package, the way a project will.
 import { execFileSync, spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -133,7 +133,11 @@ const freePort = async () => {
   return port
 }
 
-export async function startConsumerApp() {
+/**
+ * "packages" are the folders to pack and install, "files" the app, and "prepare" runs between the install and the build.
+ * packages/cli uses these to check its templates in the same kind of app.
+ */
+export async function startConsumerApp({ files = FILES, packages = [core], prepare } = {}) {
   const app = mkdtempSync(join(tmpdir(), 'consumer-app-'))
   const env = { ...process.env, NEXT_TELEMETRY_DISABLED: '1' }
   const run = (command) => execFileSync(command, { cwd: app, env, shell: true, encoding: 'utf8' })
@@ -143,19 +147,23 @@ export async function startConsumerApp() {
     rmSync(app, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
   }
   try {
-    execFileSync(`pnpm pack --pack-destination "${app}"`, { cwd: core, shell: true })
-    const tarball = readdirSync(app).find((name) => name.endsWith('.tgz'))
+    const tarballs = packages.map((folder) => {
+      const { name, version } = JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8'))
+      execFileSync(`pnpm pack --pack-destination "${app}"`, { cwd: folder, shell: true })
+      return [name, `file:${name.slice(1).replace('/', '-')}-${version}.tgz`]
+    })
     writeFileSync(join(app, 'package.json'), JSON.stringify({
       private: true,
       type: 'module',
-      dependencies: { '@88os/core': `file:${tarball}`, next: '16.5.3', react: dev.react, 'react-dom': dev['react-dom'] },
+      dependencies: { ...Object.fromEntries(tarballs), next: '16.5.3', react: dev.react, 'react-dom': dev['react-dom'] },
       devDependencies: { '@types/node': dev['@types/node'], '@types/react': dev['@types/react'], '@types/react-dom': dev['@types/react-dom'], typescript: dev.typescript },
     }))
-    for (const [name, text] of Object.entries(FILES)) {
+    for (const [name, text] of Object.entries(files)) {
       mkdirSync(dirname(join(app, name)), { recursive: true })
       writeFileSync(join(app, name), text)
     }
     run('npm install --no-audit --no-fund --prefer-offline')
+    prepare?.(run, app)
     const buildLog = run('npx next build')
     const port = await freePort()
     server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(port)], { cwd: app, env, stdio: 'ignore' })

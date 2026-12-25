@@ -37,4 +37,6 @@ A theme is a CSS file that sets `--os-*` (names in `tokens/tokens.json`), unlaye
 
 ## CLI
 
-`cli/` is `@88os/cli` (`88os list|docs|init|check`). `pnpm --filter @88os/cli check` builds `data/docs.json` from the `*.doc.ts` files and the design text of the site, then tests the commands. `scripts/` may read `apps/docs`; `bin/` and `src/` ship and may not. A brand rule is a line in `cli/src/check-rules.mjs` with a case that is flagged and one that is accepted in `cli/tests/`.
+`cli/` is `@88os/cli` (`88os list|docs|add|init|check`). `pnpm --filter @88os/cli check` builds `data/docs.json` from the `*.doc.ts` files and the design text of the site, then tests the commands. `scripts/` may read `apps/docs`; `bin/` and `src/` ship and may not. A brand rule is a line in `cli/src/check-rules.mjs` with a case that is flagged and one that is accepted in `cli/tests/`.
+
+`cli/templates/<name>/` holds a whole screen: `<name>.tsx` and `<name>.css`, which `88os add` copies, and `text.vi.ts` and `text.zh.ts`, which stay here and are typed against the English words of the screen. A template is listed in `cli/src/add.mjs`. `pnpm --filter @88os/cli check:consumer` installs the packed core and CLI in a new Next app, adds every template and checks it in Chrome.

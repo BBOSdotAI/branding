@@ -1,0 +1,72 @@
+.login-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: var(--os-space-6);
+  box-sizing: border-box;
+  width: min(100%, 432px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: var(--os-space-4);
+}
+
+.login-logo {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  min-height: var(--os-control);
+  color: inherit;
+  text-decoration: none;
+}
+
+.login-card {
+  gap: var(--os-space-4);
+  padding: var(--os-space-6);
+}
+
+.login-card h1 {
+  margin: 0;
+  font-family: var(--os-font-display);
+  font-size: var(--os-size-h2);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.login-muted,
+.login-or,
+.login-error {
+  margin: 0;
+  color: var(--os-muted);
+  font-size: var(--os-size-ui);
+}
+
+.login-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--os-space-4);
+  margin: 0;
+}
+
+.login-password {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--os-space-1);
+}
+
+.login-error {
+  color: var(--os-priority-p0);
+}
+
+.login-or {
+  display: flex;
+  align-items: center;
+  gap: var(--os-space-2);
+}
+
+.login-or::before,
+.login-or::after {
+  content: "";
+  flex: 1;
+  border-top: var(--os-stroke) solid var(--os-border);
+}

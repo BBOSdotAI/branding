@@ -33,6 +33,42 @@ test('docs prints a section of the design text and the tokens', () => {
   assert.match(run(['docs', 'overview']).stdout, /"88os docs <Name>"/)
 })
 
+test('add copies a template into src/components, or into components without a src folder', () => {
+  const read = ['src/components/login.tsx', 'src/components/login.css', 'components/login.tsx']
+  const withSrc = run(['add', 'login'], { 'src/app/page.tsx': '' }, { read })
+  assert.equal(withSrc.status, 0, withSrc.stdout)
+  assert.deepEqual(Object.keys(withSrc.files), read.slice(0, 2))
+  assert.equal(withSrc.files[read[0]], readFileSync(new URL('../templates/login/login.tsx', import.meta.url), 'utf8'))
+  assert.match(withSrc.stdout, /npm install @88os\/core/)
+  assert.deepEqual(Object.keys(run(['add', 'Login'], {}, { read }).files), [read[2]])
+  assert.deepEqual(Object.keys(run(['add', 'login', 'ui'], {}, { read: ['ui/login.tsx'] }).files), ['ui/login.tsx'])
+})
+
+test('add writes nothing when a file is already there, or the template does not exist', () => {
+  const taken = run(['add', 'login'], { 'components/login.css': 'mine' }, { read: ['components/login.tsx', 'components/login.css'] })
+  assert.equal(taken.status, 1)
+  assert.deepEqual(taken.files, { 'components/login.css': 'mine' })
+  for (const args of [['add'], ['add', 'signup']]) {
+    const { status, stdout } = run(args)
+    assert.equal(status, 1)
+    assert.match(stdout, /There are: login, settings-form, task-dashboard, kanban-board/)
+  }
+})
+
+test('list and docs know the templates, and every template folder is one of them', () => {
+  const folders = readdirSync(new URL('../templates/', import.meta.url)).sort()
+  const listed = JSON.parse(run(['list', '--json']).stdout).filter(({ kind }) => kind === 'template').map(({ name }) => name).sort()
+  assert.deepEqual(listed, folders)
+  for (const name of folders) {
+    assert.match(run(['list']).stdout, new RegExp(`^  ${name} `, 'm'))
+    assert.match(run(['docs', name]).stdout, new RegExp(`npx @88os/cli add ${name}`))
+  }
+  // A component and a template share this name.
+  const both = run(['docs', 'kanban-board']).stdout
+  assert.match(both, /^# KanbanBoard\n/)
+  assert.match(both, /\n# kanban-board \(template\)\n/)
+})
+
 test('docs with an unknown name exits 1 and offers the closest names', () => {
   const { status, stdout } = run(['docs', 'Buton'])
   assert.equal(status, 1)

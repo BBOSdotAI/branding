@@ -1,0 +1,114 @@
+/* Keeps a field reached with the keyboard above the save bar. */
+html:has(.settings-page) {
+  scroll-padding-bottom: 160px;
+}
+
+.settings-page {
+  box-sizing: border-box;
+  width: min(100%, 992px);
+  margin: 0 auto;
+  padding: var(--os-space-8);
+}
+
+.settings-page h1,
+.settings-page h2,
+.settings-page p {
+  margin: 0;
+}
+
+.settings-page h1 {
+  font-family: var(--os-font-display);
+  font-size: var(--os-size-h2);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.settings-head,
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--os-space-2);
+}
+
+.settings-page .settings-eyebrow {
+  color: var(--os-muted);
+  font-family: var(--os-font-mono);
+  font-size: var(--os-size-small);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.settings-muted {
+  color: var(--os-muted);
+  font-size: var(--os-size-ui);
+}
+
+.settings-note {
+  font-size: var(--os-size-ui);
+}
+
+.settings-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--os-space-8);
+  padding-block: var(--os-space-6);
+}
+
+.settings-group + .settings-group,
+.settings-danger {
+  border-top: var(--os-stroke) solid var(--os-border);
+}
+
+.settings-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--os-space-4);
+}
+
+.settings-checks {
+  display: grid;
+  justify-items: start;
+}
+
+.settings-save {
+  position: sticky;
+  bottom: 0;
+  padding-block: var(--os-space-4) calc(var(--os-space-4) + env(safe-area-inset-bottom));
+  border-top: var(--os-stroke) solid var(--os-border);
+  background: var(--os-bg);
+}
+
+.settings-page .settings-error {
+  color: var(--os-priority-p0);
+  font-size: var(--os-size-ui);
+}
+
+.settings-danger {
+  margin-top: var(--os-space-12);
+}
+
+@media (max-width: 768px) {
+  .settings-page {
+    padding: var(--os-space-6) var(--os-space-4);
+  }
+
+  .settings-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--os-space-4);
+  }
+}
+
+/* On a low screen, such as a phone on its side or a 400% zoom, the bar would hide the fields. */
+@media (max-height: 480px) {
+  html:has(.settings-page) {
+    scroll-padding-bottom: 0;
+  }
+
+  .settings-save {
+    position: static;
+  }
+}

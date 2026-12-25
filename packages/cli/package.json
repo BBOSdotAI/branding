@@ -2,7 +2,7 @@
   "name": "@88os/cli",
   "version": "0.0.0",
   "private": true,
-  "description": "Look up the 88OS components and rules, prepare a project for an agent, and check its code.",
+  "description": "Look up the 88OS components and rules, copy screen templates, prepare a project for an agent, and check its code.",
   "type": "module",
   "bin": {
     "88os": "./bin/88os.mjs"
@@ -10,7 +10,8 @@
   "files": [
     "bin",
     "src",
-    "data"
+    "data",
+    "templates"
   ],
   "engines": {
     "node": ">=22.18"
@@ -18,7 +19,17 @@
   "scripts": {
     "build": "pnpm --filter @88os/core build && node scripts/build-data.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
-    "check": "pnpm build && pnpm test",
-    "check:repo": "pnpm build && node bin/88os.mjs check ../../apps/docs/app ../../apps/docs/components ../../apps/docs/lib"
+    "typecheck": "tsc",
+    "check": "pnpm build && tsc && pnpm test",
+    "check:consumer": "pnpm build && node --test tests/templates.check.mjs",
+    "check:repo": "pnpm build && node bin/88os.mjs check ../../apps/docs/app ../../apps/docs/components ../../apps/docs/lib templates"
+  },
+  "devDependencies": {
+    "@88os/core": "workspace:*",
+    "@types/react": "19.3.4",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "typescript": "5.9.3"
   }
 }
