@@ -47,6 +47,7 @@ export const tableStyles = stylex.create({
   empty: {
     position: 'sticky',
     insetInlineStart: size['--os-space-4'],
+    paddingBlock: size['--os-space-2'],
     width: 'max-content',
     maxWidth: `calc(100vw - ${size['--os-space-16']} - ${size['--os-space-4']})`,
     whiteSpace: 'normal',

@@ -56,6 +56,8 @@ test('data: the words of an empty table wider than the screen stay in view', asy
   const inside = async (when) => {
     const [outer, button] = await Promise.all([frame.boundingBox(), frame.getByRole('button').boundingBox()])
     assert.ok(button.x >= outer.x && button.x + button.width <= outer.x + outer.width, `${when}: ${button.x + button.width} beyond ${outer.x + outer.width}`)
+    const below = outer.y + outer.height - button.y - button.height
+    assert.ok(below >= 8, `${when}: ${below}px under the button`)
   }
   await inside('at the start')
   await frame.evaluate((element) => { element.scrollLeft = element.scrollWidth })

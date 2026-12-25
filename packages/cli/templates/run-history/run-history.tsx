@@ -107,6 +107,8 @@ export default function RunHistory({ text = english, load = loadRuns }: { text?:
     filter.current?.focus()
   }
 
+  const matching = Array.isArray(runs) ? runs.filter((run) => !shown || run.state === shown) : []
+
   function results() {
     if (!runs) return <Skeleton label={text.loading} lines={5} />
     if (runs === 'failed') {
@@ -126,7 +128,7 @@ export default function RunHistory({ text = english, load = loadRuns }: { text?:
           { key: 'started', header: text.started },
           { key: 'cost', header: text.cost, numeric: true },
         ]}
-        rows={runs.filter((run) => !shown || run.state === shown).map((run) => ({
+        rows={matching.map((run) => ({
           id: run.id,
           cells: {
             // The page of a run says what stopped it and has its "Try again".
@@ -162,6 +164,11 @@ export default function RunHistory({ text = english, load = loadRuns }: { text?:
             </Select>
           }
         />
+
+        {/* Always on the page: a live region that arrives with its words is not read. */}
+        <p className="runs-status" role="status">
+          {Array.isArray(runs) && `${shown ? text.states[shown as Run['state']] : text.all}: ${matching.length}`}
+        </p>
 
         {results()}
       </main>

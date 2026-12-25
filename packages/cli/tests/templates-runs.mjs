@@ -23,13 +23,18 @@ test('run history: the filter works from the keyboard and "no match" can be clea
 
   await press(filter, 'c') // Cancelled: no example run has it
   await page.getByText('No runs with this status.').waitFor()
+  const status = page.locator('main [role=status]')
+  const says = async (words) => assert.equal((await status.textContent()), words)
+  await says('Cancelled: 0')
   await assertAccessible(page, 'no match')
   await press(page.getByRole('button', { name: 'Show all statuses' }))
   assert.equal(await rowsOf(page).count(), 5)
   assert.equal(await filter.inputValue(), '')
   assert.ok(await focused(filter))
+  await says('All statuses: 5')
 
   await filter.selectOption('failed')
+  await says('Failed: 1')
   assert.equal(await rowsOf(page).count(), 1)
   assert.match(await rowsOf(page).textContent(), /Content Agent/)
 })
