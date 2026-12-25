@@ -312,6 +312,10 @@
         "title": "Duyệt yêu cầu của agent",
         "description": "Duyệt hoặc từ chối việc agent muốn làm, bên cạnh là hàng chờ."
       },
+      "run-history": {
+        "title": "Lịch sử chạy",
+        "description": "Lịch sử chạy: các lượt chạy của agent, lọc theo trạng thái, có trạng thái đang tải, lỗi và trống."
+      },
       "telegram-mini-app": {
         "title": "Telegram Mini App",
         "description": "Telegram Mini App: công việc của một người."

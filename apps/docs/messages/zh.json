@@ -312,6 +312,10 @@
         "title": "Agent 审批",
         "description": "批准或拒绝 Agent 想做的事，旁边是待办队列。"
       },
+      "run-history": {
+        "title": "运行记录",
+        "description": "运行记录：按状态筛选 Agent 的运行，包含加载、错误和空状态。"
+      },
       "telegram-mini-app": {
         "title": "Telegram Mini App",
         "description": "Telegram Mini App：一个人的任务。"

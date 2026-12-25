@@ -312,6 +312,10 @@
         "title": "Agent approvals",
         "description": "Approve or reject what an agent wants to do, with the queue beside it."
       },
+      "run-history": {
+        "title": "Run history",
+        "description": "Run history: the runs of your agents, filtered by status, with loading, error and empty states."
+      },
       "telegram-mini-app": {
         "title": "Telegram Mini App",
         "description": "Telegram Mini App: the tasks of one person."

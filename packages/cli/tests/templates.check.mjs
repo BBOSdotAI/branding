@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { app, assertAccessible, checked, focused, names, openPage, press, warnsBeforeLeaving } from './templates-app.mjs'
 import './templates-others.mjs'
+import './templates-runs.mjs'
 
 test('a project with the added templates passes "88os check"', () => {
   assert.match(checked, /0 errors, 0 warnings, 0 os-allow/)

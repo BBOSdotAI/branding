@@ -8,7 +8,7 @@ import { strings, untranslated } from './translations.mjs'
 
 const LOCALES = ['en', 'vi', 'zh']
 // Names, ids, addresses and terms that stay English in every language.
-const ENGLISH = [/^(Research|Lookup|Review|Content|Publish|Sales|Cleanup|Design) Agent$/, /^(88OS|AgentOS|Task OS|MCP Sync Server|CPU|ID|UTC|Telegram|Google|Email|Sprint \d+)$/, /^Cloud Computer 0\d$/, /^TASK-0\d+$/, /^@\w+/, /^Asia\/\w+$/, /* the brand line, on one or two lines */ /^(Intelligence( in Motion)?|in Motion)$/]
+const ENGLISH = [/^(Research|Lookup|Review|Content|Publish|Sales|Cleanup|Design) Agent$/, /^(88OS|Agent|AgentOS|Task OS|MCP Sync Server|CPU|ID|UTC|Telegram|Google|Email|Sprint \d+)$/, /* Chinese writes US dollars as English does */ /^(< )?US\$[\d.,]+$/, /^Cloud Computer 0\d$/, /^TASK-0\d+$/, /^@\w+/, /^Asia\/\w+$/, /* the brand line, on one or two lines */ /^(Intelligence( in Motion)?|in Motion)$/]
 
 for (const locale of LOCALES) {
   test(`${locale}/templates: every template is listed`, async (t) => {

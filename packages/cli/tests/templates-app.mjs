@@ -14,6 +14,17 @@ export const names = Object.keys(TEMPLATES)
 // Their server call always refuses. A copy where it succeeds stands for a connected project.
 const CONNECTED = ['login', 'settings-form', 'ai-chat', 'agent-approval']
 
+/** A page of the app with a server of its own: each answer waits for the test, the first one refuses, then there are no runs. */
+const RUNS_STATES_PAGE = `'use client'
+import RunHistory from '../../components/run-history'
+let asked = 0
+const load = () => new Promise<never[]>((resolve, reject) => {
+  const first = ++asked === 1
+  Object.assign(window, { asked, answer: () => (first ? reject(new Error('refused')) : resolve([])) })
+})
+export default function Page() { return <RunHistory load={load} /> }
+`
+
 const route = (name) => `import Screen from '../../components/${name}'\nexport default function Page() { return <Screen /> }\n`
 const files = {
   'next.config.mjs': 'export default { turbopack: { root: import.meta.dirname } }\n',
@@ -23,6 +34,7 @@ import '@88os/core/base.css'
 import '@88os/core/styles.css'
 export const metadata = { title: '88OS templates', icons: 'data:,' }
 export default function Layout({ children }: { children: ReactNode }) { return <html lang="en"><body>{children}</body></html> }\n`,
+  'app/run-history-states/page.tsx': RUNS_STATES_PAGE,
   'app/page.tsx': 'export default function Page() { return <main><h1>Home</h1></main> }\n',
   ...Object.fromEntries([...names, ...CONNECTED.map((name) => `${name}-connected`)].map((name) => [`app/${name}/page.tsx`, route(name)])),
 }
