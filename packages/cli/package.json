@@ -1,0 +1,24 @@
+{
+  "name": "@88os/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Look up the 88OS components and rules, prepare a project for an agent, and check its code.",
+  "type": "module",
+  "bin": {
+    "88os": "./bin/88os.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "data"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "pnpm --filter @88os/core build && node scripts/build-data.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "pnpm build && pnpm test",
+    "check:repo": "pnpm build && node bin/88os.mjs check ../../apps/docs/app ../../apps/docs/components ../../apps/docs/lib"
+  }
+}

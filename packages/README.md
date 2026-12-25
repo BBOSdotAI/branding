@@ -34,3 +34,7 @@ A theme is a CSS file that sets `--os-*` (names in `tokens/tokens.json`), unlaye
 - On `:root` it changes the whole page.
 - On a part of the page, a `Dialog` opens in `<body>` and does not get it: pass `container`. A transform or z-index on the container, or above it, also traps the dialog there.
 - A part that changes `--os-font-sans` must set `--os-font-display` too: headings read it from `:root`.
+
+## CLI
+
+`cli/` is `@88os/cli` (`88os list|docs|init|check`). `pnpm --filter @88os/cli check` builds `data/docs.json` from the `*.doc.ts` files and the design text of the site, then tests the commands. `scripts/` may read `apps/docs`; `bin/` and `src/` ship and may not. A brand rule is a line in `cli/src/check-rules.mjs` with a case that is flagged and one that is accepted in `cli/tests/`.

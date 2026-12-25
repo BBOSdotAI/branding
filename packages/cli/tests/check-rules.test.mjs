@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { checkSource } from '../src/check-rules.mjs'
+
+const found = (path, text) => checkSource(path, text).map(({ level, rule }) => `${level}:${rule}`)
+
+const bad = [
+  ['a.css', '.x { color: #fff; }', 'error:raw-color'],
+  ['a.css', '.x { border: 1px solid #303030; }', 'error:raw-color'],
+  ['a.css', '.x { color: oklch(0.7 0.1 200); }', 'error:raw-color'],
+  ['a.css', ':root { --brand: #00f; }', 'error:raw-color'],
+  ['a.css', ':root {\n  --background: oklch(1 0 0);\n}', 'error:raw-color'],
+  ['a.tsx', '<p className="text-[#D7FF6B]" />', 'error:raw-color'],
+  ['a.tsx', "const c = 'rgba(0, 0, 0, 0.5)'", 'error:raw-color'],
+  ['a.html', '<svg fill="#a3a3a3"></svg>', 'error:raw-color'],
+  ['a.tsx', '<p className="shadow-[0_0_20px_#ff0000]" />', 'error:raw-color'],
+  ['a.css', 'background: linear-gradient(\n  #667eea 0%,\n  #764ba2 100%\n);', 'error:raw-color'],
+  ['a.css', 'background:\n    #ff0000;', 'error:raw-color'],
+  ['a.css', '.x { color: red; }', 'error:raw-color'],
+  ['a.tsx', "const c = '#333'", 'error:raw-color'],
+  ['a.tsx', "export const viewport = { themeColor: '#ffaa00' }", 'error:raw-color'],
+  ['a.tsx', '<input accept="image/*" /><p color="#ff0000" /> {/* note */}', 'error:raw-color'],
+  ['a.tsx', '<p className="hover:bg-blue-500/20" />', 'error:tailwind-palette'],
+  ['a.tsx', '<p className="bg-white text-black" />', 'error:tailwind-palette'],
+  ['a.css', '.x { color: var(--os-accent); }', 'error:unknown-name'],
+  ['a.css', '.x { color: var(--os-accent, var(--os-text)); }', 'error:unknown-name'],
+  ['a.tsx', '<p className="bg-(--os-accent)" />', 'error:unknown-name'],
+  ['a.js', "gsap.to('.x', { y: 0 })", 'error:reduced-motion'],
+  ['a.js', 'requestAnimationFrame(tick)', 'error:reduced-motion'],
+  ['a.css', '.x { color: #fff; } /* os-allow */', 'error:os-allow-reason'],
+  ['a.tsx', '<p className="shadow-2xl" />', 'warn:effect'],
+  ['a.css', '.x { backdrop-filter: blur(12px); }', 'warn:effect'],
+  ['a.css', '.x { background: linear-gradient(red, blue); }', 'warn:gradient'],
+  ['a.tsx', '<p className="bg-gradient-to-r" />', 'warn:gradient'],
+  ['a.css', '.x { border-radius: 12px; }', 'warn:radius'],
+  ['a.css', '.x { border-radius: 1rem 0 0 0; }', 'warn:radius'],
+  ['a.tsx', '<p style={{ borderTopLeftRadius: 24 }} />', 'warn:radius'],
+  ['a.tsx', '<p className="rounded-[20px]" />', 'warn:radius'],
+  ['a.css', '.x { transition: all 200ms; }', 'warn:transition-all'],
+  ['a.tsx', "<p style={{ transition: 'all 0.2s' }} />", 'warn:transition-all'],
+  ['a.tsx', '<p className="transition-all" />', 'warn:transition-all'],
+]
+for (const [path, text, expected] of bad) {
+  test(`flags ${expected} in ${text}`, () => assert.ok(found(path, text).includes(expected), found(path, text).join()))
+}
+
+const good = [
+  ['a.css', '.x { color: var(--os-text); padding: var(--os-space-4); }'],
+  ['a.css', '.x { background: color-mix(in srgb, var(--os-black) 60%, transparent); }'],
+  ['a.css', 'a:hover #add { color: var(--os-text); }'],
+  ['a.css', '#fade,\n#added {'],
+  ['a.html', '<a href="#add">Issue #123</a>'],
+  ['a.html', '<use href="icons.svg#fade" /><rect fill="url(#abc)" />'],
+  ['a.html', '&#8203;'],
+  ['a.js', 'class A { #add() { return this.#add } }'],
+  ['a.js', "document.querySelector('#fade')"],
+  ['a.js', '// prefers-reduced-motion is handled here\nrequestAnimationFrame(tick)'],
+  ['a.js', 'requestAnimationFrame(() => ref.current?.focus())'],
+  ['a.js', 'node.style.color = `var(--os-status-${status})`'],
+  ['a.tsx', '<p className="rounded-[8px] transition-colors bg-(--os-surface)" />'],
+  ['a.css', '.x { border-radius: 50%; } .y { border-radius: 9999px; } .z { border-radius: 0.5rem; }'],
+  ['a.css', '.x { mask-image: linear-gradient(black, transparent); }'],
+  ['a.css', '/* #303030 is below 3:1 */'],
+  ['a.css', '/* old:\n   #ff0000 and bg-blue-500\n*/'],
+  ['a.html', '<!-- was\n fill="#ff0000" -->'],
+  ['a.tsx', "const task = { id: '#3210', title: 'PR (#1234)' }"],
+  ['a.tsx', "export const viewport = { themeColor: '#080808' }"],
+  ['a.html', '<meta name="theme-color" content="#080808">'],
+  ['a.js', "tg.setHeaderColor('#080808')"],
+  ['a.tsx', '<p style={{ borderRadius: 8, width: 200 }} />'],
+  ['a.css', '.x { white-space: nowrap; color: currentColor; fill: none; }'],
+  ['a.tsx', '<p className="os-card" data-status="anything">os-level hooks</p>'],
+]
+for (const [path, text] of good) {
+  test(`accepts ${text}`, () => assert.deepEqual(found(path, text), []))
+}
+
+test('os-allow with a reason, in any language, suppresses the line and is reported', () => {
+  assert.deepEqual(found('a.css', '.x { color: #0af; } /* os-allow: đúng màu logo đối tác */'), ['allowed:raw-color'])
+})
+
+test('unknown-name says which name is wrong and on which line', () => {
+  const [finding] = checkSource('a.css', 'a {\n  color: var(--os-accent);\n}')
+  assert.equal(finding.line, 2)
+  assert.match(finding.message, /^--os-accent /)
+})

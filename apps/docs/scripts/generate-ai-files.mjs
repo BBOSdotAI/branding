@@ -12,13 +12,13 @@ const cell = (text) => text.replaceAll('|', '\\|')
 const table = (head, rows) => [head, head.map(() => '---'), ...rows].map((row) => `| ${row.map(cell).join(' | ')} |`).join('\n')
 const list = (items) => Object.values(items).map((item) => `- ${item}`).join('\n')
 
-const tokenSection = () => [
+export const tokenSection = () => [
   '## Tokens',
   'Every value is a CSS variable. A theme sets them on `:root`.',
   ...TOKEN_GROUPS.map(({ tokens }) => table(['Variable', 'Value', 'Changes with'], tokens.map(({ name, value, media }) => [`\`${name}\``, `\`${value}\``, media.map((line) => `\`${line}\``).join(', ')]))),
 ].join('\n\n')
 
-async function componentSection({ en, names }) {
+export async function componentSection({ en, names }) {
   const props = Object.entries(en.props)
   const examples = []
   for (const { title, code } of Object.values(en.examples)) examples.push(`${title}:\n\n\`\`\`tsx\n${await pretty(code)}\n\`\`\``)

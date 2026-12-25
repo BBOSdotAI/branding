@@ -8,8 +8,8 @@
     "docs:dev": "pnpm --filter @88os/docs dev",
     "docs:build": "pnpm --filter @88os/docs build",
     "test": "node --test \"tests/*.test.mjs\"",
-    "check:packages": "pnpm --filter @88os/core run check",
-    "check": "node kit/check-brand.mjs kit apps/docs/app apps/docs/components apps/docs/lib",
+    "check:packages": "pnpm --filter @88os/core run check && pnpm --filter @88os/cli run check",
+    "check": "node kit/check-brand.mjs kit && pnpm --filter @88os/cli run check:repo",
     "lint:design": "npx -p @google/design.md@0.5.0 designmd lint kit/DESIGN.md"
   }
 }

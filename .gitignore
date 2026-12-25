@@ -9,3 +9,4 @@ apps/*/tsconfig.tsbuildinfo
 apps/*/generated/
 apps/docs/public/DESIGN.md
 apps/docs/public/llms.txt
+packages/cli/data/
