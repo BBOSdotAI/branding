@@ -10,21 +10,11 @@ html:has(.settings-page) {
   padding: var(--os-space-8);
 }
 
-.settings-page h1,
 .settings-page h2,
 .settings-page p {
   margin: 0;
 }
 
-.settings-page h1 {
-  font-family: var(--os-font-display);
-  font-size: var(--os-size-h2);
-  font-weight: 600;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.settings-head,
 .settings-row {
   display: flex;
   flex-wrap: wrap;

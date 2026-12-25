@@ -105,6 +105,15 @@ async function loadDocs(src, folders, report) {
     const previews = []
     docs.push({ folder, doc, previews })
     if (!Object.keys(doc.examples ?? {}).length) report(`src/${folder}`, 'the doc has no example')
+    const checkPreviews = (translation, language, where) => {
+      for (const [key, code] of Object.entries(translation.previews ?? {})) {
+        const example = doc.examples?.[key]
+        if (!example) report(where, `preview "${key}" has no example of that name`)
+        else if (elementsOf(code) !== elementsOf(example.code)) report(where, `preview "${key}" does not have the elements of the English example`)
+        previews.push({ name: `preview--${folder}--${language}--${key}`, code })
+      }
+    }
+    checkPreviews(doc, 'en', `src/${folder}/${folder}.doc.ts`)
     for (const language of ['vi', 'zh']) {
       const translation = await load(folder, `.${language}`)
       if (!translation) continue
@@ -113,12 +122,7 @@ async function loadDocs(src, folders, report) {
       const where = `src/${folder}/${folder}.doc.${language}.ts`
       for (const key of english) if (!translated.includes(key)) report(where, `no "${key}"`)
       for (const key of translated) if (!english.includes(key)) report(where, `"${key}" is not in the English doc`)
-      for (const [key, code] of Object.entries(translation.previews ?? {})) {
-        const example = doc.examples?.[key]
-        if (!example) report(where, `preview "${key}" has no example of that name`)
-        else if (elementsOf(code) !== elementsOf(example.code)) report(where, `preview "${key}" does not have the elements of the English example`)
-        previews.push({ name: `preview--${folder}--${language}--${key}`, code })
-      }
+      checkPreviews(translation, language, where)
     }
   }
   return docs

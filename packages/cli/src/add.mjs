@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { plain } from './data.mjs'
+import { DATA, plain } from './data.mjs'
 import { TEMPLATES } from './template-list.mjs'
 
 export { TEMPLATES }
@@ -18,7 +18,7 @@ export function templateDocs(query) {
 
 ${TEMPLATES[name]}
 
-Copy it into a project: \`npx @88os/cli add ${name}\`. That gives \`${name}.tsx\` and \`${name}.css\`, which are yours to change. It needs \`@88os/core\`. To read the two files first, add \`--print\`.
+Copy it into a project: \`npx @88os/cli add ${name}\`. That gives \`${name}.tsx\` and \`${name}.css\`, which are yours to change. It needs \`@88os/core\` ${DATA.version} or later. To read the two files first, add \`--print\`.
 
 Before you ship, replace the example words and data, and the server call if there is one. For other words or another language, pass a \`text\` prop with the keys of \`english\` in the file.`
 }
@@ -47,7 +47,7 @@ export function add(args, cwd, print) {
   print(`Added ${files.join(' and ')} to ${dir}.
 
 Then, in the project:
-  npm install @88os/core
+  npm install @88os/core@^${DATA.version}
 The root layout must import '@88os/core/styles.css' once: see "88os init".
 
 The screen is the default export of ${name}.tsx. Before you ship, replace its example words and data, and the server call if there is one.`)

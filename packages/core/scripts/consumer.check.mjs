@@ -103,7 +103,7 @@ test('the hidden attribute hides a component, as a prop and set on the element',
     element.hidden = hidden
     return `${element.tagName} ${getComputedStyle(element).display !== 'none'}`
   })))
-  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE', 'SPAN', 'DIV', 'DIV', 'DIV', 'DIV', 'CANVAS', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
+  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE', 'SPAN', 'DIV', 'DIV', 'HEADER', 'DIV', 'DIV', 'CANVAS', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
 })
 
 test('base.css: a dark page with the brand font, and the ring on a link of the project', async (t) => {

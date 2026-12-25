@@ -26,7 +26,7 @@ const board = BOARD.map(([status, cards]) => `{ status: '${status}', cards: [${c
 
 // A Server Component, also the links of the router.
 export const DATA_FILES = {
-  'app/data/page.tsx': `import { DenseList, KanbanBoard, LineChart, PriorityTag, StatusBadge, Table, TaskCard } from '@88os/core'
+  'app/data/page.tsx': `import { DenseList, KanbanBoard, LineChart, PageHeader, PriorityTag, StatusBadge, Table, TaskCard } from '@88os/core'
 import Link from 'next/link'
 export default function Page() {
   return <main><div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}>
@@ -39,6 +39,9 @@ export default function Page() {
       <LineChart data-case="chart" title="Task throughput / Example data" summary="17 completed on Sunday" label="Completed tasks per day, from 8 on Monday to 17 on Sunday" labelHeader="Day" valueHeader="Completed" points={[${week}]} />
       <LineChart data-case="month" title="A month" label="Tasks per day in December" points={Array.from({ length: 30 }, (_, day) => ({ label: \`Dec \${day + 1}\`, value: day % 7 === 3 ? null : (day * 37) % 90 }))} />
       <LineChart data-case="nothing" title="Nothing yet" label="No tasks yet" points={[]} />
+      <Table data-case="pinned" label="Pinned" pinFirst columns={[{ key: 'name', header: 'Name' }, { key: 'first', header: 'First' }, { key: 'note', header: 'Note' }, { key: 'last', header: 'Last' }]}
+        rows={[{ id: 'a', cells: { name: '${LONG}', first: <a href="#one">Open the first</a>, note: '${LONG}', last: <a href="#two">Open the last</a> } }]} />
+      <PageHeader data-case="header" title="Tasks" note="Example data" filters={<a href="#mine">Mine</a>}><a href="#new">New task</a></PageHeader>
   </div></main>
 }`,
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, Dialog, DialogClose, Input, KanbanBoard, Logo, Select, TaskCard, TopBar } from '@88os/core'
+import { Button, Dialog, DialogClose, Input, KanbanBoard, Logo, PageHeader, Select, TaskCard, TopBar } from '@88os/core'
 import { type FormEvent, useId, useState } from 'react'
 import './kanban-board.css'
 
@@ -92,10 +92,7 @@ export default function SprintBoard({ text = english }: { text?: KanbanBoardText
       </TopBar>
 
       <main className="board-page">
-        <div className="board-head">
-          <h1>{text.title}</h1>
-          <p className="board-eyebrow">{text.period}</p>
-        </div>
+        <PageHeader title={text.title} note={text.period} />
         <KanbanBoard
           label={text.title}
           columns={columns.map(({ status, tasks }) => ({

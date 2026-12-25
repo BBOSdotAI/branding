@@ -10,6 +10,8 @@ export type ComponentDoc = {
   a11y: Record<string, string>
   /** JSX that uses only what the package exports. The check compiles it. */
   examples: Record<string, { title: string; code: string }>
+  /** Where the docs page cannot show an example as written: the code it shows instead, next to the written code. */
+  previews?: Partial<Record<string, string>>
 }
 
 /** The strings of a doc under the same keys: a missing or extra key is a type error. */

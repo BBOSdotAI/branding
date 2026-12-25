@@ -79,11 +79,13 @@ Trạng thái agent là việc một agent hoặc một lượt chạy của nó
 - Số dùng Inter với `font-variant-numeric: tabular-nums`, trừ phần chữ mono ở trên.
 - Cả ba phông chữ phải nạp bộ ký tự tiếng Việt. Không dùng nét mảnh trong bảng.
 
-## Bố cục <!-- en: b9be7b98 -->
+## Bố cục <!-- en: 3ae952f2 -->
 
 - Khoảng cách theo lưới 8px, và 4px cho khe hẹp. Dùng các token `--os-space-*`.
 - Vùng chạm tối thiểu 44px trên màn hình cảm ứng. Khi dùng chuột, phần tử điều khiển cao 36px.
 - Bố cục chạy tốt từ bề rộng 360px và trang không bị cuộn ngang. Bảng rộng và bảng kanban cuộn trong khung riêng của chúng.
+- Ở bảng rộng, đặt cột gọi tên dòng lên đầu và truyền `pinFirst` cho `Table`, để cột đó đứng yên khi phần còn lại cuộn.
+- Mỗi trang mở đầu bằng `<PageHeader>`: `h1` của trang, một ghi chú nhỏ hoặc các hành động, và các bộ lọc của trang.
 - Số cột của trang: 4 trên điện thoại, 8 từ 640px, 12 từ 1024px, 16 từ 1920px.
 - Mỗi vùng màn hình có một nút chính.
 - KPI phải đọc được khi không có màu. Hiện số trước, rồi tới mức thay đổi.

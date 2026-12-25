@@ -42,4 +42,15 @@ export const tableStyles = stylex.create({
   mono: { color: color['--os-muted'], fontFamily: type['--os-font-mono'], fontSize: type['--os-size-small'] },
   wrap: { minWidth: '200px', paddingBlock: size['--os-space-2'], overflowWrap: 'anywhere', whiteSpace: 'normal' },
   numeric: { textAlign: 'right' },
+  // An opaque row, hover included, so that what scrolls under the pinned cell does not show through it.
+  pinnedRow: { backgroundColor: { default: color['--os-bg'], ':hover': `color-mix(in srgb, ${color['--os-text']} 6%, ${color['--os-bg']})` } },
+  pinned: {
+    position: 'sticky',
+    insetInlineStart: 0,
+    zIndex: 1,
+    boxShadow: { default: null, '@media (max-width: 640px)': `inset calc(-1 * ${size['--os-stroke']}) 0 ${color['--os-border']}` },
+  },
+  pinnedHead: { backgroundColor: color['--os-bg'] },
+  pinnedCell: { backgroundColor: 'inherit' },
+  pinContent: { width: 'max-content', maxWidth: 'min(40vw, 320px)', whiteSpace: 'normal', overflowWrap: 'anywhere' },
 })

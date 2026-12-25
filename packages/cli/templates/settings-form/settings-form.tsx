@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, ButtonLink, Checkbox, Dialog, DialogClose, Fieldset, Input, Logo, Radio, Select, TopBar } from '@88os/core'
+import { Button, ButtonLink, Checkbox, Dialog, DialogClose, Fieldset, Input, Logo, PageHeader, Radio, Select, TopBar } from '@88os/core'
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
 import './settings-form.css'
 
@@ -145,10 +145,7 @@ export default function SettingsForm({ text = english }: { text?: SettingsFormTe
       </TopBar>
 
       <main className="settings-page">
-        <div className="settings-head">
-          <h1>{text.title}</h1>
-          <p className="settings-eyebrow">{text.exampleData}</p>
-        </div>
+        <PageHeader title={text.title} note={text.exampleData} />
 
         <form noValidate autoComplete="off" onSubmit={submit} onReset={discard}>
           <section className="settings-group">
@@ -199,7 +196,7 @@ export default function SettingsForm({ text = english }: { text?: SettingsFormTe
 
           <div className="settings-save">
             <p className="settings-error" role="alert">{error}</p>
-            <div className="settings-head">
+            <div className="settings-row">
               <p className="settings-muted" ref={state} role="status" tabIndex={-1}>{text[status]}</p>
               <div className="settings-row">
                 <Button type="reset" variant="ghost" disabled={!changed}>{text.discard}</Button>

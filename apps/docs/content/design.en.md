@@ -84,6 +84,8 @@ Agent state is what an agent or one of its runs is doing. It is not task status,
 - Spacing follows an 8px grid, with 4px for tight gaps. Use the `--os-space-*` tokens.
 - Touch targets are at least 44px on touch screens. Controls are 36px high with a mouse.
 - Layouts work from 360px wide with no sideways page scroll. Wide tables and boards scroll inside their own container.
+- In a wide table, put the column that names the row first and pass `pinFirst` to `Table`, so that it stays while the rest scrolls.
+- A page starts with `<PageHeader>`: its `h1`, a small note or the actions, and the filters of the page.
 - Page columns: 4 on a phone, 8 from 640px, 12 from 1024px, 16 from 1920px.
 - One primary button per screen area.
 - KPIs must be readable without colour. Show the number first, then the change.

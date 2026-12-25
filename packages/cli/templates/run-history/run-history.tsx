@@ -1,6 +1,6 @@
 'use client'
 
-import { AgentStatus, Button, ButtonLink, EmptyState, Logo, Select, Skeleton, Table, TopBar } from '@88os/core'
+import { AgentStatus, Button, ButtonLink, EmptyState, Logo, PageHeader, Select, Skeleton, Table, TopBar } from '@88os/core'
 import { useEffect, useRef, useState } from 'react'
 import './run-history.css'
 
@@ -118,6 +118,7 @@ export default function RunHistory({ text = english, load = loadRuns }: { text?:
     }
     return (
       <Table
+        pinFirst
         label={text.table}
         columns={[
           { key: 'agent', header: text.agent },
@@ -151,15 +152,16 @@ export default function RunHistory({ text = english, load = loadRuns }: { text?:
       </TopBar>
 
       <main className="runs-page">
-        <div className="runs-head">
-          <h1>{text.title}</h1>
-          <p className="runs-eyebrow">{text.exampleData}</p>
-        </div>
-
-        <Select ref={filter} className="runs-filter" label={text.filter} value={shown} onChange={(event) => setShown(event.target.value)}>
-          <option value="">{text.all}</option>
-          {Object.entries(text.states).map(([state, label]) => <option key={state} value={state}>{label}</option>)}
-        </Select>
+        <PageHeader
+          title={text.title}
+          note={text.exampleData}
+          filters={
+            <Select ref={filter} className="runs-filter" label={text.filter} value={shown} onChange={(event) => setShown(event.target.value)}>
+              <option value="">{text.all}</option>
+              {Object.entries(text.states).map(([state, label]) => <option key={state} value={state}>{label}</option>)}
+            </Select>
+          }
+        />
 
         {results()}
       </main>

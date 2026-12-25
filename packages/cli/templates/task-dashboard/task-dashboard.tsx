@@ -1,4 +1,4 @@
-import { ButtonLink, KpiTile, LineChart, Logo, PriorityTag, StatusBadge, Table, Tag, TopBar } from '@88os/core'
+import { ButtonLink, KpiTile, LineChart, Logo, PageHeader, PriorityTag, StatusBadge, Table, Tag, TopBar } from '@88os/core'
 import './task-dashboard.css'
 
 const english = {
@@ -76,10 +76,7 @@ export default function TaskDashboard({ text = english }: { text?: TaskDashboard
       </TopBar>
 
       <main className="dashboard-page">
-        <div className="dashboard-head">
-          <h1>{text.title}</h1>
-          <p className="dashboard-eyebrow">{text.period}</p>
-        </div>
+        <PageHeader title={text.title} note={text.period} />
 
         <div className="dashboard-numbers">
           <KpiTile label={text.openTasks} value={128} change={text.openTasksChange} />
@@ -101,6 +98,7 @@ export default function TaskDashboard({ text = english }: { text?: TaskDashboard
         <section className="dashboard-section">
           <h2 className="dashboard-eyebrow">{text.attention}</h2>
           <Table
+            pinFirst
             label={text.attentionLabel}
             columns={[
               { key: 'id', header: text.id, mono: true },

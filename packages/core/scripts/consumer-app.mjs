@@ -71,7 +71,7 @@ export default function Page() {
   ...WORKFLOW_FILES,
   ...MOTION_FILES,
   ...PASSED_FILES,
-  'app/hidden/page.tsx': `import { AgentCard, AgentNode, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, ParticleCanvas, Pattern, PriorityTag, Radio, Reveal, SectionTitle, Skeleton, StatusBadge, Table, Tabs, Tag, TaskCard, TaskProgress, TopBar, Workflow } from '@88os/core'
+  'app/hidden/page.tsx': `import { AgentCard, AgentNode, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, PageHeader, ParticleCanvas, Pattern, PriorityTag, Radio, Reveal, SectionTitle, Skeleton, StatusBadge, Table, Tabs, Tag, TaskCard, TaskProgress, TopBar, Workflow } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -105,6 +105,7 @@ export default function Page() {
       <Logo hidden />
       <Pattern name="matrix" hidden />
       <SectionTitle title="Part" hidden />
+      <PageHeader title="Head" hidden />
       <AgentNode name="Step" hidden />
       <Workflow label="Flow" start={{ name: 'a' }} agents={[]} end={{ name: 'b' }} hidden />
       <ParticleCanvas hidden />

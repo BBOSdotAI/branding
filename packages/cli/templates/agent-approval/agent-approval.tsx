@@ -1,6 +1,6 @@
 'use client'
 
-import { ApprovalCard, ArtifactList, ArtifactRow, ButtonLink, DenseList, Logo, TopBar } from '@88os/core'
+import { ApprovalCard, ArtifactList, ArtifactRow, ButtonLink, DenseList, Logo, PageHeader, TopBar } from '@88os/core'
 import './agent-approval.css'
 
 const english = {
@@ -92,10 +92,7 @@ export default function AgentApproval({ text = english }: { text?: AgentApproval
       </TopBar>
 
       <main className="approval-page">
-        <div className="approval-head">
-          <h1>{text.title}</h1>
-          <p className="approval-eyebrow">{text.count}</p>
-        </div>
+        <PageHeader title={text.title} note={text.count} />
 
         {/* The selected request comes first, so that on a phone it is above the list. */}
         <div className="approval-columns">

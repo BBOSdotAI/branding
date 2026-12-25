@@ -29,3 +29,13 @@ test('takes the props of its frame', () => {
   const region = screen.getByRole('region', { hidden: true })
   expect([region.hidden, region.classList.contains('mine')]).toEqual([true, true])
 })
+
+test('pinFirst marks the first cell of each line, and not the words of an empty table', () => {
+  const { rerender } = render(<Table label="Tasks" columns={columns} rows={rows} pinFirst />)
+  const pinned = () => [...screen.getByRole('region').querySelectorAll('[data-pinned]')].map((cell) => cell.textContent)
+  expect(pinned()).toEqual(['ID', 'TASK-031', 'TASK-027'])
+  rerender(<Table label="Tasks" columns={columns} rows={[]} pinFirst />)
+  expect(pinned()).toEqual(['ID'])
+  rerender(<Table label="Tasks" columns={columns} rows={rows} />)
+  expect(pinned()).toEqual([])
+})

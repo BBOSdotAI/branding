@@ -30,6 +30,26 @@ test('data: on a narrow screen the keyboard reaches the table and the board and 
   assert.ok(await noSideways(page))
 })
 
+test('data: a pinned column stays, stays narrow, and what gets the focus is not under it', async (t) => {
+  const page = await openPage(t, '/data', { viewport: { width: 320, height: 700 } })
+  const frame = inCase(page, 'pinned')
+  const pinned = frame.locator('tbody td[data-pinned]')
+  const [outer, cell] = await Promise.all([frame.boundingBox(), pinned.boundingBox()])
+  assert.ok(cell.width < outer.width * 0.6, `${cell.width} of ${outer.width}`)
+  const uncovered = async (name) => {
+    const [link, column] = await Promise.all([frame.getByRole('link', { name }).boundingBox(), pinned.boundingBox()])
+    assert.ok(link.x >= column.x + column.width - 1, `${name}: ${link.x} under ${column.x + column.width}`)
+  }
+  await frame.focus()
+  for (const [key, name] of [['Tab', 'Open the first'], ['Tab', 'Open the last'], ['Shift+Tab', 'Open the first']]) {
+    await page.keyboard.press(key)
+    await uncovered(name)
+  }
+  await frame.evaluate((element) => { element.scrollLeft = element.scrollWidth })
+  assert.equal(Math.round((await pinned.boundingBox()).x), Math.round(cell.x))
+  assert.ok(await noSideways(page))
+})
+
 test('data: the links of the router, given by a Server Component, change the page without a reload', async (t) => {
   for (const [name, link, path] of [['router', 'Forms', '/forms'], ['board', 'MCP Sync Server', '/cards']]) {
     const page = await openPage(t, '/data')

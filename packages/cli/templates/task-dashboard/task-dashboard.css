@@ -13,26 +13,8 @@
   padding: var(--os-space-8);
 }
 
-.dashboard-page h1,
-.dashboard-page h2,
-.dashboard-head p {
+.dashboard-page h2 {
   margin: 0;
-}
-
-.dashboard-page h1 {
-  font-family: var(--os-font-display);
-  font-size: var(--os-size-h2);
-  font-weight: 600;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.dashboard-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--os-space-2);
 }
 
 .dashboard-page .dashboard-eyebrow {

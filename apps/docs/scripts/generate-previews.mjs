@@ -33,7 +33,7 @@ export const importLine = (names) => `import { ${names.join(', ')} } from '@88os
 
 /** en_<key>, vi_<key> and zh_<key>. An example without a preview in a language shows the English code. */
 export function previewModule({ en, vi, zh, names }) {
-  const translations = { vi, zh }
+  const translations = { en, vi, zh }
   const exports = LANGUAGES.flatMap((language) => Object.entries(en.examples).map(([key, { code }]) =>
     `export const ${language}_${key} = () => (${translations[language]?.previews?.[key] ?? code})`))
   // A preview calls only what its English example calls.

@@ -8,34 +8,6 @@
   padding: var(--os-space-8);
 }
 
-.runs-page h1,
-.runs-head p {
-  margin: 0;
-}
-
-.runs-page h1 {
-  font-family: var(--os-font-display);
-  font-size: var(--os-size-h2);
-  font-weight: 600;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.runs-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--os-space-2);
-}
-
-.runs-page .runs-eyebrow {
-  color: var(--os-muted);
-  font-family: var(--os-font-mono);
-  font-size: var(--os-size-small);
-  text-transform: uppercase;
-}
-
 .runs-filter {
   width: min(100%, 240px);
 }

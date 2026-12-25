@@ -113,6 +113,10 @@
       "types": "./dist/pattern/index.d.ts",
       "default": "./dist/pattern/index.js"
     },
+    "./page-header": {
+      "types": "./dist/page-header/index.d.ts",
+      "default": "./dist/page-header/index.js"
+    },
     "./section-title": {
       "types": "./dist/section-title/index.d.ts",
       "default": "./dist/section-title/index.js"
