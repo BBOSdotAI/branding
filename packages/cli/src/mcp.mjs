@@ -14,7 +14,7 @@ import { closest, DATA } from './data.mjs'
 const INSTRUCTIONS = `88OS is a design system: React components in @88os/core, CSS variables named --os-* and written rules.
 Before UI work, call list, then get_docs for "overview" and "dos-and-donts", and for every component you use.
 For a whole screen, start from get_template. Where a text says "88os docs" or "88os add", call get_docs or get_template.
-Before you report UI work as done, call check_source on each file you wrote and fix every error.`
+Before you report UI work as done, call check_source on each file you wrote and fix every error and every warning, or ask.`
 
 const name = z.string().min(1).max(100)
 const answer = (...parts) => ({ content: parts.map((text) => ({ type: 'text', text })) })

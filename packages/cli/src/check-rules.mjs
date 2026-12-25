@@ -15,7 +15,10 @@ const HEX_ON_ITS_OWN_LINE = /^\s*#[\da-f]{3,8}(?=\s*[\d;)])/i
 const HEX_LOOKALIKE = /(?:\b(?:href|to|for|hash)\s*[=!:]+\s*[{"'`]+|url\(["']?|\b(?:querySelector|querySelectorAll|closest|matches|\$)\(["'`])#[\w-]+/gi
 const TICKET_NUMBER = /(?<!\[)#(?!(\d)\1+\b)\d{3,4}\b/g // '#3210', but not '#333'
 const COLOR_FUNCTION = /(?:\b|_)(?:rgba?|hsla?|hwb|oklch|oklab|lch|lab)\(\s*[\d.]/i
-const NAMED_COLOR = /(?<![\w-])(?:color|background(?:-?color)?|border-?color|fill|stroke)["']?\s*[:=][\s"'`{]*(?:white|black|gr[ae]y|silver|red|orange|yellow|gold|lime|green|teal|cyan|blue|navy|indigo|violet|purple|magenta|pink|brown)(?![\w-])/i
+const NAMES = 'white|black|gr[ae]y|silver|red|orange|yellow|gold|lime|green|teal|cyan|blue|navy|indigo|violet|purple|magenta|pink|brown'
+const NAMED_COLOR = new RegExp(`(?<![\\w-])(?:color|background(?:-?color)?|border-?color|fill|stroke)["']?\\s*[:=][\\s"'\`{]*(?:${NAMES})(?![\\w-])`, 'i')
+// In a shorthand the colour follows the line style, which keeps "border: theme.red" out.
+const NAMED_LINE_COLOR = new RegExp(`(?<![\\w-])(?:border(?:-?(?:top|right|bottom|left))?|outline)["']?\\s*:\\s*["'\`]?[^;"'\`{}]*?\\b(?:solid|dashed|dotted|double)\\s+(?:${NAMES})(?![\\w-])`, 'i')
 // Browser and Telegram chrome cannot read CSS variables, so the hex value of a token is right there.
 const NEEDS_LITERAL = /theme-?color|background_color|set(?:Header|Background|BottomBar)Color/i
 const PALETTE = /\b(?:bg|text|border(?:-[xytrblse])?|ring|ring-offset|inset-ring|fill|stroke|from|via|to|divide|outline|decoration|shadow|inset-shadow|accent|caret|placeholder)-(?:(?:slate|gray|zinc|neutral|stone|mauve|olive|mist|taupe|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(?:50|[1-9]00|950)|white|black)(?![\w-])/
@@ -29,7 +32,7 @@ function hasRawColor(line, path) {
     line = line.replace(TICKET_NUMBER, '')
     if (NEEDS_LITERAL.test(line)) for (const color of COLORS) line = line.replaceAll(color, '')
   }
-  return COLOR_FUNCTION.test(line) || NAMED_COLOR.test(line) || HEX.test(line.replace(HEX_LOOKALIKE, ''))
+  return COLOR_FUNCTION.test(line) || NAMED_COLOR.test(line) || NAMED_LINE_COLOR.test(line) || HEX.test(line.replace(HEX_LOOKALIKE, ''))
 }
 
 // An invented variable fails silently in the browser. "var(--os-status-" + kind ends in a hyphen and is left alone.
@@ -39,8 +42,32 @@ const unknownToken = (line) => [...line.matchAll(/(?:var\(\s*|-\()(--os-[\w-]+)\
 const hasLargeRadius = (line) => [...line.matchAll(/border[\w-]*radius["']?\s*:\s*([^;},]+)|\brounded(?:-[a-z]{1,2})?-\[([^\]]+)\]/gi)]
   .some(([, css, utility]) => [...(css ?? utility).matchAll(/([\d.]+)(px|rem|%)?/g)].some(([, number, unit]) => {
     const px = unit === '%' ? 0 : Number(number) * (unit === 'rem' ? 16 : 1)
-    return px > 8 && px < 999 // 999+ is a deliberate circle or pill
+    return px > 8 // 999px is a pill; a circle is 50%
   }))
+
+const SHADOW = /\b(?:box|text)-?shadow["']?\s*[:=]\s*["'`{]*([^;"'`}]+)|\bshadow-\[([^\]]+)\]/gi
+const LENGTH = /^-?(?:\d*\.)?\d+(?:px|rem|em)?$/
+
+// A ring or a sharp inset line draws a border; a blur, or an offset outside the box, casts a shadow.
+function castsShadow(line) {
+  return [...line.matchAll(SHADOW)].some(([, css, utility]) => {
+    let value = css ?? utility.replaceAll('_', ' ')
+    while (/\([^()]*\)/.test(value)) value = value.replace(/[\w-]*\([^()]*\)/g, ' ')
+    return value.split(',').some((layer) => {
+      const words = layer.trim().split(/\s+/)
+      const [x, y, blur = 0] = words.filter((word) => LENGTH.test(word)).map(parseFloat)
+      return y !== undefined && (blur > 0 || (!words.includes('inset') && (x !== 0 || y !== 0)))
+    })
+  })
+}
+
+const BRAND_FONTS = new Set(['inter', 'plus jakarta sans', 'ibm plex mono', 'var', 'inherit', 'initial', 'unset', 'revert', 'revert-layer'])
+// The first family of a declaration. A JavaScript expression, with no quote after fontFamily, is not a literal.
+const FONT_FAMILY = /(?:\bfont-family\s*:|\bfont-?family["']?\s*[:=](?=\s*\{?\s*["'`]))[\s{"'`]*([a-z-][\w -]*?)\s*(?=[,;!"'`}<(]|$)/i
+const FONT_SHORTHAND = /(?<![-\w])font\s*[:=]\s*["'`]?[^;"'`{}]*?\d(?:px|rem|em|pt|%)(?:\s*\/\s*[\d.]+(?:px|rem|em|%)?)?\s+["']?([a-z-][\w -]*?)\s*(?=[,;!"'`}<(]|$)/i
+
+const foreignFont = (line) => [FONT_FAMILY, FONT_SHORTHAND]
+  .map((pattern) => line.match(pattern)?.[1]).find((family) => family && !BRAND_FONTS.has(family.toLowerCase()))
 
 const LINE_RULES = [
   ['raw-color', 'error', 'use an --os-* token', hasRawColor],
@@ -48,9 +75,10 @@ const LINE_RULES = [
   ['tailwind-palette', 'error', 'use an --os-* token', (line) => PALETTE.test(line)],
   ['gradient', 'warn', 'gradients are not part of the brand', (line) =>
     !/mask/.test(line) && /\b(?:linear|radial|conic)-gradient\(|\bbg-(?:gradient|linear|radial|conic)-/.test(line)],
-  ['radius', 'warn', 'corners are 4px or 8px', hasLargeRadius],
+  ['radius', 'warn', 'corners are 4px or 8px; a dot or avatar is 50%', hasLargeRadius],
+  ['font', 'warn', 'is not an 88OS font: use --os-font-sans, --os-font-display or --os-font-mono', foreignFont],
   ['effect', 'warn', 'depth comes from surfaces and borders, not shadow or blur', (line) =>
-    /\bshadow-(?:md|lg|xl|2xl)\b|\bbackdrop-(?:blur|filter)/.test(line)],
+    /\bshadow-(?:xs|sm|md|lg|xl|2xl)\b|\bdrop-shadow(?:\(|-(?!none))|\bbackdrop-(?:blur|filter)/.test(line) || castsShadow(line)],
   ['transition-all', 'warn', 'name the properties that change', (line) =>
     /\btransition(?:-?property)?["']?\s*:\s*["'`]?all\b|\btransition-all\b/i.test(line)],
 ]

@@ -10,7 +10,10 @@ const USAGE = `88os ${DATA.version}
   88os add <name> [dir] copy a template, a whole screen, into a project
   88os init             add the 88OS rules to AGENTS.md or CLAUDE.md
   88os check [path...]  find brand mistakes in a project
-  88os mcp              serve the same answers to an agent over the Model Context Protocol (stdio)`
+  88os mcp              serve the same answers to an agent over the Model Context Protocol (stdio)
+
+check reads one line at a time: colours, token names, fonts, corners, shadows, gradients and motion.
+It does not see layout, contrast, keyboard use or wording: 0 errors does not mean the screen is on brand.`
 
 function list(args, print) {
   const { components, sections } = DATA

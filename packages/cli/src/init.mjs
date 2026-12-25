@@ -11,7 +11,7 @@ And once, in the root layout:
   import '@88os/core/base.css' // optional: the background, text and focus of the page
   import '@88os/core/styles.css'
 
-The three fonts: see "88os docs typography".`
+The three fonts: see "88os docs overview".`
 
 /** Adds the agent rules to AGENTS.md, or to CLAUDE.md when only that exists. Changes no other file. */
 export function init(cwd, print) {
