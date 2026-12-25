@@ -106,16 +106,6 @@ test('shadcn.css maps every shadcn variable to the right token', () => {
     Object.fromEntries(colors.map((name) => [`color-os-${name}`, `var(--os-${name})`])))
 })
 
-test('the classes that shadcn.css looks for are in the stock button and input', () => {
-  assert.deepEqual([...new Set([...bridge.matchAll(/\[class~="([^"]+)"\]/g)].map(([, name]) => name))], ['group/button', 'px-2.5', 'pl-2.5', 'pr-2', 'dark:bg-input/30', 'border-input'])
-  const stock = (file, pattern) => readFileSync(new URL(`../site/components/ui/${file}.tsx`, kit), 'utf8').match(pattern)[1].split(' ')
-  assert.ok(stock('button', /cva\(\s+"([^"]+)"/).includes('group/button'))
-  assert.ok(stock('button', /outline:\s+"([^"]+)"/).includes('dark:bg-input/30'))
-  for (const size of ['default', 'sm', 'lg']) assert.ok(stock('button', new RegExp(`size: \\{[^]*?\\b${size}:\\s+"([^"]+)"`)).includes('px-2.5'), size)
-  const input = stock('input', /cn\(\s+"([^"]+)"/)
-  for (const name of ['px-2.5', 'dark:bg-input/30', 'border-input']) assert.ok(input.includes(name), name)
-})
-
 test('every component file is listed in DESIGN.md', () => {
   for (const file of readdirSync(new URL('components/', kit))) {
     assert.ok(design.includes(`\`@components/${file}\``), `${file} is missing from DESIGN.md`)
@@ -150,16 +140,16 @@ test('every template is a complete page and is listed in DESIGN.md', () => {
   assert.match(readFileSync(new URL('templates/telegram-mini-app.html', kit), 'utf8'), /<script defer src="https:\/\/telegram\.org/)
 })
 
-test('the kit and the site have no Vietnamese text outside the typeface sample and the translations, and every template is lang="en"', () => {
+test('the kit and the docs site have no Vietnamese text outside the typeface sample and the translations, and every template is lang="en"', () => {
   // Not the range À-ỹ: it holds the × of "1080 × 1350".
   const vietnamese = /[ăđĩũơưàáâãèéêìíòóôõùúý\u1ea0-\u1ef9]/i
   const root = new URL('../', import.meta.url)
   // A typeface sample, and the accents that the search ignores.
-  const allowed = ['site/app/[locale]/docs/tokens/page.tsx', 'site/lib/search.ts']
-  const files = ['kit', 'registry', 'site/app', 'site/components', 'site/lib'].flatMap((folder) => readdirSync(new URL(`${folder}/`, root), { recursive: true }).map((name) => `${folder}/${name}`.replaceAll('\\', '/')))
+  const allowed = ['apps/docs/app/[locale]/docs/tokens/page.tsx', 'apps/docs/lib/search.ts']
+  const files = ['kit', 'apps/docs/app', 'apps/docs/components', 'apps/docs/lib'].flatMap((folder) => readdirSync(new URL(`${folder}/`, root), { recursive: true }).map((name) => `${folder}/${name}`.replaceAll('\\', '/')))
     .filter((name) => /\.(css|html|js|md|mjs|ts|tsx)$/.test(name) && !allowed.includes(name))
-  files.push('site/messages/en.json')
-  assert.ok(files.length > 100)
+  files.push('apps/docs/messages/en.json')
+  assert.ok(files.length > 80)
   for (const file of files) {
     const text = readFileSync(new URL(file, root), 'utf8').normalize('NFC')
     text.split('\n').forEach((line, index) => assert.doesNotMatch(line, vietnamese, `${file}:${index + 1}`))
@@ -181,15 +171,12 @@ test('every status and priority label in the examples and templates is the one i
 const agentStates = [...(body.match(/^\| Agent state \|.*\n\|.*\n((?:\|.*\n)+)/m)?.[1] ?? '').matchAll(/^\| (.+?) \| `(\w+)` \| `(\w+)` \|/gm)]
   .map(([, label, state, dot]) => [state, label, dot])
 
-test('DESIGN.md, AgentNode and the examples name the same seven agent states', () => {
+test('DESIGN.md and the examples name the same seven agent states', () => {
   assert.deepEqual(agentStates, [
     ['idle', 'Idle', 'backlog'], ['running', 'Running', 'progress'], ['waiting', 'Waiting', 'todo'],
     ['approval', 'Approval required', 'review'], ['done', 'Done', 'done'], ['failed', 'Failed', 'blocked'], ['offline', 'Offline', 'backlog'],
   ])
   const labels = Object.fromEntries(agentStates)
-  const wrapper = readFileSync(new URL('../registry/agent-node.tsx', kit), 'utf8')
-  assert.deepEqual(Object.fromEntries([...wrapper.matchAll(/^ {2}(\w+): '(.+)',\r?$/gm)].map(([, state, label]) => [state, label])), labels)
-
   const shown = { 'os-node': new Set(), 'os-agent-state': new Set() }
   for (const folder of ['components/', 'templates/']) {
     for (const file of readdirSync(new URL(folder, kit))) {
@@ -224,7 +211,7 @@ test('both agent state dots have the states and colours in DESIGN.md, and only R
   assert.deepEqual(pulsing, ['.os-node[data-state="running"]::after', '.os-agent-state[data-state="running"]::before'])
 })
 
-test('DESIGN.md, the CSS, AgentCard and the examples name the same five agent roles', () => {
+test('DESIGN.md, the CSS and the examples name the same five agent roles', () => {
   const [, table] = body.match(/^\| Agent role \|.*\n\|.*\n((?:\|.*\n)+)/m)
   const roles = [...table.matchAll(/^\| (.+?) \| `(\w+)` \| (\d) \|/gm)].map(([, label, role, sides]) => ({ label, role, sides: Number(sides) }))
   assert.deepEqual(roles.map(({ sides }) => sides), [3, 4, 5, 6, 8])
@@ -234,9 +221,6 @@ test('DESIGN.md, the CSS, AgentCard and the examples name the same five agent ro
   assert.deepEqual(drawn, roles.map(({ role, sides }) => [role, sides]))
 
   const labels = Object.fromEntries(roles.map(({ role, label }) => [role, label]))
-  const wrapper = readFileSync(new URL('../registry/agent-card.tsx', kit), 'utf8')
-  assert.deepEqual(Object.fromEntries([...wrapper.matchAll(/^ {2}(\w+): '(.+)',\r?$/gm)].map(([, role, label]) => [role, label])), labels)
-
   const html = readFileSync(new URL('components/agents.html', kit), 'utf8')
   const shown = [...html.matchAll(/data-role="(\w+)"[\s\S]*?<p class="os-muted os-text-ui">([^<]*)</g)].map(([, role, label]) => [role, label])
   assert.deepEqual(Object.fromEntries(shown), labels)

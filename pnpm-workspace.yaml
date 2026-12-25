@@ -1,4 +1,3 @@
-# site/ is not here: it keeps npm and its own lockfile.
 packages:
   - packages/*
   - apps/*

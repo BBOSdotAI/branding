@@ -1,5 +1,0 @@
-import { createNavigation } from 'next-intl/navigation'
-import { routing } from './routing'
-
-/** In place of next/link and next/navigation: these know the locale in the address. Files in /kit need a plain <a>. */
-export const { Link, usePathname, getPathname } = createNavigation(routing)

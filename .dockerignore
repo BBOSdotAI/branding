@@ -3,4 +3,7 @@ docs
 plans
 **/node_modules
 **/.next
-packages
+**/dist
+apps/*/generated
+apps/docs/public/DESIGN.md
+apps/docs/public/llms.txt

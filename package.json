@@ -5,13 +5,11 @@
   "type": "module",
   "packageManager": "pnpm@12.9.1",
   "scripts": {
-    "serve": "npm --prefix site run dev -- -H 127.0.0.1 -p 4888",
+    "docs:dev": "pnpm --filter @88os/docs dev",
+    "docs:build": "pnpm --filter @88os/docs build",
     "test": "node --test \"tests/*.test.mjs\"",
     "check:packages": "pnpm --filter @88os/core run check",
-    "check": "node kit/check-brand.mjs kit registry site/app site/components site/lib",
-    "site:dev": "npm --prefix site run dev",
-    "site:build": "npm --prefix site run build",
-    "build:registry": "node scripts/build-registry.mjs",
+    "check": "node kit/check-brand.mjs kit apps/docs/app apps/docs/components apps/docs/lib",
     "lint:design": "npx -p @google/design.md@0.5.0 designmd lint kit/DESIGN.md"
   }
 }

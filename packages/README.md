@@ -20,7 +20,7 @@ A form control has an element around it for layout. `className`, `style` and `hi
    - `index.ts`: `export { Name, type NameProps } from './<name>.tsx'`
    - `<name>.test.tsx`: what the person and the screen reader get, not class names.
    - `<name>.doc.ts`: `satisfies ComponentDoc`. List every prop of the component's own.
-   - `<name>.doc.vi.ts` and `<name>.doc.zh.ts`: `satisfies Translation<typeof english>`. Words of the site are in `../site/messages/`. For an example that shows words, add `previews`: the same code with them translated, also the words the component writes by itself. The docs site shows it next to the English code.
+   - `<name>.doc.vi.ts` and `<name>.doc.zh.ts`: `satisfies Translation<typeof english>`. Words of the site are in `../apps/docs/messages/`. For an example that shows words, add `previews`: the same code with them translated, also the words the component writes by itself. The docs site shows it next to the English code.
 2. Add `export * from './<name>/index.ts'` to `core/src/index.ts`.
 3. Add `"./<name>": { "types": "./dist/<name>/index.d.ts", "default": "./dist/<name>/index.js" }` to `exports` in `core/package.json`.
 4. Run `pnpm check`.
