@@ -28,7 +28,8 @@
   },
   "home": {
     "text": "Thành phần, token và luật thương hiệu. Giao cho người hoặc AI, giao diện làm ra sẽ đúng thương hiệu.",
-    "browse": "Xem các thành phần"
+    "browse": "Xem các thành phần",
+    "start": "Bắt đầu từ việc bạn cần"
   },
   "docs": {
     "nav": "Các trang tài liệu",
@@ -221,5 +222,58 @@
     "copy": "Sao chép",
     "copied": "Đã chép",
     "select": "Hãy bôi đen chữ để chép"
+  },
+  "samples": {
+    "title": "Một hệ thống cho cả người và agent",
+    "text": "Các thành phần dưới đây chạy thật, lấy thẳng từ gói. Bấm thử Duyệt hoặc Từ chối.",
+    "exampleData": "Dữ liệu mẫu",
+    "approval": {
+      "action": "Đăng một bài lên trang công ty",
+      "permission": "Đăng lên Facebook",
+      "expires": "17:00, 24/12",
+      "you": "Bạn",
+      "content": "Tuần 51: 42 công việc đã hoàn thành, 3 công việc đang chờ duyệt. Báo cáo đầy đủ ở bình luận đầu tiên.",
+      "labels": {
+        "pending": "Cần duyệt",
+        "approved": "Đã duyệt",
+        "rejected": "Đã từ chối",
+        "requestedBy": "Bên yêu cầu",
+        "permission": "Quyền",
+        "expires": "Hết hạn",
+        "decidedBy": "Người quyết định",
+        "reason": "Lý do",
+        "prepared": "Nội dung agent đã chuẩn bị",
+        "approve": "Duyệt",
+        "approving": "Đang gửi",
+        "reject": "Từ chối",
+        "rejecting": "Đang gửi",
+        "rejectTitle": "Từ chối yêu cầu",
+        "rejectHint": "Agent sẽ không làm việc này và sẽ nhận được lý do của bạn.",
+        "cancel": "Hủy",
+        "expired": "Đã hết hạn",
+        "error": "Chưa gửi được quyết định. Kiểm tra kết nối rồi thử lại."
+      }
+    },
+    "progress": "Báo cáo về đối thủ",
+    "taskDue": "Hạn 24/12",
+    "openTasks": "Việc đang mở",
+    "openTasksChange": "+8 so với tuần trước",
+    "inReview": "Đang duyệt",
+    "inReviewChange": "−3 so với tuần trước",
+    "trigger": "Kích hoạt",
+    "triggerDetail": "Khách tiềm năng mới",
+    "report": "Báo cáo",
+    "priority": "P0 Nghiêm trọng",
+    "status": "Đang làm",
+    "role": "Chuyên môn",
+    "states": {
+      "running": "Đang chạy",
+      "approval": "Cần duyệt",
+      "done": "Xong"
+    },
+    "steps": "bước",
+    "memory": "Bộ nhớ",
+    "storage": "Lưu trữ",
+    "workflow": "Tiếp nhận khách tiềm năng"
   }
 }

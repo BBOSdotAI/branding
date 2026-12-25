@@ -28,7 +28,8 @@
   },
   "home": {
     "text": "组件、Token 和品牌规则。交给人或 AI，做出来的界面就符合品牌。",
-    "browse": "浏览组件"
+    "browse": "浏览组件",
+    "start": "从你需要的地方开始"
   },
   "docs": {
     "nav": "文档页面",
@@ -221,5 +222,58 @@
     "copy": "复制",
     "copied": "已复制",
     "select": "请手动选中文字复制"
+  },
+  "samples": {
+    "title": "人和 Agent 共用一套系统",
+    "text": "下面的组件都能实际运行，直接来自组件库。试试点击“批准”或“拒绝”。",
+    "exampleData": "示例数据",
+    "approval": {
+      "action": "在公司主页发布一篇帖子",
+      "permission": "发布到 Facebook",
+      "expires": "12月24日 17:00",
+      "you": "你",
+      "content": "第 51 周：42 个任务已完成，3 个等待批准。完整报告在第一条评论里。",
+      "labels": {
+        "pending": "待批准",
+        "approved": "已批准",
+        "rejected": "已拒绝",
+        "requestedBy": "请求方",
+        "permission": "权限",
+        "expires": "到期时间",
+        "decidedBy": "审批人",
+        "reason": "理由",
+        "prepared": "Agent 准备的内容",
+        "approve": "批准",
+        "approving": "正在批准",
+        "reject": "拒绝",
+        "rejecting": "正在拒绝",
+        "rejectTitle": "拒绝请求",
+        "rejectHint": "Agent 不会执行此操作，并会收到你的理由。",
+        "cancel": "取消",
+        "expired": "已过期",
+        "error": "决定未能发送。请检查网络后重试。"
+      }
+    },
+    "progress": "竞品报告",
+    "taskDue": "12月24日截止",
+    "openTasks": "未完成任务",
+    "openTasksChange": "比上周 +8",
+    "inReview": "审核中",
+    "inReviewChange": "比上周 −3",
+    "trigger": "触发器",
+    "triggerDetail": "新线索",
+    "report": "报告",
+    "priority": "P0 严重",
+    "status": "进行中",
+    "role": "专家",
+    "states": {
+      "running": "运行中",
+      "approval": "待批准",
+      "done": "已结束"
+    },
+    "steps": "步",
+    "memory": "内存",
+    "storage": "存储",
+    "workflow": "线索接收"
   }
 }

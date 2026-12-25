@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     title: { default: `${SITE_NAME} · Intelligence in Motion`, template: `%s · ${SITE_NAME}` },
     description: t('description'),
     openGraph: { siteName: SITE_NAME, locale: t('openGraphLocale'), type: 'website' },
+    twitter: { card: 'summary_large_image' },
     icons: {
       icon: [
         { url: '/logo-mark.svg', media: '(prefers-color-scheme: dark)' },

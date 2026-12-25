@@ -8,8 +8,8 @@ import { ComponentRules } from '@/components/component-rules'
 import { PageHeader } from '@/components/page-header'
 import { PREVIEWS } from '@/generated/previews'
 import { COMPONENTS } from '@/generated/docs'
-import { getPathname } from '@/i18n/navigation'
 import { pageLocale } from '@/i18n/page-locale'
+import { pageAlternates } from '@/lib/alternates'
 import { componentDoc, componentPath } from '@/lib/components'
 
 export const dynamicParams = false
@@ -38,7 +38,7 @@ async function findComponent(params: Promise<{ slug: string }>) {
 export async function generateMetadata({ params }: PageProps<'/[locale]/components/[slug]'>): Promise<Metadata> {
   const locale = await pageLocale(params)
   const entry = await findComponent(params)
-  return { title: entry.en.name, description: componentDoc(entry, locale).description, alternates: { canonical: getPathname({ locale, href: componentPath(entry.slug) }) } }
+  return { title: entry.en.name, description: componentDoc(entry, locale).description, alternates: pageAlternates(locale, componentPath(entry.slug)) }
 }
 
 export default async function ComponentPage({ params }: PageProps<'/[locale]/components/[slug]'>) {

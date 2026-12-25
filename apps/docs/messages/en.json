@@ -28,7 +28,8 @@
   },
   "home": {
     "text": "Components, tokens and brand rules. Give them to a person or an AI, and the interface they build is on brand.",
-    "browse": "Browse components"
+    "browse": "Browse components",
+    "start": "Start where you are"
   },
   "docs": {
     "nav": "Docs pages",
@@ -221,5 +222,58 @@
     "copy": "Copy",
     "copied": "Copied",
     "select": "Select the text to copy"
+  },
+  "samples": {
+    "title": "One system for people and agents",
+    "text": "The components below are live and come straight from the package. Try Approve or Reject.",
+    "exampleData": "Example data",
+    "approval": {
+      "action": "Publish a post to the company page",
+      "permission": "Post to Facebook",
+      "expires": "24 Dec 17:00",
+      "you": "You",
+      "content": "Week 51: 42 tasks are completed and 3 wait for approval. The full report is in the first comment.",
+      "labels": {
+        "pending": "Approval required",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "requestedBy": "Requested by",
+        "permission": "Permission",
+        "expires": "Expires",
+        "decidedBy": "Decided by",
+        "reason": "Reason",
+        "prepared": "What the agent prepared",
+        "approve": "Approve",
+        "approving": "Approving",
+        "reject": "Reject",
+        "rejecting": "Rejecting",
+        "rejectTitle": "Reject request",
+        "rejectHint": "The agent will not do this. It gets your reason.",
+        "cancel": "Cancel",
+        "expired": "Expired",
+        "error": "Could not send the decision. Check your connection and try again."
+      }
+    },
+    "progress": "Competitor report",
+    "taskDue": "Due 24 Dec",
+    "openTasks": "Open tasks",
+    "openTasksChange": "+8 vs last week",
+    "inReview": "In review",
+    "inReviewChange": "−3 vs last week",
+    "trigger": "Trigger",
+    "triggerDetail": "New lead",
+    "report": "Report",
+    "priority": "P0 Critical",
+    "status": "In Progress",
+    "role": "Specialist",
+    "states": {
+      "running": "Running",
+      "approval": "Approval required",
+      "done": "Done"
+    },
+    "steps": "steps",
+    "memory": "Memory",
+    "storage": "Storage",
+    "workflow": "Lead intake"
   }
 }

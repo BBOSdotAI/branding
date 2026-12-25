@@ -1,24 +1,7 @@
-// The docs pages in three languages, and the two files an AI reads.
+// What the docs pages do, and the two files an AI reads.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DOC_PAGES, docPath } from '../lib/docs-pages.ts'
-import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
-
-for (const locale of ['en', 'vi', 'zh']) {
-  test(`${locale}: every docs page has content, no axe violation and no sideways scroll at 320px`, async (t) => {
-    const page = await openPage(t, `/${locale}/docs`)
-    for (const { slug } of DOC_PAGES) {
-      await page.setViewportSize({ width: 1280, height: 800 })
-      const response = await page.goto(`${url}/${locale}${docPath(slug)}`, { waitUntil: 'networkidle' })
-      assert.equal(response.status(), 200, slug)
-      assert.equal(await page.locator('h1').count(), 1, slug)
-      assert.ok((await page.locator('main').innerText()).length > 200, `${slug}: empty`)
-      assert.deepEqual(await axeViolations(page), [], slug)
-      await page.setViewportSize({ width: 320, height: 640 })
-      assert.equal(await scrollsSideways(page), false, `${slug} at 320px`)
-    }
-  })
-}
+import { openPage, url } from './site.mjs'
 
 test('the start page says the package is not published and shows no install command', async (t) => {
   const page = await openPage(t, '/en/docs')

@@ -3,8 +3,8 @@ import { getTranslations } from 'next-intl/server'
 import { ComponentBrowser } from '@/components/component-browser'
 import { Page } from '@/components/page'
 import { PageHeader } from '@/components/page-header'
-import { getPathname } from '@/i18n/navigation'
 import { pageLocale } from '@/i18n/page-locale'
+import { pageAlternates } from '@/lib/alternates'
 import { componentDoc, componentGroups, componentPath } from '@/lib/components'
 
 export const dynamicParams = false
@@ -12,7 +12,7 @@ export const dynamicParams = false
 export async function generateMetadata({ params }: PageProps<'/[locale]/components'>): Promise<Metadata> {
   const locale = await pageLocale(params)
   const t = await getTranslations('sections.components')
-  return { title: t('title'), description: t('description'), alternates: { canonical: getPathname({ locale, href: '/components' }) } }
+  return { title: t('title'), description: t('description'), alternates: pageAlternates(locale, '/components') }
 }
 
 export default async function ComponentsPage({ params }: PageProps<'/[locale]/components'>) {
