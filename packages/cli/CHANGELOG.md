@@ -1,5 +1,11 @@
 # @88os/cli
 
+## 0.3.2
+
+### Patch Changes
+
+- The `run-history` template tells a screen reader how many runs the chosen status shows. The `empty` content of a `Table` has room above and below when it wraps.
+
 ## 0.3.1
 
 ### Patch Changes
