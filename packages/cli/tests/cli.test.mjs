@@ -82,6 +82,7 @@ test('init writes the snippet once and keeps the rest of the file', () => {
   assert.match(files['AGENTS.md'], /^# My project\n\nKeep me\.\n\n## UI and brand \(88OS\)\n/)
   assert.equal(files['AGENTS.md'].match(/## UI and brand/g).length, 1)
   assert.match(stdout, /@88os\/core\/styles\.css/)
+  assert.match(stdout, /npm install -D @88os\/cli/)
 })
 
 test('init writes to CLAUDE.md when only that exists, and makes AGENTS.md when neither does', () => {
@@ -91,11 +92,25 @@ test('init writes to CLAUDE.md when only that exists, and makes AGENTS.md when n
   assert.match(run(['init'], {}, { read: ['AGENTS.md'] }).files['AGENTS.md'], /^## UI and brand/)
 })
 
-test('--help after a command prints the usage and writes nothing', () => {
-  const { status, stdout, files } = run(['init', '--help'], {}, { read: ['AGENTS.md'] })
-  assert.equal(status, 0)
-  assert.match(stdout, /88os list/)
-  assert.deepEqual(files, {})
+test('--help after a command prints what that command does, and writes nothing', () => {
+  const facts = {
+    list: /--json/,
+    docs: /Exit code 1/,
+    add: /src\/components.*Writes nothing when/s,
+    init: /CLAUDE\.md.*left as it is/s,
+    check: /node_modules.*Exit code 1.*os-allow/s,
+    mcp: /check_source/,
+  }
+  for (const [command, fact] of Object.entries(facts)) {
+    const { status, stdout, files } = run([command, '--help'], {}, { read: ['AGENTS.md'] })
+    assert.equal(status, 0, command)
+    assert.ok(stdout.startsWith(`88os ${command}`), stdout)
+    assert.match(stdout, fact, command)
+    assert.deepEqual(files, {})
+  }
+  assert.match(run(['--help']).stdout, /88os <command> --help/)
+  // Not a command: the usage, as before.
+  assert.match(run(['constructor', '--help']).stdout, /88os list/)
 })
 
 test('an unknown command exits 1 and says what there is', () => {

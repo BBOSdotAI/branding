@@ -6,6 +6,7 @@ const HEADING = '## UI and brand (88OS)'
 const NEXT = `
 Then, in the project:
   npm install @88os/core
+  npm install -D @88os/cli # so that "npx @88os/cli" runs the version of this project
 
 And once, in the root layout:
   import '@88os/core/base.css' // optional: the background, text and focus of the page

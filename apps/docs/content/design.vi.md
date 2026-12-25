@@ -79,7 +79,7 @@ Trạng thái agent là việc một agent hoặc một lượt chạy của nó
 - Số dùng Inter với `font-variant-numeric: tabular-nums`, trừ phần chữ mono ở trên.
 - Cả ba phông chữ phải nạp bộ ký tự tiếng Việt. Không dùng nét mảnh trong bảng.
 
-## Bố cục <!-- en: 75a809da -->
+## Bố cục <!-- en: b9be7b98 -->
 
 - Khoảng cách theo lưới 8px, và 4px cho khe hẹp. Dùng các token `--os-space-*`.
 - Vùng chạm tối thiểu 44px trên màn hình cảm ứng. Khi dùng chuột, phần tử điều khiển cao 36px.
@@ -88,11 +88,26 @@ Trạng thái agent là việc một agent hoặc một lượt chạy của nó
 - Mỗi vùng màn hình có một nút chính.
 - KPI phải đọc được khi không có màu. Hiện số trước, rồi tới mức thay đổi.
 
+Một trang là một cột nằm giữa. Các trang mẫu dùng những giá trị này:
+
+```css
+.page {
+  box-sizing: border-box;
+  width: min(100%, 1184px); /* dashboards, boards and lists; 992px for forms, 800px for a chat */
+  margin: 0 auto;
+  padding: var(--os-space-8);
+}
+
+@media (max-width: 640px) {
+  .page { padding: var(--os-space-6) var(--os-space-4); }
+}
+```
+
 ## Lớp và chiều sâu <!-- en: a957060d -->
 
 Chiều sâu đến từ các bậc `bg` → `surface` → `surface-raised` và đường viền 1px. Không đổ bóng, không phát sáng mạnh, không làm mờ kiểu kính.
 
-## Hình dạng <!-- en: 66f5e07c -->
+## Hình dạng <!-- en: abd95c94 -->
 
 - Góc bo là 8px, hoặc 4px cho phần nhỏ như chip. Nút bo 8px, không bo tròn hai đầu. Chỉ chấm và ảnh đại diện có hình tròn.
 - Đường viền dày 1px.
@@ -154,15 +169,15 @@ Họa tiết pixel là hình tĩnh cho ảnh bìa, slide hoặc phần ngăn gi�
 | Cụm | `cluster` | Cộng tác | Người và agent làm việc như một nhóm |
 
 - Dùng `<Pattern name="matrix" />`. `width` đặt kích thước (320px khi bạn không đặt), còn `color` đặt màu: trắng, hoặc đen trên nền sáng.
-- Hiệu ứng hạt hoặc họa tiết, không bao giờ có cả hai trên một màn hình. Phần mở đầu, trạng thái đang tải và trạng thái trống dùng hiệu ứng hạt. Ảnh bìa, slide và phần ngăn giữa các mục dùng cái nào cũng được.
+- Hiệu ứng hạt hoặc họa tiết, không bao giờ có cả hai trên một màn hình. Phần mở đầu, trạng thái đang tải và trạng thái trống có thể dùng hiệu ứng hạt, không dùng họa tiết. Ảnh bìa, slide và phần ngăn giữa các mục dùng cái nào cũng được.
 - Mỗi màn hình có tối đa một họa tiết, đặt cạnh chữ và không bao giờ nằm sau chữ. Họa tiết không chuyển động, và không phải là logo, biểu tượng hay trạng thái.
 
-## Chuyển động và tương tác nhỏ <!-- en: 405b2580 -->
+## Chuyển động và tương tác nhỏ <!-- en: 38533608 -->
 
 - Chuyển động giải thích một thay đổi trạng thái, không bao giờ để trang trí. Giao diện sản phẩm dùng CSS transition với `--os-duration-*` và `--os-ease`. Ghi rõ tên thuộc tính; không bao giờ dùng `transition: all`.
 - `fast` cho rê chuột và nhấn, `base` cho menu và thông báo nhanh, `slow` cho hộp thoại và bảng bên.
 - Mọi chuyển động phải tôn trọng `prefers-reduced-motion`. Các token thời lượng tự về 0ms; chuyển động viết bằng script phải tự xử lý.
-- Hiệu ứng hạt là tín hiệu của hệ thống. Dùng cho phần mở đầu, trạng thái đang tải hoặc trạng thái trống, mỗi màn hình một canvas. Mỗi lần đổi kiểu hạt mất 600–1600ms, với ease-in-out; khi người dùng giảm chuyển động, hiệu ứng hạt chỉ là một khung hình tĩnh. Không bao giờ đặt sau dữ liệu dày đặc, và không bao giờ thay cho ảnh sản phẩm hay dữ liệu thật.
+- Hiệu ứng hạt là tín hiệu của hệ thống. Phần mở đầu, trạng thái đang tải hoặc trạng thái trống có thể dùng, mỗi màn hình một canvas; trạng thái trống không bắt buộc có hiệu ứng hạt hay biểu tượng. Mỗi lần đổi kiểu hạt mất 600–1600ms, với ease-in-out; khi người dùng giảm chuyển động, hiệu ứng hạt chỉ là một khung hình tĩnh. Không bao giờ đặt sau dữ liệu dày đặc, và không bao giờ thay cho ảnh sản phẩm hay dữ liệu thật.
 - Trong sơ đồ `Workflow`, các chấm chạy dọc đường nối tới agent có trạng thái đang chạy. Chỉ hiện trạng thái mà agent thật sự đang ở.
 - Trang tiếp thị có thể cho các khối hiện dần khi cuộn bằng `<Reveal>`. Không có hiệu ứng cuộn nào khác, không ghim phần tử, không parallax.
 
@@ -176,7 +191,7 @@ Dùng `<ParticleCanvas mode="wave" />`; đổi `mode` thì hình biến dần sa
 | `orbit` | Xử lý liên tục |
 | `sphere` | Fabric Core, và lúc chờ agent |
 
-## Giọng văn và chiến lược nội dung <!-- en: 1cf7ff21 -->
+## Giọng văn và chiến lược nội dung <!-- en: 8443a93a -->
 
 - Mỗi màn hình và mỗi tin nhắn của bot chỉ dùng một ngôn ngữ: ngôn ngữ mà dự án đang viết. `lang="en"` do bộ khởi tạo như create-next-app ghi sẵn và chữ chép từ ví dụ không tính là nội dung của dự án. Khi dự án chưa có nội dung, hoặc nội dung lẫn nhiều ngôn ngữ, hãy hỏi nên dùng ngôn ngữ nào. Nếu không hỏi được, dùng tiếng Anh khi chưa có nội dung, và dùng ngôn ngữ của phần mô tả và báo lỗi khi nội dung bị lẫn. Với dự án có nhiều bản ngôn ngữ, mỗi bản dùng một ngôn ngữ.
 - Gói tự viết sẵn một số chữ tiếng Anh. Khi dự án dùng ngôn ngữ khác, hãy dịch mọi chữ mà người dùng đọc, kể cả các nhãn được nhắc tới trong tài liệu này: trạng thái, trạng thái agent, vai trò agent, mức ưu tiên, nút, “Dữ liệu mẫu”. Chỉ tên riêng và thuật ngữ giữ tiếng Anh: 88OS, “Intelligence in Motion”, Agent, MCP, P0–P3. “Xong” (lượt chạy đã kết thúc) và “Hoàn thành” (công việc đã được duyệt) phải là hai từ khác nhau.
@@ -185,6 +200,10 @@ Dùng `<ParticleCanvas mode="wave" />`; đổi `mode` thì hình biến dần sa
 - Nút bắt đầu bằng động từ và chỉ viết hoa chữ đầu câu: “Tạo công việc”, “Xem chi tiết”.
 - Ngắn và cụ thể. Báo lỗi phải nói điều gì đã xảy ra và cần làm gì tiếp: “Chưa lưu được công việc. Hãy kiểm tra kết nối rồi thử lại.”
 - Ghi nhãn “Dữ liệu mẫu” cho các con số minh họa. Không bao giờ trình bày số tự nghĩ ra như số thật.
+- Định dạng ngày, giờ và tiền bằng `Intl` theo ngôn ngữ của nội dung (`en-GB` cho tiếng Anh); không bao giờ tự ghép các phần.
+- Trong tiếng Anh, ngày viết là `22 Dec`, kèm năm khi không phải năm nay. Giờ dùng đồng hồ 24 giờ. Ghi múi giờ khi người đọc có thể ở các múi khác nhau.
+- Tiền luôn đi kèm đơn vị tiền tệ lấy từ dữ liệu: không tự mặc định và không tự quy đổi. Trong bảng, đó là cột số.
+- Số tiền lớn hơn không nhưng nhỏ hơn đơn vị nhỏ nhất của loại tiền đó ghi là `< $0.01`, không phải `$0.00`. Giá trị chưa biết ghi là “n/a”, không bao giờ là 0.
 
 Quy trình công việc: thành viên làm xong → Đang duyệt → quản trị viên duyệt → Hoàn thành. Công việc bị từ chối quay lại “Đang làm” kèm lý do. Thành viên không bao giờ tự đặt “Hoàn thành”.
 
@@ -202,7 +221,7 @@ MCP Sync Server
 
 Telegram Mini App: đặt màu các thanh của Telegram thành `bg`, chừa chỗ cho vùng an toàn, và kiểm tra `initData` trên máy chủ. Không bao giờ cấp quyền dựa vào `initDataUnsafe`.
 
-## Thành phần <!-- en: 2c4b774c -->
+## Thành phần <!-- en: dd27d708 -->
 
 - Dùng thành phần của `@88os/core` trước khi tự làm, và không thêm thư viện thành phần khác cho những gì gói đã có. Không bao giờ chép ra rồi sửa một thành phần; theme đổi các biến `--os-*` của nó.
 - `<Button variant="primary">` là hành động chính; không có `variant` thì nút là nút phụ.
@@ -215,6 +234,7 @@ Telegram Mini App: đặt màu các thanh của Telegram thành `bg`, chừa ch�
 - Trong danh sách, lượt chạy lỗi chỉ hiện trạng thái. Trang riêng của lượt chạy nói điều gì đã làm nó dừng, đã xong những gì và còn lại gì, rồi đưa ra nút “Thử lại”. Nút gửi mã của lượt chạy và bị khóa tới khi máy chủ trả lời; nếu có lỗi thì hiện lỗi và mở khóa nút. Máy chủ chỉ chạy lại một lượt đúng một lần, kiểm tra những gì đã xong thật, và chỉ làm phần còn lại.
 - Thanh tiến độ và thanh mức dùng chỉ hiện số thật. Khi chưa biết giá trị, truyền `null`: thanh trống sẽ bị đọc là 0.
 - Thiết kế đủ mọi trạng thái: mặc định, rê chuột, được focus, bị tắt, đang tải, trống và lỗi. Focus của bàn phím luôn nhìn thấy được.
+- Danh sách có bộ lọc còn bốn trạng thái ngoài các dòng. Đang tải: một `Skeleton`. Lỗi: một `EmptyState` có `role="alert"` và nút “Thử lại”. Chưa có gì: một `EmptyState` kèm hành động tạo mục đầu tiên. Không khớp bộ lọc: nội dung `empty` của `Table` nói rõ điều đó, bộ lọc vẫn nằm trên màn hình và có một hành động để xóa lọc.
 - Phần tử bấm được dùng `cursor: pointer`; phần tử bị tắt dùng `not-allowed`.
 - Nạp CSS cũ của dự án trong một layer, nếu không nó sẽ đè lên các thành phần: `@import "legacy.css" layer(base)`.
 

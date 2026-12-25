@@ -12,6 +12,8 @@ npx @88os/cli init
 
 This adds the 88OS rules to `AGENTS.md`, or to `CLAUDE.md` when only that exists, and says how to install the components.
 
+In a project, install the CLI as a dev dependency (`npm install -D @88os/cli`), so that `npx @88os/cli` runs the version of that project.
+
 ## Commands
 
 | Command | What it does |
@@ -22,6 +24,8 @@ This adds the 88OS rules to `AGENTS.md`, or to `CLAUDE.md` when only that exists
 | `npx @88os/cli init` | Add the 88OS rules for an agent |
 | `npx @88os/cli check [path...]` | Find brand mistakes in a project |
 | `npx @88os/cli mcp` | Serve the same answers over the Model Context Protocol |
+
+`npx @88os/cli <command> --help` says what one command writes and when it fails.
 
 ## MCP server
 

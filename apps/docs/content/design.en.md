@@ -88,6 +88,21 @@ Agent state is what an agent or one of its runs is doing. It is not task status,
 - One primary button per screen area.
 - KPIs must be readable without colour. Show the number first, then the change.
 
+A page is one centred column. The templates use these values:
+
+```css
+.page {
+  box-sizing: border-box;
+  width: min(100%, 1184px); /* dashboards, boards and lists; 992px for forms, 800px for a chat */
+  margin: 0 auto;
+  padding: var(--os-space-8);
+}
+
+@media (max-width: 640px) {
+  .page { padding: var(--os-space-6) var(--os-space-4); }
+}
+```
+
 ## Elevation & Depth
 
 Depth comes from the step `bg` → `surface` → `surface-raised` and a 1px border. No drop shadows, no strong glow, no glass blur.
@@ -154,7 +169,7 @@ Pixel patterns are static art for a cover, a slide or a section divider. Each on
 | Cluster | `cluster` | Collaboration | People and agents that work as one group |
 
 - Use `<Pattern name="matrix" />`. `width` sets the size (320px when you set none) and `color` sets the colour: white, or black on a light background.
-- Particles or a pattern, never both on one screen. A hero, a loading state and an empty state use particles. A cover, a slide or a section divider may use either one.
+- Particles or a pattern, never both on one screen. A hero, a loading state and an empty state may use particles, not a pattern. A cover, a slide or a section divider may use either one.
 - At most one pattern per screen, beside the text and never behind it. It does not move, and it is not the logo, an icon or a status.
 
 ## Motion & Micro-interaction
@@ -162,7 +177,7 @@ Pixel patterns are static art for a cover, a slide or a section divider. Each on
 - Motion explains a change of state; it never decorates. Product UI uses CSS transitions with `--os-duration-*` and `--os-ease`. Name the properties; never `transition: all`.
 - `fast` is hover and press, `base` is menus and toasts, `slow` is dialogs and panels.
 - Everything must respect `prefers-reduced-motion`. The duration tokens become 0ms on their own; scripted motion must handle it.
-- Particles are the system signal. Use them for a hero, a loading state or an empty state, one canvas per screen. Transitions take 600–1600ms, ease-in-out; with reduced motion they are one static frame. Never behind dense data, and never in place of a product image or real data.
+- Particles are the system signal. A hero, a loading state or an empty state may use them, one canvas per screen; an empty state needs neither particles nor an icon. Transitions take 600–1600ms, ease-in-out; with reduced motion they are one static frame. Never behind dense data, and never in place of a product image or real data.
 - In a `Workflow` diagram, dots run along the line to an agent whose state is running. Show only the states the agents are really in.
 - Marketing pages may reveal blocks on scroll with `<Reveal>`. No other scroll effects, no pinning, no parallax.
 
@@ -185,6 +200,10 @@ Use `<ParticleCanvas mode="wave" />`; a new `mode` morphs.
 - Buttons start with a verb and use sentence case: "Create task", "View details".
 - Short and concrete. An error says what happened and what to do next: "Could not save the task. Check your connection and try again."
 - Label sample numbers "Example data". Never present invented figures as real.
+- Format dates, times and money with `Intl` in the locale of the copy (`en-GB` for English); never join the parts by hand.
+- A date reads `22 Dec`, with the year when it is not this year. Times use the 24-hour clock. Name the time zone when readers may be in different ones.
+- Money always carries its currency, taken from the data: never assume one or convert it. In a table the column is numeric.
+- An amount above zero and below the smallest unit of its currency reads `< $0.01`, not `$0.00`. An unknown value is "n/a", never 0.
 
 Task workflow: the member finishes → In Review → an admin approves → Completed. A rejected task goes back to In Progress with a reason. A member never sets Completed directly.
 
@@ -215,6 +234,7 @@ Telegram Mini App: set Telegram's bars to `bg`, leave room for the safe area, an
 - In a list, a failed run shows its state only. The run's own view says what stopped it, what is done and what is left, then offers "Try again". The button sends the id of the run and is locked until the server answers; an error is shown and unlocks it. The server starts a run again only once, checks what was really finished, and does only the rest.
 - Progress and usage bars show real numbers only. For an unknown value pass `null`: an empty bar reads as 0.
 - Design every state: default, hover, focus, disabled, loading, empty and error. Keyboard focus is always visible.
+- A list with a filter has four states besides its rows. Loading: a `Skeleton`. Error: an `EmptyState` with `role="alert"` and "Try again". Nothing yet: an `EmptyState` with the action that creates the first one. No match: the `empty` content of the `Table` says so, the filter stays on screen and one action clears it.
 - Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.
 - Load a project's old CSS inside a layer, or it overrides the components: `@import "legacy.css" layer(base)`.
 
