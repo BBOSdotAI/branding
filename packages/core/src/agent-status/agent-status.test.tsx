@@ -3,9 +3,9 @@ import { expect, test } from 'vitest'
 import { AgentStatus } from './agent-status.tsx'
 
 test('every state says itself in words, never by colour alone', () => {
-  const states = ['idle', 'running', 'waiting', 'approval', 'done', 'failed', 'offline'] as const
+  const states = ['idle', 'queued', 'running', 'waiting', 'approval', 'done', 'failed', 'cancelled', 'offline'] as const
   render(<>{states.map((state) => <AgentStatus key={state} state={state} data-testid={state} />)}</>)
-  expect(states.map((state) => screen.getByTestId(state).textContent)).toEqual(['Idle', 'Running', 'Waiting', 'Approval required', 'Done', 'Failed', 'Offline'])
+  expect(states.map((state) => screen.getByTestId(state).textContent)).toEqual(['Idle', 'Queued', 'Running', 'Waiting', 'Approval required', 'Done', 'Failed', 'Cancelled', 'Offline'])
 })
 
 test('a project puts its own words inside, and native props pass through', () => {

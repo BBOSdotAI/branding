@@ -26,7 +26,7 @@ const mono = IBM_Plex_Mono({ subsets: ['latin', 'vietnamese'], weight: '400', va
 
 Không dùng Next.js thì nạp Inter, Plus Jakarta Sans và IBM Plex Mono bằng liên kết Google Fonts. Theme là một file CSS đặt các biến `--os-*` trên `:root`.
 
-## Màu sắc <!-- en: c22007df -->
+## Màu sắc <!-- en: 395834b1 -->
 
 - 90–95% mỗi màn hình là đen, trắng và xám. Chỉ trạng thái công việc, trạng thái agent và mức ưu tiên có màu. Không có màu nhấn và không có giao diện sáng.
 - `bg` là nền trang, `surface` là thẻ, popover hoặc cột kanban, `surface-raised` là dòng được làm nổi hoặc chip. Thẻ công việc dùng `bg` với một đường viền.
@@ -56,19 +56,21 @@ Không dùng Next.js thì nạp Inter, Plus Jakarta Sans và IBM Plex Mono bằn
 - `priority-p0` cũng là màu của chữ báo lỗi và của hành động nguy hiểm như xóa hoặc hủy dữ liệu. Ngoài ra không gì có màu, kể cả mức thay đổi của KPI.
 - Biểu đồ dùng trắng và các mức xám. Phân biệt các chuỗi dữ liệu bằng nhãn, kiểu nét hoặc độ đậm nhạt.
 
-Trạng thái agent là việc agent đang làm lúc này. Nó không phải trạng thái công việc, và chỉ có bảy trạng thái dưới đây. Viết `<AgentStatus state="running" />`, hoặc truyền `state` cho một `AgentNode` trong sơ đồ. Chấm dùng token trạng thái; chỉ “Đang chạy” có nhịp đập.
+Trạng thái agent là việc một agent hoặc một lượt chạy của nó đang làm. Nó không phải trạng thái công việc, và chỉ có chín trạng thái dưới đây. Viết `<AgentStatus state="running" />`, hoặc truyền `state` cho một `AgentNode` trong sơ đồ. Chấm dùng token trạng thái; chỉ “Đang chạy” có nhịp đập.
 
 | Trạng thái agent | `state` | Chấm | Ý nghĩa |
 |---|---|---|---|
 | Rảnh | `idle` | `backlog` | Không có việc gì |
+| Đang xếp hàng | `queued` | `todo` | Một lượt chạy chưa bắt đầu |
 | Đang chạy | `running` | `progress` | Đang làm việc |
 | Đang chờ | `waiting` | `todo` | Chờ thông tin đầu vào, một công cụ hoặc một agent khác |
 | Cần duyệt | `approval` | `review` | Xin phép một người trước khi làm |
 | Xong | `done` | `done` | Lượt chạy đã kết thúc; chưa ai duyệt kết quả |
 | Lỗi | `failed` | `blocked` | Lượt chạy dừng vì lỗi |
+| Đã hủy | `cancelled` | `backlog` | Một người hoặc một quy tắc đã dừng lượt chạy trước khi nó xong; không phải lỗi |
 | Ngoại tuyến | `offline` | `backlog` | Không liên lạc được |
 
-- Lượt chạy đã kết thúc là “Xong”, không bao giờ là “Hoàn thành”: công việc của nó chuyển sang “Đang duyệt”, và chỉ quản trị viên mới đặt “Hoàn thành”.
+- Một lượt chạy hiện “Đang xếp hàng”, “Đang chạy”, “Đang chờ”, “Cần duyệt”, “Xong”, “Lỗi” hoặc “Đã hủy”; “Rảnh” và “Ngoại tuyến” chỉ dành cho agent, không bao giờ cho lượt chạy. Lượt chạy đã kết thúc là “Xong”, không bao giờ là “Hoàn thành”: công việc của nó chuyển sang “Đang duyệt”, và chỉ quản trị viên mới đặt “Hoàn thành”.
 
 ## Kiểu chữ <!-- en: 601c384c -->
 
@@ -200,7 +202,7 @@ MCP Sync Server
 
 Telegram Mini App: đặt màu các thanh của Telegram thành `bg`, chừa chỗ cho vùng an toàn, và kiểm tra `initData` trên máy chủ. Không bao giờ cấp quyền dựa vào `initDataUnsafe`.
 
-## Thành phần <!-- en: b24c8e64 -->
+## Thành phần <!-- en: 2c4b774c -->
 
 - Dùng thành phần của `@88os/core` trước khi tự làm, và không thêm thư viện thành phần khác cho những gì gói đã có. Không bao giờ chép ra rồi sửa một thành phần; theme đổi các biến `--os-*` của nó.
 - `<Button variant="primary">` là hành động chính; không có `variant` thì nút là nút phụ.
@@ -210,7 +212,7 @@ Telegram Mini App: đặt màu các thanh của Telegram thành `bg`, chừa ch�
 - Thẻ duyệt nói điều gì sắp xảy ra, ai yêu cầu, cần quyền gì và khi nào hết hạn. Cả bốn thông tin đều đến từ máy chủ, không bao giờ lấy từ chữ do agent viết trong trình duyệt. Nút “Duyệt” và “Từ chối” gửi kèm số phiên bản đang hiện trên màn hình; máy chủ từ chối phiên bản cũ, yêu cầu đã hết hạn và người không có quyền quyết định.
 - Nội dung agent đã chuẩn bị nằm trong thẻ, phía trên các nút, đầy đủ: đoạn chữ sẽ gửi, bảng các giá trị sẽ đổi, hoặc một `ArtifactList` gồm các file. Tải nội dung từ máy chủ theo đúng phiên bản đang hiện. Hiện nó dưới dạng chữ, không bao giờ dưới dạng HTML, và giữ các chỗ xuống dòng (`white-space: pre-wrap`). Nó bổ sung cho bốn thông tin trên và không bao giờ thay thông tin nào. Khi nội dung chưa tải xong thì bỏ `onApprove` và `onReject`.
 - Từ chối phải có lý do. Sau khi bấm, cả hai nút bị khóa tới khi máy chủ trả lời; nếu có lỗi thì hiện lỗi và mở khóa hai nút. Trong danh sách, chỉ thẻ đang chọn có nút chính.
-- Lượt chạy lỗi nói điều gì đã làm nó dừng, đã xong những gì và còn lại gì, rồi đưa ra nút “Thử lại”. Nút gửi mã của lượt chạy và bị khóa tới khi máy chủ trả lời; nếu có lỗi thì hiện lỗi và mở khóa nút. Máy chủ chỉ chạy lại một lượt đúng một lần, kiểm tra những gì đã xong thật, và chỉ làm phần còn lại.
+- Trong danh sách, lượt chạy lỗi chỉ hiện trạng thái. Trang riêng của lượt chạy nói điều gì đã làm nó dừng, đã xong những gì và còn lại gì, rồi đưa ra nút “Thử lại”. Nút gửi mã của lượt chạy và bị khóa tới khi máy chủ trả lời; nếu có lỗi thì hiện lỗi và mở khóa nút. Máy chủ chỉ chạy lại một lượt đúng một lần, kiểm tra những gì đã xong thật, và chỉ làm phần còn lại.
 - Thanh tiến độ và thanh mức dùng chỉ hiện số thật. Khi chưa biết giá trị, truyền `null`: thanh trống sẽ bị đọc là 0.
 - Thiết kế đủ mọi trạng thái: mặc định, rê chuột, được focus, bị tắt, đang tải, trống và lỗi. Focus của bàn phím luôn nhìn thấy được.
 - Phần tử bấm được dùng `cursor: pointer`; phần tử bị tắt dùng `not-allowed`.

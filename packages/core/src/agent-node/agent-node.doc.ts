@@ -6,7 +6,7 @@ export const doc = {
   description: 'An agent or a step as a box: a name, a second line and a dot for its state.',
   props: {
     name: { type: 'ReactNode', description: 'The agent or the step.' },
-    state: { type: "'idle' | 'running' | 'waiting' | 'approval' | 'done' | 'failed' | 'offline'", description: 'Adds the dot and says the state in words. Only running pulses and has a light border.' },
+    state: { type: "'idle' | 'queued' | 'running' | 'waiting' | 'approval' | 'done' | 'failed' | 'cancelled' | 'offline'", description: 'Adds the dot and says the state in words. Only running pulses and has a light border.' },
     stateLabel: { type: 'string', description: 'Your own word for the state, when the project has its own language.' },
     detail: { type: 'ReactNode', description: 'On the second line, before the state, such as "Telegram".' },
     icon: { type: 'ReactNode', description: 'An svg with its own size, 20px as a rule.' },

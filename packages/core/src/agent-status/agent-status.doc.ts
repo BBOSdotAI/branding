@@ -3,9 +3,9 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'AgentStatus',
   group: 'badges',
-  description: 'What an agent is doing now. It is not the status of a task.',
+  description: 'What an agent or one of its runs is doing. It is not the status of a task.',
   props: {
-    state: { type: "'idle' | 'running' | 'waiting' | 'approval' | 'done' | 'failed' | 'offline'", description: 'Sets the colour of the dot and the English label. Only running pulses.' },
+    state: { type: "'idle' | 'queued' | 'running' | 'waiting' | 'approval' | 'done' | 'failed' | 'cancelled' | 'offline'", description: 'Sets the colour of the dot and the English label. Only running pulses.' },
   },
   guidelines: {
     do: { real: 'Show the state the agent is really in.' },

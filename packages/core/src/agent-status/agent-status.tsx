@@ -27,7 +27,7 @@ export type { AgentState }
 
 export type AgentStatusProps = ComponentProps<'span'> & { state: AgentState }
 
-/** What an agent is doing now, which is not the status of a task. Children replace the English label. */
+/** What an agent or one of its runs is doing, which is not the status of a task. Children replace the English label. */
 export function AgentStatus({ state, className, children = AGENT_STATES[state], ...props }: AgentStatusProps) {
   return <span {...props} className={classNames(stylex.props(styles.status, stateDots[state]).className, className)}>{children}</span>
 }

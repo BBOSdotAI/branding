@@ -4,7 +4,7 @@ import { AgentNode } from './agent-node.tsx'
 
 const text = () => screen.getByTestId('node').textContent
 
-test.each([['idle', 'Idle'], ['running', 'Running'], ['waiting', 'Waiting'], ['approval', 'Approval required'], ['done', 'Done'], ['failed', 'Failed'], ['offline', 'Offline']] as const)(
+test.each([['idle', 'Idle'], ['queued', 'Queued'], ['cancelled', 'Cancelled'], ['running', 'Running'], ['waiting', 'Waiting'], ['approval', 'Approval required'], ['done', 'Done'], ['failed', 'Failed'], ['offline', 'Offline']] as const)(
   'the state %s is said in words', (state, word) => {
     render(<AgentNode name="Research Agent" state={state} data-testid="node" />)
     expect(text()).toBe(`Research Agent ${word}`)

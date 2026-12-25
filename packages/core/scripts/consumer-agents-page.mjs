@@ -6,7 +6,7 @@ const AGENTS = [
   ['workflow', 'Weekly Report Agent', 'Workflow', 'done', 'Done'],
   ['orchestrator', 'Campaign Agent', 'Orchestrator', 'waiting', 'Waiting'],
 ]
-const STATES = [['idle', 'Idle'], ['running', 'Running'], ['waiting', 'Waiting'], ['approval', 'Approval required'], ['done', 'Done'], ['failed', 'Failed'], ['offline', 'Offline']]
+const STATES = [['idle', 'Idle'], ['queued', 'Queued'], ['running', 'Running'], ['waiting', 'Waiting'], ['approval', 'Approval required'], ['done', 'Done'], ['failed', 'Failed'], ['cancelled', 'Cancelled'], ['offline', 'Offline']]
 const RUN = 'Create invoices for 6 orders'
 const BY = 'Invoice Agent · 4/6 invoices · 23 Dec 13:48'
 const LOST = 'The connection to the invoice service was lost. 4 invoices were sent, 2 are not created yet.'

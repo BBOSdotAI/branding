@@ -2,7 +2,7 @@ import type { Translation } from '../doc-types.ts'
 import type { doc as english } from './agent-status.doc.ts'
 
 export const doc = {
-  description: 'Agent đang làm gì lúc này. Đây không phải trạng thái của công việc.',
+  description: 'Agent hoặc một lượt chạy của nó đang làm gì. Đây không phải trạng thái của công việc.',
   props: {
     state: 'Quyết định màu chấm và nhãn tiếng Anh. Chỉ running nhấp nháy.',
   },

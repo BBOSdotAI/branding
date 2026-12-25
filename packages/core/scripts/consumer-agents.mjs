@@ -31,7 +31,7 @@ test('agents: the row of a router link opens without a reload', async (t) => {
 test('agents: only the dot of a running agent pulses', async (t) => {
   const page = await openPage(t, '/agents')
   const names = await page.locator('[data-case="states"] > span').evaluateAll((spans) => spans.map((span) => getComputedStyle(span, '::before').animationName !== 'none'))
-  assert.deepEqual(names, [false, true, false, false, false, false, false])
+  assert.deepEqual(names, [false, false, true, false, false, false, false, false, false])
 })
 
 test('agents: a card with a link is one tab stop with the ring around it, and a press anywhere follows the link', async (t) => {

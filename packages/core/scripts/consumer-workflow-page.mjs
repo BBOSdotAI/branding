@@ -9,6 +9,7 @@ const ICONS = {
 const NODES = [
   ['Research Agent', 'running', 'Running', 'search'], ['Content Agent', 'idle', 'Idle'], ['Review Agent', 'done', 'Done', 'check'],
   ['Publish Agent', 'failed', 'Failed'], ['Intake Agent', 'waiting', 'Waiting'], ['Access Agent', 'approval', 'Approval required', 'lock'], ['Alert Agent', 'offline', 'Offline'],
+  ['Report Agent', 'queued', 'Queued'], ['Cleanup Agent', 'cancelled', 'Cancelled'],
 ]
 const START = ['Trigger', '', 'New lead', 'bolt']
 const AGENTS = [['Research Agent', 'done', 'Done'], ['Content Agent', 'running', 'Running'], ['Publish Agent', 'idle', 'Idle']]

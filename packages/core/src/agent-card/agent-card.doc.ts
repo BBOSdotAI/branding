@@ -7,7 +7,7 @@ export const doc = {
   props: {
     name: { type: 'ReactNode', description: 'A link, which then covers the card, or plain text when there is no page to open.' },
     agentRole: { type: "'atomic' | 'task' | 'specialist' | 'workflow' | 'orchestrator'", description: 'Draws the shape and sets the English label.' },
-    state: { type: "'idle' | 'running' | 'waiting' | 'approval' | 'done' | 'failed' | 'offline'", description: 'Shown as an AgentStatus.' },
+    state: { type: "'idle' | 'queued' | 'running' | 'waiting' | 'approval' | 'done' | 'failed' | 'cancelled' | 'offline'", description: 'Shown as an AgentStatus.' },
     roleLabel: { type: 'string', description: 'Your own words for the role.' },
     stateLabel: { type: 'string', description: 'Your own words for the state.' },
     titleAs: { type: "'h2' | 'h3'", default: "'h3'", description: 'The level of the heading. The look stays the same.' },

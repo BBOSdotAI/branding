@@ -56,19 +56,21 @@ Without Next.js, load Inter, Plus Jakarta Sans and IBM Plex Mono with a Google F
 - `priority-p0` is also the colour of error text and destructive actions. Nothing else gets a colour, not even KPI changes.
 - Charts use white and greys. Tell series apart with labels, line style or shade.
 
-Agent state is what an agent is doing now. It is not task status, and these seven are the only ones. Write `<AgentStatus state="running" />`, or pass `state` to an `AgentNode` in a diagram. The dot uses a status token; only Running pulses.
+Agent state is what an agent or one of its runs is doing. It is not task status, and these nine are the only ones. Write `<AgentStatus state="running" />`, or pass `state` to an `AgentNode` in a diagram. The dot uses a status token; only Running pulses.
 
 | Agent state | `state` | Dot | Meaning |
 |---|---|---|---|
 | Idle | `idle` | `backlog` | Nothing to do |
+| Queued | `queued` | `todo` | A run that has not started yet |
 | Running | `running` | `progress` | Working now |
 | Waiting | `waiting` | `todo` | Waits for input, a tool or another agent |
 | Approval required | `approval` | `review` | Asks a person before it acts |
 | Done | `done` | `done` | The run finished; nobody has approved the work yet |
 | Failed | `failed` | `blocked` | The run stopped with an error |
+| Cancelled | `cancelled` | `backlog` | A person or a rule stopped the run before it finished; not an error |
 | Offline | `offline` | `backlog` | Cannot be reached |
 
-- A finished run is "Done", never "Completed": its task goes to In Review, and only an admin sets Completed.
+- A run shows Queued, Running, Waiting, Approval required, Done, Failed or Cancelled; Idle and Offline describe an agent, never a run. A finished run is "Done", never "Completed": its task goes to In Review, and only an admin sets Completed.
 
 ## Typography
 
@@ -210,7 +212,7 @@ Telegram Mini App: set Telegram's bars to `bg`, leave room for the safe area, an
 - An approval card says what will happen, who asks, the permission it needs and when it expires. All four come from the server, never from text the agent wrote in the browser. Approve and Reject send the revision on screen, and the server refuses an old one, an expired one and a person who may not decide.
 - What the agent prepared goes inside the card, above the buttons, in full: the text it will send, a table of the values it will change, or an `ArtifactList` of files. Load it from the server for the revision on screen. Show it as text, never as HTML, and keep its line breaks (`white-space: pre-wrap`). It adds to the four facts and never replaces one. Until it has loaded, leave out `onApprove` and `onReject`.
 - Reject needs a reason. After a click both buttons are locked until the server answers; an error is shown and unlocks them. In a list only the selected card has a primary button.
-- A failed run says what stopped it, what is done and what is left, then offers "Try again". The button sends the id of the run and is locked until the server answers; an error is shown and unlocks it. The server starts a run again only once, checks what was really finished, and does only the rest.
+- In a list, a failed run shows its state only. The run's own view says what stopped it, what is done and what is left, then offers "Try again". The button sends the id of the run and is locked until the server answers; an error is shown and unlocks it. The server starts a run again only once, checks what was really finished, and does only the rest.
 - Progress and usage bars show real numbers only. For an unknown value pass `null`: an empty bar reads as 0.
 - Design every state: default, hover, focus, disabled, loading, empty and error. Keyboard focus is always visible.
 - Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.

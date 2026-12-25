@@ -2,7 +2,7 @@ import type { Translation } from '../doc-types.ts'
 import type { doc as english } from './agent-status.doc.ts'
 
 export const doc = {
-  description: 'Agent 此刻在做什么。它不是任务的状态。',
+  description: 'Agent 或它的一次运行此刻在做什么。它不是任务的状态。',
   props: {
     state: '决定圆点颜色和英文标签。只有 running 会闪动。',
   },
