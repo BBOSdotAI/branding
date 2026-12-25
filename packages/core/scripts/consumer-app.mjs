@@ -172,7 +172,7 @@ export async function startConsumerApp({ files = FILES, packages = [core], prepa
       if (tries > 100 || server.exitCode !== null) throw new Error('next start does not answer')
       await new Promise((resolve) => setTimeout(resolve, 100))
     }
-    return { url, buildLog, stop }
+    return { url, buildLog, dir: app, stop }
   } catch (error) {
     await stop()
     throw new Error(`${error.message}\n${error.stdout ?? ''}`)

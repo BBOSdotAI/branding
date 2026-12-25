@@ -1,6 +1,8 @@
 // Run with "pnpm check:consumer". Needs Chrome on this computer.
 // SHOTS=<folder> also saves a screenshot of each screen there.
 import assert from 'node:assert/strict'
+import { Client } from '@modelcontextprotocol/client'
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { app, assertAccessible, checked, focused, names, openPage, press, warnsBeforeLeaving } from './templates-app.mjs'
@@ -8,6 +10,14 @@ import './templates-others.mjs'
 
 test('a project with the added templates passes "88os check"', () => {
   assert.match(checked, /0 errors, 0 warnings, 0 os-allow/)
+})
+
+test('the installed CLI answers over MCP', async (t) => {
+  const client = new Client({ name: 'test', version: '1.0.0' })
+  t.after(() => client.close())
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(app.dir, 'node_modules/@88os/cli/bin/88os.mjs'), 'mcp'] }))
+  const { content } = await client.callTool({ name: 'get_template', arguments: { name: 'login' } })
+  assert.equal(content.length, 3)
 })
 
 // The cover and the slide have a size of their own: templates-others.mjs checks them at it.

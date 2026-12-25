@@ -3,7 +3,7 @@ import { extname, join, relative, resolve } from 'node:path'
 import { blankComments, checkSource } from './check-rules.mjs'
 import { DATA } from './data.mjs'
 
-const EXTENSIONS = new Set(['.css', '.scss', '.less', '.html', '.js', '.jsx', '.mjs', '.ts', '.tsx', '.mts', '.mdx', '.vue', '.svelte', '.astro'])
+export const EXTENSIONS = new Set(['.css', '.scss', '.less', '.html', '.js', '.jsx', '.mjs', '.ts', '.tsx', '.mts', '.mdx', '.vue', '.svelte', '.astro'])
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'out', 'coverage'])
 const USES_CORE = /\bfrom\s*["']@88os\/core(?:\/[\w-]+)?["']/
 const LOADS_STYLES = /@88os\/core\/styles\.css/
@@ -16,6 +16,8 @@ function listFiles(path) {
   })
 }
 
+export const findingLine = (file, { line, level, rule, message }) => `${file}:${line}  ${level}  ${rule}  ${message}`
+
 /** Prints what it finds under the paths, and returns the exit code. */
 export function check(paths, cwd, print) {
   const targets = (paths.length ? paths : ['.']).map((path) => ({ path, full: resolve(cwd, path) }))
@@ -24,9 +26,9 @@ export function check(paths, cwd, print) {
   if (!files.length) print(`nothing to check: only ${[...EXTENSIONS].join(' ')} files are read`)
 
   const count = { error: 0, warn: 0, allowed: 0 }
-  const report = (file, { line, level, rule, message }) => {
-    count[level]++
-    print(`${relative(cwd, file)}:${line}  ${level}  ${rule}  ${message}`)
+  const report = (file, finding) => {
+    count[finding.level]++
+    print(findingLine(relative(cwd, file), finding))
   }
   let firstUse
   let stylesLoaded = false

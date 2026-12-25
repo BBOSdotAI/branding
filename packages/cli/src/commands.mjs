@@ -9,7 +9,8 @@ const USAGE = `88os ${DATA.version}
   88os docs <name>      one component, template or section, as Markdown
   88os add <name> [dir] copy a template, a whole screen, into a project
   88os init             add the 88OS rules to AGENTS.md or CLAUDE.md
-  88os check [path...]  find brand mistakes in a project`
+  88os check [path...]  find brand mistakes in a project
+  88os mcp              serve the same answers to an agent over the Model Context Protocol (stdio)`
 
 function list(args, print) {
   const { components, sections } = DATA

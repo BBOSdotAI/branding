@@ -5,7 +5,7 @@ import { TEMPLATES } from './template-list.mjs'
 
 export { TEMPLATES }
 
-const findTemplate = (query = '') => Object.keys(TEMPLATES).find((name) => plain(name) === plain(query))
+export const findTemplate = (query = '') => Object.keys(TEMPLATES).find((name) => plain(name) === plain(query))
 
 export function templateDocs(query) {
   const name = findTemplate(query)

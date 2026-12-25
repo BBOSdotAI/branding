@@ -20,6 +20,7 @@ function distance(a, b) {
   return row[b.length]
 }
 
-export const closest = (query, more = []) => [...DATA.components, ...DATA.sections, ...more.map((name) => ({ name, slug: name }))]
+/** pool: what to search beside the names in "more". */
+export const closest = (query, more = [], pool = [...DATA.components, ...DATA.sections]) => [...pool, ...more.map((name) => ({ name, slug: name }))]
   .map((entry) => ({ name: entry.name ?? entry.slug, score: Math.min(...names(entry).map((name) => distance(plain(query), name))) }))
   .sort((a, b) => a.score - b.score).slice(0, 3).map(({ name }) => name)

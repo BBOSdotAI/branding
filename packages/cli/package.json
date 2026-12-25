@@ -2,7 +2,7 @@
   "name": "@88os/cli",
   "version": "0.0.0",
   "private": true,
-  "description": "Look up the 88OS components and rules, copy screen templates, prepare a project for an agent, and check its code.",
+  "description": "Look up the 88OS components and rules, copy screen templates, prepare a project for an agent, and check its code. Also an MCP server.",
   "type": "module",
   "bin": {
     "88os": "./bin/88os.mjs"
@@ -26,10 +26,15 @@
   },
   "devDependencies": {
     "@88os/core": "workspace:*",
+    "@modelcontextprotocol/client": "2.6.0",
     "@types/react": "19.3.4",
     "axe-core": "4.14.1",
     "playwright-core": "1.66.1",
     "react": "19.3.1",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
   }
 }
