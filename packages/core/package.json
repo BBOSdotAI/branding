@@ -1,13 +1,16 @@
 {
   "name": "@88os/core",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "React components of the 88OS design system.",
+  "license": "Apache-2.0",
+  "homepage": "https://branding.88os.ai",
   "type": "module",
   "sideEffects": [
     "*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "exports": {
     ".": {
@@ -183,7 +186,8 @@
     "typecheck": "tsc",
     "test": "vitest run && node --test \"scripts/*.test.mjs\"",
     "check:consumer": "pnpm build && node --test scripts/consumer.check.mjs",
-    "check": "tsc && node scripts/check-components.mjs && pnpm test && pnpm --filter @88os/tokens test"
+    "check": "tsc && node scripts/check-components.mjs && pnpm test && pnpm --filter @88os/tokens test",
+    "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
     "react": ">=19",
@@ -211,5 +215,8 @@
     "typescript": "5.9.3",
     "vite": "8.4.5",
     "vitest": "5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -3,7 +3,7 @@
   "version": "1.3.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.9.1",
+  "packageManager": "pnpm@12.10.1",
   "scripts": {
     "docs:dev": "pnpm --filter @88os/docs dev",
     "docs:build": "pnpm --filter @88os/docs build",
@@ -11,5 +11,8 @@
     "check:packages": "pnpm --filter @88os/core run check && pnpm --filter @88os/cli run check",
     "check": "node kit/check-brand.mjs kit && pnpm --filter @88os/cli run check:repo",
     "lint:design": "npx -p @google/design.md@0.5.0 designmd lint kit/DESIGN.md"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.2.0"
   }
 }

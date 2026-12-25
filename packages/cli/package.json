@@ -1,8 +1,9 @@
 {
   "name": "@88os/cli",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Look up the 88OS components and rules, copy screen templates, prepare a project for an agent, and check its code. Also an MCP server.",
+  "license": "Apache-2.0",
+  "homepage": "https://branding.88os.ai",
   "type": "module",
   "bin": {
     "88os": "./bin/88os.mjs"
@@ -11,7 +12,9 @@
     "bin",
     "src",
     "data",
-    "templates"
+    "templates",
+    "!templates/*/text.*.ts",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "engines": {
     "node": ">=22.18"
@@ -22,7 +25,8 @@
     "typecheck": "tsc",
     "check": "pnpm build && tsc && pnpm test",
     "check:consumer": "pnpm build && node --test tests/templates.check.mjs",
-    "check:repo": "pnpm build && node bin/88os.mjs check ../../apps/docs/app ../../apps/docs/components ../../apps/docs/lib templates"
+    "check:repo": "pnpm build && node bin/88os.mjs check ../../apps/docs/app ../../apps/docs/components ../../apps/docs/lib templates",
+    "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
     "@88os/core": "workspace:*",
@@ -36,5 +40,8 @@
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
     "zod": "4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

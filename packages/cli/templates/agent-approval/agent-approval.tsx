@@ -66,6 +66,7 @@ async function decide(answer: { requestId: string, revision: number, decision: '
   return text.refused
 }
 
+// Icons from Lucide, ISC license: https://lucide.dev/license
 const fileIcon = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
