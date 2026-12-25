@@ -7,4 +7,5 @@ export const GET_STARTED = '/docs'
 export const SECTIONS = [
   { href: '/docs', key: 'docs' },
   { href: '/components', key: 'components' },
+  { href: '/templates', key: 'templates' },
 ] as const

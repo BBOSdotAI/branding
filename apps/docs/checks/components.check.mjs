@@ -3,29 +3,12 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readComponents } from '../scripts/generate-previews.mjs'
 import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
+import { strings, untranslated } from './translations.mjs'
 
 const components = await readComponents()
 const LOCALES = ['en', 'vi', 'zh']
 // Names, ids and terms that stay English in every language.
 const ENGLISH = [/^P1 Cao$/, /* Vietnamese, from the English example of a translated label */ /^(Research|Lookup|Review|Content|Publish|Sales|Cleanup) Agent$/, /^(88OS|AgentOS|Task OS|Gateway|MCP Sync Server|CPU|Telegram|ID|UX|Esc)$/, /^Cloud Computer 0\d$/, /^TASK-0\d+$/, /^@\w+/]
-
-/** Every string a person or a screen reader gets from the element: text, names, hints and values. */
-const strings = (locator) => locator.evaluateAll((elements) => elements.flatMap((element) => {
-  const found = []
-  const texts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-  while (texts.nextNode()) found.push(texts.currentNode.textContent)
-  for (const part of [element, ...element.querySelectorAll('*')]) {
-    for (const name of ['aria-label', 'placeholder', 'title', 'alt', 'aria-valuetext']) found.push(part.getAttribute(name) ?? '')
-  }
-  return found.map((text) => text.trim())
-}))
-
-/** The strings of the English page that are still there on the translated one. */
-function untranslated(english, translated) {
-  const before = new Set(english)
-  // "Đang duyệt" is already in the English example: it is left over only in Chinese.
-  return [...new Set(translated)].filter((text) => before.has(text) && /[A-Za-z]{2}/.test(text) && !/[À-ỹ]/.test(text) && !ENGLISH.some((name) => name.test(text)))
-}
 
 for (const locale of LOCALES) {
   test(`${locale}/components: every component is listed, and the search narrows the list`, async (t) => {
@@ -56,7 +39,7 @@ for (const { slug, en, names } of components) {
       for (const box of await boxes.all()) assert.ok((await box.boundingBox()).height > 40, `${locale}: an empty preview`)
       previews[locale] = await strings(boxes)
     }
-    for (const locale of ['vi', 'zh']) assert.deepEqual(untranslated(previews.en, previews[locale]), [], locale)
+    for (const locale of ['vi', 'zh']) assert.deepEqual(untranslated(previews.en, previews[locale], ENGLISH), [], locale)
   })
 }
 
@@ -88,7 +71,7 @@ for (const [slug, { role, open }] of Object.entries(OVERLAYS)) {
       await page.keyboard.press('Escape')
       await overlay.getByRole('button').first().waitFor({ state: 'detached' })
     }
-    for (const locale of ['vi', 'zh']) assert.deepEqual(untranslated(shown.en, shown[locale]), [], locale)
+    for (const locale of ['vi', 'zh']) assert.deepEqual(untranslated(shown.en, shown[locale], ENGLISH), [], locale)
   })
 }
 

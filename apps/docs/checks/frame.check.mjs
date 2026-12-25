@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
 
 const NARROW = { viewport: { width: 320, height: 640 }, hasTouch: true }
-const PATHS = ['', '/docs', '/docs/colors', '/components']
+const PATHS = ['', '/docs', '/docs/colors', '/components', '/templates']
 const LANGUAGES = { en: 'Docs', vi: 'Tài liệu', zh: '文档' }
 const current = (page) => page.evaluate(() => document.activeElement.textContent || document.activeElement.getAttribute('aria-label'))
 
@@ -44,6 +44,16 @@ test('the site overrides the style of a component and leaves the others as they 
   assert.equal(await style('header', 'position'), 'sticky')
   assert.equal(await style('main a', 'paddingLeft'), '16px')
   assert.equal(await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((font) => font.family === 'Inter' && font.status === 'loaded') }), true)
+})
+
+// The narrowest screen with the section links in the header.
+test('the header fits at 640px in every language', async (t) => {
+  for (const locale of Object.keys(LANGUAGES)) {
+    const page = await openPage(t, `/${locale}`, { viewport: { width: 640, height: 640 } })
+    assert.equal(await scrollsSideways(page), false, locale)
+    const heights = await page.locator('header a, header button').evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height))
+    assert.ok(heights.every((height) => height <= 48), `${locale}: ${heights}`)
+  }
 })
 
 test('the first Tab shows the skip link, and Enter goes to the content', async (t) => {

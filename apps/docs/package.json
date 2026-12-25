@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "pnpm --filter @88os/core build && node scripts/generate-previews.mjs && node scripts/generate-ai-files.mjs",
+    "generate": "pnpm --filter @88os/core build && node scripts/generate-previews.mjs && node scripts/generate-templates.mjs && node scripts/generate-ai-files.mjs",
     "predev": "pnpm generate",
     "dev": "next dev",
     "prebuild": "pnpm generate",

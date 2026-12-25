@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { DOC_PAGES } from '../lib/docs-pages.ts'
+import { TEMPLATE_NAMES } from '../lib/templates.ts'
 import { readComponents } from '../scripts/generate-previews.mjs'
 import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
 
 const LOCALES = ['en', 'vi', 'zh']
-const PAGES = 1 + DOC_PAGES.length + 1 + (await readComponents()).length // home, docs, the list and one per component
+const PAGES = 1 + DOC_PAGES.length + 1 + (await readComponents()).length + 1 + TEMPLATE_NAMES.length // home, docs, the two lists, one per component and per template
 const sitemap = async () => [...(await (await fetch(`${url}/sitemap.xml`)).text()).matchAll(/<loc>https:\/\/branding\.88os\.ai([^<]*)<\/loc>/g)].map(([, path]) => path)
 
 for (const locale of LOCALES) {

@@ -145,7 +145,7 @@ test('the kit and the docs site have no Vietnamese text outside the typeface sam
   const vietnamese = /[ăđĩũơưàáâãèéêìíòóôõùúý\u1ea0-\u1ef9]/i
   const root = new URL('../', import.meta.url)
   // A typeface sample, and the accents that the search ignores.
-  const allowed = ['apps/docs/app/[locale]/docs/tokens/page.tsx', 'apps/docs/lib/search.ts']
+  const allowed = ['apps/docs/app/[locale]/(site)/docs/tokens/page.tsx', 'apps/docs/lib/search.ts']
   const files = ['kit', 'apps/docs/app', 'apps/docs/components', 'apps/docs/lib'].flatMap((folder) => readdirSync(new URL(`${folder}/`, root), { recursive: true }).map((name) => `${folder}/${name}`.replaceAll('\\', '/')))
     .filter((name) => /\.(css|html|js|md|mjs|ts|tsx)$/.test(name) && !allowed.includes(name))
   files.push('apps/docs/messages/en.json')

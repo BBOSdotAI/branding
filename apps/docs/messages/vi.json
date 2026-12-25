@@ -19,6 +19,10 @@
     "components": {
       "title": "Thành phần",
       "description": "Từng thành phần chạy thật, kèm mã để chép và luật sử dụng."
+    },
+    "templates": {
+      "title": "Trang mẫu",
+      "description": "Những màn hình hoàn chỉnh để bắt đầu: thử trực tiếp từng trang, rồi lấy mã nguồn."
     }
   },
   "notFound": {
@@ -275,5 +279,54 @@
     "memory": "Bộ nhớ",
     "storage": "Lưu trữ",
     "workflow": "Tiếp nhận khách tiềm năng"
+  },
+  "templates": {
+    "add": "Thêm vào dự án",
+    "notPublished": "@88os/cli chưa có trên npm. Trong lúc chờ, hãy sao chép mã bên dưới.",
+    "preview": "Xem trước",
+    "open": "Mở trong thẻ mới",
+    "code": "Mã nguồn",
+    "items": {
+      "login": {
+        "title": "Đăng nhập",
+        "description": "Đăng nhập bằng email và mật khẩu, hoặc bằng Google."
+      },
+      "settings-form": {
+        "title": "Cài đặt workspace",
+        "description": "Cài đặt workspace: các ô nhập có kiểm tra, thanh lưu và hộp thoại xóa."
+      },
+      "task-dashboard": {
+        "title": "Tổng quan công việc",
+        "description": "Tổng quan hệ thống: số liệu, biểu đồ và các việc cần chú ý."
+      },
+      "kanban-board": {
+        "title": "Bảng sprint",
+        "description": "Bảng sprint có hộp thoại tạo việc."
+      },
+      "ai-chat": {
+        "title": "Trò chuyện với agent",
+        "description": "Trò chuyện với agent: tệp, công việc, thanh tiến độ và ô nhập tin nhắn."
+      },
+      "agent-approval": {
+        "title": "Duyệt yêu cầu của agent",
+        "description": "Duyệt hoặc từ chối việc agent muốn làm, bên cạnh là hàng chờ."
+      },
+      "telegram-mini-app": {
+        "title": "Telegram Mini App",
+        "description": "Telegram Mini App: công việc của một người."
+      },
+      "landing-hero": {
+        "title": "Trang giới thiệu",
+        "description": "Trang giới thiệu: phần mở đầu với chùm hạt, đường đi của một yêu cầu và ba thẻ."
+      },
+      "social-cover": {
+        "title": "Ảnh bìa mạng xã hội",
+        "description": "Ảnh bìa cho bài đăng mạng xã hội, 1080 × 1350."
+      },
+      "pitch-slide": {
+        "title": "Slide thuyết trình",
+        "description": "Một slide, 1920 × 1080."
+      }
+    }
   }
 }

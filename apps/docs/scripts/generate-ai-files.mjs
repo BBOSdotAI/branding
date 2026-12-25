@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { TOKEN_GROUPS } from '../lib/tokens.ts'
 import { SITE_URL } from '../lib/site.ts'
+import { TEMPLATES } from '../../../packages/cli/src/template-list.mjs'
 import { importLine, pretty, readComponents } from './generate-previews.mjs'
 
 const app = new URL('..', import.meta.url)
@@ -34,11 +35,17 @@ export async function componentSection({ en, names }) {
   ].join('\n\n')
 }
 
+export const templateSection = () => [
+  '## Templates',
+  `Whole screens to start from, built from these components. Their code is at ${SITE_URL}/en/templates. The \`add\` command of \`@88os/cli\`, which is not on npm yet, copies one into a project.`,
+  table(['Template', 'What it is'], Object.entries(TEMPLATES).map(([name, description]) => [`\`${name}\``, description])),
+].join('\n\n')
+
 export async function designFile() {
   const foundations = (await readFile(new URL('content/design.en.md', app), 'utf8')).replaceAll('\r\n', '\n').trimEnd()
   const components = []
   for (const component of await readComponents()) components.push(await componentSection(component))
-  return [foundations, tokenSection(), '## Component reference', 'Every component of `@88os/core`, with its own props. Each one also takes the props of its element.', ...components].join('\n\n') + '\n'
+  return [foundations, tokenSection(), templateSection(), '## Component reference', 'Every component of `@88os/core`, with its own props. Each one also takes the props of its element.', ...components].join('\n\n') + '\n'
 }
 
 export const llmsFile = () => `# 88OS
@@ -50,6 +57,7 @@ export const llmsFile = () => `# 88OS
 - [DESIGN.md](${SITE_URL}/DESIGN.md): every rule, token and component in one file
 - [Getting started](${SITE_URL}/en/docs): how to use the package and what to tell an agent
 - [Components](${SITE_URL}/en/components): each component, live
+- [Templates](${SITE_URL}/en/templates): whole screens, live, with their code
 `
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

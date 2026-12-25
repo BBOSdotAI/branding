@@ -39,11 +39,6 @@ html {
   scroll-padding-top: 72px; /* keeps a focused element and a jump target below the sticky header */
 }
 
-/* Windows has no Chinese font for "monospace" but NSimSun, which has serifs. */
-html:lang(zh) {
-  --os-font-mono: var(--font-plex-mono), "PingFang SC", "Microsoft YaHei", monospace;
-}
-
 /* The live examples: small parts stand in a row, a part that is a block takes the whole line. */
 @layer components.os.base {
   .preview {

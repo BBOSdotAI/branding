@@ -19,6 +19,10 @@
     "components": {
       "title": "组件",
       "description": "每个组件都能实际运行，附有可复制的代码和使用规则。"
+    },
+    "templates": {
+      "title": "模板",
+      "description": "可直接起步的完整页面：逐个实时试用，再取走代码。"
     }
   },
   "notFound": {
@@ -275,5 +279,54 @@
     "memory": "内存",
     "storage": "存储",
     "workflow": "线索接收"
+  },
+  "templates": {
+    "add": "添加到项目",
+    "notPublished": "@88os/cli 尚未发布到 npm。在此之前，请复制下面的代码。",
+    "preview": "预览",
+    "open": "在新标签页中打开",
+    "code": "代码",
+    "items": {
+      "login": {
+        "title": "登录",
+        "description": "使用邮箱和密码登录，或使用 Google 登录。"
+      },
+      "settings-form": {
+        "title": "工作区设置",
+        "description": "工作区设置：带校验的字段、保存栏和删除对话框。"
+      },
+      "task-dashboard": {
+        "title": "任务概览",
+        "description": "系统概览：数字、图表和需要关注的任务。"
+      },
+      "kanban-board": {
+        "title": "冲刺看板",
+        "description": "带创建任务对话框的冲刺看板。"
+      },
+      "ai-chat": {
+        "title": "与 Agent 对话",
+        "description": "与 Agent 对话：文件、任务、进度条和输入框。"
+      },
+      "agent-approval": {
+        "title": "Agent 审批",
+        "description": "批准或拒绝 Agent 想做的事，旁边是待办队列。"
+      },
+      "telegram-mini-app": {
+        "title": "Telegram Mini App",
+        "description": "Telegram Mini App：一个人的任务。"
+      },
+      "landing-hero": {
+        "title": "落地页",
+        "description": "落地页：带粒子的首屏、一个请求的路径和三张卡片。"
+      },
+      "social-cover": {
+        "title": "社交媒体封面",
+        "description": "社交帖子的封面，1080 × 1350。"
+      },
+      "pitch-slide": {
+        "title": "演示幻灯片",
+        "description": "一张幻灯片，1920 × 1080。"
+      }
+    }
   }
 }

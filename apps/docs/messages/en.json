@@ -19,6 +19,10 @@
     "components": {
       "title": "Components",
       "description": "Every component live, with the code to copy and the rules for using it."
+    },
+    "templates": {
+      "title": "Templates",
+      "description": "Whole screens to start from: try each one live, then take its code."
     }
   },
   "notFound": {
@@ -275,5 +279,54 @@
     "memory": "Memory",
     "storage": "Storage",
     "workflow": "Lead intake"
+  },
+  "templates": {
+    "add": "Add it to a project",
+    "notPublished": "@88os/cli is not on npm yet. Until then, copy the code below.",
+    "preview": "Preview",
+    "open": "Open in a new tab",
+    "code": "Code",
+    "items": {
+      "login": {
+        "title": "Sign in",
+        "description": "Sign in with email and password, or with Google."
+      },
+      "settings-form": {
+        "title": "Workspace settings",
+        "description": "Workspace settings: checked fields, a save bar and a delete dialog."
+      },
+      "task-dashboard": {
+        "title": "Task dashboard",
+        "description": "System overview: numbers, a chart and the tasks that need attention."
+      },
+      "kanban-board": {
+        "title": "Sprint board",
+        "description": "Sprint board with a \"Create task\" dialog."
+      },
+      "ai-chat": {
+        "title": "Chat with an agent",
+        "description": "Chat with an agent: a file, a task, a progress bar and a message box."
+      },
+      "agent-approval": {
+        "title": "Agent approvals",
+        "description": "Approve or reject what an agent wants to do, with the queue beside it."
+      },
+      "telegram-mini-app": {
+        "title": "Telegram Mini App",
+        "description": "Telegram Mini App: the tasks of one person."
+      },
+      "landing-hero": {
+        "title": "Landing page",
+        "description": "Landing page: a hero with dots, the path of a request and three cards."
+      },
+      "social-cover": {
+        "title": "Social cover",
+        "description": "Cover for a social post, 1080 × 1350."
+      },
+      "pitch-slide": {
+        "title": "Pitch slide",
+        "description": "One slide, 1920 × 1080."
+      }
+    }
   }
 }

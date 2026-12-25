@@ -1,0 +1,4 @@
+/* Windows has no Chinese font for "monospace" but NSimSun, which has serifs. */
+html:lang(zh) {
+  --os-font-mono: var(--font-plex-mono), "PingFang SC", "Microsoft YaHei", monospace;
+}
