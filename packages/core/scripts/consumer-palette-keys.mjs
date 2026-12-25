@@ -14,6 +14,8 @@ const closed = async (page) => {
 const open = async (page) => {
   await page.keyboard.press('Control+k')
   await page.locator('[role="option"][data-highlighted]').waitFor()
+  // The dialog moves the focus a frame later: keys typed before that go to the field behind it.
+  await page.locator('[role="combobox"]:focus').waitFor()
 }
 const start = async (t, options) => {
   const page = await openPage(t, '/palette', options)
