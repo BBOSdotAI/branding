@@ -74,7 +74,7 @@ Agent state is what an agent or one of its runs is doing. It is not task status,
 
 ## Typography
 
-- Plus Jakarta Sans is for H1 and H2 only, weight 500–700. Inter is for everything else, weight 400–600. IBM Plex Mono is for technical text: task IDs, codes, timestamps, counts, and the small uppercase labels above a block.
+- Plus Jakarta Sans is for H1 and H2 only, weight 500–700. Inter is for everything else, weight 400–600. IBM Plex Mono is for technical text: task IDs and codes, the small uppercase labels above a block, and small meta such as the time of a chat message or the count beside a column heading. Dates, times and amounts in a table or a sentence are Inter.
 - H1 is 48px (32px on mobile) with -2% tracking. In product screens the page title is an `<h1>` at the H2 size: `font-size: var(--os-size-h2)`. H2 is 30px (24px on mobile). Body is 14–16px with line height 1.5.
 - Numbers are Inter with `font-variant-numeric: tabular-nums`, except in the mono text above.
 - All three fonts must load their Vietnamese subset. No thin weights in tables.

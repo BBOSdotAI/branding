@@ -26,7 +26,7 @@ const board = BOARD.map(([status, cards]) => `{ status: '${status}', cards: [${c
 
 // A Server Component, also the links of the router.
 export const DATA_FILES = {
-  'app/data/page.tsx': `import { DenseList, KanbanBoard, LineChart, PageHeader, PriorityTag, StatusBadge, Table, TaskCard } from '@88os/core'
+  'app/data/page.tsx': `import { Button, DenseList, KanbanBoard, LineChart, PageHeader, PriorityTag, StatusBadge, Table, TaskCard } from '@88os/core'
 import Link from 'next/link'
 export default function Page() {
   return <main><div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}>
@@ -36,6 +36,8 @@ export default function Page() {
       <KanbanBoard data-case="board" label="Sprint board" columns={[${board}]} />
       <DenseList data-case="router" aria-label="Pages" items={[{ href: '/forms', title: 'Forms', render: <Link href="/forms" /> }]} />
       <Table data-case="empty" label="Nothing yet" columns={[${columns}]} rows={[]} />
+      <Table data-case="empty-wide" label="Nothing found" columns={[{ key: 'a', header: 'Member of the workspace' }, { key: 'b', header: 'Email address' }, { key: 'c', header: 'Last active' }, { key: 'd', header: 'Open tasks' }]} rows={[]}
+        empty={<span>No member of the workspace has this role. <Button>Show all roles</Button></span>} />
       <LineChart data-case="chart" title="Task throughput / Example data" summary="17 completed on Sunday" label="Completed tasks per day, from 8 on Monday to 17 on Sunday" labelHeader="Day" valueHeader="Completed" points={[${week}]} />
       <LineChart data-case="month" title="A month" label="Tasks per day in December" points={Array.from({ length: 30 }, (_, day) => ({ label: \`Dec \${day + 1}\`, value: day % 7 === 3 ? null : (day * 37) % 90 }))} />
       <LineChart data-case="nothing" title="Nothing yet" label="No tasks yet" points={[]} />

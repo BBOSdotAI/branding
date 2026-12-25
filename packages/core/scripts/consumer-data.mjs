@@ -50,6 +50,19 @@ test('data: a pinned column stays, stays narrow, and what gets the focus is not 
   assert.ok(await noSideways(page))
 })
 
+test('data: the words of an empty table wider than the screen stay in view', async (t) => {
+  const page = await openPage(t, '/data', { viewport: { width: 320, height: 700 } })
+  const frame = inCase(page, 'empty-wide')
+  const inside = async (when) => {
+    const [outer, button] = await Promise.all([frame.boundingBox(), frame.getByRole('button').boundingBox()])
+    assert.ok(button.x >= outer.x && button.x + button.width <= outer.x + outer.width, `${when}: ${button.x + button.width} beyond ${outer.x + outer.width}`)
+  }
+  await inside('at the start')
+  await frame.evaluate((element) => { element.scrollLeft = element.scrollWidth })
+  await inside('scrolled to the end')
+  assert.ok(await noSideways(page))
+})
+
 test('data: the links of the router, given by a Server Component, change the page without a reload', async (t) => {
   for (const [name, link, path] of [['router', 'Forms', '/forms'], ['board', 'MCP Sync Server', '/cards']]) {
     const page = await openPage(t, '/data')

@@ -71,7 +71,7 @@ export function Table({ label, columns, rows, empty = 'No data', pinFirst, class
           ))}
           {!rows.length && (
             <tr {...stylex.props(tableStyles.part)}>
-              <td colSpan={columns.length} {...stylex.props(tableStyles.cell, tableStyles.head, tableStyles.last)}>{empty}</td>
+              <td colSpan={columns.length} {...stylex.props(tableStyles.cell, tableStyles.head, tableStyles.last)}><div {...stylex.props(tableStyles.empty)}>{empty}</div></td>
             </tr>
           )}
         </tbody>

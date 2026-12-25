@@ -11,7 +11,7 @@ export const doc = {
   },
   guidelines: {
     do: { first: '放在 main 里的最前面、TopBar 之下。children 是页面的操作，位于标题的另一端。' },
-    dont: { twice: '每个页面只用一个：它包含 h1。页面中的部分使用自己的 h2。' },
+    dont: { twice: '不要在一个页面上放两个：每个都包含一个 h1。页面中的部分使用自己的 h2。' },
   },
   a11y: {
     heading: '标题就是页面的 h1。main 里的 header 不是地标区域。',

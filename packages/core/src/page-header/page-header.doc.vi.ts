@@ -11,7 +11,7 @@ export const doc = {
   },
   guidelines: {
     do: { first: 'Đặt đầu tiên trong main, dưới TopBar. children là các hành động của trang, nằm ở đầu kia của tiêu đề.' },
-    dont: { twice: 'Mỗi trang dùng một cái: nó giữ h1. Một phần của trang có h2 riêng.' },
+    dont: { twice: 'Không đặt hai cái trên một trang: mỗi cái giữ một h1. Một phần của trang có h2 riêng.' },
   },
   a11y: {
     heading: 'Tiêu đề là h1 của trang. header nằm trong main không phải là landmark.',

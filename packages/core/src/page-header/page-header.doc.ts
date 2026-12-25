@@ -12,7 +12,7 @@ export const doc = {
   },
   guidelines: {
     do: { first: 'Put it first inside main, under the TopBar. Children are the actions of the page, at the far end of the title.' },
-    dont: { twice: 'Use one on a page: it holds the h1. A part of the page gets an h2 of its own.' },
+    dont: { twice: 'Do not put two on a page: each holds an h1. A part of the page gets an h2 of its own.' },
   },
   a11y: {
     heading: 'The title is the h1 of the page. The header inside main is not a landmark.',

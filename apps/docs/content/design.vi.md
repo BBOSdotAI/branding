@@ -72,9 +72,9 @@ Trạng thái agent là việc một agent hoặc một lượt chạy của nó
 
 - Một lượt chạy hiện “Đang xếp hàng”, “Đang chạy”, “Đang chờ”, “Cần duyệt”, “Xong”, “Lỗi” hoặc “Đã hủy”; “Rảnh” và “Ngoại tuyến” chỉ dành cho agent, không bao giờ cho lượt chạy. Lượt chạy đã kết thúc là “Xong”, không bao giờ là “Hoàn thành”: công việc của nó chuyển sang “Đang duyệt”, và chỉ quản trị viên mới đặt “Hoàn thành”.
 
-## Kiểu chữ <!-- en: 601c384c -->
+## Kiểu chữ <!-- en: 62a1bbfc -->
 
-- Plus Jakarta Sans chỉ dành cho H1 và H2, độ đậm 500–700. Inter dành cho mọi phần còn lại, độ đậm 400–600. IBM Plex Mono dành cho chữ kỹ thuật: mã công việc, các loại mã, mốc thời gian, số đếm, và dòng nhãn nhỏ viết hoa phía trên một khối.
+- Plus Jakarta Sans chỉ dành cho H1 và H2, độ đậm 500–700. Inter dành cho mọi phần còn lại, độ đậm 400–600. IBM Plex Mono dành cho chữ kỹ thuật: mã công việc và các loại mã, dòng nhãn nhỏ viết hoa phía trên một khối, và thông tin phụ cỡ nhỏ như giờ của một tin nhắn chat hay số đếm cạnh tiêu đề cột. Ngày, giờ và số tiền trong bảng hoặc trong câu dùng Inter.
 - H1 là 48px (32px trên điện thoại), giãn chữ -2%. Trong màn hình sản phẩm, tên trang là `<h1>` nhưng có cỡ của H2: `font-size: var(--os-size-h2)`. H2 là 30px (24px trên điện thoại). Chữ nội dung là 14–16px, giãn dòng 1.5.
 - Số dùng Inter với `font-variant-numeric: tabular-nums`, trừ phần chữ mono ở trên.
 - Cả ba phông chữ phải nạp bộ ký tự tiếng Việt. Không dùng nét mảnh trong bảng.

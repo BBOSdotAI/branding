@@ -42,6 +42,15 @@ export const tableStyles = stylex.create({
   mono: { color: color['--os-muted'], fontFamily: type['--os-font-mono'], fontSize: type['--os-size-small'] },
   wrap: { minWidth: '200px', paddingBlock: size['--os-space-2'], overflowWrap: 'anywhere', whiteSpace: 'normal' },
   numeric: { textAlign: 'right' },
+  // The cell is as wide as the table. Capped by the screen, not the frame: a container query would collapse a Table
+  // whose parent sizes to its content.
+  empty: {
+    position: 'sticky',
+    insetInlineStart: size['--os-space-4'],
+    width: 'max-content',
+    maxWidth: `calc(100vw - ${size['--os-space-16']} - ${size['--os-space-4']})`,
+    whiteSpace: 'normal',
+  },
   // An opaque row, hover included, so that what scrolls under the pinned cell does not show through it.
   pinnedRow: { backgroundColor: { default: color['--os-bg'], ':hover': `color-mix(in srgb, ${color['--os-text']} 6%, ${color['--os-bg']})` } },
   pinned: {
