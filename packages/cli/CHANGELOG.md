@@ -1,5 +1,12 @@
 # @88os/cli
 
+## 0.2.1
+
+### Patch Changes
+
+- `88os check .` now reports a missing import of the styles, as `88os check` does. A project that runs it and never imports `@88os/core/styles.css` now fails.
+- The money rule writes its example as `en-GB` does: `< US$0.01`.
+
 ## 0.2.0
 
 ### Minor Changes
