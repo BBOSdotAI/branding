@@ -8,6 +8,12 @@ export const TEMPLATES = {
   'settings-form': 'Workspace settings: checked fields, a save bar and a delete dialog.',
   'task-dashboard': 'System overview: numbers, a chart and the tasks that need attention.',
   'kanban-board': 'Sprint board with a "Create task" dialog.',
+  'ai-chat': 'Chat with an agent: a file, a task, a progress bar and a message box.',
+  'agent-approval': 'Approve or reject what an agent wants to do, with the queue beside it.',
+  'telegram-mini-app': 'Telegram Mini App: the tasks of one person.',
+  'landing-hero': 'Landing page: a hero with dots, the path of a request and three cards.',
+  'social-cover': 'Cover for a social post, 1080 × 1350.',
+  'pitch-slide': 'One slide, 1920 × 1080.',
 }
 
 const findTemplate = (query = '') => Object.keys(TEMPLATES).find((name) => plain(name) === plain(query))
@@ -20,7 +26,7 @@ ${TEMPLATES[name]}
 
 Copy it into a project: \`npx @88os/cli add ${name}\`. That gives \`${name}.tsx\` and \`${name}.css\`, which are yours to change. It needs \`@88os/core\`.
 
-Before you ship, replace the example data and the server call. For other words or another language, pass a \`text\` prop with the keys of \`english\` in the file.`
+Before you ship, replace the example words and data, and the server call if there is one. For other words or another language, pass a \`text\` prop with the keys of \`english\` in the file.`
 }
 
 /** Copies one template. Writes nothing when one of its files is already there. */
@@ -45,6 +51,6 @@ Then, in the project:
   npm install @88os/core
 The root layout must import '@88os/core/styles.css' once: see "88os init".
 
-The screen is the default export of ${name}.tsx. Replace its example data and server call before you ship.`)
+The screen is the default export of ${name}.tsx. Before you ship, replace its example words and data, and the server call if there is one.`)
   return 0
 }

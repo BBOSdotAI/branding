@@ -1,0 +1,118 @@
+.landing-wide {
+  box-sizing: border-box;
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding-inline: var(--os-space-16);
+}
+
+/* On a narrow screen the words of the link stay on one line. */
+.landing-nav {
+  margin-right: calc(-1 * var(--os-space-4)); /* aligns the words with the page edge */
+  white-space: nowrap;
+}
+
+.landing-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  container-type: inline-size;
+  min-height: calc(100svh - 56px);
+  padding-block: var(--os-space-8);
+}
+
+.landing-dots {
+  order: 1;
+}
+
+.landing-words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--os-space-4);
+}
+
+@container (min-width: 720px) {
+  .landing-words {
+    max-width: 44%;
+  }
+
+  .landing-dots {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 52%;
+    height: 100%;
+  }
+}
+
+.landing-wide h1,
+.landing-wide h2,
+.landing-wide p {
+  margin: 0;
+}
+
+.landing-wide h1 {
+  font-family: var(--os-font-display);
+  font-size: var(--os-size-h1);
+  font-weight: 600;
+  letter-spacing: var(--os-tracking-h1);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.landing-wide h2 {
+  font-family: var(--os-font-display);
+  font-size: var(--os-size-h2);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.landing-wide .landing-eyebrow {
+  color: var(--os-muted);
+  font-family: var(--os-font-mono);
+  font-size: var(--os-size-small);
+  text-transform: uppercase;
+}
+
+.landing-muted {
+  color: var(--os-muted);
+}
+
+.landing-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--os-space-8);
+  padding-block: var(--os-space-16);
+}
+
+.landing-section p {
+  max-width: 60ch;
+}
+
+.landing-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--os-space-4);
+}
+
+.landing-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--os-space-4);
+}
+
+.landing-card-text {
+  color: var(--os-muted);
+  font-size: var(--os-size-ui);
+}
+
+.landing-footer {
+  padding-block: var(--os-space-8);
+  border-top: var(--os-stroke) solid var(--os-border);
+}
+
+@media (max-width: 640px) {
+  .landing-wide {
+    padding-inline: var(--os-space-4);
+  }
+}

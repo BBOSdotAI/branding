@@ -1,0 +1,52 @@
+/* Laid out at 960 × 540 and doubled, so that text stays readable on a projector. */
+.pitch-slide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--os-space-6);
+  box-sizing: border-box;
+  width: 960px;
+  height: 540px;
+  padding: var(--os-space-8) var(--os-space-12);
+  overflow: hidden;
+  zoom: 2;
+  background: var(--os-bg);
+  color: var(--os-text);
+  font-family: var(--os-font-sans);
+  line-height: 1.5;
+}
+
+.pitch-slide header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pitch-slide h1,
+.pitch-slide > p {
+  margin: 0;
+}
+
+.pitch-slide h1 {
+  font-family: var(--os-font-display);
+  font-size: 48px; /* fixed, unlike --os-size-h1: the slide is the same on every screen */
+  font-weight: 600;
+  letter-spacing: var(--os-tracking-h1);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.pitch-slide-eyebrow {
+  color: var(--os-muted);
+  font-family: var(--os-font-mono);
+  font-size: var(--os-size-small);
+  text-transform: uppercase;
+}
+
+.pitch-slide .pitch-slide-flow {
+  align-self: center;
+}
+
+.pitch-slide > p {
+  color: var(--os-muted);
+}

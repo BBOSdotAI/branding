@@ -1,0 +1,141 @@
+/* Keeps a link reached with the keyboard above the composer, also when the message is long. */
+html:has(.chat-page) {
+  scroll-padding-bottom: 344px;
+}
+
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--os-space-6);
+  box-sizing: border-box;
+  width: min(100%, 800px);
+  min-height: calc(100svh - 57px); /* the top bar and its border */
+  margin: 0 auto;
+  padding: var(--os-space-6) var(--os-space-4) 0;
+}
+
+.chat-page h1,
+.chat-head p,
+.chat-from-agent > p {
+  margin: 0;
+}
+
+.chat-page h1 {
+  font-family: var(--os-font-display);
+  font-size: var(--os-size-h2);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.chat-head,
+.chat-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--os-space-2);
+}
+
+.chat-head .chat-eyebrow,
+.chat-time {
+  color: var(--os-muted);
+  font-family: var(--os-font-mono);
+  font-size: var(--os-size-small);
+}
+
+.chat-head .chat-eyebrow {
+  text-transform: uppercase;
+}
+
+/* Read by screen readers, not seen. */
+.chat-page .chat-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.chat-log {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--os-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-from-user {
+  justify-self: end;
+  max-width: 80%;
+  padding: var(--os-space-2) var(--os-space-4);
+  border-radius: var(--os-radius);
+  background: var(--os-surface-raised);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chat-from-agent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--os-space-2);
+  overflow-wrap: anywhere;
+}
+
+.chat-by strong {
+  font-size: var(--os-size-ui);
+}
+
+.chat-composer {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--os-space-2);
+  margin: auto 0 0;
+  padding-block: var(--os-space-4) calc(var(--os-space-4) + env(safe-area-inset-bottom));
+  border-top: var(--os-stroke) solid var(--os-border);
+  background: var(--os-bg);
+}
+
+.chat-composer textarea {
+  min-height: 64px;
+  max-height: 160px;
+  field-sizing: content;
+  resize: none;
+}
+
+.chat-error {
+  margin: 0;
+  color: var(--os-priority-p0);
+  font-size: var(--os-size-ui);
+}
+
+.chat-send button {
+  margin-left: auto;
+}
+
+.chat-keys {
+  color: var(--os-muted);
+  font-size: var(--os-size-ui);
+}
+
+@media (pointer: coarse) {
+  .chat-keys {
+    display: none;
+  }
+}
+
+/* On a low screen, such as a phone on its side or a 400% zoom, the composer would hide the conversation. */
+@media (max-height: 480px) {
+  html:has(.chat-page) {
+    scroll-padding-bottom: 0;
+  }
+
+  .chat-composer {
+    position: static;
+  }
+}

@@ -1,0 +1,28 @@
+import type { LandingHeroText } from './landing-hero.tsx'
+
+export const zh: LandingHeroText = {
+  mainNav: '主导航',
+  how: '工作原理',
+  eyebrow: 'Task OS',
+  title: 'Intelligence in Motion',
+  intro: '人和 AI Agent 共用一套工作流程：请求、执行、批准和报告都在一处。',
+  start: '开始使用',
+  pathTitle: '一个请求，一条清晰的路径',
+  pathText: '每个任务都走同一条路径：由人分配，由 Agent 执行，管理员批准后才算完成。',
+  workflow: '工作流',
+  request: '请求',
+  fromTelegram: '来自 Telegram',
+  researchAgent: 'Research Agent',
+  contentAgent: 'Content Agent',
+  designAgent: 'Design Agent',
+  done: '已结束',
+  running: '运行中',
+  idle: '空闲',
+  review: '审核',
+  adminApproves: '管理员批准',
+  assign: '分配',
+  assignText: '把工作交给人或 Agent，并设定优先级和截止日期。',
+  reviewText: '没有任务会自行完成。管理员批准，或附上理由退回。',
+  report: '报告',
+  reportText: '每次状态变化都会直接发送到 Telegram。',
+}

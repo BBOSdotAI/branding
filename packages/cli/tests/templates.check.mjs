@@ -4,12 +4,14 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { app, assertAccessible, checked, focused, names, openPage, press, warnsBeforeLeaving } from './templates-app.mjs'
+import './templates-others.mjs'
 
 test('a project with the added templates passes "88os check"', () => {
   assert.match(checked, /0 errors, 0 warnings, 0 os-allow/)
 })
 
-for (const name of names) {
+// The cover and the slide have a size of their own: templates-others.mjs checks them at it.
+for (const name of names.filter((name) => !['social-cover', 'pitch-slide'].includes(name))) {
   for (const width of [1280, 320]) {
     test(`${name} at ${width}px is accessible and does not scroll sideways`, async (t) => {
       const page = await openPage(t, `/${name}`, width)

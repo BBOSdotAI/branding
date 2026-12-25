@@ -1,0 +1,72 @@
+/* Keeps a card reached with the keyboard above the sticky button. */
+html:has(.mini-app) {
+  scroll-padding-bottom: 160px;
+}
+
+/*
+ * Telegram's own buttons and the phone's notch: Telegram sets the --tg-* values, 0px elsewhere.
+ * The safe areas need viewport-fit=cover in the viewport meta tag of the page.
+ */
+.mini-app {
+  display: flex;
+  flex-direction: column;
+  gap: var(--os-space-4);
+  box-sizing: border-box;
+  width: min(100%, 430px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: calc(var(--os-space-4) + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)) var(--os-space-4) 0;
+}
+
+.mini-app h1 {
+  margin: 0;
+  font-family: var(--os-font-display);
+  font-size: var(--os-size-h2);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.mini-app-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--os-space-2);
+}
+
+.mini-app-eyebrow {
+  color: var(--os-muted);
+  font-family: var(--os-font-mono);
+  font-size: var(--os-size-small);
+  text-transform: uppercase;
+}
+
+/* Read by screen readers, not seen. */
+.mini-app .mini-app-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mini-app-tasks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--os-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mini-app-actions {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  margin-top: auto;
+  padding-block: var(--os-space-4) calc(var(--os-space-4) + max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px)));
+  background: var(--os-bg);
+}

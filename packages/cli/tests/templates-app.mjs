@@ -12,7 +12,7 @@ import { TEMPLATES } from '../src/add.mjs'
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 export const names = Object.keys(TEMPLATES)
 // Their server call always refuses. A copy where it succeeds stands for a connected project.
-const CONNECTED = ['login', 'settings-form']
+const CONNECTED = ['login', 'settings-form', 'ai-chat', 'agent-approval']
 
 const route = (name) => `import Screen from '../../components/${name}'\nexport default function Page() { return <Screen /> }\n`
 const files = {
@@ -51,9 +51,10 @@ before(async () => {
 })
 after(() => Promise.all([app?.stop(), browser?.close()]))
 
-/** Every message in the console and every script error fails the test. */
-export async function openPage(t, path, width = 1280) {
-  const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })
+/** Every message in the console and every script error fails the test. "telegram" is what Telegram's script holds. */
+export async function openPage(t, path, width = 1280, { height = 800, telegram = '', ...options } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', ...options })
+  await context.route('https://telegram.org/**', (route) => route.fulfill({ contentType: 'text/javascript', body: telegram }))
   const problems = []
   const page = await context.newPage()
   page.on('pageerror', (error) => problems.push(error.message))

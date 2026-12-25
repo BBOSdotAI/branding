@@ -1,0 +1,44 @@
+/* Laid out at 540 × 675 and doubled, so that text and dots stay readable in a feed. */
+.social-cover {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  justify-items: start;
+  box-sizing: border-box;
+  width: 540px;
+  height: 675px;
+  padding: var(--os-space-12);
+  overflow: hidden;
+  zoom: 2;
+  background: var(--os-bg);
+  color: var(--os-text);
+  font-family: var(--os-font-sans);
+  line-height: 1.5;
+}
+
+.social-cover .social-cover-dots {
+  position: absolute;
+  inset: 256px 0 0;
+  width: 100%;
+  height: 320px;
+}
+
+.social-cover h1,
+.social-cover p {
+  position: relative; /* over the dots */
+  margin: 0;
+}
+
+.social-cover h1 {
+  margin-top: var(--os-space-12);
+  font-family: var(--os-font-display);
+  font-size: 48px; /* fixed, unlike --os-size-h1: the picture is the same on every screen */
+  font-weight: 600;
+  letter-spacing: var(--os-tracking-h1);
+  line-height: 1.1;
+}
+
+.social-cover p {
+  color: var(--os-muted);
+}

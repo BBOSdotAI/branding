@@ -1,0 +1,28 @@
+import type { LandingHeroText } from './landing-hero.tsx'
+
+export const vi: LandingHeroText = {
+  mainNav: 'Điều hướng chính',
+  how: 'Cách hoạt động',
+  eyebrow: 'Task OS',
+  title: 'Intelligence in Motion',
+  intro: 'Người và AI agent làm việc trong cùng một luồng: yêu cầu, thực hiện, duyệt và báo cáo ở một nơi.',
+  start: 'Bắt đầu',
+  pathTitle: 'Một yêu cầu, một đường đi rõ ràng',
+  pathText: 'Mọi công việc đi cùng một đường: một người giao việc, agent thực hiện, và quản trị viên duyệt trước khi hoàn thành.',
+  workflow: 'Quy trình',
+  request: 'Yêu cầu',
+  fromTelegram: 'Từ Telegram',
+  researchAgent: 'Research Agent',
+  contentAgent: 'Content Agent',
+  designAgent: 'Design Agent',
+  done: 'Xong',
+  running: 'Đang chạy',
+  idle: 'Rảnh',
+  review: 'Duyệt',
+  adminApproves: 'Quản trị viên duyệt',
+  assign: 'Giao việc',
+  assignText: 'Giao việc cho một người hoặc một agent, kèm mức ưu tiên và hạn.',
+  reviewText: 'Không công việc nào tự hoàn thành. Quản trị viên duyệt, hoặc trả lại kèm lý do.',
+  report: 'Báo cáo',
+  reportText: 'Mọi thay đổi trạng thái được báo thẳng về Telegram.',
+}
