@@ -40,8 +40,9 @@ export function check(paths, cwd, print) {
     const use = firstUse ? -1 : code.search(USES_CORE)
     if (use >= 0) firstUse = { file, line: code.slice(0, use).split('\n').length }
   }
-  // A scan of some paths cannot see every import of the project.
-  if (!paths.length && firstUse && !stylesLoaded) {
+  // A scan of some paths cannot see every import of the project. "" is the current folder, however it is written.
+  const whole = targets.some(({ full }) => relative(cwd, full) === '')
+  if (whole && firstUse && !stylesLoaded) {
     report(firstUse.file, { line: firstUse.line, level: 'error', rule: 'styles-not-loaded', message: 'import @88os/core/styles.css once, in the root layout' })
   }
 

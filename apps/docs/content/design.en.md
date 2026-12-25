@@ -203,7 +203,7 @@ Use `<ParticleCanvas mode="wave" />`; a new `mode` morphs.
 - Format dates, times and money with `Intl` in the locale of the copy (`en-GB` for English); never join the parts by hand.
 - A date reads `22 Dec`, with the year when it is not this year. Times use the 24-hour clock. Name the time zone when readers may be in different ones.
 - Money always carries its currency, taken from the data: never assume one or convert it. In a table the column is numeric.
-- An amount above zero and below the smallest unit of its currency reads `< $0.01`, not `$0.00`. An unknown value is "n/a", never 0.
+- An amount above zero and below the smallest unit of its currency reads `< US$0.01` (as `en-GB` writes it), not `US$0.00`. An unknown value is "n/a", never 0.
 
 Task workflow: the member finishes → In Review → an admin approves → Completed. A rejected task goes back to In Progress with a reason. A member never sets Completed directly.
 

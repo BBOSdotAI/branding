@@ -27,6 +27,14 @@ test('the package is used and its stylesheet is never imported', () => {
   assert.equal(run(['check'], { 'app/page.tsx': "import { Button } from '@88os/core'", 'app/globals.css': "@import '@88os/core/styles.css';" }).status, 0)
 })
 
+test('the current folder given as a path is not a partial scan', () => {
+  for (const path of ['.', './', 'app/..']) {
+    const { status, stdout } = run(['check', path], { 'app/page.tsx': "import { Button } from '@88os/core'" })
+    assert.equal(status, 1, path)
+    assert.match(stdout, /app[\\/]page\.tsx:1 +error +styles-not-loaded/, path)
+  }
+})
+
 test('a partial scan does not ask for a stylesheet it cannot see', () => {
   const { status, stdout } = run(['check', 'app/page.tsx'], { 'app/page.tsx': "import { Button } from '@88os/core'" })
   assert.equal(status, 0, stdout)

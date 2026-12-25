@@ -191,7 +191,7 @@ Dùng `<ParticleCanvas mode="wave" />`; đổi `mode` thì hình biến dần sa
 | `orbit` | Xử lý liên tục |
 | `sphere` | Fabric Core, và lúc chờ agent |
 
-## Giọng văn và chiến lược nội dung <!-- en: 8443a93a -->
+## Giọng văn và chiến lược nội dung <!-- en: d0915dab -->
 
 - Mỗi màn hình và mỗi tin nhắn của bot chỉ dùng một ngôn ngữ: ngôn ngữ mà dự án đang viết. `lang="en"` do bộ khởi tạo như create-next-app ghi sẵn và chữ chép từ ví dụ không tính là nội dung của dự án. Khi dự án chưa có nội dung, hoặc nội dung lẫn nhiều ngôn ngữ, hãy hỏi nên dùng ngôn ngữ nào. Nếu không hỏi được, dùng tiếng Anh khi chưa có nội dung, và dùng ngôn ngữ của phần mô tả và báo lỗi khi nội dung bị lẫn. Với dự án có nhiều bản ngôn ngữ, mỗi bản dùng một ngôn ngữ.
 - Gói tự viết sẵn một số chữ tiếng Anh. Khi dự án dùng ngôn ngữ khác, hãy dịch mọi chữ mà người dùng đọc, kể cả các nhãn được nhắc tới trong tài liệu này: trạng thái, trạng thái agent, vai trò agent, mức ưu tiên, nút, “Dữ liệu mẫu”. Chỉ tên riêng và thuật ngữ giữ tiếng Anh: 88OS, “Intelligence in Motion”, Agent, MCP, P0–P3. “Xong” (lượt chạy đã kết thúc) và “Hoàn thành” (công việc đã được duyệt) phải là hai từ khác nhau.
@@ -203,7 +203,7 @@ Dùng `<ParticleCanvas mode="wave" />`; đổi `mode` thì hình biến dần sa
 - Định dạng ngày, giờ và tiền bằng `Intl` theo ngôn ngữ của nội dung (`en-GB` cho tiếng Anh); không bao giờ tự ghép các phần.
 - Trong tiếng Anh, ngày viết là `22 Dec`, kèm năm khi không phải năm nay. Giờ dùng đồng hồ 24 giờ. Ghi múi giờ khi người đọc có thể ở các múi khác nhau.
 - Tiền luôn đi kèm đơn vị tiền tệ lấy từ dữ liệu: không tự mặc định và không tự quy đổi. Trong bảng, đó là cột số.
-- Số tiền lớn hơn không nhưng nhỏ hơn đơn vị nhỏ nhất của loại tiền đó ghi là `< $0.01`, không phải `$0.00`. Giá trị chưa biết ghi là “n/a”, không bao giờ là 0.
+- Số tiền lớn hơn không nhưng nhỏ hơn đơn vị nhỏ nhất của loại tiền đó ghi là `< US$0.01` (cách `en-GB` viết), không phải `US$0.00`. Giá trị chưa biết ghi là “n/a”, không bao giờ là 0.
 
 Quy trình công việc: thành viên làm xong → Đang duyệt → quản trị viên duyệt → Hoàn thành. Công việc bị từ chối quay lại “Đang làm” kèm lý do. Thành viên không bao giờ tự đặt “Hoàn thành”.
 

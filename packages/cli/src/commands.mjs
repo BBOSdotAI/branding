@@ -36,7 +36,8 @@ left as it is. Changes no other file.`,
 
 Reads the files under the paths, by default the current folder, without node_modules, build output and folders that
 start with a dot. Reports colours, token names, fonts, corners, shadows, gradients and motion, one line at a time,
-and, when no path is given, a missing import of the styles. It does not see layout, contrast, keyboard use or wording.
+and, when it reads the whole current folder (no path, or "."), a missing import of the styles. It does not see
+layout, contrast, keyboard use or wording.
 
 Exit code 1 with an error, or when there is nothing to check; warnings alone exit 0.
 A comment with "os-allow: <reason>" on the same line accepts a finding.`,
