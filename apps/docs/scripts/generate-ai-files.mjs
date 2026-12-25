@@ -37,7 +37,7 @@ export async function componentSection({ en, names }) {
 
 export const templateSection = () => [
   '## Templates',
-  `Whole screens to start from, built from these components. Their code is at ${SITE_URL}/en/templates. The \`add\` command of \`@88os/cli\`, which is not on npm yet, copies one into a project.`,
+  `Whole screens to start from, built from these components. Their code is at ${SITE_URL}/en/templates. \`npx @88os/cli add <name>\` copies one into a project.`,
   table(['Template', 'What it is'], Object.entries(TEMPLATES).map(([name, description]) => [`\`${name}\``, description])),
 ].join('\n\n')
 
@@ -50,7 +50,7 @@ export async function designFile() {
 
 export const llmsFile = () => `# 88OS
 
-> 88OS is an operating system for work run by people and AI agents. This site holds its brand rules and \`@88os/core\`, its React component library, which is not on npm yet.
+> 88OS is an operating system for work run by people and AI agents. This site holds its brand rules and \`@88os/core\`, its React component library on npm.
 
 ## Docs
 
@@ -58,6 +58,7 @@ export const llmsFile = () => `# 88OS
 - [Getting started](${SITE_URL}/en/docs): how to use the package and what to tell an agent
 - [Components](${SITE_URL}/en/components): each component, live
 - [Templates](${SITE_URL}/en/templates): whole screens, live, with their code
+- [@88os/cli](https://www.npmjs.com/package/@88os/cli): the docs, the templates and a brand check on the command line, and an MCP server
 `
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

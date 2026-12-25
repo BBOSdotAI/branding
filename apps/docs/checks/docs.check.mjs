@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { openPage, url } from './site.mjs'
 
-test('the start page says the package is not published and shows no install command', async (t) => {
+test('the start page shows how to install the package and set up an agent', async (t) => {
   const page = await openPage(t, '/en/docs')
   const text = await page.locator('main').innerText()
-  assert.match(text, /not on npm yet/)
-  assert.doesNotMatch(text, /npm (i|install|add)|pnpm add|yarn add|npx /)
+  assert.match(text, /^npm install @88os\/core$/m)
+  assert.match(text, /^npx @88os\/cli init$/m)
   assert.match(text, /import '@88os\/core\/styles\.css'/)
 })
 

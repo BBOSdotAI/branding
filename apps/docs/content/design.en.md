@@ -11,7 +11,7 @@ Workflow for every UI task:
 3. Use only the components of `@88os/core` and the `--os-*` variables. Never invent a colour, radius, font or effect. Ask when something is missing.
 4. Before you report the work as done, check the page with the keyboard alone and at 320px wide.
 
-`@88os/core` is a React 19 library. It is not on npm yet. An application imports its styles once and loads the three fonts; this is the root layout of Next.js:
+`@88os/core` is a React 19 library: `npm install @88os/core`. An application imports its styles once and loads the three fonts; this is the root layout of Next.js:
 
 ```tsx
 import '@88os/core/base.css' // optional: the background, text and focus of the page

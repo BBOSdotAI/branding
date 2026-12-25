@@ -1,6 +1,6 @@
 # 88OS
 
-## Tổng quan <!-- en: 3428bebf -->
+## Tổng quan <!-- en: b184c834 -->
 
 88OS là hệ điều hành cho công việc do người và AI agent cùng làm. Phong cách thông minh, chính xác, điềm tĩnh, có hệ thống và dễ mở rộng: đen và trắng, nét mảnh, nhiều khoảng trống, và một trường chấm làm tín hiệu thương hiệu.
 
@@ -11,7 +11,7 @@ Các bước cho mỗi việc làm giao diện:
 3. Chỉ dùng thành phần của `@88os/core` và các biến `--os-*`. Không bao giờ tự đặt ra màu, góc bo, phông chữ hay hiệu ứng mới. Thiếu gì thì hỏi.
 4. Trước khi báo xong, kiểm tra trang chỉ bằng bàn phím và ở bề rộng 320px.
 
-`@88os/core` là thư viện cho React 19. Gói này chưa có trên npm. Ứng dụng nạp style của gói một lần và nạp ba phông chữ; đây là layout gốc của Next.js:
+`@88os/core` là thư viện cho React 19, cài bằng `npm install @88os/core`. Ứng dụng nạp style của gói một lần và nạp ba phông chữ; đây là layout gốc của Next.js:
 
 ```tsx
 import '@88os/core/base.css' // optional: the background, text and focus of the page

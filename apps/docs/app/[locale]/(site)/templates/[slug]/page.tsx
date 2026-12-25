@@ -6,7 +6,6 @@ import { notFound } from 'next/navigation'
 import { CodeBlock } from '@/components/code-block'
 import { Page } from '@/components/page'
 import { PageHeader } from '@/components/page-header'
-import { shared } from '@/components/shared-styles'
 import { TemplateFrame } from '@/components/template-frame'
 import { TEMPLATE_CODE } from '@/generated/templates'
 import { getPathname } from '@/i18n/navigation'
@@ -20,7 +19,6 @@ export const generateStaticParams = () => TEMPLATE_NAMES.map((slug) => ({ slug }
 
 const styles = stylex.create({
   section: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'start', gap: 'var(--os-space-4)', width: '100%' },
-  full: { width: '100%' },
 })
 
 async function findTemplate(params: Promise<{ slug: string }>) {
@@ -45,12 +43,7 @@ export default async function TemplatePage({ params }: PageProps<'/[locale]/temp
   return (
     <Page>
       <PageHeader eyebrow={section('title')} title={title} description={t(`items.${name}.description`)} />
-      <div {...stylex.props(styles.section)}>
-        <div {...stylex.props(styles.full)}>
-          <CodeBlock text={`npx @88os/cli add ${name}`} label={t('add')} name={t('add')} />
-        </div>
-        <p {...stylex.props(shared.muted)}>{t('notPublished')}</p>
-      </div>
+      <CodeBlock text={`npx @88os/cli add ${name}`} label={t('add')} name={t('add')} />
       <section {...stylex.props(styles.section)}>
         <h2>{t('preview')}</h2>
         <ButtonLink href={preview} target="_blank">{t('open')}</ButtonLink>

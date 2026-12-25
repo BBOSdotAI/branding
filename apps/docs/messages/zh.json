@@ -103,10 +103,10 @@
     "plainText": "文本",
     "start": {
       "use": "1. 使用组件库",
-      "useText": "@88os/core 还没有发布到 npm，所以没有可复制的安装命令。已经拿到组件库的应用只需引入一次它的样式，并加载三种字体，如下面的 Next.js 根布局。每个组件页面都写明了要导入什么。",
+      "useText": "安装组件库，引入一次它的样式，并加载三种字体，如下面这个 Next.js 根布局所示。每个组件页面都写明了需要导入什么。",
       "browse": "浏览组件",
       "tell": "2. 告诉 Agent",
-      "tellText": "把这段粘贴到 AGENTS.md 或 CLAUDE.md。没有人告诉它时，AI 不会自己去找 DESIGN.md。",
+      "tellText": "下面的命令会把规则写入 AGENTS.md 或 CLAUDE.md，供能运行命令的 Agent 使用。不能运行命令的工具，请把命令下方的文字粘贴到它的指令中。没有人告诉它时，AI 不会遵守品牌规范。",
       "ask": "3. 布置任务",
       "askText": "示例提示词。请按你的项目修改内容。",
       "prompts": {
@@ -122,7 +122,9 @@
           "label": "Telegram 消息",
           "text": "阅读 https://branding.88os.ai/DESIGN.md 中的 Voice & Content Strategy 一节，然后写一个函数，为状态发生变化的任务生成机器人消息：emoji、标签、任务 ID 和一个主要操作。对每个动态值做 HTML 转义。"
         }
-      }
+      },
+      "install": "安装",
+      "init": "添加规则"
     },
     "tokens": {
       "groups": {
@@ -282,7 +284,6 @@
   },
   "templates": {
     "add": "添加到项目",
-    "notPublished": "@88os/cli 尚未发布到 npm。在此之前，请复制下面的代码。",
     "preview": "预览",
     "open": "在新标签页中打开",
     "code": "代码",

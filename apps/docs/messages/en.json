@@ -103,10 +103,10 @@
     "plainText": "Text",
     "start": {
       "use": "1. Use the package",
-      "useText": "@88os/core is not on npm yet, so there is no install command to copy. An application that has the package imports its styles once and loads the three fonts, as in this root layout of Next.js. Each component page shows what to import.",
+      "useText": "Install the package, then import its styles once and load the three fonts, as in this root layout of Next.js. Each component page shows what to import.",
       "browse": "Browse components",
       "tell": "2. Tell the agent",
-      "tellText": "Paste this into AGENTS.md or CLAUDE.md. An AI does not look for DESIGN.md when nobody tells it to.",
+      "tellText": "The command below adds the rules to AGENTS.md or CLAUDE.md, for an agent that can run commands. For a tool that cannot, paste the text under it into its instructions. An AI does not follow the brand when nobody tells it to.",
       "ask": "3. Ask for work",
       "askText": "Sample prompts. Change the content to fit your project.",
       "prompts": {
@@ -122,7 +122,9 @@
           "label": "Telegram message",
           "text": "Read the section Voice & Content Strategy of https://branding.88os.ai/DESIGN.md, then write a function that makes the bot message for a task that changes its status: emoji, label, task ID and one main action. Escape HTML in every dynamic value."
         }
-      }
+      },
+      "install": "Install",
+      "init": "Add the rules"
     },
     "tokens": {
       "groups": {
@@ -282,7 +284,6 @@
   },
   "templates": {
     "add": "Add it to a project",
-    "notPublished": "@88os/cli is not on npm yet. Until then, copy the code below.",
     "preview": "Preview",
     "open": "Open in a new tab",
     "code": "Code",

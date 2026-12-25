@@ -1,6 +1,6 @@
 # 88OS
 
-## 概览 <!-- en: 3428bebf -->
+## 概览 <!-- en: b184c834 -->
 
 88OS 是一套操作系统，用于由人和 AI Agent 共同完成的工作。它的风格智能、精确、沉静、有条理、可扩展：黑与白、细线条、充足的留白，以及作为品牌信号的点阵场。
 
@@ -11,7 +11,7 @@
 3. 只使用 `@88os/core` 的组件和 `--os-*` 变量。绝不自创颜色、圆角、字体或效果。缺少什么就提出来问。
 4. 报告完成之前，只用键盘并在 320px 宽度下检查页面。
 
-`@88os/core` 是 React 19 组件库。它还没有发布到 npm。应用只需引入一次它的样式，并加载三种字体；以下是 Next.js 的根布局：
+`@88os/core` 是 React 19 组件库，用 `npm install @88os/core` 安装。应用只需引入一次它的样式，并加载三种字体；以下是 Next.js 的根布局：
 
 ```tsx
 import '@88os/core/base.css' // optional: the background, text and focus of the page
