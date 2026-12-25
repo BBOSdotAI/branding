@@ -1,5 +1,13 @@
 # @88os/core
 
+## 0.3.1
+
+### Patch Changes
+
+- The `empty` content of a `Table` wider than the screen stays in view and wraps, so its button is no longer cut off on a phone.
+- The `PageHeader` docs said the opposite in "Don't": do not put two on a page.
+- The font rule says what the components do: Mono for ids, codes, small labels and small meta; dates, times and amounts in a table or a sentence are Inter.
+
 ## 0.3.0
 
 ### Minor Changes
