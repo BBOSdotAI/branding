@@ -1,0 +1,10 @@
+88OS Design System
+Copyright 2026 88OS
+
+This product is licensed under the Apache License, Version 2.0. See LICENSE.
+
+The license does not cover the 88OS name and logo, the logo files and the Logo
+component included: they may not be used to name or brand another product.
+
+The published packages contain icons from Lucide. See
+packages/core/THIRD-PARTY-NOTICES.md and packages/cli/THIRD-PARTY-NOTICES.md.
