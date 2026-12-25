@@ -4,7 +4,7 @@ import type { doc as english } from './top-bar.doc.ts'
 export const doc = {
   description: 'Đầu mỗi màn hình: đang ở đâu, và một hành động chung.',
   props: {
-    brand: 'Tên ở đầu thanh. Có href hoặc render thì là liên kết; render nhận liên kết của router.',
+    brand: 'Tên ở đầu thanh: component Logo, hoặc chữ. Có href hoặc render thì là liên kết; render nhận liên kết của router.',
     crumbs: 'Trang này nằm ở đâu, ngoài cùng trước. Mục cuối là trang hiện tại, và là mục duy nhất hiện trên màn hình từ 640px trở xuống.',
     crumbsLabel: 'Chữ của bạn để đặt tên cho đường dẫn.',
   },
@@ -20,6 +20,6 @@ export const doc = {
     bar: 'Thanh trên cùng',
   },
   previews: {
-    bar: '<TopBar brand={{ label: \'88OS\', href: \'#home\' }} crumbsLabel="Vị trí trang" crumbs={[{ label: \'Dự án\', href: \'#projects\' }, { label: \'Task OS\', href: \'#task-os\' }]}><Button variant="primary">Tạo công việc</Button></TopBar>',
+    bar: '<TopBar brand={{ label: <Logo />, href: \'#home\' }} crumbsLabel="Vị trí trang" crumbs={[{ label: \'Dự án\', href: \'#projects\' }, { label: \'Task OS\', href: \'#task-os\' }]}><Button variant="primary">Tạo công việc</Button></TopBar>',
   },
 } satisfies Translation<typeof english>

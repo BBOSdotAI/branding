@@ -4,7 +4,7 @@ import type { doc as english } from './top-bar.doc.ts'
 export const doc = {
   description: '每个页面的顶部：当前位置，以及一个通用操作。',
   props: {
-    brand: '开头的名称。给了 href 或 render 就是链接；render 接收路由器的链接。',
+    brand: '开头的名称：Logo 组件或文字。给了 href 或 render 就是链接；render 接收路由器的链接。',
     crumbs: '当前页面所在的位置，从最外层开始。最后一项是当前页面，在 640px 及以下的屏幕上只显示它。',
     crumbsLabel: '为面包屑命名的文字，可换成你的语言。',
   },
@@ -20,6 +20,6 @@ export const doc = {
     bar: '顶部栏',
   },
   previews: {
-    bar: '<TopBar brand={{ label: \'88OS\', href: \'#home\' }} crumbsLabel="当前位置" crumbs={[{ label: \'项目\', href: \'#projects\' }, { label: \'Task OS\', href: \'#task-os\' }]}><Button variant="primary">创建任务</Button></TopBar>',
+    bar: '<TopBar brand={{ label: <Logo />, href: \'#home\' }} crumbsLabel="当前位置" crumbs={[{ label: \'项目\', href: \'#projects\' }, { label: \'Task OS\', href: \'#task-os\' }]}><Button variant="primary">创建任务</Button></TopBar>',
   },
 } satisfies Translation<typeof english>

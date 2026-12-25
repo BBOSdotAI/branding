@@ -22,7 +22,7 @@ test('the package is used and its stylesheet is never imported', () => {
   for (const source of ["import { Button } from '@88os/core'", "import { Button } from '@88os/core/button'"]) {
     const { status, stdout } = run(['check'], { 'app/page.tsx': `\n${source}` })
     assert.equal(status, 1)
-    assert.match(stdout, /app[\\/]page\.tsx:2 +error +styles-not-loaded/)
+    assert.match(stdout, /app[\\/]page\.tsx:2 +error +styles-not-loaded +no file imports @88os\/core\/styles\.css/)
   }
   assert.equal(run(['check'], { 'app/page.tsx': "import { Button } from '@88os/core'", 'app/globals.css': "@import '@88os/core/styles.css';" }).status, 0)
 })

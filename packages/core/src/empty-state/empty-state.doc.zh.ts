@@ -5,7 +5,7 @@ export const doc = {
   description: '占据内容应在的位置：还没有内容，或内容加载失败。',
   props: {
     title: '用几个字说明发生了什么。',
-    titleAs: '标题级别。外观保持不变。',
+    titleAs: '标题级别：紧接在页面的 h1 之下时用 h2。外观保持不变。',
     icon: '自带尺寸的 svg，通常为 24px。用 aria-hidden 对屏幕阅读器隐藏它。',
     action: '用户接下来可以做的事。',
   },

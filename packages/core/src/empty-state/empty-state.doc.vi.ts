@@ -5,7 +5,7 @@ export const doc = {
   description: 'Đứng ở chỗ của nội dung: chưa có gì, hoặc không tải được.',
   props: {
     title: 'Điều đã xảy ra, trong vài chữ.',
-    titleAs: 'Cấp của tiêu đề. Hình thức giữ nguyên.',
+    titleAs: 'Cấp của tiêu đề: h2 khi đứng ngay dưới h1 của trang. Hình thức giữ nguyên.',
     icon: 'Một svg có kích thước riêng, thường là 24px. Ẩn nó khỏi trình đọc màn hình bằng aria-hidden.',
     action: 'Việc người dùng có thể làm tiếp.',
   },

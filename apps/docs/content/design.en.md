@@ -202,6 +202,9 @@ Use `<ParticleCanvas mode="wave" />`; a new `mode` morphs.
 - Label sample numbers "Example data". Never present invented figures as real.
 - Format dates, times and money with `Intl` in the locale of the copy (`en-GB` for English); never join the parts by hand.
 - A date reads `22 Dec`, with the year when it is not this year. Times use the 24-hour clock. Name the time zone when readers may be in different ones.
+- A date without a time, such as the due date `2026-12-22`, is a calendar day: format it with `timeZone: 'UTC'`, or west of Greenwich it shows the day before.
+- A past time under 24 hours old may be relative ("5 minutes ago", `Intl.RelativeTimeFormat`). After that, show the date.
+- What has never happened reads "Never", such as the last sign-in of a new member. What has not happened yet says so in words ("Not started"). "n/a" is only for what is not known.
 - Money always carries its currency, taken from the data: never assume one or convert it. In a table the column is numeric.
 - An amount above zero and below the smallest unit of its currency reads `< US$0.01` (as `en-GB` writes it), not `US$0.00`. An unknown value is "n/a", never 0.
 
@@ -234,7 +237,7 @@ Telegram Mini App: set Telegram's bars to `bg`, leave room for the safe area, an
 - In a list, a failed run shows its state only. The run's own view says what stopped it, what is done and what is left, then offers "Try again". The button sends the id of the run and is locked until the server answers; an error is shown and unlocks it. The server starts a run again only once, checks what was really finished, and does only the rest.
 - Progress and usage bars show real numbers only. For an unknown value pass `null`: an empty bar reads as 0.
 - Design every state: default, hover, focus, disabled, loading, empty and error. Keyboard focus is always visible.
-- A list with a filter has four states besides its rows. Loading: a `Skeleton`. Error: an `EmptyState` with `role="alert"` and "Try again". Nothing yet: an `EmptyState` with the action that creates the first one. No match: the `empty` content of the `Table` says so, the filter stays on screen and one action clears it.
+- A list with a filter has four states besides its rows. Loading: a `Skeleton`. Error: an `EmptyState` with `role="alert"` and "Try again". Nothing yet: an `EmptyState` with the action that creates the first one, or, when this screen cannot create one, with what makes one appear and no action. No match: the `empty` content of the `Table` says so, the filter stays on screen and one action clears it.
 - Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.
 - Load a project's old CSS inside a layer, or it overrides the components: `@import "legacy.css" layer(base)`.
 

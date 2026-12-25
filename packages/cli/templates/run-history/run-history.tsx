@@ -19,6 +19,7 @@ const english = {
   started: 'Started',
   cost: 'Cost',
   unknown: 'n/a',
+  notStarted: 'Not started',
   noMatch: 'No runs with this status.',
   clear: 'Show all statuses',
   loading: 'Loading runs',
@@ -62,7 +63,7 @@ const example: Run[] = [
   { id: 'run-1039', agent: 'Cleanup Agent', state: 'done', started: '2026-12-21T02:00:00Z', cost: 1.8, currency: 'USD' },
 ]
 
-/** Connect: read the runs from your server, newest first. Throw when it refuses: `fetch` does not throw on 401 or 500, so check `response.ok`. */
+/** Connect: read the runs from your server, newest first. Throw when it refuses: `fetch` does not throw on 401 or 500, so check `response.ok`. A Server Component cannot pass a plain function as `load`, only a 'use server' one. */
 async function loadRuns(): Promise<Run[]> {
   return example
 }
@@ -71,7 +72,7 @@ async function loadRuns(): Promise<Run[]> {
 function time(locale: string, iso: string) {
   const date = new Date(iso)
   const year = date.getFullYear() === new Date().getFullYear() ? undefined : 'numeric'
-  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date)
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year, hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short' }).format(date)
 }
 
 /** An amount too small to show must not read as free. */
@@ -112,6 +113,7 @@ export default function RunHistory({ text = english, load = loadRuns }: { text?:
       return <EmptyState role="alert" titleAs="h2" title={text.failed} action={<Button onClick={retry}>{text.retry}</Button>}>{text.failedHint}</EmptyState>
     }
     if (!runs.length) {
+      // Leave the action out where a run cannot be started from here.
       return <EmptyState titleAs="h2" title={text.none} action={<ButtonLink variant="primary" href="#new-run">{text.start}</ButtonLink>}>{text.noneHint}</EmptyState>
     }
     return (
@@ -129,7 +131,7 @@ export default function RunHistory({ text = english, load = loadRuns }: { text?:
             // The page of a run says what stopped it and has its "Try again".
             agent: <a className="runs-link" href={`#${run.id}`}>{run.agent}</a>,
             status: <AgentStatus state={run.state}>{text.states[run.state]}</AgentStatus>,
-            started: run.started === null ? text.unknown : time(text.locale, run.started),
+            started: run.started === null ? text.notStarted : time(text.locale, run.started),
             cost: run.cost === null ? text.unknown : money(text.locale, run.cost, run.currency),
           },
         }))}

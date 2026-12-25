@@ -10,9 +10,9 @@ test('run history: times and money are formatted from the values, and every run 
   const row = (agent) => rowsOf(page).filter({ hasText: agent })
   await row('Research Agent').waitFor()
   assert.equal(await rowsOf(page).count(), 5)
-  assert.match(await row('Research Agent').textContent(), /Running22 Dec( 2026)?, 09:05US\$0\.42/)
+  assert.match(await row('Research Agent').textContent(), /Running22 Dec( 2026)?, 09:05 UTCUS\$0\.42/)
   assert.match(await row('Content Agent').textContent(), /Failed.*< US\$0\.01/)
-  assert.match(await row('Sales Agent').textContent(), /Queuedn\/an\/a/)
+  assert.match(await row('Sales Agent').textContent(), /QueuedNot startedn\/a/)
   assert.equal(await row('Content Agent').getByRole('link').getAttribute('href'), '#run-1040')
 })
 

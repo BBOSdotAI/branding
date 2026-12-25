@@ -6,7 +6,7 @@ export const doc = {
   description: 'Stands where the content would be: nothing there yet, or it did not load.',
   props: {
     title: { type: 'ReactNode', description: 'What happened, in a few words.' },
-    titleAs: { type: "'h2' | 'h3'", default: "'h3'", description: 'The level of the heading. The look stays the same.' },
+    titleAs: { type: "'h2' | 'h3'", default: "'h3'", description: 'The level of the heading: h2 when it stands right under the h1 of the page. The look stays the same.' },
     icon: { type: 'ReactNode', description: 'An svg with its own size, 24px as a rule. Hide it from screen readers with aria-hidden.' },
     action: { type: 'ReactNode', description: 'What the person can do next.' },
   },

@@ -14,6 +14,7 @@ export const zh: RunHistoryText = {
   started: '开始时间',
   cost: '费用',
   unknown: 'n/a',
+  notStarted: '尚未开始',
   noMatch: '没有处于该状态的运行。',
   clear: '显示所有状态',
   loading: '正在加载运行记录',

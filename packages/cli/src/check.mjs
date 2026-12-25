@@ -43,7 +43,7 @@ export function check(paths, cwd, print) {
   // A scan of some paths cannot see every import of the project. "" is the current folder, however it is written.
   const whole = targets.some(({ full }) => relative(cwd, full) === '')
   if (whole && firstUse && !stylesLoaded) {
-    report(firstUse.file, { line: firstUse.line, level: 'error', rule: 'styles-not-loaded', message: 'import @88os/core/styles.css once, in the root layout' })
+    report(firstUse.file, { line: firstUse.line, level: 'error', rule: 'styles-not-loaded', message: 'no file imports @88os/core/styles.css: add it once in the root layout (this line is only the first use of the package)' })
   }
 
   print(`88os check ${DATA.version}: ${files.length} files, ${count.error} errors, ${count.warn} warnings, ${count.allowed} os-allow`)

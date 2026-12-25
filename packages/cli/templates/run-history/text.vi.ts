@@ -14,6 +14,7 @@ export const vi: RunHistoryText = {
   started: 'Bắt đầu',
   cost: 'Chi phí',
   unknown: 'n/a',
+  notStarted: 'Chưa bắt đầu',
   noMatch: 'Không có lượt chạy nào ở trạng thái này.',
   clear: 'Xem mọi trạng thái',
   loading: 'Đang tải các lượt chạy',

@@ -191,7 +191,7 @@ Dùng `<ParticleCanvas mode="wave" />`; đổi `mode` thì hình biến dần sa
 | `orbit` | Xử lý liên tục |
 | `sphere` | Fabric Core, và lúc chờ agent |
 
-## Giọng văn và chiến lược nội dung <!-- en: d0915dab -->
+## Giọng văn và chiến lược nội dung <!-- en: e289de1d -->
 
 - Mỗi màn hình và mỗi tin nhắn của bot chỉ dùng một ngôn ngữ: ngôn ngữ mà dự án đang viết. `lang="en"` do bộ khởi tạo như create-next-app ghi sẵn và chữ chép từ ví dụ không tính là nội dung của dự án. Khi dự án chưa có nội dung, hoặc nội dung lẫn nhiều ngôn ngữ, hãy hỏi nên dùng ngôn ngữ nào. Nếu không hỏi được, dùng tiếng Anh khi chưa có nội dung, và dùng ngôn ngữ của phần mô tả và báo lỗi khi nội dung bị lẫn. Với dự án có nhiều bản ngôn ngữ, mỗi bản dùng một ngôn ngữ.
 - Gói tự viết sẵn một số chữ tiếng Anh. Khi dự án dùng ngôn ngữ khác, hãy dịch mọi chữ mà người dùng đọc, kể cả các nhãn được nhắc tới trong tài liệu này: trạng thái, trạng thái agent, vai trò agent, mức ưu tiên, nút, “Dữ liệu mẫu”. Chỉ tên riêng và thuật ngữ giữ tiếng Anh: 88OS, “Intelligence in Motion”, Agent, MCP, P0–P3. “Xong” (lượt chạy đã kết thúc) và “Hoàn thành” (công việc đã được duyệt) phải là hai từ khác nhau.
@@ -202,6 +202,9 @@ Dùng `<ParticleCanvas mode="wave" />`; đổi `mode` thì hình biến dần sa
 - Ghi nhãn “Dữ liệu mẫu” cho các con số minh họa. Không bao giờ trình bày số tự nghĩ ra như số thật.
 - Định dạng ngày, giờ và tiền bằng `Intl` theo ngôn ngữ của nội dung (`en-GB` cho tiếng Anh); không bao giờ tự ghép các phần.
 - Trong tiếng Anh, ngày viết là `22 Dec`, kèm năm khi không phải năm nay. Giờ dùng đồng hồ 24 giờ. Ghi múi giờ khi người đọc có thể ở các múi khác nhau.
+- Ngày không kèm giờ, như hạn `2026-12-22`, là một ngày trên lịch: định dạng với `timeZone: 'UTC'`, nếu không người ở phía tây Greenwich sẽ thấy ngày hôm trước.
+- Thời điểm đã qua chưa đến 24 giờ có thể ghi tương đối (“5 phút trước”, `Intl.RelativeTimeFormat`). Quá mức đó thì ghi ngày.
+- Việc chưa từng xảy ra ghi là “Chưa bao giờ”, như lần đăng nhập gần nhất của một thành viên mới. Việc chưa tới lúc xảy ra thì nói bằng chữ (“Chưa bắt đầu”). “n/a” chỉ dành cho điều chưa biết.
 - Tiền luôn đi kèm đơn vị tiền tệ lấy từ dữ liệu: không tự mặc định và không tự quy đổi. Trong bảng, đó là cột số.
 - Số tiền lớn hơn không nhưng nhỏ hơn đơn vị nhỏ nhất của loại tiền đó ghi là `< US$0.01` (cách `en-GB` viết), không phải `US$0.00`. Giá trị chưa biết ghi là “n/a”, không bao giờ là 0.
 
@@ -221,7 +224,7 @@ MCP Sync Server
 
 Telegram Mini App: đặt màu các thanh của Telegram thành `bg`, chừa chỗ cho vùng an toàn, và kiểm tra `initData` trên máy chủ. Không bao giờ cấp quyền dựa vào `initDataUnsafe`.
 
-## Thành phần <!-- en: dd27d708 -->
+## Thành phần <!-- en: 5691b826 -->
 
 - Dùng thành phần của `@88os/core` trước khi tự làm, và không thêm thư viện thành phần khác cho những gì gói đã có. Không bao giờ chép ra rồi sửa một thành phần; theme đổi các biến `--os-*` của nó.
 - `<Button variant="primary">` là hành động chính; không có `variant` thì nút là nút phụ.
@@ -234,7 +237,7 @@ Telegram Mini App: đặt màu các thanh của Telegram thành `bg`, chừa ch�
 - Trong danh sách, lượt chạy lỗi chỉ hiện trạng thái. Trang riêng của lượt chạy nói điều gì đã làm nó dừng, đã xong những gì và còn lại gì, rồi đưa ra nút “Thử lại”. Nút gửi mã của lượt chạy và bị khóa tới khi máy chủ trả lời; nếu có lỗi thì hiện lỗi và mở khóa nút. Máy chủ chỉ chạy lại một lượt đúng một lần, kiểm tra những gì đã xong thật, và chỉ làm phần còn lại.
 - Thanh tiến độ và thanh mức dùng chỉ hiện số thật. Khi chưa biết giá trị, truyền `null`: thanh trống sẽ bị đọc là 0.
 - Thiết kế đủ mọi trạng thái: mặc định, rê chuột, được focus, bị tắt, đang tải, trống và lỗi. Focus của bàn phím luôn nhìn thấy được.
-- Danh sách có bộ lọc còn bốn trạng thái ngoài các dòng. Đang tải: một `Skeleton`. Lỗi: một `EmptyState` có `role="alert"` và nút “Thử lại”. Chưa có gì: một `EmptyState` kèm hành động tạo mục đầu tiên. Không khớp bộ lọc: nội dung `empty` của `Table` nói rõ điều đó, bộ lọc vẫn nằm trên màn hình và có một hành động để xóa lọc.
+- Danh sách có bộ lọc còn bốn trạng thái ngoài các dòng. Đang tải: một `Skeleton`. Lỗi: một `EmptyState` có `role="alert"` và nút “Thử lại”. Chưa có gì: một `EmptyState` kèm hành động tạo mục đầu tiên, hoặc, khi màn hình này không tạo được, nói điều gì làm mục xuất hiện và không kèm hành động. Không khớp bộ lọc: nội dung `empty` của `Table` nói rõ điều đó, bộ lọc vẫn nằm trên màn hình và có một hành động để xóa lọc.
 - Phần tử bấm được dùng `cursor: pointer`; phần tử bị tắt dùng `not-allowed`.
 - Nạp CSS cũ của dự án trong một layer, nếu không nó sẽ đè lên các thành phần: `@import "legacy.css" layer(base)`.
 
