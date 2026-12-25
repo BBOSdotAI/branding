@@ -1,5 +1,17 @@
 # @88os/cli
 
+## 0.3.0
+
+### Minor Changes
+
+- New component `PageHeader`: the title of a page, a small note or the actions, and a row of filters.
+- `Table pinFirst` keeps the first column in view while the others scroll sideways.
+- The templates use `PageHeader`, so a template from this version needs `@88os/core` 0.3.0 or later.
+- `88os add <name> --print` shows a template without writing it.
+- `88os check` warns about spacing off the 4px grid and type sizes that no token has.
+- New rules: a date without a time, relative time, "Never", and an empty list that cannot create its first item. `run-history` names the time zone and says "Not started".
+- The docs of `TopBar` and `EmptyState` say what `brand` takes and when the title is an `h2`.
+
 ## 0.2.1
 
 ### Patch Changes
