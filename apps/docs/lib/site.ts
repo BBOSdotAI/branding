@@ -8,4 +8,5 @@ export const SECTIONS = [
   { href: '/docs', key: 'docs' },
   { href: '/components', key: 'components' },
   { href: '/templates', key: 'templates' },
+  { href: '/v2', key: 'v2' },
 ] as const

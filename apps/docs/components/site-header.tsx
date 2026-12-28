@@ -18,8 +18,8 @@ const styles = stylex.create({
   },
   sections: { display: { default: 'none', [wide]: 'flex' } },
   actions: { display: 'flex', gap: 'var(--os-space-2)' },
-  // No room for it beside the two menus; the mobile menu has the same page under "Docs".
-  start: { display: { default: null, '@media (max-width: 399.98px)': 'none' } },
+  // No room for it beside the menus at these widths; "Docs" leads to the same page.
+  start: { display: { default: null, '@media (max-width: 399.98px)': 'none', '@media (min-width: 640px) and (max-width: 767.98px)': 'none' } },
 })
 
 export function SiteHeader() {

@@ -7,7 +7,7 @@ import { readComponents } from '../scripts/generate-previews.mjs'
 import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
 
 const LOCALES = ['en', 'vi', 'zh']
-const PAGES = 1 + DOC_PAGES.length + 1 + (await readComponents()).length + 1 + TEMPLATE_NAMES.length // home, docs, the two lists, one per component and per template
+const PAGES = 1 + DOC_PAGES.length + 1 + (await readComponents()).length + 1 + TEMPLATE_NAMES.length + 1 // home, docs, the two lists, one per component and per template, Glass UI v2
 const sitemap = async () => [...(await (await fetch(`${url}/sitemap.xml`)).text()).matchAll(/<loc>https:\/\/branding\.88os\.ai([^<]*)<\/loc>/g)].map(([, path]) => path)
 
 for (const locale of LOCALES) {

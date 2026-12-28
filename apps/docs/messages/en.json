@@ -23,6 +23,10 @@
     "templates": {
       "title": "Templates",
       "description": "Whole screens to start from: try each one live, then take its code."
+    },
+    "v2": {
+      "title": "Glass UI v2",
+      "description": "The Liquid Glass version of 88OS: components, a playground, agent workflows, a voice agent and product templates. It runs in English with example data."
     }
   },
   "notFound": {

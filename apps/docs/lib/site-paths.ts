@@ -10,4 +10,5 @@ export const sitePaths = () => [
   ...componentGroups().flatMap(({ components }) => components.map(({ slug }) => componentPath(slug))),
   '/templates',
   ...TEMPLATE_NAMES.map(templatePath),
+  '/v2',
 ]

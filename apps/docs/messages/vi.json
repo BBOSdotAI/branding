@@ -23,6 +23,10 @@
     "templates": {
       "title": "Trang mẫu",
       "description": "Những màn hình hoàn chỉnh để bắt đầu: thử trực tiếp từng trang, rồi lấy mã nguồn."
+    },
+    "v2": {
+      "title": "Glass UI v2",
+      "description": "Phiên bản Liquid Glass của 88OS: component, playground, workflow của agent, voice agent và template sản phẩm. Nội dung bằng tiếng Anh, dùng dữ liệu mẫu."
     }
   },
   "notFound": {
