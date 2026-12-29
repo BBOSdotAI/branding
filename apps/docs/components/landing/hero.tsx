@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex'
 import { useTranslations } from 'next-intl'
 import { shared } from '@/components/shared-styles'
 import { Link } from '@/i18n/navigation'
-import { GET_STARTED, SITE_NAME } from '@/lib/site'
+import { GET_STARTED } from '@/lib/site'
 
 // Beside the text on a wide screen, under it on a narrow one.
 const beside = '@container (min-width: 720px)'
@@ -34,7 +34,6 @@ export function Hero() {
   return (
     <section {...stylex.props(styles.hero)}>
       <div {...stylex.props(styles.text)}>
-        <p {...stylex.props(shared.eyebrow)}>{SITE_NAME}</p>
         <h1>Intelligence in Motion</h1>
         <p {...stylex.props(shared.muted)}>{t('home.text')}</p>
         <div {...stylex.props(styles.actions)}>

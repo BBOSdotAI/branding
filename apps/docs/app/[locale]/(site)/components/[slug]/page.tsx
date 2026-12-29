@@ -49,7 +49,7 @@ export default async function ComponentPage({ params }: PageProps<'/[locale]/com
   const previews = await PREVIEWS[entry.slug]() as Record<string, ComponentType>
   return (
     <div {...stylex.props(styles.content)}>
-      <PageHeader eyebrow={t(`groups.${entry.en.group}.title`)} title={entry.en.name} description={doc.description} />
+      <PageHeader title={entry.en.name} description={doc.description} />
       <CodeBlock text={entry.imports} label={t('page.import')} name={t('page.import')} />
       <section {...stylex.props(styles.section)}>
         <h2>{t('page.examples')}</h2>

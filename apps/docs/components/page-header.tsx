@@ -1,5 +1,4 @@
 import * as stylex from '@stylexjs/stylex'
-import type { ReactNode } from 'react'
 import { shared } from '@/components/shared-styles'
 
 const styles = stylex.create({
@@ -7,10 +6,9 @@ const styles = stylex.create({
   text: { maxWidth: '65ch' },
 })
 
-export function PageHeader({ eyebrow, title, description }: { eyebrow?: ReactNode, title: string, description: string }) {
+export function PageHeader({ title, description }: { title: string, description: string }) {
   return (
     <header {...stylex.props(styles.header)}>
-      {eyebrow && <p {...stylex.props(shared.eyebrow)}>{eyebrow}</p>}
       <h1>{title}</h1>
       <p {...stylex.props(shared.muted, styles.text)}>{description}</p>
     </header>

@@ -37,12 +37,11 @@ export default async function TemplatePage({ params }: PageProps<'/[locale]/temp
   const locale = await pageLocale(params)
   const name = await findTemplate(params)
   const t = await getTranslations('templates')
-  const section = await getTranslations('sections.templates')
   const title = t(`items.${name}.title`)
   const preview = getPathname({ locale, href: `/preview/${name}` })
   return (
     <Page>
-      <PageHeader eyebrow={section('title')} title={title} description={t(`items.${name}.description`)} />
+      <PageHeader title={title} description={t(`items.${name}.description`)} />
       <CodeBlock text={`npx @88os/cli add ${name}`} label={t('add')} name={t('add')} />
       <section {...stylex.props(styles.section)}>
         <h2>{t('preview')}</h2>
