@@ -28,6 +28,9 @@ export async function componentSection({ en, names }) {
   return [
     `### ${en.name}`,
     en.description,
+    ...(en.status === 'experimental' ? ['Experimental: its props can still change in a minor version.'] : []),
+    ...(en.whenToUse ? [`When to use it:\n\n${list(en.whenToUse)}`] : []),
+    ...(en.whenNotToUse ? [`When not to use it:\n\n${list(en.whenNotToUse)}`] : []),
     `\`\`\`tsx\n${importLine(names)}\n\`\`\``,
     props.length ? table(['Prop', 'Type', 'Default', 'Description'], props.map(([name, { type, default: value, description }]) => [`\`${name}\``, `\`${type}\``, value ? `\`${value}\`` : '', description])) : 'It has no props of its own.',
     ...examples,

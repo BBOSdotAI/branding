@@ -16,6 +16,11 @@ test('DESIGN.md has a section for every component and names every export', async
   assert.match(design, /\| `--os-bg` \| `#080808` \|/)
 })
 
+test('a component says when to use it, and that it can still change', () => {
+  const menu = design.split('\n### ').find((section) => section.startsWith('Menu\n'))
+  assert.match(menu, /\nExperimental: .+\n\nWhen to use it:\n\n- .+\n\nWhen not to use it:\n\n- /)
+})
+
 test('llms.txt has every docs page and library item once, with its address and a line about it', () => {
   const links = [...llms.matchAll(/^- \[.+?\]\(https:\/\/branding\.88os\.ai(\S+)\): .+$/gm)].map(([, path]) => path)
   assert.equal(new Set(links).size, links.length)
