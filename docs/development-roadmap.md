@@ -1,8 +1,38 @@
-# Lộ trình làm lại 88OS (React + StyleX)
+# Lộ trình 88OS
 
-Cập nhật: 2026-12-25.
+Cập nhật: 2026-12-31.
 
-**Xong hết** nghĩa là bước 5 đạt: site mới chạy thật trên `branding.88os.ai`, trang mẫu và CLI đã có, còn `kit/`, `registry/`, `site/` cũ đã xóa.
+## Nền tảng 88OS, đợt 1
+
+Site thành ba phần: Home, Library, Docs, trên một nền tảng thiết kế thay được. Làm trên branch `feat/revamp`, chưa lên site thật.
+
+| Bước | Nội dung | Trạng thái |
+|---|---|---|
+| 0 | CI cho pull request vào `main` | Đã viết, chưa chạy lần nào: cần một pull request |
+| 1 | Token có nghĩa, theme tối và sáng, theme thử nghiệm trong test | ✅ Xong |
+| 2 | Library: bảy loại mục, trang riêng, xem trước, bảng chỉnh, tìm kiếm Ctrl K, bộ lọc | ✅ Xong |
+| 3 | Khung site, Home, xóa Glass UI | ✅ Xong, chờ chủ dự án xem Home |
+| 4 | Docs: 30 trang, 3 ngôn ngữ, `DESIGN.md`, `llms.txt` | ✅ Xong |
+| 5 | 5 primitive và 6 component cho agent, đều là `experimental` | ✅ Xong |
+| 6 | Rà soát chất lượng | ✅ Xong |
+
+Library có 52 thành phần trong `@88os/core` và 11 mục để copy.
+
+### Chờ chủ dự án
+
+- [ ] Chốt nền tảng thiết kế: màu, font, bo góc, khoảng cách, bóng, chuyển động. Mọi giá trị hiện tại là tạm, nằm trong `packages/tokens/`
+- [ ] Danh sách dự án thật cho phần Projects trên Home
+- [ ] Duyệt merge vào `main` (site thật đổi theo) và publish npm. Docs mô tả bản sau `0.3.2`, nên publish trước hoặc cùng lúc
+- [ ] Đưa 11 mục mới từ `experimental` lên `stable`
+
+### Đợt sau
+
+- Block và template trọn ứng dụng, các component cho agent còn lại trong brief
+- CLI: `check` với đường dẫn sai vẫn báo thành công, `add` nhận cờ lạ làm tên folder
+
+# Lộ trình làm lại bằng React và StyleX (đã xong 2026-12-25)
+
+Phần dưới là lịch sử. **Xong hết** nghĩa là bước 5 đạt: site mới chạy thật trên `branding.88os.ai`, trang mẫu và CLI đã có, còn `kit/`, `registry/`, `site/` cũ đã xóa.
 
 ## Tổng quan
 
