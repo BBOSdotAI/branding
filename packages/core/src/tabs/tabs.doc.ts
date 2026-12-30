@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'Another view of the same data: one panel at a time, chosen from a row of tabs.',
+  related: ['primitive/top-bar'],
   props: {
     tabs: { type: '{ value, label, content }[]', description: 'One tab and its panel each. A panel that is not shown is not on the page, so what was typed in it is lost.' },
     label: { type: 'string', description: 'Names the list of tabs for screen readers, so it is required.' },

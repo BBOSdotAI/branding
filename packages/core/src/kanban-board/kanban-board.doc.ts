@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'One column for each status, with its count. The board scrolls sideways, not the page.',
+  related: ['component/task-card', 'screen/kanban-board'],
   props: {
     label: { type: 'string', description: 'Names the board for screen readers, so it is required.' },
     columns: { type: '{ status, statusLabel?, cards }[]', description: 'The columns in order, one per status. Give each card a key. statusLabel is your own word for the status.' },

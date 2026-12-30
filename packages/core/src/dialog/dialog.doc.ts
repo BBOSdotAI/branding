@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'A question before an action that is hard to undo, or a short form.',
+  related: ['primitive/toaster', 'primitive/button'],
   props: {
     title: { type: 'ReactNode', description: 'Names the dialog for screen readers, so it is required.' },
     description: { type: 'ReactNode', description: 'A sentence under the title that says what will happen.' },

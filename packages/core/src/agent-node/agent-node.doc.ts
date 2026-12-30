@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'An agent or a step as a box: a name, a second line and a dot for its state.',
+  related: ['component/workflow', 'component/agent-card'],
   props: {
     name: { type: 'ReactNode', description: 'The agent or the step.' },
     state: { type: "'idle' | 'queued' | 'running' | 'waiting' | 'approval' | 'done' | 'failed' | 'cancelled' | 'offline'", description: 'Adds the dot and says the state in words. Only running pulses and has a light border.' },
@@ -32,4 +33,5 @@ export const doc = {
       code: '<AgentNode name="Trigger" detail="New lead" />',
     },
   },
+  playground: { code: '<AgentNode name="Research Agent" state="running" />', props: ['state'] },
 } satisfies ComponentDoc

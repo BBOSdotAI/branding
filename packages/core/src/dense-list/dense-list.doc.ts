@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'A list of items to open. Faster than a table on a phone.',
+  related: ['primitive/table', 'component/kanban-board'],
   props: {
     items: { type: '{ href, title, lead?, note?, badge?, current?, render? }[]', description: 'One link per row; each href is used once. lead is an id or a code, note a second line, badge what stands at the end, current marks the row that is open beside the list, render takes the link of a router.' },
   },

@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'A named group of checkboxes or radios, in a row that wraps.',
+  related: ['primitive/checkbox', 'primitive/radio'],
   props: {
     legend: { type: 'ReactNode', description: 'The name of the group, always visible.' },
   },

@@ -7,4 +7,5 @@ export const doc = {
   status: 'stable',
   delivery: 'copy',
   description: 'Sign in with email and password, or with Google.',
+  related: ['primitive/input', 'primitive/card'],
 } satisfies ResourceDoc

@@ -29,6 +29,8 @@ export type ComponentDoc = ResourceDoc & {
   examples: Record<string, { title: string; code: string }>
   /** Where the docs page cannot show an example as written: the code it shows instead, next to the written code. */
   previews?: Partial<Record<string, string>>
+  /** One element of the component that the docs page lets the reader change. props: those to change, each true or false, or one of a few strings. */
+  playground?: { code: string; props: string[] }
 }
 
 /** The strings of a doc under the same keys: a missing or extra key is a type error. */

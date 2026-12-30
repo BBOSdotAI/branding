@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'How far a run is, in steps that are really finished.',
+  related: ['component/task-card', 'screen/ai-chat'],
   props: {
     title: { type: 'string', description: 'The task. It also names the bar.' },
     done: { type: 'number', description: 'Steps finished now.' },

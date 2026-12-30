@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'Several lines of text the person types. className, style and hidden go to the outer element, ref and every other prop to the textarea.',
+  related: ['primitive/input', 'screen/ai-chat'],
   props: {
     label: { type: 'ReactNode', description: 'The name of the field, always visible.' },
     hint: { type: 'ReactNode', description: 'Help under the field.' },

@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'Bars that hold the place of the content to come, so that the page does not jump.',
+  related: ['primitive/empty-state', 'screen/run-history'],
   props: {
     label: { type: 'string', description: 'What is loading, for the screen reader: "Loading tasks".' },
     lines: { type: 'number', default: '3', description: 'How many bars.' },

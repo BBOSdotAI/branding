@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'One task: ID, title, owner, priority, due date and status. The child is the title as a link, and it covers the card.',
+  related: ['component/kanban-board', 'component/badge', 'component/priority-tag'],
   props: {
     taskId: { type: 'string', description: 'The ID people say when they talk about the task.' },
     priority: { type: "'p0' | 'p1' | 'p2' | 'p3'", description: 'Shown as a PriorityTag.' },
@@ -30,4 +31,5 @@ export const doc = {
     basic: { title: 'Task card', code: '<TaskCard taskId="TASK-031" priority="p0" due="Due today 14:00" owner="@member" status="progress"><a href="#task-031">MCP Sync Server</a></TaskCard>' },
     late: { title: 'Overdue, on a board', code: '<TaskCard taskId="TASK-029" priority="p1" due="Due 22 Dec" owner="@member" overdue="Overdue 2 days"><a href="#task-029">Billing export</a></TaskCard>' },
   },
+  playground: { code: '<TaskCard taskId="TASK-031" priority="p0" due="Due today 14:00" owner="@member" status="progress"><a href="#task-031">MCP Sync Server</a></TaskCard>', props: ['priority', 'status'] },
 } satisfies ComponentDoc

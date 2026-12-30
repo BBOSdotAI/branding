@@ -7,4 +7,5 @@ export const doc = {
   status: 'stable',
   delivery: 'copy',
   description: 'One slide, 1920 × 1080.',
+  related: ['component/workflow', 'illustration/social-cover'],
 } satisfies ResourceDoc

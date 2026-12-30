@@ -7,4 +7,5 @@ export const doc = {
   status: 'stable',
   delivery: 'copy',
   description: 'Chat with an agent: a file, a task, a progress bar and a message box.',
+  related: ['component/artifact-row', 'component/task-progress', 'primitive/textarea'],
 } satisfies ResourceDoc

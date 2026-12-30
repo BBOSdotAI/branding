@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'A link with the look of a button, for going to another page.',
+  related: ['primitive/button'],
   props: {
     variant: { type: "'primary' | 'secondary' | 'ghost' | 'danger'", default: "'secondary'", description: 'How much the link stands out.' },
     href: { type: 'string', description: 'Where the link goes. Needed unless render is given.' },
@@ -29,4 +30,5 @@ export const doc = {
     link: { title: 'Link as a button', code: '<ButtonLink href="#tasks">View tasks</ButtonLink>' },
     render: { title: 'With the link of a router', code: '<ButtonLink variant="primary" render={<a href="#new" />}>Create task</ButtonLink>' },
   },
+  playground: { code: '<ButtonLink href="#tasks">View tasks</ButtonLink>', props: ['variant'] },
 } satisfies ComponentDoc

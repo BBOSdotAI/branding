@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'The status of a task.',
+  related: ['component/agent-status', 'component/priority-tag', 'primitive/tag'],
   props: {
     status: { type: "'backlog' | 'todo' | 'progress' | 'review' | 'done' | 'blocked'", description: 'Sets the colour of the dot and the English label.' },
     as: { type: "'span' | 'h2'", default: "'span'", description: 'Use h2 at the head of a board column.' },
@@ -22,4 +23,5 @@ export const doc = {
     all: { title: 'Task status', code: '<><StatusBadge status="backlog" /><StatusBadge status="progress" /><StatusBadge status="done" /></>' },
     translated: { title: 'In another language', code: '<StatusBadge status="review">Đang duyệt</StatusBadge>' },
   },
+  playground: { code: '<StatusBadge status="progress" />', props: ['status'] },
 } satisfies ComponentDoc

@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'The top of each screen: where you are, and one general action.',
+  related: ['primitive/page-header', 'primitive/app-dock', 'primitive/command-palette'],
   props: {
     brand: { type: '{ label: ReactNode, href?: string, render?: ReactElement }', description: 'The name at the start: the Logo component, or words. With href or render it is a link; render takes the link of a router.' },
     crumbs: { type: '{ label, href, render? }[]', description: 'Where this page is, the outermost first. The last one is the current page, and the only one shown on a screen of 640px or less.' },

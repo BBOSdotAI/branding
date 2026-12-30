@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'How much of one machine is in use: CPU, memory and storage.',
+  related: ['component/agent-card'],
   props: {
     name: { type: 'string', description: 'The machine.' },
     cpu: { type: 'number | null | undefined', description: 'Use in percent, 0 to 100. null or undefined when not known.' },

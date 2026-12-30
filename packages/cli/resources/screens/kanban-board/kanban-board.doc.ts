@@ -7,4 +7,5 @@ export const doc = {
   status: 'stable',
   delivery: 'copy',
   description: 'Sprint board with a "Create task" dialog.',
+  related: ['component/kanban-board', 'component/task-card', 'primitive/dialog'],
 } satisfies ResourceDoc

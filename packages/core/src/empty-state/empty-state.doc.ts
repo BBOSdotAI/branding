@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'Stands where the content would be: nothing there yet, or it did not load.',
+  related: ['primitive/skeleton', 'screen/run-history'],
   props: {
     title: { type: 'ReactNode', description: 'What happened, in a few words.' },
     titleAs: { type: "'h2' | 'h3'", default: "'h3'", description: 'The level of the heading: h2 when it stands right under the h1 of the page. The look stays the same.' },

@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'A neutral label, such as a project, a team or a version. It also marks what is overdue.',
+  related: ['component/badge', 'component/priority-tag'],
   props: {
     overdue: { type: 'boolean', default: 'false', description: 'Past its due date: the tag is inverted.' },
   },
@@ -21,4 +22,5 @@ export const doc = {
     labels: { title: 'Labels', code: '<><Tag>AgentOS</Tag><Tag>Gateway</Tag><Tag>v1.0.0</Tag></>' },
     overdue: { title: 'Overdue', code: '<Tag overdue>Overdue 2 days</Tag>' },
   },
+  playground: { code: '<Tag>AgentOS</Tag>', props: ['overdue'] },
 } satisfies ComponentDoc

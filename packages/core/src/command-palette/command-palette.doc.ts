@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'Search and run a command from the keyboard, opened with Ctrl K or ⌘K.',
+  related: ['primitive/dialog', 'primitive/top-bar'],
   props: {
     groups: { type: '{ label, items: { id, label, detail?, shortcut? }[] }[]', description: 'The commands, under headings. Each id is used once. A shortcut is shown only: the palette does not bind it.' },
     onSelect: { type: '(id: string) => void', description: 'Runs a command. The palette is already closed, so what the command opens keeps the focus.' },
@@ -41,5 +42,9 @@ export const doc = {
       title: 'Commands and tasks',
       code: '<CommandPalette trigger={<Button>Search</Button>} groups={[{ label: \'Actions\', items: [{ id: \'create\', label: \'Create task\', shortcut: \'C\' }] }, { label: \'Tasks\', items: [{ id: \'task-031\', label: \'MCP Sync Server\', detail: \'TASK-031\' }] }]} onSelect={(id) => console.log(id)} />',
     },
+  },
+  // A page with several previews keeps the shortcut of the browser.
+  previews: {
+    commands: '<CommandPalette hotkey={false} trigger={<Button>Search</Button>} groups={[{ label: \'Actions\', items: [{ id: \'create\', label: \'Create task\', shortcut: \'C\' }] }, { label: \'Tasks\', items: [{ id: \'task-031\', label: \'MCP Sync Server\', detail: \'TASK-031\' }] }]} onSelect={(id) => console.log(id)} />',
   },
 } satisfies ComponentDoc

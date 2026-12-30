@@ -7,4 +7,5 @@ export const doc = {
   status: 'stable',
   delivery: 'copy',
   description: 'Telegram Mini App: the tasks of one person.',
+  related: ['component/task-card'],
 } satisfies ResourceDoc

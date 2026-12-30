@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'An action the person can take.',
+  related: ['primitive/button-link', 'primitive/dialog'],
   props: {
     variant: { type: "'primary' | 'secondary' | 'ghost' | 'danger'", default: "'secondary'", description: 'How much the action stands out. Danger is for what cannot be undone.' },
     loading: { type: 'boolean', default: 'false', description: 'Shows a spinner and ignores clicks. The button keeps the focus.' },
@@ -32,4 +33,5 @@ export const doc = {
     loading: { title: 'While a request runs', code: '<Button variant="primary" loading>Saving</Button>' },
     icon: { title: 'Icon only', code: '<Button iconOnly aria-label="Close">×</Button>' },
   },
+  playground: { code: '<Button variant="primary">Create task</Button>', props: ['variant', 'loading'] },
 } satisfies ComponentDoc

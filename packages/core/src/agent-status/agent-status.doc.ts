@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'What an agent or one of its runs is doing. It is not the status of a task.',
+  related: ['component/badge', 'component/agent-card'],
   props: {
     state: { type: "'idle' | 'queued' | 'running' | 'waiting' | 'approval' | 'done' | 'failed' | 'cancelled' | 'offline'", description: 'Sets the colour of the dot and the English label. Only running pulses.' },
   },
@@ -22,4 +23,5 @@ export const doc = {
     all: { title: 'Agent states', code: '<><AgentStatus state="idle" /><AgentStatus state="running" /><AgentStatus state="approval" /><AgentStatus state="failed" /></>' },
     translated: { title: 'In another language', code: '<AgentStatus state="waiting">Đang chờ</AgentStatus>' },
   },
+  playground: { code: '<AgentStatus state="running" />', props: ['state'] },
 } satisfies ComponentDoc

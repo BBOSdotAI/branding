@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'A file an agent made: name, author and version. The whole row is one link. Put rows in an ArtifactList.',
+  related: ['component/approval-card', 'screen/ai-chat'],
   props: {
     name: { type: 'string', description: 'The file.' },
     author: { type: 'string', description: 'The agent or person who made this version.' },

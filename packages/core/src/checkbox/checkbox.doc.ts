@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'Turns one thing on or off. className, style and hidden go to the label around it, ref and every other prop to the input.',
+  related: ['primitive/radio', 'primitive/fieldset'],
   props: {
     label: { type: 'ReactNode', description: 'The text beside the box. It is its name, and a press on it ticks the box.' },
   },

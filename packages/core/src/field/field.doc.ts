@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'The label, hint and error around a control. Input, Textarea and Select have it built in. className, style and hidden go to the outer element. Its children is a function, so use it in a Client Component.',
+  related: ['primitive/input', 'primitive/textarea', 'primitive/select'],
   props: {
     label: { type: 'ReactNode', description: 'The name of the control, always visible.' },
     hint: { type: 'ReactNode', description: 'Help under the control.' },

@@ -140,7 +140,8 @@ export async function checkComponents(root) {
   const sources = createProgram(root)
   const names = [...exportsOf(sources, join(src, 'index.ts'))].filter(([, symbol]) => symbol.flags & ts.SymbolFlags.Value).map(([name]) => name)
   const snippets = docs.flatMap(({ folder, doc, previews }) =>
-    [...Object.entries(doc.examples ?? {}).map(([key, { code }]) => ({ name: `example--${folder}--${key}`, code })), ...previews])
+    [...Object.entries(doc.examples ?? {}).map(([key, { code }]) => ({ name: `example--${folder}--${key}`, code })),
+      ...(doc.playground ? [{ name: `playground--${folder}`, code: doc.playground.code }] : []), ...previews])
   const examples = new Map(snippets.map(({ name, code }) =>
     [resolve(src, `${name}.tsx`), `import { ${names.join(', ')} } from './index.ts'\nexport const Example = () => ${code}\n`]))
   const program = createProgram(root, examples)

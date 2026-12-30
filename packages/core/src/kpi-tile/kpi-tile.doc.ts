@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'One number that matters, and how it changed.',
+  related: ['primitive/line-chart', 'primitive/card', 'screen/task-dashboard'],
   props: {
     label: { type: 'ReactNode', description: 'What is counted.' },
     value: { type: 'ReactNode', description: 'The number, formatted by the project.' },

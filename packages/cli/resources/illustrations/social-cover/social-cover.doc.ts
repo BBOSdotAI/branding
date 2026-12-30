@@ -7,4 +7,5 @@ export const doc = {
   status: 'stable',
   delivery: 'copy',
   description: 'Cover for a social post, 1080 × 1350.',
+  related: ['motion/particle-canvas', 'illustration/pitch-slide'],
 } satisfies ResourceDoc

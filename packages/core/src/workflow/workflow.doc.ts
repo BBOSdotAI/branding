@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'One trigger, a few agents that work at the same time, one result, joined by lines. In a narrow place it stacks.',
+  related: ['component/agent-node', 'screen/landing-hero'],
   props: {
     label: { type: 'string', description: 'Names the diagram for screen readers, so it is required.' },
     start: { type: '{ name, state?, stateLabel?, detail?, icon? }', description: 'What sets the flow off. The same props as AgentNode.' },

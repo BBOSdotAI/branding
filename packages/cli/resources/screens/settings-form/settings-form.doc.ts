@@ -7,4 +7,5 @@ export const doc = {
   status: 'stable',
   delivery: 'copy',
   description: 'Workspace settings: checked fields, a save bar and a delete dialog.',
+  related: ['primitive/fieldset', 'primitive/dialog', 'primitive/input'],
 } satisfies ResourceDoc

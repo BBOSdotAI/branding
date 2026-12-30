@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'Opens a part of a slide deck or an article: an eyebrow, a heading and, beside them, a pattern.',
+  related: ['illustration/pattern', 'primitive/page-header'],
   props: {
     title: { type: 'ReactNode', description: 'The heading.' },
     eyebrow: { type: 'ReactNode', description: 'Above the heading, such as the number of the part.' },

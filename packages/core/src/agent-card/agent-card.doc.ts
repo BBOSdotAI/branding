@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'An agent in a list: its name, role and state. The number of sides of the shape is the role.',
+  related: ['component/agent-node', 'component/agent-status', 'component/cloud-computer-card'],
   props: {
     name: { type: 'ReactNode', description: 'A link, which then covers the card, or plain text when there is no page to open.' },
     agentRole: { type: "'atomic' | 'task' | 'specialist' | 'workflow' | 'orchestrator'", description: 'Draws the shape and sets the English label.' },
@@ -27,4 +28,5 @@ export const doc = {
     linked: { title: 'Agent with a page', code: '<AgentCard name={<a href="#agent-3">Research Agent</a>} agentRole="specialist" state="running" />' },
     plain: { title: 'Agent without a page', code: '<AgentCard name="Lookup Agent" agentRole="atomic" state="idle" />' },
   },
+  playground: { code: '<AgentCard name="Research Agent" agentRole="specialist" state="running" />', props: ['agentRole', 'state'] },
 } satisfies ComponentDoc

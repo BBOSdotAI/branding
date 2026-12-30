@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'How much a task matters.',
+  related: ['component/badge', 'primitive/tag'],
   props: {
     priority: { type: "'p0' | 'p1' | 'p2' | 'p3'", description: 'Sets the colour and the English label.' },
   },
@@ -21,4 +22,5 @@ export const doc = {
     all: { title: 'Task priority', code: '<><PriorityTag priority="p0" /><PriorityTag priority="p1" /><PriorityTag priority="p2" /><PriorityTag priority="p3" /></>' },
     translated: { title: 'In another language', code: '<PriorityTag priority="p1">P1 Cao</PriorityTag>' },
   },
+  playground: { code: '<PriorityTag priority="p1" />', props: ['priority'] },
 } satisfies ComponentDoc
