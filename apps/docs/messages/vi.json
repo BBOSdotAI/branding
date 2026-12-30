@@ -12,17 +12,13 @@
     "language": "Ngôn ngữ"
   },
   "sections": {
+    "library": {
+      "title": "Thư viện",
+      "description": "Mọi thứ để dựng giao diện: thử từng mục chạy thật, rồi lấy mã và luật sử dụng."
+    },
     "docs": {
       "title": "Tài liệu",
       "description": "Dùng gói, nạp phông chữ và đọc từng phần của luật thương hiệu. Có sẵn câu lệnh mẫu để giao việc cho AI."
-    },
-    "components": {
-      "title": "Thành phần",
-      "description": "Từng thành phần chạy thật, kèm mã để chép và luật sử dụng."
-    },
-    "templates": {
-      "title": "Trang mẫu",
-      "description": "Những màn hình hoàn chỉnh để bắt đầu: thử trực tiếp từng trang, rồi lấy mã nguồn."
     },
     "v2": {
       "title": "Glass UI v2",
@@ -154,13 +150,45 @@
       "label": "Chế độ hạt"
     }
   },
-  "components": {
-    "nav": "Tất cả thành phần",
-    "search": "Tìm thành phần",
-    "count": "{count} thành phần",
-    "none": "Không tìm thấy thành phần nào",
-    "noneText": "Không có thành phần nào khớp với “{query}”. Hãy thử một từ khác.",
+  "library": {
+    "nav": "Thư viện",
+    "all": "Tất cả",
+    "breadcrumbs": "Đường dẫn",
+    "search": "Tìm trong thư viện",
+    "count": "{count} mục",
+    "none": "Không tìm thấy",
+    "noneText": "Không có mục nào khớp với “{query}”. Hãy thử từ khác.",
     "clear": "Xóa tìm kiếm",
+    "kinds": {
+      "primitive": {
+        "title": "Thành phần cơ bản",
+        "description": "Nút, ô nhập, khung chứa. Dùng được cho mọi sản phẩm."
+      },
+      "component": {
+        "title": "Thành phần chuyên dụng",
+        "description": "Thành phần làm riêng cho việc của agent và công việc."
+      },
+      "block": {
+        "title": "Khối",
+        "description": "Một phần của trang, ghép từ các thành phần."
+      },
+      "screen": {
+        "title": "Màn hình",
+        "description": "Cả một trang để chép vào dự án rồi sửa."
+      },
+      "template": {
+        "title": "Ứng dụng mẫu",
+        "description": "Cả một ứng dụng để bắt đầu."
+      },
+      "motion": {
+        "title": "Chuyển động",
+        "description": "Hạt và chuyển động cho trang giới thiệu."
+      },
+      "illustration": {
+        "title": "Minh họa",
+        "description": "Logo, họa tiết và hình làm từ chúng."
+      }
+    },
     "groups": {
       "logo": {
         "title": "Logo",
@@ -215,6 +243,10 @@
         "description": "Trống, đang tải, lỗi và trạng thái của agent."
       }
     },
+    "status": {
+      "stable": "Ổn định",
+      "experimental": "Thử nghiệm"
+    },
     "page": {
       "import": "Khai báo import",
       "examples": "Ví dụ",
@@ -228,7 +260,23 @@
       "noProps": "Không có thuộc tính riêng.",
       "do": "Nên",
       "dont": "Không nên",
-      "a11y": "Trợ năng"
+      "a11y": "Trợ năng",
+      "englishOnly": "Chỉ có tiếng Anh",
+      "open": "Mở trong thẻ mới",
+      "install": "Cài đặt",
+      "add": "Thêm vào dự án",
+      "related": "Liên quan",
+      "whenToUse": "Khi nào nên dùng",
+      "whenNotToUse": "Khi nào không nên dùng",
+      "aiNotes": "Ghi chú cho AI",
+      "theme": "Giao diện",
+      "dark": "Tối",
+      "light": "Sáng",
+      "width": "Độ rộng",
+      "full": "Hết khung",
+      "controls": "Thử các thuộc tính",
+      "notSet": "Không đặt",
+      "package": "Gói"
     }
   },
   "copy": {
@@ -288,57 +336,5 @@
     "memory": "Bộ nhớ",
     "storage": "Lưu trữ",
     "workflow": "Tiếp nhận khách tiềm năng"
-  },
-  "templates": {
-    "add": "Thêm vào dự án",
-    "preview": "Xem trước",
-    "open": "Mở trong thẻ mới",
-    "code": "Mã nguồn",
-    "items": {
-      "login": {
-        "title": "Đăng nhập",
-        "description": "Đăng nhập bằng email và mật khẩu, hoặc bằng Google."
-      },
-      "settings-form": {
-        "title": "Cài đặt workspace",
-        "description": "Cài đặt workspace: các ô nhập có kiểm tra, thanh lưu và hộp thoại xóa."
-      },
-      "task-dashboard": {
-        "title": "Tổng quan công việc",
-        "description": "Tổng quan hệ thống: số liệu, biểu đồ và các việc cần chú ý."
-      },
-      "kanban-board": {
-        "title": "Bảng sprint",
-        "description": "Bảng sprint có hộp thoại tạo việc."
-      },
-      "ai-chat": {
-        "title": "Trò chuyện với agent",
-        "description": "Trò chuyện với agent: tệp, công việc, thanh tiến độ và ô nhập tin nhắn."
-      },
-      "agent-approval": {
-        "title": "Duyệt yêu cầu của agent",
-        "description": "Duyệt hoặc từ chối việc agent muốn làm, bên cạnh là hàng chờ."
-      },
-      "run-history": {
-        "title": "Lịch sử chạy",
-        "description": "Lịch sử chạy: các lượt chạy của agent, lọc theo trạng thái, có trạng thái đang tải, lỗi và trống."
-      },
-      "telegram-mini-app": {
-        "title": "Telegram Mini App",
-        "description": "Telegram Mini App: công việc của một người."
-      },
-      "landing-hero": {
-        "title": "Trang giới thiệu",
-        "description": "Trang giới thiệu: phần mở đầu với chùm hạt, đường đi của một yêu cầu và ba thẻ."
-      },
-      "social-cover": {
-        "title": "Ảnh bìa mạng xã hội",
-        "description": "Ảnh bìa cho bài đăng mạng xã hội, 1080 × 1350."
-      },
-      "pitch-slide": {
-        "title": "Slide thuyết trình",
-        "description": "Một slide, 1920 × 1080."
-      }
-    }
   }
 }

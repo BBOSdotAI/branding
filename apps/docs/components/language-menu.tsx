@@ -7,12 +7,13 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { LANGUAGE_NAMES, routing } from '@/i18n/routing'
+import { media } from '../lib/breakpoints.stylex.ts'
 
 const styles = stylex.create({
   menu: {
     position: 'fixed',
     top: '56px',
-    right: { default: 'var(--os-space-4)', '@media (min-width: 640px)': 'var(--os-space-8)' },
+    right: { default: 'var(--os-space-4)', [media.tablet]: 'var(--os-space-8)' },
     bottom: 'auto',
     left: 'auto',
     margin: 0,

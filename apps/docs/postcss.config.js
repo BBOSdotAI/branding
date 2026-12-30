@@ -5,7 +5,7 @@ import babel from './babel.config.json' with { type: 'json' }
 export default {
   plugins: {
     '@stylexjs/postcss-plugin': {
-      include: ['app/**/*.{ts,tsx}', 'components/**/*.{ts,tsx}'],
+      include: ['app/**/*.{ts,tsx}', 'components/**/*.{ts,tsx}', 'lib/*.stylex.ts'],
       babelConfig: { babelrc: false, parserOpts: { plugins: ['typescript', 'jsx'] }, plugins: babel.plugins },
       // Unlayered, so a style of the site wins over the layered styles of the package.
       useCSSLayers: false,

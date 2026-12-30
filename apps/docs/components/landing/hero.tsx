@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { shared } from '@/components/shared-styles'
 import { Link } from '@/i18n/navigation'
 import { GET_STARTED } from '@/lib/site'
+import { media } from '../../lib/breakpoints.stylex.ts'
 
 // Beside the text on a wide screen, under it on a narrow one.
 const beside = '@container (min-width: 720px)'
@@ -16,7 +17,7 @@ const styles = stylex.create({
     gridTemplateColumns: 'minmax(0, 1fr)',
     alignContent: 'center',
     paddingBlock: 'var(--os-space-16)',
-    minHeight: { default: '480px', '@media (min-width: 1024px)': 'min(100svh - 57px, 760px)' },
+    minHeight: { default: '480px', [media.desktop]: 'min(100svh - 57px, 760px)' },
   },
   text: { display: 'grid', justifyItems: 'start', gap: 'var(--os-space-4)', maxWidth: { default: null, [beside]: '44%' } },
   actions: { display: 'flex', flexWrap: 'wrap', gap: 'var(--os-space-2)' },
@@ -38,7 +39,7 @@ export function Hero() {
         <p {...stylex.props(shared.muted)}>{t('home.text')}</p>
         <div {...stylex.props(styles.actions)}>
           <ButtonLink variant="primary" render={<Link href={GET_STARTED} />}>{t('site.getStarted')}</ButtonLink>
-          <ButtonLink render={<Link href="/components" />}>{t('home.browse')}</ButtonLink>
+          <ButtonLink render={<Link href="/library" />}>{t('home.browse')}</ButtonLink>
         </div>
       </div>
       <ParticleCanvas mode="wave" {...stylex.props(styles.canvas)} />

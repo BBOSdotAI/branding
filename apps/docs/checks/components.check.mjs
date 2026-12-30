@@ -1,38 +1,21 @@
-// The list of components and the page of each one, in three languages.
+// The library page of each component, in three languages.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readComponents } from '../scripts/generate-previews.mjs'
-import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
+import { axeViolations, openPage } from './site.mjs'
 import { strings, untranslated } from './translations.mjs'
 
 const components = await readComponents()
+const kinds = Object.fromEntries(components.map(({ slug, en }) => [slug, en.kind]))
 const LOCALES = ['en', 'vi', 'zh']
 // Names, ids and terms that stay English in every language.
 const ENGLISH = [/^P1 Cao$/, /* Vietnamese, from the English example of a translated label */ /^(Research|Lookup|Review|Content|Publish|Sales|Cleanup) Agent$/, /^(88OS|AgentOS|Task OS|Gateway|MCP Sync Server|CPU|Telegram|ID|UX|Esc)$/, /^Cloud Computer 0\d$/, /^TASK-0\d+$/, /^@\w+/]
-
-for (const locale of LOCALES) {
-  test(`${locale}/components: every component is listed, and the search narrows the list`, async (t) => {
-    const page = await openPage(t, `/${locale}/components`)
-    assert.equal(await page.locator('main section a').count(), components.length)
-    assert.deepEqual(await axeViolations(page), [])
-    const search = page.locator('main input[type=search]')
-    await search.fill('statusbadge')
-    assert.equal(await page.locator('main section a').count(), 1)
-    await search.fill('zzzz')
-    assert.equal(await page.locator('main section a').count(), 0)
-    assert.deepEqual(await axeViolations(page), [])
-    await page.locator('main h2 ~ div button').click()
-    assert.equal(await page.locator('main section a').count(), components.length)
-    await page.setViewportSize({ width: 320, height: 640 })
-    assert.equal(await scrollsSideways(page), false)
-  })
-}
 
 for (const { slug, en, names } of components) {
   test(`${slug}: three languages, live examples, no English left`, async (t) => {
     const previews = {}
     for (const locale of LOCALES) {
-      const page = await openPage(t, `/${locale}/components/${slug}`)
+      const page = await openPage(t, `/${locale}/library/${en.kind}/${slug}`)
       assert.equal(await page.locator('h1').textContent(), names[0])
       const boxes = page.locator('[data-preview]')
       assert.equal(await boxes.count(), Object.keys(en.examples).length)
@@ -55,7 +38,7 @@ for (const [slug, { role, open }] of Object.entries(OVERLAYS)) {
   test(`${slug}: opens by keyboard, in the language of the page, and Escape closes it`, async (t) => {
     const shown = {}
     for (const locale of LOCALES) {
-      const page = await openPage(t, `/${locale}/components/${slug}`)
+      const page = await openPage(t, `/${locale}/library/${kinds[slug]}/${slug}`)
       const button = open(page.locator('[data-preview]').first())
       await button.focus()
       await page.keyboard.press('Enter')
@@ -76,14 +59,10 @@ for (const [slug, { role, open }] of Object.entries(OVERLAYS)) {
 }
 
 test('copy puts the code as the page shows it on the clipboard', async (t) => {
-  const page = await openPage(t, '/vi/components/button', { permissions: ['clipboard-read', 'clipboard-write'] })
+  const page = await openPage(t, '/vi/library/primitive/button', { permissions: ['clipboard-read', 'clipboard-write'] })
   for (const figure of [page.locator('figure').first(), page.locator('figure').nth(1)]) {
     await figure.getByRole('button').click()
     await figure.getByRole('button', { name: /^Đã chép/ }).waitFor()
     assert.equal((await page.evaluate(() => navigator.clipboard.readText())).replaceAll('\r', ''), await figure.locator('code').textContent())
   }
-})
-
-test('a component that does not exist answers 404', async () => {
-  for (const path of ['/en/components/nope', '/vi/components/badge/more']) assert.equal((await fetch(`${url}${path}`)).status, 404, path)
 })

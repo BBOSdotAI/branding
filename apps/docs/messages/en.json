@@ -12,17 +12,13 @@
     "language": "Language"
   },
   "sections": {
+    "library": {
+      "title": "Library",
+      "description": "Everything to build with: try each item live, then take its code and its rules."
+    },
     "docs": {
       "title": "Docs",
       "description": "Use the package, load the fonts and read the brand rules section by section, with prompts that are ready to give to an AI."
-    },
-    "components": {
-      "title": "Components",
-      "description": "Every component live, with the code to copy and the rules for using it."
-    },
-    "templates": {
-      "title": "Templates",
-      "description": "Whole screens to start from: try each one live, then take its code."
     },
     "v2": {
       "title": "Glass UI v2",
@@ -154,13 +150,45 @@
       "label": "Particle mode"
     }
   },
-  "components": {
-    "nav": "All components",
-    "search": "Search components",
-    "count": "{count, plural, one {# component} other {# components}}",
-    "none": "No component found",
-    "noneText": "No component matches “{query}”. Try another word.",
+  "library": {
+    "nav": "Library",
+    "all": "All items",
+    "breadcrumbs": "Breadcrumbs",
+    "search": "Search the library",
+    "count": "{count, plural, one {# item} other {# items}}",
+    "none": "Nothing found",
+    "noneText": "Nothing matches “{query}”. Try another word.",
     "clear": "Clear search",
+    "kinds": {
+      "primitive": {
+        "title": "Primitives",
+        "description": "Basic controls and containers. They fit any product."
+      },
+      "component": {
+        "title": "Components",
+        "description": "Parts made for work with agents and tasks."
+      },
+      "block": {
+        "title": "Blocks",
+        "description": "Parts of a page, built from components."
+      },
+      "screen": {
+        "title": "Screens",
+        "description": "Whole pages to copy into a project and change."
+      },
+      "template": {
+        "title": "Templates",
+        "description": "Whole apps to start from."
+      },
+      "motion": {
+        "title": "Motion",
+        "description": "Particles and motion for marketing pages."
+      },
+      "illustration": {
+        "title": "Illustrations",
+        "description": "The logo, the patterns, and pictures made with them."
+      }
+    },
     "groups": {
       "logo": {
         "title": "Logo",
@@ -215,6 +243,10 @@
         "description": "Empty, loading, error and agent state."
       }
     },
+    "status": {
+      "stable": "Stable",
+      "experimental": "Experimental"
+    },
     "page": {
       "import": "Import",
       "examples": "Examples",
@@ -228,7 +260,23 @@
       "noProps": "It has no props of its own.",
       "do": "Do",
       "dont": "Don't",
-      "a11y": "Accessibility"
+      "a11y": "Accessibility",
+      "englishOnly": "English only",
+      "open": "Open in a new tab",
+      "install": "Install",
+      "add": "Add it to a project",
+      "related": "Related",
+      "whenToUse": "When to use it",
+      "whenNotToUse": "When not to use it",
+      "aiNotes": "Notes for AI",
+      "theme": "Theme",
+      "dark": "Dark",
+      "light": "Light",
+      "width": "Width",
+      "full": "Full",
+      "controls": "Try the props",
+      "notSet": "Not set",
+      "package": "Package"
     }
   },
   "copy": {
@@ -288,57 +336,5 @@
     "memory": "Memory",
     "storage": "Storage",
     "workflow": "Lead intake"
-  },
-  "templates": {
-    "add": "Add it to a project",
-    "preview": "Preview",
-    "open": "Open in a new tab",
-    "code": "Code",
-    "items": {
-      "login": {
-        "title": "Sign in",
-        "description": "Sign in with email and password, or with Google."
-      },
-      "settings-form": {
-        "title": "Workspace settings",
-        "description": "Workspace settings: checked fields, a save bar and a delete dialog."
-      },
-      "task-dashboard": {
-        "title": "Task dashboard",
-        "description": "System overview: numbers, a chart and the tasks that need attention."
-      },
-      "kanban-board": {
-        "title": "Sprint board",
-        "description": "Sprint board with a \"Create task\" dialog."
-      },
-      "ai-chat": {
-        "title": "Chat with an agent",
-        "description": "Chat with an agent: a file, a task, a progress bar and a message box."
-      },
-      "agent-approval": {
-        "title": "Agent approvals",
-        "description": "Approve or reject what an agent wants to do, with the queue beside it."
-      },
-      "run-history": {
-        "title": "Run history",
-        "description": "Run history: the runs of your agents, filtered by status, with loading, error and empty states."
-      },
-      "telegram-mini-app": {
-        "title": "Telegram Mini App",
-        "description": "Telegram Mini App: the tasks of one person."
-      },
-      "landing-hero": {
-        "title": "Landing page",
-        "description": "Landing page: a hero with dots, the path of a request and three cards."
-      },
-      "social-cover": {
-        "title": "Social cover",
-        "description": "Cover for a social post, 1080 × 1350."
-      },
-      "pitch-slide": {
-        "title": "Pitch slide",
-        "description": "One slide, 1920 × 1080."
-      }
-    }
   }
 }

@@ -6,11 +6,11 @@ const styles = stylex.create({
   text: { maxWidth: '65ch' },
 })
 
-export function PageHeader({ title, description }: { title: string, description: string }) {
+export function PageHeader({ title, description, lang }: { title: string, description: string, lang?: string }) {
   return (
     <header {...stylex.props(styles.header)}>
-      <h1>{title}</h1>
-      <p {...stylex.props(shared.muted, styles.text)}>{description}</p>
+      <h1 lang={lang}>{title}</h1>
+      <p lang={lang} {...stylex.props(shared.muted, styles.text)}>{description}</p>
     </header>
   )
 }

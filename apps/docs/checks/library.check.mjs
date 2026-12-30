@@ -1,0 +1,97 @@
+// The lists of the library, the parts of an item's page that react, and the addresses from before the library.
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { byKind, ITEMS, itemPath } from '../lib/resources.ts'
+import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
+
+const LOCALES = ['en', 'vi', 'zh']
+
+for (const locale of LOCALES) {
+  test(`${locale}/library: every item is listed, and the search narrows the list`, async (t) => {
+    const page = await openPage(t, `/${locale}/library`)
+    const cards = page.locator('main section li')
+    assert.equal(await cards.count(), ITEMS.length)
+    assert.deepEqual(await axeViolations(page), [])
+    const search = page.locator('main input[type=search]')
+    await search.fill('statusbadge')
+    assert.equal(await cards.count(), 1)
+    await cards.locator('.preview *').first().waitFor()
+    await search.fill('zzzz')
+    assert.equal(await cards.count(), 0)
+    assert.deepEqual(await axeViolations(page), [])
+    await page.locator('main h2 ~ div button').click()
+    assert.equal(await cards.count(), ITEMS.length)
+    await page.setViewportSize({ width: 320, height: 640 })
+    assert.equal(await scrollsSideways(page), false)
+  })
+}
+
+test('every kind has a list with its items, and the preview of a card takes no focus', async (t) => {
+  const page = await openPage(t, '/en/library')
+  for (const { kind, items } of byKind()) {
+    await page.goto(`${url}/en/library/${kind}`, { waitUntil: 'networkidle' })
+    const links = await page.locator('main section li a[href^="/en/library/"]').evaluateAll((elements) => elements.map((element) => element.getAttribute('href')))
+    assert.deepEqual(links.sort(), items.map((item) => `/en${itemPath(item)}`).sort())
+    assert.deepEqual(await axeViolations(page), [], kind)
+    await page.locator('main input[type=search]').focus()
+    await page.keyboard.press('Tab')
+    assert.equal(await page.evaluate(() => document.activeElement.closest('[inert]') === null && document.activeElement.matches('main section li a')), true, kind)
+  }
+})
+
+test('the theme and the width of a preview change by keyboard', async (t) => {
+  const page = await openPage(t, '/en/library/primitive/button')
+  const stage = page.locator('[data-theme]')
+  const press = async (name) => { await page.getByRole('button', { name, exact: true }).focus(); await page.keyboard.press('Enter') }
+  const background = () => stage.evaluate((element) => getComputedStyle(element).backgroundColor)
+  const dark = await background()
+  await press('Light')
+  assert.equal(await page.getByRole('button', { name: 'Light', exact: true }).getAttribute('aria-pressed'), 'true')
+  assert.notEqual(await background(), dark)
+  assert.deepEqual(await axeViolations(page), [])
+  await press('360')
+  assert.equal((await stage.boundingBox()).width, 360)
+})
+
+test('a screen is shown in the theme and at the width that is chosen, and keeps what was typed', async (t) => {
+  const page = await openPage(t, '/en/library/screen/login')
+  const frame = page.frameLocator('[role=tabpanel] iframe')
+  await frame.getByLabel('Email').fill('a@b.co')
+  const background = () => frame.locator('html').evaluate((html) => getComputedStyle(html).getPropertyValue('--os-bg'))
+  const dark = await background()
+  await page.getByRole('button', { name: 'Light' }).click()
+  await page.getByRole('button', { name: '360' }).click()
+  assert.notEqual(await background(), dark)
+  assert.equal(await frame.locator('html').evaluate(() => window.innerWidth <= 360), true)
+  assert.equal(await frame.getByLabel('Email').inputValue(), 'a@b.co')
+})
+
+test('a changed prop changes the preview and the code', async (t) => {
+  const page = await openPage(t, '/vi/library/component/badge')
+  const stage = page.locator('[data-playground]')
+  assert.equal(await stage.textContent(), 'In Progress')
+  await page.getByRole('combobox', { name: 'status' }).selectOption('blocked')
+  assert.equal(await stage.textContent(), 'Blocked')
+  await page.getByRole('tab', { name: 'Mã' }).click()
+  assert.equal(await page.getByRole('tabpanel').locator('code').textContent(), '<StatusBadge status="blocked" />')
+  await page.getByRole('tab', { name: 'Xem trước' }).click()
+  assert.equal(await stage.textContent(), 'Blocked')
+})
+
+test('every address from before the library goes to the page of the same item', async () => {
+  const old = [['/components', '/library'], ['/templates', '/library/screen'],
+    ...ITEMS.flatMap((item) => item.doc.delivery === 'package'
+      ? [[`/components/${item.slug}`, itemPath(item)]]
+      : [[`/templates/${item.slug}`, itemPath(item)], [`/preview/${item.slug}`, itemPath(item).replace('/library', '/preview')]])]
+  for (const locale of LOCALES) {
+    await Promise.all(old.map(async ([from, to]) => {
+      const response = await fetch(`${url}/${locale}${from}`, { redirect: 'manual' })
+      assert.deepEqual([response.status, response.headers.get('location')], [308, `/${locale}${to}`], from)
+      assert.equal((await fetch(`${url}/${locale}${to}`)).status, 200, to)
+    }))
+  }
+  // Without a language: first to the language of the reader.
+  const { status, url: end } = await fetch(`${url}/components/button`, { headers: { 'accept-language': 'vi' } })
+  assert.deepEqual([status, new URL(end).pathname], [200, '/vi/library/primitive/button'])
+  for (const path of ['/en/components/nope', '/vi/components/badge/more', '/en/templates/nope']) assert.equal((await fetch(`${url}${path}`)).status, 404, path)
+})

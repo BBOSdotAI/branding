@@ -4,6 +4,7 @@
     "classNamePrefix": "site-",
     "runtimeInjection": false,
     "treeshakeCompensation": true,
-    "propertyValidationMode": "throw"
+    "propertyValidationMode": "throw",
+    "unstable_moduleResolution": { "type": "commonJS" }
   }]]
 }

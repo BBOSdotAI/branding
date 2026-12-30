@@ -37,7 +37,7 @@ export async function componentSection({ en, names }) {
 
 export const templateSection = () => [
   '## Templates',
-  `Whole screens to start from, built from these components. Their code is at ${SITE_URL}/en/templates. \`npx @88os/cli add <name>\` copies one into a project.`,
+  `Whole screens to start from, built from these components. Their code is at ${SITE_URL}/en/library/screen. \`npx @88os/cli add <name>\` copies one into a project.`,
   table(['Template', 'What it is'], Object.entries(RESOURCES).map(([name, { description }]) => [`\`${name}\``, description])),
 ].join('\n\n')
 
@@ -56,8 +56,8 @@ export const llmsFile = () => `# 88OS
 
 - [DESIGN.md](${SITE_URL}/DESIGN.md): every rule, token and component in one file
 - [Getting started](${SITE_URL}/en/docs): how to use the package and what to tell an agent
-- [Components](${SITE_URL}/en/components): each component, live
-- [Templates](${SITE_URL}/en/templates): whole screens, live, with their code
+- [Library](${SITE_URL}/en/library): every component and screen, live, with its code
+- [Screens](${SITE_URL}/en/library/screen): whole pages to copy into a project
 - [@88os/cli](https://www.npmjs.com/package/@88os/cli): the docs, the templates and a brand check on the command line, and an MCP server
 `
 

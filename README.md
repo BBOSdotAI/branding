@@ -17,8 +17,8 @@
 
 <p align="center">
   <a href="https://branding.88os.ai">Website</a> ·
-  <a href="https://branding.88os.ai/components">Components</a> ·
-  <a href="https://branding.88os.ai/templates">Templates</a> ·
+  <a href="https://branding.88os.ai/library">Library</a> ·
+  <a href="https://branding.88os.ai/library/screen">Screens</a> ·
   <a href="https://branding.88os.ai/DESIGN.md">DESIGN.md</a> ·
   <a href="https://branding.88os.ai/llms.txt">llms.txt</a>
 </p>

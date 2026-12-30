@@ -37,7 +37,7 @@ export default async function GettingStartedPage({ params }: PageProps<'/[locale
         <p {...stylex.props(shared.muted, styles.text)}>{t('useText')}</p>
         <CodeBlock text="npm install @88os/core" label={t('install')} name={t('install')} />
         <CodeBlock text={layout} label="app/layout.tsx" name="app/layout.tsx" />
-        <ButtonLink render={<Link href="/components" />}>{t('browse')}</ButtonLink>
+        <ButtonLink render={<Link href="/library" />}>{t('browse')}</ButtonLink>
       </section>
       <section {...stylex.props(styles.section)}>
         <h2>{t('tell')}</h2>

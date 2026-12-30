@@ -3,17 +3,16 @@ import * as stylex from '@stylexjs/stylex'
 import type { Locale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { shared } from '@/components/shared-styles'
+import { Section } from '@/components/stack'
 import type { ComponentEntry } from '@/lib/component-entry'
 
 const styles = stylex.create({
-  section: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--os-space-4)' },
-  title: { margin: 0, fontSize: 'var(--os-size-body)', fontWeight: 600 },
   list: { display: 'grid', gap: 'var(--os-space-2)', margin: 0, paddingInlineStart: 'var(--os-space-6)', overflowWrap: 'anywhere' },
 })
 
-function List({ items }: { items: Record<string, string> }) {
+export function List({ items, lang }: { items: Record<string, string> | string[], lang?: 'en' }) {
   return (
-    <ul {...stylex.props(styles.list)}>
+    <ul lang={lang} {...stylex.props(styles.list)}>
       {Object.entries(items).map(([key, text]) => <li key={key}>{text}</li>)}
     </ul>
   )
@@ -21,14 +20,14 @@ function List({ items }: { items: Record<string, string> }) {
 
 /** The props, what to do and not to do, and accessibility. */
 export async function ComponentRules({ entry, locale }: { entry: ComponentEntry, locale: Locale }) {
-  const t = await getTranslations('components.page')
+  const t = await getTranslations('library.page')
   const translated = locale === 'en' ? undefined : entry[locale]
+  const lang = locale === 'en' || translated ? undefined : 'en'
   const { guidelines, a11y } = translated ?? entry.en
   const props = Object.entries(entry.en.props)
   return (
     <>
-      <section {...stylex.props(styles.section)}>
-        <h2>{t('props')}</h2>
+      <Section title={t('props')}>
         {!props.length && <p {...stylex.props(shared.muted)}>{t('noProps')}</p>}
         {props.length > 0 && (
           <Table
@@ -41,21 +40,20 @@ export async function ComponentRules({ entry, locale }: { entry: ComponentEntry,
             ]}
             rows={props.map(([name, { type, default: value, description }]) => ({
               id: name,
-              cells: { name, type, default: value ?? '—', description: translated?.props[name] ?? description },
+              cells: { name, type, default: value ?? '—', description: <span lang={lang}>{translated?.props[name] ?? description}</span> },
             }))}
           />
         )}
-      </section>
-      <section {...stylex.props(styles.section)}>
-        <h2>{t('do')}</h2>
-        <List items={guidelines.do} />
-        <h2>{t('dont')}</h2>
-        <List items={guidelines.dont} />
-      </section>
-      <section {...stylex.props(styles.section)}>
-        <h2>{t('a11y')}</h2>
-        <List items={a11y} />
-      </section>
+      </Section>
+      <Section title={t('do')}>
+        <List items={guidelines.do} lang={lang} />
+      </Section>
+      <Section title={t('dont')}>
+        <List items={guidelines.dont} lang={lang} />
+      </Section>
+      <Section title={t('a11y')}>
+        <List items={a11y} lang={lang} />
+      </Section>
     </>
   )
 }

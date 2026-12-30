@@ -6,13 +6,15 @@ import { ChevronDown } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { shared } from '@/components/shared-styles'
 import { Link, usePathname } from '@/i18n/navigation'
+import { media } from '../lib/breakpoints.stylex.ts'
 
-export type NavGroup = { title: string, links: { href: string, title: string }[] }
+type NavLink = { href: string, title: string }
+/** With an href the title is a link too. A list can have a title of its own. */
+export type NavGroup = { title: string, href?: string, lists: { title?: string, links: NavLink[] }[] }
 
-const column = '@media (min-width: 1024px)'
 const styles = stylex.create({
-  wrapper: { paddingTop: { default: 'var(--os-space-4)', [column]: 0 } },
-  toggle: { width: '100%', justifyContent: 'space-between', display: { default: null, [column]: 'none' } },
+  wrapper: { paddingTop: { default: 'var(--os-space-4)', [media.desktop]: 0 } },
+  toggle: { width: '100%', justifyContent: 'space-between', display: { default: null, [media.desktop]: 'none' } },
   chevron: {
     transitionProperty: 'transform',
     transitionDuration: 'var(--os-duration-base)',
@@ -20,18 +22,20 @@ const styles = stylex.create({
   },
   turned: { transform: 'rotate(180deg)' },
   nav: {
-    display: { default: 'none', [column]: 'grid' },
+    display: { default: 'none', [media.desktop]: 'grid' },
     alignContent: 'start',
     gap: 'var(--os-space-6)',
-    paddingBlock: { default: 'var(--os-space-6)', [column]: 'var(--os-space-12)' },
-    position: { default: 'static', [column]: 'sticky' },
+    paddingBlock: { default: 'var(--os-space-6)', [media.desktop]: 'var(--os-space-12)' },
+    position: { default: 'static', [media.desktop]: 'sticky' },
     top: '56px',
-    height: { default: 'auto', [column]: 'calc(100svh - 57px)' },
-    overflowY: { default: 'visible', [column]: 'auto' },
-    paddingInlineEnd: { default: 0, [column]: 'var(--os-space-2)' },
+    height: { default: 'auto', [media.desktop]: 'calc(100svh - 57px)' },
+    overflowY: { default: 'visible', [media.desktop]: 'auto' },
+    paddingInlineEnd: { default: 0, [media.desktop]: 'var(--os-space-2)' },
   },
   open: { display: 'grid' },
   title: { paddingInline: 'var(--os-space-2)', paddingBottom: 'var(--os-space-2)' },
+  subtitle: { paddingInline: 'var(--os-space-2)', paddingTop: 'var(--os-space-4)', fontSize: 'var(--os-size-small)' },
+  strong: { fontWeight: 600, color: 'var(--os-text)' },
   list: { margin: 0, padding: 0, listStyleType: 'none' },
   link: {
     display: 'flex',
@@ -53,6 +57,10 @@ export function SideNav({ label, groups }: { label: string, groups: NavGroup[] }
   const [open, setOpen] = useState(false)
   const nav = useRef<HTMLElement>(null)
 
+  const link = ({ href, title }: NavLink, strong = false) => (
+    <Link href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)} {...stylex.props(styles.link, strong && styles.strong)}>{title}</Link>
+  )
+
   useEffect(() => {
     setOpen(false) // also for the browser's Back button
     // The braces matter: new versions of Chrome return a promise here, and React would call it as the cleanup.
@@ -66,16 +74,17 @@ export function SideNav({ label, groups }: { label: string, groups: NavGroup[] }
         <ChevronDown size={16} aria-hidden {...stylex.props(styles.chevron, open && styles.turned)} />
       </Button>
       <nav ref={nav} id="side-nav" aria-label={label} {...stylex.props(styles.nav, open && styles.open)}>
-        {groups.map(({ title, links }) => (
+        {groups.map(({ title, href, lists }) => (
           <div key={title}>
-            <p {...stylex.props(shared.eyebrow, styles.title)}>{title}</p>
-            <ul {...stylex.props(styles.list)}>
-              {links.map(({ href, title }) => (
-                <li key={href}>
-                  <Link href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)} {...stylex.props(styles.link)}>{title}</Link>
-                </li>
-              ))}
-            </ul>
+            {href ? link({ href, title }, true) : <p {...stylex.props(shared.eyebrow, styles.title)}>{title}</p>}
+            {lists.map((list, index) => (
+              <div key={list.title ?? index}>
+                {list.title && <p {...stylex.props(shared.muted, styles.subtitle)}>{list.title}</p>}
+                <ul {...stylex.props(styles.list)}>
+                  {list.links.map((entry) => <li key={entry.href}>{link(entry)}</li>)}
+                </ul>
+              </div>
+            ))}
           </div>
         ))}
       </nav>

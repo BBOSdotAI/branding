@@ -16,7 +16,7 @@ export default async function DocsLayout({ children, params }: LayoutProps<'/[lo
   const t = await getTranslations('docs')
   const groups = [...new Set(DOC_PAGES.map(({ group }) => group))].map((name) => ({
     title: t(`groups.${name}`),
-    links: DOC_PAGES.filter(({ group }) => group === name).map(({ slug }) => ({ href: docPath(slug), title: t(`pages.${docKey(slug)}.title`) })),
+    lists: [{ links: DOC_PAGES.filter(({ group }) => group === name).map(({ slug }) => ({ href: docPath(slug), title: t(`pages.${docKey(slug)}.title`) })) }],
   }))
   return (
     <SidebarLayout label={t('nav')} groups={groups}>

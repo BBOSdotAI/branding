@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { ApprovalSample } from '@/components/landing/approval-sample'
 import { shared } from '@/components/shared-styles'
 import { Link } from '@/i18n/navigation'
+import { media } from '../../lib/breakpoints.stylex.ts'
 
 const styles = stylex.create({
   section: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--os-space-8)', paddingBlock: 'var(--os-space-16)' },
@@ -15,7 +16,7 @@ const styles = stylex.create({
     gridTemplateColumns: {
       default: 'minmax(0, 1fr)',
       '@media (min-width: 768px)': 'repeat(2, minmax(0, 1fr))',
-      '@media (min-width: 1024px)': 'repeat(3, minmax(0, 1fr))',
+      [media.desktop]: 'repeat(3, minmax(0, 1fr))',
     },
     gap: 'var(--os-space-4)',
   },
@@ -52,8 +53,8 @@ export function LiveSamples() {
           <TaskProgress title={t('progress')} done={3} total={5} unit={t('steps')} icon={<ListChecks size={20} aria-hidden />} />
         </div>
         <div {...stylex.props(styles.column)}>
-          <TaskCard taskId="TASK-031" priority="p0" owner="@member" due={t('taskDue')} status="progress" priorityLabel={t('priority')} statusLabel={t('status')}><Link href="/components/task-card">MCP Sync Server</Link></TaskCard>
-          <AgentCard name={<Link href="/components/agent-card">Research Agent</Link>} agentRole="specialist" state="running" roleLabel={t('role')} stateLabel={t('states.running')} />
+          <TaskCard taskId="TASK-031" priority="p0" owner="@member" due={t('taskDue')} status="progress" priorityLabel={t('priority')} statusLabel={t('status')}><Link href="/library/component/task-card">MCP Sync Server</Link></TaskCard>
+          <AgentCard name={<Link href="/library/component/agent-card">Research Agent</Link>} agentRole="specialist" state="running" roleLabel={t('role')} stateLabel={t('states.running')} />
         </div>
         <div {...stylex.props(styles.column)}>
           <div {...stylex.props(styles.tiles)}>

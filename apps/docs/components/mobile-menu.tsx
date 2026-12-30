@@ -7,13 +7,13 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
 import { SectionLinks } from '@/components/section-links'
 import { usePathname } from '@/i18n/navigation'
+import { media } from '../lib/breakpoints.stylex.ts'
 
-const wide = '@media (min-width: 640px)'
 const styles = stylex.create({
-  narrowOnly: { display: { default: null, [wide]: 'none' } },
+  narrowOnly: { display: { default: null, [media.tablet]: 'none' } },
   // No display on a narrow screen: the popover decides it.
   menu: {
-    display: { default: null, [wide]: 'none' },
+    display: { default: null, [media.tablet]: 'none' },
     position: 'fixed',
     top: '56px',
     right: 0,

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/v2'>): P
 export default async function GlassPage({ params }: PageProps<'/[locale]/v2'>) {
   await pageLocale(params)
   const t = await getTranslations('sections.v2')
-  const actions = await getTranslations('templates')
+  const actions = await getTranslations('library.page')
   return (
     <Page>
       <PageHeader title={t('title')} description={t('description')} />

@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
 
 const NARROW = { viewport: { width: 320, height: 640 }, hasTouch: true }
-const PATHS = ['', '/docs', '/docs/colors', '/components', '/templates']
+const PATHS = ['', '/docs', '/docs/colors', '/library', '/library/screen']
 const LANGUAGES = { en: 'Docs', vi: 'Tài liệu', zh: '文档' }
 const current = (page) => page.evaluate(() => document.activeElement.textContent || document.activeElement.getAttribute('aria-label'))
 
@@ -94,9 +94,9 @@ test('mobile menu: opens by keyboard, closes on Escape and after a choice', asyn
   assert.equal(await menu.isVisible(), false)
   assert.equal(await current(page), 'Menu')
   await button.click()
-  await menu.getByRole('link', { name: 'Components' }).click()
-  await page.waitForURL(`${url}/en/components`)
-  await page.getByRole('heading', { level: 1, name: 'Components' }).waitFor()
+  await menu.getByRole('link', { name: 'Library' }).click()
+  await page.waitForURL(`${url}/en/library`)
+  await page.getByRole('heading', { level: 1, name: 'Library' }).waitFor()
   assert.equal(await menu.isVisible(), false)
 })
 
@@ -122,5 +122,5 @@ test('a section is marked as current in the header', async (t) => {
   const page = await openPage(t, '/en/docs/colors')
   const header = page.getByRole('navigation', { name: 'Main' })
   assert.equal(await header.getByRole('link', { name: 'Docs' }).getAttribute('aria-current'), 'true')
-  assert.equal(await header.getByRole('link', { name: 'Components' }).getAttribute('aria-current'), null)
+  assert.equal(await header.getByRole('link', { name: 'Library' }).getAttribute('aria-current'), null)
 })

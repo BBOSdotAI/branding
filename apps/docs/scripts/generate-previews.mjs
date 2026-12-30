@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { format } from 'prettier'
+import { playgroundElement, readPlayground } from './read-playground.ts'
 
 const LANGUAGES = ['en', 'vi', 'zh']
 const CORE = new URL('../../../packages/core/src/', import.meta.url)
@@ -26,7 +27,7 @@ export async function readComponents() {
     if (!en) continue
     const vi = await load('.vi')
     const zh = await load('.zh')
-    const codes = Object.values(en.examples).map(({ code }) => code)
+    const codes = [...Object.values(en.examples).map(({ code }) => code), en.playground?.code ?? '']
     const names = used(codes, exports)
     components.push({ slug, en, vi, zh, names: [en.name, ...names.filter((name) => name !== en.name)] })
   }
@@ -35,13 +36,14 @@ export async function readComponents() {
 
 export const importLine = (names) => `import { ${names.join(', ')} } from '@88os/core'`
 
-/** en_<key>, vi_<key> and zh_<key>. An example without a preview in a language shows the English code. */
+/** en_<key>, vi_<key> and zh_<key>, and "playground". An example without a preview in a language shows the English code. */
 export function previewModule({ en, vi, zh, names }) {
   const translations = { en, vi, zh }
   const exports = LANGUAGES.flatMap((language) => Object.entries(en.examples).map(([key, { code }]) =>
     `export const ${language}_${key} = () => (${translations[language]?.previews?.[key] ?? code})`))
+  if (en.playground) exports.push(`export const playground = (props: object) => (${playgroundElement(readPlayground(en))})`)
   // A preview calls only what its English example calls.
-  const imports = used(Object.values(en.examples).map(({ code }) => code), names)
+  const imports = used([...Object.values(en.examples).map(({ code }) => code), en.playground?.code ?? ''], names)
   return `'use client'\n\n${HEADER}${importLine(imports)}\n\n${exports.join('\n')}\n`
 }
 
@@ -59,7 +61,7 @@ export async function docsModule(components) {
     }
     const code = {}
     for (const [key, example] of Object.entries(en.examples)) code[key] = await pretty(example.code)
-    entries.push(`  { slug: '${slug}', ${languages.map((language) => `${language}: ${language}${index}`).join(', ')}, imports: ${JSON.stringify(importLine(names))}, code: ${JSON.stringify(code)} },`)
+    entries.push(`  { slug: '${slug}', ${languages.map((language) => `${language}: ${language}${index}`).join(', ')}, imports: ${JSON.stringify(importLine(names))}, code: ${JSON.stringify(code)}${en.playground ? `, playground: ${JSON.stringify(readPlayground(en))}` : ''} },`)
   }
   return `${HEADER}import type { ComponentEntry } from '../lib/component-entry.ts'\n${lines.join('\n')}\n\nexport const COMPONENTS: ComponentEntry[] = [\n${entries.join('\n')}\n]\n`
 }

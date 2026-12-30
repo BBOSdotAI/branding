@@ -5,8 +5,7 @@ export const GET_STARTED = '/docs'
 
 /** Titles and descriptions are in messages/, under "sections". */
 export const SECTIONS = [
+  { href: '/library', key: 'library' },
   { href: '/docs', key: 'docs' },
-  { href: '/components', key: 'components' },
-  { href: '/templates', key: 'templates' },
   { href: '/v2', key: 'v2' },
 ] as const

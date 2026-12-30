@@ -1,11 +1,12 @@
 import * as stylex from '@stylexjs/stylex'
+import { media } from '../lib/breakpoints.stylex.ts'
 
 export const shared = stylex.create({
   container: {
     width: '100%',
     maxWidth: '1280px',
     marginInline: 'auto',
-    paddingInline: { default: 'var(--os-space-4)', '@media (min-width: 640px)': 'var(--os-space-8)' },
+    paddingInline: { default: 'var(--os-space-4)', [media.tablet]: 'var(--os-space-8)' },
   },
   muted: { color: 'var(--os-muted)' },
   // Read by screen readers only.

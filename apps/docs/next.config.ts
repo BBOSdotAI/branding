@@ -1,6 +1,7 @@
 import { join } from 'node:path'
 import type { NextConfig } from 'next'
 import createNextIntlPlugin from 'next-intl/plugin'
+import { oldAddresses } from './lib/redirects.ts'
 
 const root = join(import.meta.dirname, '../..')
 
@@ -12,6 +13,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { unoptimized: true },
   // No cacheComponents: with it an unknown slug answers 200 instead of 404.
+  redirects: async () => oldAddresses(),
   headers: async () => [
     {
       source: '/:path*',

@@ -20,7 +20,7 @@ test('a preview module has each example in three languages, translated or else E
   assert.match(module, /export const vi_translated = .*Đang duyệt/)
   assert.match(module, /export const zh_translated = .*审核中/)
   const logo = components.find(({ slug }) => slug === 'logo')
-  const lines = previewModule(logo).match(/^export const .*$/gm)
+  const lines = previewModule(logo).match(/^export const (en|vi|zh)_.*$/gm)
   assert.equal(lines.length, 3 * Object.keys(logo.en.examples).length)
   for (const key of Object.keys(logo.en.examples)) assert.ok(lines.includes(`export const vi_${key} = () => (${logo.en.examples[key].code})`), key)
 })

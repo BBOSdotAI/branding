@@ -2,12 +2,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { DOC_PAGES } from '../lib/docs-pages.ts'
-import { TEMPLATE_NAMES } from '../lib/templates.ts'
-import { readComponents } from '../scripts/generate-previews.mjs'
+import { byKind, ITEMS } from '../lib/resources.ts'
 import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
 
 const LOCALES = ['en', 'vi', 'zh']
-const PAGES = 1 + DOC_PAGES.length + 1 + (await readComponents()).length + 1 + TEMPLATE_NAMES.length + 1 // home, docs, the two lists, one per component and per template, Glass UI v2
+const PAGES = 1 + DOC_PAGES.length + 1 + byKind().length + ITEMS.length + 1 // home, docs, the library, its kinds and its items, Glass UI v2
 const sitemap = async () => [...(await (await fetch(`${url}/sitemap.xml`)).text()).matchAll(/<loc>https:\/\/branding\.88os\.ai([^<]*)<\/loc>/g)].map(([, path]) => path)
 
 for (const locale of LOCALES) {
@@ -37,7 +36,7 @@ test('headers, robots, sitemap and the social image', async (t) => {
   assert.doesNotMatch(headers.get('link') ?? '', /hreflang/) // the pages name their languages, not a header built from the request
   assert.match(await (await fetch(`${url}/robots.txt`)).text(), /Sitemap: https:\/\/branding\.88os\.ai\/sitemap\.xml/)
   assert.equal((await sitemap()).length, PAGES * LOCALES.length)
-  const page = await openPage(t, '/vi/components/button')
+  const page = await openPage(t, '/vi/library/primitive/button')
   const image = new URL(await page.locator('meta[property="og:image"]').getAttribute('content'))
   assert.equal(image.origin, 'https://branding.88os.ai')
   const served = await fetch(`${url}${image.pathname}${image.search}`)

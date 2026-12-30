@@ -6,17 +6,17 @@ import { MobileMenu } from '@/components/mobile-menu'
 import { SectionLinks } from '@/components/section-links'
 import { Link } from '@/i18n/navigation'
 import { GET_STARTED } from '@/lib/site'
+import { media } from '../lib/breakpoints.stylex.ts'
 
-const wide = '@media (min-width: 640px)'
 const styles = stylex.create({
   bar: {
     position: 'sticky',
     top: 0,
     zIndex: 10,
-    paddingInline: { default: null, [wide]: 'var(--os-space-8)' },
+    paddingInline: { default: null, [media.tablet]: 'var(--os-space-8)' },
     backgroundColor: 'var(--os-bg)',
   },
-  sections: { display: { default: 'none', [wide]: 'flex' } },
+  sections: { display: { default: 'none', [media.tablet]: 'flex' } },
   actions: { display: 'flex', gap: 'var(--os-space-2)' },
   // No room for it beside the menus at these widths; "Docs" leads to the same page.
   start: { display: { default: null, '@media (max-width: 399.98px)': 'none', '@media (min-width: 640px) and (max-width: 767.98px)': 'none' } },
