@@ -135,8 +135,11 @@
         "color": "Màu",
         "type": "Chữ",
         "size": "Khoảng cách, hình dạng và kích thước",
+        "elevation": "Độ nổi",
+        "layer": "Lớp",
         "motion": "Chuyển động"
       },
+      "temporary": "Các giá trị này là tạm thời: nền tảng thị giác của 88OS chưa chốt. Hãy dùng biến, đừng chép giá trị, thì khi nền tảng đổi bạn không phải sửa code.",
       "motionText": "Rê chuột vào một thẻ, hoặc đưa tiêu điểm vào nút của thẻ, để thấy chấm chạy đúng thời lượng đó.",
       "typefaces": "Phông chữ"
     },

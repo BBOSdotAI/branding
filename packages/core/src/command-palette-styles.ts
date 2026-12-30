@@ -1,6 +1,6 @@
 // The look of CommandPalette.
 import * as stylex from '@stylexjs/stylex'
-import { color, size, type } from './theme/tokens.stylex.ts'
+import { color, elevation, layer, size, type } from './theme/tokens.stylex.ts'
 
 const HIGH_CONTRAST = '@media (forced-colors: active)'
 const TOUCH = '@media (pointer: coarse)'
@@ -8,7 +8,7 @@ const RING = `2px solid ${color['--os-text']}`
 const TOP = 'min(15dvh, 120px)'
 
 export const paletteStyles = stylex.create({
-  layer: { position: 'fixed', zIndex: 1000 },
+  layer: { position: 'fixed', zIndex: layer['--os-z-overlay'] },
   backdrop: { inset: 0, backgroundColor: `color-mix(in srgb, ${color['--os-black']} 70%, transparent)` },
   popup: {
     boxSizing: 'border-box',
@@ -25,6 +25,7 @@ export const paletteStyles = stylex.create({
     borderColor: color['--os-border'],
     borderRadius: size['--os-radius'],
     backgroundColor: color['--os-surface'],
+    boxShadow: elevation['--os-shadow-overlay'],
     color: color['--os-text'],
     fontFamily: type['--os-font-sans'],
     fontSize: type['--os-size-body'],

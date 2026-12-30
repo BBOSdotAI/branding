@@ -1,10 +1,18 @@
 // "node generate.mjs" writes the StyleX variables of packages/core from tokens.json; "--check" fails when they are stale.
 import { readFileSync, writeFileSync } from 'node:fs'
 
-export const tokens = JSON.parse(readFileSync(new URL('tokens.json', import.meta.url), 'utf8'))
+const read = (file) => {
+  const { $extensions, ...groups } = JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'))
+  return groups
+}
+
+/** The default theme, which is dark and names every token. */
+export const tokens = read('tokens.json')
+/** Only what differs from the default. */
+export const light = read('themes/light.json')
 export const STYLEX_FILE = new URL('../core/src/theme/tokens.stylex.ts', import.meta.url)
 
-const entries = (group) => Object.entries(tokens[group]).map(([name, token]) => [`--os-${name}`, token.$value, Object.entries(token.$extensions?.media ?? {})])
+const entries = (group, theme = tokens) => Object.entries(theme[group]).map(([name, token]) => [`--os-${name}`, token.$value, Object.entries(token.$extensions?.media ?? {})])
 const quote = (text) => `'${text.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`
 
 function toStylexValue(value, media) {
@@ -26,13 +34,18 @@ ${groups.join('\n\n')}
 
 /** The defaults as CSS. In the lowest layer of Tailwind's order, so a theme wins: unlayered, or in "theme" or "base". */
 export function toCss() {
-  const all = Object.keys(tokens).flatMap(entries)
+  const all = Object.keys(tokens).flatMap((group) => entries(group))
   const queries = [...new Set(all.flatMap(([, , media]) => media.map(([query]) => query)))]
-  const rule = (pairs) => `:root {\n${pairs.map(([name, value]) => `  ${name}: ${value};`).join('\n')}\n}`
+  const rule = (pairs, selector = ':root') => `${selector} {\n${pairs.map(([name, value]) => `  ${name}: ${value};`).join('\n')}\n}`
   const overrides = queries.map((query) => `@media ${query} {\n${rule(all.flatMap(([name, , media]) => media.filter(([q]) => q === query).map(([, value]) => [name, value])))}\n}`)
   // For the native pickers and scrollbars. Not in base.css, whose layer a theme with "light" could not beat.
   const scheme = ':root {\n  color-scheme: dark;\n}'
-  return `@layer theme.os {\n${[scheme, rule(all), ...overrides].join('\n')}\n}\n`
+  // Dark too, for a dark part of a light page.
+  const themes = Object.entries({ light, dark: tokens }).map(([name, theme]) => rule(
+    [['color-scheme', name], ...Object.keys(light).flatMap((group) => entries(group, theme).filter(([token]) => token.slice(5) in light[group]))],
+    `[data-theme="${name}"]`,
+  ))
+  return `@layer theme.os {\n${[scheme, rule(all), ...overrides, ...themes].join('\n')}\n}\n`
 }
 
 export const isCurrent = (text) => text.replaceAll('\r\n', '\n') === toStylex()

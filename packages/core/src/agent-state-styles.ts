@@ -1,6 +1,6 @@
 // The states of an agent: their English words and the colour of their dot, the ::before of AgentStatus and AgentNode.
 import * as stylex from '@stylexjs/stylex'
-import { color } from './theme/tokens.stylex.ts'
+import { color, motion } from './theme/tokens.stylex.ts'
 
 export const AGENT_STATES = {
   idle: 'Idle',
@@ -25,7 +25,7 @@ export const stateDots = stylex.create({
     '::before': {
       backgroundColor: color['--os-status-progress'],
       animationName: { default: pulse, '@media (prefers-reduced-motion: reduce)': 'none' },
-      animationDuration: '1600ms',
+      animationDuration: motion['--os-duration-loop'],
       animationTimingFunction: 'ease-in-out',
       animationIterationCount: 'infinite',
     },

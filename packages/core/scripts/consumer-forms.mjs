@@ -60,11 +60,11 @@ test('forms: a theme on a part of the page reaches every form control in it', as
     'border-top-color': probe('border-strong'), 'border-top-left-radius': probe('radius'), 'background-color': probe('bg'), color: probe('text'),
     'font-family': font(probe('font-sans')), 'font-size': probe('size-ui'), 'transition-duration': probe('duration-fast'), 'transition-timing-function': probe('ease'),
   })
-  await pick('input[name="wrong"]', { 'border-top-color': probe('priority-p0') })
+  await pick('input[name="wrong"]', { 'border-top-color': probe('danger') })
   await pick('textarea', { 'padding-top': probe('space-2') })
   await pick('label[for]', { 'font-size': probe('size-ui') })
   await pick('[id$="-hint"]', { color: probe('muted'), 'font-size': probe('size-ui') })
-  await pick('[id$="-error"]', { color: probe('priority-p0') })
+  await pick('[id$="-error"]', { color: probe('danger') })
   await pick('input[name="wrong"] ~ [id$="-hint"]', { color: probe('muted') })
   await pick('input[type="checkbox"]', { 'accent-color': probe('text') })
   await pick('fieldset', { 'column-gap': probe('space-4'), color: probe('text') })

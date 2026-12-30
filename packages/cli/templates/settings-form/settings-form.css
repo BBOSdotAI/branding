@@ -73,7 +73,7 @@ html:has(.settings-page) {
 }
 
 .settings-page .settings-error {
-  color: var(--os-priority-p0);
+  color: var(--os-danger);
   font-size: var(--os-size-ui);
 }
 

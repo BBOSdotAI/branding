@@ -4,7 +4,7 @@ import { Toast } from '@base-ui/react/toast'
 import * as stylex from '@stylexjs/stylex'
 import type { ReactNode } from 'react'
 import { Button } from '../button/button.tsx'
-import { color, motion, size, type } from '../theme/tokens.stylex.ts'
+import { color, elevation, layer, motion, size, type } from '../theme/tokens.stylex.ts'
 
 const manager = Toast.createToastManager()
 
@@ -15,7 +15,7 @@ const styles = stylex.create({
   viewport: {
     boxSizing: 'border-box',
     position: 'fixed',
-    zIndex: 1001,
+    zIndex: layer['--os-z-toast'],
     insetInlineEnd: size['--os-space-4'],
     bottom: `calc(${size['--os-space-4']} + env(safe-area-inset-bottom))`,
     display: 'flex',
@@ -40,6 +40,7 @@ const styles = stylex.create({
     borderColor: color['--os-border'],
     borderRadius: size['--os-radius'],
     backgroundColor: color['--os-surface'],
+    boxShadow: elevation['--os-shadow-overlay'],
     color: color['--os-text'],
     overflowWrap: 'anywhere',
     outline: { default: null, ':focus-visible': RING },

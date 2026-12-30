@@ -26,9 +26,11 @@ const mono = IBM_Plex_Mono({ subsets: ['latin', 'vietnamese'], weight: '400', va
 
 Không dùng Next.js thì nạp Inter, Plus Jakarta Sans và IBM Plex Mono bằng liên kết Google Fonts. Theme là một file CSS đặt các biến `--os-*` trên `:root`.
 
-## Màu sắc <!-- en: 395834b1 -->
+## Màu sắc <!-- en: 55bb2621 -->
 
-- 90–95% mỗi màn hình là đen, trắng và xám. Chỉ trạng thái công việc, trạng thái agent và mức ưu tiên có màu. Không có màu nhấn và không có giao diện sáng.
+Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
+
+- 90–95% mỗi màn hình là đen, trắng và xám. Chỉ trạng thái công việc, trạng thái agent và mức ưu tiên có màu. Không có màu nhấn. Theme mặc định là tối; đặt `data-theme="light"` trên `<html>`, hoặc trên một phần của trang, để dùng theme sáng.
 - `bg` là nền trang, `surface` là thẻ, popover hoặc cột kanban, `surface-raised` là dòng được làm nổi hoặc chip. Thẻ công việc dùng `bg` với một đường viền.
 - `text` là chữ chính và nút chính. `muted` là chữ phụ.
 - `border` chia các vùng. `border-strong` là viền của ô nhập và nút phụ, vì viền này phải nhìn thấy được.
@@ -53,7 +55,7 @@ Không dùng Next.js thì nạp Inter, Plus Jakarta Sans và IBM Plex Mono bằn
 
 - Mức ưu tiên không phải là trạng thái: P0 nói về mức ảnh hưởng, “Bị chặn” nghĩa là không thể làm tiếp, “Quá hạn” nghĩa là đã qua ngày hết hạn. “Quá hạn” là một tín hiệu chữ riêng, đặt cạnh ngày.
 - Tô màu cho nhãn ưu tiên, một đường viền mảnh hoặc một biểu tượng. Không bao giờ tô đỏ cả thẻ.
-- `priority-p0` cũng là màu của chữ báo lỗi và của hành động nguy hiểm như xóa hoặc hủy dữ liệu. Ngoài ra không gì có màu, kể cả mức thay đổi của KPI.
+- `danger` là màu của chữ báo lỗi và của hành động nguy hiểm như xóa hoặc hủy dữ liệu. Nó giống `priority-p0` cho tới khi một theme đổi nó. Ngoài ra không gì có màu, kể cả mức thay đổi của KPI.
 - Biểu đồ dùng trắng và các mức xám. Phân biệt các chuỗi dữ liệu bằng nhãn, kiểu nét hoặc độ đậm nhạt.
 
 Trạng thái agent là việc một agent hoặc một lượt chạy của nó đang làm. Nó không phải trạng thái công việc, và chỉ có chín trạng thái dưới đây. Viết `<AgentStatus state="running" />`, hoặc truyền `state` cho một `AgentNode` trong sơ đồ. Chấm dùng token trạng thái; chỉ “Đang chạy” có nhịp đập.
@@ -72,7 +74,9 @@ Trạng thái agent là việc một agent hoặc một lượt chạy của nó
 
 - Một lượt chạy hiện “Đang xếp hàng”, “Đang chạy”, “Đang chờ”, “Cần duyệt”, “Xong”, “Lỗi” hoặc “Đã hủy”; “Rảnh” và “Ngoại tuyến” chỉ dành cho agent, không bao giờ cho lượt chạy. Lượt chạy đã kết thúc là “Xong”, không bao giờ là “Hoàn thành”: công việc của nó chuyển sang “Đang duyệt”, và chỉ quản trị viên mới đặt “Hoàn thành”.
 
-## Kiểu chữ <!-- en: 62a1bbfc -->
+## Kiểu chữ <!-- en: 1c9c86ad -->
+
+Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
 - Plus Jakarta Sans chỉ dành cho H1 và H2, độ đậm 500–700. Inter dành cho mọi phần còn lại, độ đậm 400–600. IBM Plex Mono dành cho chữ kỹ thuật: mã công việc và các loại mã, dòng nhãn nhỏ viết hoa phía trên một khối, và thông tin phụ cỡ nhỏ như giờ của một tin nhắn chat hay số đếm cạnh tiêu đề cột. Ngày, giờ và số tiền trong bảng hoặc trong câu dùng Inter.
 - H1 là 48px (32px trên điện thoại), giãn chữ -2%. Trong màn hình sản phẩm, tên trang là `<h1>` nhưng có cỡ của H2: `font-size: var(--os-size-h2)`. H2 là 30px (24px trên điện thoại). Chữ nội dung là 14–16px, giãn dòng 1.5.
@@ -105,11 +109,15 @@ Một trang là một cột nằm giữa. Các trang mẫu dùng những giá tr
 }
 ```
 
-## Lớp và chiều sâu <!-- en: a957060d -->
+## Lớp và chiều sâu <!-- en: 1544d167 -->
 
-Chiều sâu đến từ các bậc `bg` → `surface` → `surface-raised` và đường viền 1px. Không đổ bóng, không phát sáng mạnh, không làm mờ kiểu kính.
+Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
-## Hình dạng <!-- en: abd95c94 -->
+Chiều sâu đến từ các bậc `bg` → `surface` → `surface-raised` và đường viền 1px. Không đổ bóng, không phát sáng mạnh, không làm mờ kiểu kính. Theme nào cần bóng dưới hộp thoại và thông báo thì đặt `shadow-overlay`.
+
+## Hình dạng <!-- en: 2d347500 -->
+
+Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
 - Góc bo là 8px, hoặc 4px cho phần nhỏ như chip. Nút bo 8px, không bo tròn hai đầu. Chỉ chấm và ảnh đại diện có hình tròn.
 - Đường viền dày 1px.

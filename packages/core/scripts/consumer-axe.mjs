@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { axeViolations, openPage } from './consumer-browser.mjs'
 
-for (const path of ['/', '/forms', '/cards', '/agents', '/approvals', '/brand', '/data', '/navigation', '/overlays', '/palette', '/passed', '/workflow', '/particles', '/reveal']) {
+export const LOOKS_LIKE_A_PROJECT = ['/', '/forms', '/cards', '/agents', '/approvals', '/brand', '/data', '/navigation', '/overlays', '/palette', '/passed', '/workflow', '/particles', '/reveal']
+
+for (const path of LOOKS_LIKE_A_PROJECT) {
   test(`axe: no WCAG A or AA violation on ${path}`, async (t) => {
     const page = await openPage(t, path, { reducedMotion: 'reduce' })
     assert.deepEqual(await axeViolations(page), [])

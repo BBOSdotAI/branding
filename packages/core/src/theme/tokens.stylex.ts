@@ -21,6 +21,7 @@ export const color = stylex.defineVars({
   '--os-priority-p1': '#f59e0b',
   '--os-priority-p2': '#a3a3a3',
   '--os-priority-p3': '#8c8c8c',
+  '--os-danger': 'var(--os-priority-p0)',
 })
 
 export const type = stylex.defineVars({
@@ -50,9 +51,22 @@ export const size = stylex.defineVars({
   '--os-control': { default: '36px', '@media (pointer: coarse)': 'var(--os-touch)' },
 })
 
+export const elevation = stylex.defineVars({
+  '--os-shadow-overlay': 'none',
+})
+
+export const layer = stylex.defineVars({
+  '--os-z-overlay': '1000',
+  '--os-z-toast': '1001',
+})
+
 export const motion = stylex.defineVars({
   '--os-duration-fast': { default: '120ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
   '--os-duration-base': { default: '200ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
   '--os-duration-slow': { default: '320ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
+  '--os-duration-spin': '800ms',
+  '--os-duration-loop': '1600ms',
+  '--os-duration-reveal': '800ms',
   '--os-ease': 'cubic-bezier(0.4, 0, 0.2, 1)',
+  '--os-ease-reveal': 'cubic-bezier(0.215, 0.61, 0.355, 1)',
 })

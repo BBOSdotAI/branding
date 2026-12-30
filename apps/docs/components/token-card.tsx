@@ -29,24 +29,24 @@ const styles = stylex.create({
 /** What the token does, drawn with the token itself. A token without a picture has none. */
 function Sample({ name }: { name: string }) {
   const value = `var(${name})`
-  if (/^--os-(black|bg|surface|text|muted|border|status|priority)/.test(name)) return <div {...stylex.props(styles.color)} style={{ background: value }} />
+  if (/^--os-(black|bg|surface|text|muted|border|status|priority|danger)/.test(name)) return <div {...stylex.props(styles.color)} style={{ background: value }} />
   if (name.startsWith('--os-font-')) return <div {...stylex.props(styles.text)} style={{ fontFamily: value }}>Motion</div>
   if (name.startsWith('--os-size-')) return <div {...stylex.props(styles.text)} style={{ fontSize: value }}>Motion</div>
   if (name.startsWith('--os-space-')) return <div {...stylex.props(styles.space)} style={{ width: value }} />
   if (name.startsWith('--os-radius')) return <div {...stylex.props(styles.box)} style={{ borderRadius: value }} />
   if (/^--os-(duration|ease)/.test(name)) {
-    const transition: CSSProperties = name === '--os-ease' ? { transitionTimingFunction: value } : { transitionDuration: value }
+    const transition: CSSProperties = name.startsWith('--os-ease') ? { transitionTimingFunction: value } : { transitionDuration: value }
     return <div className="token-dot" style={transition} />
   }
   return null
 }
 
-export function TokenCard({ name, value, media }: { name: string, value: string, media: string[] }) {
+export function TokenCard({ name, value, light, media }: { name: string, value: string, light?: string, media: string[] }) {
   return (
     <li className="token" {...stylex.props(styles.card)}>
       <Sample name={name} />
       <code {...stylex.props(styles.name)}>{name}</code>
-      {[value, ...media].map((line) => <span key={line} {...stylex.props(shared.muted, styles.value)}>{line}</span>)}
+      {[value, ...(light ? [`data-theme="light": ${light}`] : []), ...media].map((line) => <span key={line} {...stylex.props(shared.muted, styles.value)}>{line}</span>)}
       <CopyButton text={`var(${name})`} name={name} />
     </li>
   )

@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 import type { ComponentProps } from 'react'
 import { classNames } from '../class-names.ts'
-import { color, size } from '../theme/tokens.stylex.ts'
+import { color, motion, size } from '../theme/tokens.stylex.ts'
 
 const pulse = stylex.keyframes({ '50%': { opacity: 0.4 } })
 
@@ -21,7 +21,7 @@ const styles = stylex.create({
     borderRadius: size['--os-radius-sm'],
     backgroundColor: { default: color['--os-surface-raised'], '@media (forced-colors: active)': 'GrayText' },
     animationName: { default: pulse, '@media (prefers-reduced-motion: reduce)': 'none' },
-    animationDuration: '1600ms',
+    animationDuration: motion['--os-duration-loop'],
     animationTimingFunction: 'ease-in-out',
     animationIterationCount: 'infinite',
   },

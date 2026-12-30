@@ -22,6 +22,7 @@ test('a theme on a part of the page changes that part only, also the dialog adde
   await pick(dialog, {
     'background-color': probe('surface'), color: probe('text'), 'border-top-color': probe('border'), 'padding-left': probe('space-6'),
     'row-gap': probe('space-4'), 'font-size': probe('size-body'), 'transition-duration': probe('duration-slow'),
+    'box-shadow': 'rgb(1, 100, 200) 0px 0px 1px 0px',
   })
   await pick(dialog.getByText('Why'), { color: probe('muted') })
   await pick(page.locator('[data-case="border"]'), { 'border-top-color': probe('border-strong') })

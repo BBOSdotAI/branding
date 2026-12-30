@@ -58,9 +58,9 @@ export const buttonStyles = stylex.create({
     color: { default: color['--os-text'], ':disabled': color['--os-border-strong'] },
   },
   danger: {
-    borderColor: { default: color['--os-priority-p0'], ':disabled': color['--os-border'] },
+    borderColor: { default: color['--os-danger'], ':disabled': color['--os-border'] },
     backgroundColor: { default: color['--os-bg'], ':not(:disabled):hover': color['--os-surface-raised'], ':disabled': color['--os-surface-raised'] },
-    color: { default: color['--os-priority-p0'], ':disabled': color['--os-border-strong'] },
+    color: { default: color['--os-danger'], ':disabled': color['--os-border-strong'] },
   },
   inactive: {
     borderColor: color['--os-border'],

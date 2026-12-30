@@ -135,8 +135,11 @@
         "color": "Color",
         "type": "Type",
         "size": "Spacing, shape and size",
+        "elevation": "Elevation",
+        "layer": "Layers",
         "motion": "Motion"
       },
+      "temporary": "These values are temporary: the visual foundation of 88OS is not final. Use the variables, never the values, and a new foundation needs no change in your code.",
       "motionText": "Hover over a card, or focus its button, to see the dot move for that duration.",
       "typefaces": "Typefaces"
     },

@@ -2,6 +2,7 @@
 
 import * as stylex from '@stylexjs/stylex'
 import { Children, isValidElement, useEffect, useImperativeHandle, useRef, useState, type ComponentProps } from 'react'
+import { motion } from '../theme/tokens.stylex.ts'
 
 const rise = stylex.keyframes({ from: { opacity: 0, transform: 'translateY(24px)' } })
 const still = '@media (prefers-reduced-motion: reduce)'
@@ -14,8 +15,8 @@ const styles = stylex.create({
     gridTemplateColumns: 'minmax(0, 1fr)',
     margin: 0,
     animationName: { default: rise, [still]: 'none', '@media print': 'none' },
-    animationDuration: '800ms',
-    animationTimingFunction: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+    animationDuration: motion['--os-duration-reveal'],
+    animationTimingFunction: motion['--os-ease-reveal'],
     animationFillMode: 'backwards',
   },
   delay: (ms: number) => ({ animationDelay: `${ms}ms` }),

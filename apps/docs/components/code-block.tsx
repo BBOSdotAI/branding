@@ -10,7 +10,7 @@ const styles = stylex.create({
     borderStyle: 'solid',
     borderColor: 'var(--os-border)',
     borderRadius: 'var(--os-radius)',
-    backgroundColor: 'var(--os-black)',
+    backgroundColor: 'var(--os-bg)',
   },
   caption: {
     display: 'flex',

@@ -33,7 +33,7 @@ export const controlStyles = stylex.create({
     '::placeholder': { color: color['--os-muted'], opacity: 1 },
   },
   // Replaces every border colour above, so an invalid control has no hover colour.
-  invalid: { borderColor: { default: color['--os-priority-p0'], ':disabled': color['--os-border'] } },
+  invalid: { borderColor: { default: color['--os-danger'], ':disabled': color['--os-border'] } },
 })
 
 export const controlClassName = (invalid: FieldControl['aria-invalid'], own?: stylex.StyleXStyles) =>

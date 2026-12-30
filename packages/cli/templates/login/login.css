@@ -55,7 +55,7 @@
 }
 
 .login-error {
-  color: var(--os-priority-p0);
+  color: var(--os-danger);
 }
 
 .login-or {

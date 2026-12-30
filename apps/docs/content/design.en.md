@@ -28,7 +28,9 @@ Without Next.js, load Inter, Plus Jakarta Sans and IBM Plex Mono with a Google F
 
 ## Colors
 
-- 90–95% of every screen is black, white and grey. Status, agent state and priority are the only colour. There is no accent colour and no light theme.
+This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
+
+- 90–95% of every screen is black, white and grey. Status, agent state and priority are the only colour. There is no accent colour. The default theme is dark; `data-theme="light"` on `<html>`, or on a part of the page, takes the light one.
 - `bg` is the page, `surface` is a card, popover or kanban column, `surface-raised` is a highlighted row or a chip. A task card is `bg` with a border.
 - `text` is primary text and the primary button. `muted` is supporting text.
 - `border` divides areas. `border-strong` outlines inputs and secondary buttons, because it must be visible.
@@ -53,7 +55,7 @@ Without Next.js, load Inter, Plus Jakarta Sans and IBM Plex Mono with a Google F
 
 - Priority is not status: P0 is about impact, Blocked means work cannot continue, Overdue means the due date has passed. Show Overdue as its own text signal next to the date.
 - Colour the priority label, a thin border or an icon. Never fill a whole card with red.
-- `priority-p0` is also the colour of error text and destructive actions. Nothing else gets a colour, not even KPI changes.
+- `danger` is the colour of error text and destructive actions. It is the same as `priority-p0` until a theme changes it. Nothing else gets a colour, not even KPI changes.
 - Charts use white and greys. Tell series apart with labels, line style or shade.
 
 Agent state is what an agent or one of its runs is doing. It is not task status, and these nine are the only ones. Write `<AgentStatus state="running" />`, or pass `state` to an `AgentNode` in a diagram. The dot uses a status token; only Running pulses.
@@ -73,6 +75,8 @@ Agent state is what an agent or one of its runs is doing. It is not task status,
 - A run shows Queued, Running, Waiting, Approval required, Done, Failed or Cancelled; Idle and Offline describe an agent, never a run. A finished run is "Done", never "Completed": its task goes to In Review, and only an admin sets Completed.
 
 ## Typography
+
+This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
 
 - Plus Jakarta Sans is for H1 and H2 only, weight 500–700. Inter is for everything else, weight 400–600. IBM Plex Mono is for technical text: task IDs and codes, the small uppercase labels above a block, and small meta such as the time of a chat message or the count beside a column heading. Dates, times and amounts in a table or a sentence are Inter.
 - H1 is 48px (32px on mobile) with -2% tracking. In product screens the page title is an `<h1>` at the H2 size: `font-size: var(--os-size-h2)`. H2 is 30px (24px on mobile). Body is 14–16px with line height 1.5.
@@ -107,9 +111,13 @@ A page is one centred column. The templates use these values:
 
 ## Elevation & Depth
 
-Depth comes from the step `bg` → `surface` → `surface-raised` and a 1px border. No drop shadows, no strong glow, no glass blur.
+This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
+
+Depth comes from the step `bg` → `surface` → `surface-raised` and a 1px border. No drop shadows, no strong glow, no glass blur. A theme that wants a shadow under dialogs and toasts sets `shadow-overlay`.
 
 ## Shapes
+
+This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
 
 - Corners are 8px, or 4px for small parts such as chips. Buttons are 8px, not pills. Only dots and avatars are round.
 - Borders are 1px.

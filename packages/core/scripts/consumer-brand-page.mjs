@@ -12,7 +12,7 @@ export default function Page() {
       <Logo data-case="small" />
       <Logo data-case="huge" markOnly style={{ fontSize: 200 }} />
       <Logo data-case="mark" markOnly ${big} />
-      <div data-case="light" style={{ boxSizing: 'border-box', padding: 'var(--os-space-8)', borderRadius: 'var(--os-radius)', background: 'var(--os-text)', color: 'var(--os-black)' }}><Logo ${big} /></div>
+      <div data-case="light" style={{ boxSizing: 'border-box', padding: 'var(--os-space-8)', borderRadius: 'var(--os-radius)', background: 'var(--os-text)', color: 'var(--os-bg)' }}><Logo ${big} /></div>
       <TopBar data-case="bar" brand={{ label: <Logo />, href: '#home' }} />
       <SectionTitle data-case="title" eyebrow="Part 2" title="One agent runs the team" pattern="orbital" />
       ${PATTERNS.map((name) => `<Pattern data-case="${name}" name="${name}" />`).join('\n      ')}

@@ -6,7 +6,7 @@ import { TokenCard } from '@/components/token-card'
 import { shared } from '@/components/shared-styles'
 import { pageLocale } from '@/i18n/page-locale'
 import { docsMetadata } from '@/lib/docs-metadata'
-import { TOKEN_GROUPS } from '@/lib/tokens'
+import { TEMPORARY, TOKEN_GROUPS } from '@/lib/tokens'
 
 const VIETNAMESE = 'Trí tuệ vận hành: ắ ằ ẳ ẵ ặ ế ề ể ễ ệ ố ồ ổ ỗ ộ ớ ờ ở ỡ ợ ứ ừ ử ữ ự ỳ ỷ ỹ ỵ đ 0123456789'
 const FONTS = [
@@ -44,6 +44,7 @@ export default async function TokensPage({ params }: PageProps<'/[locale]/docs/t
   return (
     <div {...stylex.props(styles.content)}>
       <PageHeader title={t('pages.tokens.title')} description={t('pages.tokens.description')} />
+      {TEMPORARY && <p>{t('tokens.temporary')}</p>}
       {TOKEN_GROUPS.map(({ id, tokens }) => (
         <section key={id} {...stylex.props(styles.section)}>
           <h2>{t(`tokens.groups.${id}`)}</h2>

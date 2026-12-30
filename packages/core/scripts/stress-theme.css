@@ -1,0 +1,41 @@
+/* Not a look for anyone: values as far from the defaults as they go, to show what a component does not take from the tokens. */
+:root {
+  color-scheme: light;
+  --os-black: #2b0a3d;
+  --os-bg: #fff8e7;
+  --os-surface: #ffe9c2;
+  --os-surface-raised: #ffdca0;
+  --os-text: #1b1464;
+  --os-muted: #4a3f35;
+  --os-border: #c9a227;
+  --os-border-strong: #7a4b00;
+  --os-status-backlog: #6b5b4b;
+  --os-status-todo: #5b2a86;
+  --os-status-progress: #005f73;
+  --os-status-review: #9d0f6e;
+  --os-status-done: #2d6a4f;
+  --os-status-blocked: #9b2226;
+  --os-priority-p0: #8f1d14;
+  --os-priority-p1: #6f3a00;
+  --os-priority-p2: #1d4e4e;
+  --os-priority-p3: #4b4b6b;
+  --os-danger: #7a0c3f;
+  --os-font-sans: Georgia, serif;
+  --os-font-display: "Courier New", monospace;
+  --os-font-mono: Verdana, sans-serif;
+  --os-size-body: 18px;
+  --os-size-ui: 16px;
+  --os-size-small: 14px;
+  --os-space-1: 5px;
+  --os-space-2: 10px;
+  --os-space-4: 20px;
+  --os-space-6: 30px;
+  --os-space-8: 40px;
+  --os-space-12: 60px;
+  --os-space-16: 80px;
+  --os-radius-sm: 0px;
+  --os-radius: 20px;
+  --os-stroke: 2px;
+  --os-control: 44px;
+  --os-shadow-overlay: 0 16px 48px rgb(43 10 61 / 40%);
+}

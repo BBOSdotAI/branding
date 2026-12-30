@@ -18,6 +18,7 @@ import './consumer-palette.mjs'
 import './consumer-particles.mjs'
 import './consumer-reveal.mjs'
 import './consumer-theme.mjs'
+import './consumer-themes.mjs'
 import './consumer-workflow.mjs'
 
 test('the project wins with a class in "utilities", and its reset in "base" loses', async (t) => {

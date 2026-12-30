@@ -20,7 +20,7 @@ const styles = stylex.create({
   },
   label: { boxSizing: 'border-box', fontSize: type['--os-size-ui'], fontWeight: 500 },
   message: { boxSizing: 'border-box', margin: 0, color: color['--os-muted'], fontSize: type['--os-size-ui'] },
-  error: { color: color['--os-priority-p0'] },
+  error: { color: color['--os-danger'] },
 })
 
 /** What the control needs to be named and described. Spread it on the control. */

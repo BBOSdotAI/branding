@@ -1,0 +1,49 @@
+// Every page in another theme on :root: nothing may depend on the default look. consumer.check.mjs imports it.
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { LOOKS_LIKE_A_PROJECT } from './consumer-axe.mjs'
+import { app, axeViolations, openPage } from './consumer-browser.mjs'
+
+const stress = fileURLToPath(new URL('stress-theme.css', import.meta.url))
+const THEMES = {
+  light: (page) => page.evaluate(() => { document.documentElement.dataset.theme = 'light' }),
+  stress: (page) => page.addStyleTag({ path: stress }),
+}
+const token = (page, name) => page.evaluate((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim(), name)
+/** What a computed style calls a colour. */
+const computed = (page, value) => page.evaluate((value) => {
+  const probe = document.body.appendChild(document.createElement('i'))
+  probe.style.color = value
+  const { color } = getComputedStyle(probe)
+  probe.remove()
+  return color
+}, value)
+
+for (const [name, apply] of Object.entries(THEMES)) {
+  test(`${name} theme: no WCAG A or AA violation, and every page fits 320px`, async (t) => {
+    const page = await openPage(t, null, { reducedMotion: 'reduce', viewport: { width: 320, height: 700 } })
+    const wrong = []
+    for (const path of LOOKS_LIKE_A_PROJECT) {
+      await page.goto(new URL(path, app.url).href, { waitUntil: 'networkidle' })
+      await apply(page)
+      if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) wrong.push(`${path} scrolls sideways`)
+      wrong.push(...(await axeViolations(page)).map((violation) => `${path} ${violation}`))
+    }
+    assert.deepEqual(wrong, [])
+  })
+
+  test(`${name} theme: the page, a dialog and its shadow take the values of the theme`, async (t) => {
+    const page = await openPage(t, '/', { reducedMotion: 'reduce' })
+    await apply(page)
+    await page.getByRole('button', { name: 'Reject' }).click()
+    const dialog = page.getByRole('dialog', { name: 'Reject task' })
+    await dialog.waitFor()
+    const style = (locator, property) => locator.evaluate((element, property) => getComputedStyle(element)[property], property)
+    assert.equal(await style(page.locator('html'), 'backgroundColor'), await computed(page, await token(page, '--os-bg')))
+    assert.equal(await style(dialog, 'backgroundColor'), await computed(page, await token(page, '--os-surface')))
+    assert.equal(await style(dialog, 'borderTopLeftRadius'), await token(page, '--os-radius'))
+    assert.equal(await style(dialog, 'boxShadow') === 'none', name === 'light')
+    assert.deepEqual(await axeViolations(page), [])
+  })
+}

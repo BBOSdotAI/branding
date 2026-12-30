@@ -34,6 +34,10 @@ A theme is a CSS file that sets `--os-*` (names in `tokens/tokens.json`), unlaye
 - On `:root` it changes the whole page.
 - On a part of the page, a `Dialog` opens in `<body>` and does not get it: pass `container`. A transform or z-index on the container, or above it, also traps the dialog there.
 - A part that changes `--os-font-sans` must set `--os-font-display` too: headings read it from `:root`.
+- In the same way, a part that changes `--os-priority-p0` must set `--os-danger` too.
+- `data-theme="light"` takes the values of `tokens/themes/light.json`, on `<html>` or on a part of the page; `data-theme="dark"` takes the default ones back. A part also needs its own `background` and `color`.
+
+`tokens/tokens.json` is the default theme and names every token; a file in `tokens/themes/` holds only what differs. Both are marked `temporary`: the visual foundation is not final. So a component takes every colour, corner, shadow, font and duration from a token, and `core/scripts/stress-theme.css`, a theme as far from the default as it goes, is checked on every page. `$extensions.rules` in `tokens.json` says whether the look may use gradients and shadows: `88os check` reads it.
 
 ## CLI
 

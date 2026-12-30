@@ -4,6 +4,7 @@ import * as stylex from '@stylexjs/stylex'
 import type { ComponentProps, MouseEvent } from 'react'
 import { buttonStyles } from '../button-styles.ts'
 import { classNames } from '../class-names.ts'
+import { motion } from '../theme/tokens.stylex.ts'
 
 const spin = stylex.keyframes({ to: { transform: 'rotate(1turn)' } })
 
@@ -20,7 +21,7 @@ const styles = stylex.create({
       borderTopColor: 'transparent',
       borderRadius: '50%',
       animationName: { default: spin, '@media (prefers-reduced-motion: reduce)': 'none' },
-      animationDuration: '800ms',
+      animationDuration: motion['--os-duration-spin'],
       animationTimingFunction: 'linear',
       animationIterationCount: 'infinite',
     },

@@ -6,7 +6,8 @@ export const PROBE = Object.fromEntries(Object.entries(tokens).flatMap(([group, 
   const n = index + 1
   const value = group === 'color' ? `rgb(${n}, 100, 200)`
     : name.startsWith('font-') ? `"probe ${name}", serif`
-      : name === 'ease' ? 'linear'
+      : group === 'elevation' ? `0 0 ${n}px rgb(${n}, 100, 200)` : group === 'layer' ? `${n + 40}`
+      : name.startsWith('ease') ? 'linear'
         : group === 'motion' ? `${n}s` : name === 'stroke' ? '3px' : name === 'tracking-h1' ? '0.1em' : `${n + 40}px`
   return [`--os-${name}`, value]
 })))

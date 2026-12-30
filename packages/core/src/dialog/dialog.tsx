@@ -4,11 +4,11 @@ import { Dialog as Base } from '@base-ui/react/dialog'
 import * as stylex from '@stylexjs/stylex'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { classNames } from '../class-names.ts'
-import { color, motion, size, type } from '../theme/tokens.stylex.ts'
+import { color, elevation, layer, motion, size, type } from '../theme/tokens.stylex.ts'
 
 const styles = stylex.create({
   // Above sticky bars of the page. The native <dialog> had the top layer for this.
-  layer: { position: 'fixed', inset: 0, zIndex: 1000 },
+  layer: { position: 'fixed', inset: 0, zIndex: layer['--os-z-overlay'] },
   fade: {
     opacity: { default: 1, '[data-starting-style]': 0, '[data-ending-style]': 0 },
     transitionDuration: { default: motion['--os-duration-slow'], '@media (prefers-reduced-motion: reduce)': '0s' },
@@ -34,6 +34,7 @@ const styles = stylex.create({
     borderColor: color['--os-border'],
     borderRadius: size['--os-radius'],
     backgroundColor: color['--os-surface'],
+    boxShadow: elevation['--os-shadow-overlay'],
     color: color['--os-text'],
     fontFamily: type['--os-font-sans'],
     fontSize: type['--os-size-body'],

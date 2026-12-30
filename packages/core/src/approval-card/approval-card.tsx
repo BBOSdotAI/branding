@@ -16,7 +16,7 @@ import { useDecision, type Answer, type Id } from './use-decision.ts'
 const styles = stylex.create({
   state: { fontSize: type['--os-size-ui'] },
   word: { boxSizing: 'border-box' },
-  error: { boxSizing: 'border-box', margin: 0, color: color['--os-priority-p0'], fontSize: type['--os-size-ui'] },
+  error: { boxSizing: 'border-box', margin: 0, color: color['--os-danger'], fontSize: type['--os-size-ui'] },
 })
 
 const LABELS = {
