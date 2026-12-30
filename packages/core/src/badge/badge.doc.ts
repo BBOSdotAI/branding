@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'StatusBadge',
+  kind: 'component',
   group: 'badges',
+  status: 'stable',
+  delivery: 'package',
   description: 'The status of a task.',
   props: {
     status: { type: "'backlog' | 'todo' | 'progress' | 'review' | 'done' | 'blocked'", description: 'Sets the colour of the dot and the English label.' },

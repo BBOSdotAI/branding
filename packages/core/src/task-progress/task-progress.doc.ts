@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'TaskProgress',
+  kind: 'component',
   group: 'cards',
+  status: 'stable',
+  delivery: 'package',
   description: 'How far a run is, in steps that are really finished.',
   props: {
     title: { type: 'string', description: 'The task. It also names the bar.' },

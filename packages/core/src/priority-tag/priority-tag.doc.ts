@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'PriorityTag',
+  kind: 'component',
   group: 'badges',
+  status: 'stable',
+  delivery: 'package',
   description: 'How much a task matters.',
   props: {
     priority: { type: "'p0' | 'p1' | 'p2' | 'p3'", description: 'Sets the colour and the English label.' },

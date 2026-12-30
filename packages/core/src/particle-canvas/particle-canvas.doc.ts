@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'ParticleCanvas',
+  kind: 'motion',
   group: 'motion',
+  status: 'stable',
+  delivery: 'package',
   description: 'The dot field of 88OS, for a hero, a loading state or an empty state. Full width and 200px high unless you set a size.',
   props: {
     mode: { type: "'wave' | 'attract' | 'disperse' | 'orbit' | 'sphere'", default: "'wave'", description: 'wave for a hero, attract for intake, disperse for growth, orbit for processing, sphere for waiting on agents. A new mode morphs from the old one.' },

@@ -1,9 +1,26 @@
-/** What the docs site and the CLI know about a component. The English file is the source; vi and zh translate its strings. */
-export type ComponentDoc = {
-  /** The exported component, as it is imported. */
+export type Kind = 'primitive' | 'component' | 'block' | 'screen' | 'template' | 'motion' | 'illustration'
+
+/** What the docs site and the CLI know about every item of the library. */
+export type ResourceDoc = {
+  /** For a component: its export, as it is imported. */
   name: string
+  kind: Kind
+  /** The topic, across the kinds. */
   group: 'logo' | 'patterns' | 'motion' | 'buttons' | 'forms' | 'badges' | 'cards' | 'data' | 'overlays' | 'navigation' | 'fabric' | 'agents' | 'states'
+  status: 'stable' | 'experimental'
+  /** package: imported from @88os/core. copy: "88os add" writes its files into the project. */
+  delivery: 'package' | 'copy'
   description: string
+  whenToUse?: string[]
+  whenNotToUse?: string[]
+  aiNotes?: string[]
+  /** Other items, as "kind/slug". */
+  related?: string[]
+}
+
+/** A component of the package. The English file is the source; vi and zh are optional and translate its strings. */
+export type ComponentDoc = ResourceDoc & {
+  delivery: 'package'
   /** Every prop of the component's own. Not the native ones, nor children, className, style, ref and key. */
   props: Record<string, { type: string; default?: string; description: string }>
   guidelines: { do: Record<string, string>; dont: Record<string, string> }

@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Workflow',
+  kind: 'component',
   group: 'fabric',
+  status: 'stable',
+  delivery: 'package',
   description: 'One trigger, a few agents that work at the same time, one result, joined by lines. In a narrow place it stacks.',
   props: {
     label: { type: 'string', description: 'Names the diagram for screen readers, so it is required.' },

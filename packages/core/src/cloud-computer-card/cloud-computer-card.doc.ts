@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'CloudComputerCard',
+  kind: 'component',
   group: 'cards',
+  status: 'stable',
+  delivery: 'package',
   description: 'How much of one machine is in use: CPU, memory and storage.',
   props: {
     name: { type: 'string', description: 'The machine.' },

@@ -1,5 +1,6 @@
 // Writes generated/ from the *.doc*.ts files of @88os/core: the docs of every component and one client
 // module per component with its examples in three languages. Runs before dev, build and check.
+import { existsSync } from 'node:fs'
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { format } from 'prettier'
@@ -17,8 +18,11 @@ export async function readComponents() {
   const folders = (await readdir(CORE, { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name)
   const components = []
   for (const slug of folders.sort()) {
-    const load = async (suffix) => (await import(new URL(`${slug}/${slug}.doc${suffix}.ts`, CORE))).doc
-    const en = await load('').catch((error) => { if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error })
+    const load = async (suffix) => {
+      const file = new URL(`${slug}/${slug}.doc${suffix}.ts`, CORE)
+      return existsSync(file) ? (await import(file)).doc : undefined
+    }
+    const en = await load('')
     if (!en) continue
     const vi = await load('.vi')
     const zh = await load('.zh')
@@ -43,17 +47,19 @@ export function previewModule({ en, vi, zh, names }) {
 
 export const pretty = async (code) => (await format(code, { parser: 'typescript', semi: false, singleQuote: true, printWidth: 90 })).trim().replace(/^;/, '')
 
-async function docsModule(components) {
+export async function docsModule(components) {
   const lines = []
   const entries = []
-  for (const [index, { slug, en, names }] of components.entries()) {
-    for (const language of LANGUAGES) {
+  for (const [index, component] of components.entries()) {
+    const { slug, en, names } = component
+    const languages = LANGUAGES.filter((language) => component[language])
+    for (const language of languages) {
       const file = `${slug}/${slug}.doc${language === 'en' ? '' : `.${language}`}.ts`
       lines.push(`import { doc as ${language}${index} } from '../../../packages/core/src/${file}'`)
     }
     const code = {}
     for (const [key, example] of Object.entries(en.examples)) code[key] = await pretty(example.code)
-    entries.push(`  { slug: '${slug}', en: en${index}, vi: vi${index}, zh: zh${index}, imports: ${JSON.stringify(importLine(names))}, code: ${JSON.stringify(code)} },`)
+    entries.push(`  { slug: '${slug}', ${languages.map((language) => `${language}: ${language}${index}`).join(', ')}, imports: ${JSON.stringify(importLine(names))}, code: ${JSON.stringify(code)} },`)
   }
   return `${HEADER}import type { ComponentEntry } from '../lib/component-entry.ts'\n${lines.join('\n')}\n\nexport const COMPONENTS: ComponentEntry[] = [\n${entries.join('\n')}\n]\n`
 }

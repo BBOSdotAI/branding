@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Logo',
+  kind: 'illustration',
   group: 'logo',
+  status: 'stable',
+  delivery: 'package',
   description: 'The dot mark and the word 88OS. font-size sets its size and color its colour.',
   props: {
     markOnly: { type: 'boolean', description: 'Only the dot mark, for a narrow place or a square. A screen reader still gets the word.' },

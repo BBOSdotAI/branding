@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readdirSync } from 'node:fs'
 import { test } from 'node:test'
-import { previewModule, readComponents } from './generate-previews.mjs'
+import { docsModule, previewModule, readComponents } from './generate-previews.mjs'
 
 const components = await readComponents()
 
@@ -23,6 +23,15 @@ test('a preview module has each example in three languages, translated or else E
   const lines = previewModule(logo).match(/^export const .*$/gm)
   assert.equal(lines.length, 3 * Object.keys(logo.en.examples).length)
   for (const key of Object.keys(logo.en.examples)) assert.ok(lines.includes(`export const vi_${key} = () => (${logo.en.examples[key].code})`), key)
+})
+
+test('a component without translations is written with its English docs only', async () => {
+  const { slug, en, names } = components.find((component) => component.slug === 'badge')
+  const component = { slug, en, names }
+  assert.match(previewModule(component), /export const vi_all = \(\) => \(<><StatusBadge/)
+  const module = await docsModule([component])
+  assert.match(module, /slug: 'badge', en: en0, imports/)
+  assert.doesNotMatch(module, /badge\.doc\.(vi|zh)\.ts/)
 })
 
 test('the import line names the component first and everything its examples use', () => {

@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Card',
+  kind: 'primitive',
   group: 'cards',
+  status: 'stable',
+  delivery: 'package',
   description: 'A block of content on its own surface: heading, description, content and actions.',
   props: {
     title: { type: 'ReactNode', description: 'The heading of the card.' },

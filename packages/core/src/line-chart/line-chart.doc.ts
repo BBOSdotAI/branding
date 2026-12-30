@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'LineChart',
+  kind: 'primitive',
   group: 'data',
+  status: 'stable',
+  delivery: 'package',
   description: 'One number over time, as a line, with the numbers in a table below it.',
   props: {
     title: { type: 'ReactNode', description: 'What is counted.' },

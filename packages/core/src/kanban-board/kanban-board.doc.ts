@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'KanbanBoard',
+  kind: 'component',
   group: 'data',
+  status: 'stable',
+  delivery: 'package',
   description: 'One column for each status, with its count. The board scrolls sideways, not the page.',
   props: {
     label: { type: 'string', description: 'Names the board for screen readers, so it is required.' },

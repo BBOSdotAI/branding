@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'SectionTitle',
+  kind: 'primitive',
   group: 'patterns',
+  status: 'stable',
+  delivery: 'package',
   description: 'Opens a part of a slide deck or an article: an eyebrow, a heading and, beside them, a pattern.',
   props: {
     title: { type: 'ReactNode', description: 'The heading.' },

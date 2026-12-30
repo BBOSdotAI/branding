@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Tag',
+  kind: 'primitive',
   group: 'badges',
+  status: 'stable',
+  delivery: 'package',
   description: 'A neutral label, such as a project, a team or a version. It also marks what is overdue.',
   props: {
     overdue: { type: 'boolean', default: 'false', description: 'Past its due date: the tag is inverted.' },

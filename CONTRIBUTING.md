@@ -44,7 +44,7 @@ pnpm --filter @88os/docs check:browser
 
 The website is in English, Vietnamese and Chinese.
 
-- A component has its docs in `<name>.doc.ts`, `<name>.doc.vi.ts` and `<name>.doc.zh.ts`.
+- A component has its docs in `<name>.doc.ts`. `<name>.doc.vi.ts` and `<name>.doc.zh.ts` are optional: without them the site shows the English docs. When you change a doc that has them, change them too.
 - When you change a section of `apps/docs/content/design.en.md`, change it in `design.vi.md` and `design.zh.md` too. A test fails until you do.
 
 If you cannot write Vietnamese or Chinese, open the pull request anyway and ask for the translation.

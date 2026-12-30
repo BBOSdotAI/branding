@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Fieldset',
+  kind: 'primitive',
   group: 'forms',
+  status: 'stable',
+  delivery: 'package',
   description: 'A named group of checkboxes or radios, in a row that wraps.',
   props: {
     legend: { type: 'ReactNode', description: 'The name of the group, always visible.' },

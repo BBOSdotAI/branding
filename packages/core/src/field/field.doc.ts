@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Field',
+  kind: 'primitive',
   group: 'forms',
+  status: 'stable',
+  delivery: 'package',
   description: 'The label, hint and error around a control. Input, Textarea and Select have it built in. className, style and hidden go to the outer element. Its children is a function, so use it in a Client Component.',
   props: {
     label: { type: 'ReactNode', description: 'The name of the control, always visible.' },

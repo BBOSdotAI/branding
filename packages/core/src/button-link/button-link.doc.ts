@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'ButtonLink',
+  kind: 'primitive',
   group: 'buttons',
+  status: 'stable',
+  delivery: 'package',
   description: 'A link with the look of a button, for going to another page.',
   props: {
     variant: { type: "'primary' | 'secondary' | 'ghost' | 'danger'", default: "'secondary'", description: 'How much the link stands out.' },

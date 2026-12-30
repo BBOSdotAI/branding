@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Skeleton',
+  kind: 'primitive',
   group: 'states',
+  status: 'stable',
+  delivery: 'package',
   description: 'Bars that hold the place of the content to come, so that the page does not jump.',
   props: {
     label: { type: 'string', description: 'What is loading, for the screen reader: "Loading tasks".' },

@@ -1,4 +1,4 @@
-// "node scripts/check-components.mjs": every component in src/ has its files, export, docs in three languages and examples.
+// "node scripts/check-components.mjs": every component in src/ has its files, export, docs and examples.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -31,7 +31,7 @@ function checkFolders(root, folders, report) {
     if (name !== '.' && !name.endsWith('.css') && !folders.includes(name.slice(2))) report('package.json', `${name} has no component folder`)
   }
   for (const folder of folders) {
-    for (const file of [`${folder}.tsx`, 'index.ts', `${folder}.test.tsx`, `${folder}.doc.ts`, `${folder}.doc.vi.ts`, `${folder}.doc.zh.ts`]) {
+    for (const file of [`${folder}.tsx`, 'index.ts', `${folder}.test.tsx`, `${folder}.doc.ts`]) {
       if (!existsSync(join(root, 'src', folder, file))) report(`src/${folder}`, `missing ${file}`)
     }
     const entry = exports[`./${folder}`]

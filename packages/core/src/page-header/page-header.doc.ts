@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'PageHeader',
+  kind: 'primitive',
   group: 'navigation',
+  status: 'stable',
+  delivery: 'package',
   description: 'Opens the content of a page: its title, a small note or the actions, and a row of filters.',
   props: {
     title: { type: 'ReactNode', description: 'The h1 of the page.' },

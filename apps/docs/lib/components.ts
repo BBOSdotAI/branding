@@ -12,5 +12,5 @@ export const componentGroups = () => GROUPS
   .map((group) => ({ group, components: COMPONENTS.filter(({ en }) => en.group === group).sort((a, b) => a.en.name.localeCompare(b.en.name)) }))
   .filter(({ components }) => components.length)
 
-/** The strings of a component in the language of the page. */
-export const componentDoc = (entry: ComponentEntry, locale: Locale) => locale === 'en' ? entry.en : entry[locale]
+/** The strings of a component in the language of the page, or else in English. */
+export const componentDoc = (entry: ComponentEntry, locale: Locale) => entry[locale] ?? entry.en

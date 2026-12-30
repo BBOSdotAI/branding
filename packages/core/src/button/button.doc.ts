@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Button',
+  kind: 'primitive',
   group: 'buttons',
+  status: 'stable',
+  delivery: 'package',
   description: 'An action the person can take.',
   props: {
     variant: { type: "'primary' | 'secondary' | 'ghost' | 'danger'", default: "'secondary'", description: 'How much the action stands out. Danger is for what cannot be undone.' },

@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Radio',
+  kind: 'primitive',
   group: 'forms',
+  status: 'stable',
+  delivery: 'package',
   description: 'One choice of a few. className, style and hidden go to the label around it, ref and every other prop to the input.',
   props: {
     label: { type: 'ReactNode', description: 'The text beside the circle. It is its name, and a press on it chooses it.' },

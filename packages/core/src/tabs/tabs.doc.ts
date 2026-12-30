@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Tabs',
+  kind: 'primitive',
   group: 'navigation',
+  status: 'stable',
+  delivery: 'package',
   description: 'Another view of the same data: one panel at a time, chosen from a row of tabs.',
   props: {
     tabs: { type: '{ value, label, content }[]', description: 'One tab and its panel each. A panel that is not shown is not on the page, so what was typed in it is lost.' },

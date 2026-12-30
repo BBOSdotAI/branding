@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Table',
+  kind: 'primitive',
   group: 'data',
+  status: 'stable',
+  delivery: 'package',
   description: 'Compares many columns. A wide table scrolls inside its own frame.',
   props: {
     label: { type: 'string', description: 'Names the frame for screen readers, so it is required.' },

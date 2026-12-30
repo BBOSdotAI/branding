@@ -29,7 +29,8 @@ const CASES = {
   'a loose file with its own export': [({ edit }) => edit('package.json', '"./styles.css"', '"./toast": {}, "./styles.css"'), /\.\/toast has no component folder/],
   'an export without types': [({ edit }) => edit('package.json', '"types": "./dist/button/index.d.ts",', ''), /no export for \.\/button/],
   'a doc name that is not a component': [({ edit }) => edit('src/badge/badge.doc.ts', "name: 'StatusBadge'", "name: 'Status'"), /does not export a component Status/],
-  'a missing file': [({ root }) => rmSync(join(root, 'src/button/button.doc.vi.ts')), /src\/button: missing button\.doc\.vi\.ts/],
+  'a missing file': [({ root }) => rmSync(join(root, 'src/button/button.test.tsx')), /src\/button: missing button\.test\.tsx/],
+  'a doc without a kind': [({ edit }) => edit('src/button/button.doc.ts', "  kind: 'primitive',\n", ''), /button\.doc\.ts: .*kind/],
   'a name that is not kebab-case': [({ root }) => writeFileSync(join(root, 'src/theme/Bad_Name.ts'), ''), /Bad_Name\.ts: name is not kebab-case/],
   'a file over 200 lines': [({ root }) => writeFileSync(join(root, 'src/theme/long.ts'), '//\n'.repeat(201)), /long\.ts: over 200 lines/],
   'no export in package.json': [({ edit }) => edit('package.json', '"./button"', '"./other"'), /no export for \.\/button/],
@@ -50,6 +51,12 @@ test('the package as it is has no errors', async (t) => {
 for (const [name, [break_, expected]] of Object.entries(CASES)) {
   test(`fails on ${name}`, async (t) => assert.match(await errorsAfter(t, break_), expected))
 }
+
+test('accepts a component with docs in English only', async (t) => {
+  assert.equal(await errorsAfter(t, ({ root }) => {
+    for (const language of ['vi', 'zh']) rmSync(join(root, `src/button/button.doc.${language}.ts`))
+  }), '')
+})
 
 // What a likely next component does, and must not be an error.
 test('accepts a renamed export, a constant, a picked React prop and a snapshot folder', async (t) => {

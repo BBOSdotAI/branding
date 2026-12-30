@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Dialog',
+  kind: 'primitive',
   group: 'overlays',
+  status: 'stable',
+  delivery: 'package',
   description: 'A question before an action that is hard to undo, or a short form.',
   props: {
     title: { type: 'ReactNode', description: 'Names the dialog for screen readers, so it is required.' },

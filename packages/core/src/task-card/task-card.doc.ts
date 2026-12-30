@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'TaskCard',
+  kind: 'component',
   group: 'cards',
+  status: 'stable',
+  delivery: 'package',
   description: 'One task: ID, title, owner, priority, due date and status. The child is the title as a link, and it covers the card.',
   props: {
     taskId: { type: 'string', description: 'The ID people say when they talk about the task.' },

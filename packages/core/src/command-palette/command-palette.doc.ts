@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'CommandPalette',
+  kind: 'primitive',
   group: 'overlays',
+  status: 'stable',
+  delivery: 'package',
   description: 'Search and run a command from the keyboard, opened with Ctrl K or ⌘K.',
   props: {
     groups: { type: '{ label, items: { id, label, detail?, shortcut? }[] }[]', description: 'The commands, under headings. Each id is used once. A shortcut is shown only: the palette does not bind it.' },

@@ -55,7 +55,7 @@ export default async function ComponentPage({ params }: PageProps<'/[locale]/com
         <h2>{t('page.examples')}</h2>
         {Object.entries(entry.code).map(([key, code]) => {
           const Example = previews[`${locale}_${key}`]
-          const title = locale === 'en' ? entry.en.examples[key].title : entry[locale].examples[key]
+          const title = (locale !== 'en' && entry[locale]?.examples[key]) || entry.en.examples[key].title
           return (
             <div key={key} {...stylex.props(styles.example)}>
               <h3 {...stylex.props(styles.title)}>{title}</h3>

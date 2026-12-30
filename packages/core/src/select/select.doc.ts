@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Select',
+  kind: 'primitive',
   group: 'forms',
+  status: 'stable',
+  delivery: 'package',
   description: 'One choice from a list, with the select of the browser. Put option elements inside. className, style and hidden go to the outer element, ref and every other prop to the select.',
   props: {
     label: { type: 'ReactNode', description: 'The name of the field, always visible.' },

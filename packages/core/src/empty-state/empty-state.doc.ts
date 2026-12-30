@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'EmptyState',
+  kind: 'primitive',
   group: 'states',
+  status: 'stable',
+  delivery: 'package',
   description: 'Stands where the content would be: nothing there yet, or it did not load.',
   props: {
     title: { type: 'ReactNode', description: 'What happened, in a few words.' },

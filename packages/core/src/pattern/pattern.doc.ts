@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Pattern',
+  kind: 'illustration',
   group: 'patterns',
+  status: 'stable',
+  delivery: 'package',
   description: 'Six pixel patterns for a cover, a slide or a section divider. Each one has one meaning.',
   props: {
     name: { type: "'matrix' | 'field' | 'dither' | 'orbital' | 'radial' | 'cluster'", description: 'matrix is structure, field intelligence, dither computation, orbital orchestration, radial distribution, cluster collaboration.' },

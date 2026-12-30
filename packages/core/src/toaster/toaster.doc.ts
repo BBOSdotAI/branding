@@ -2,7 +2,10 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'Toaster',
+  kind: 'primitive',
   group: 'overlays',
+  status: 'stable',
+  delivery: 'package',
   description: 'Says that something has just finished. Put <Toaster /> on the page once, then call toast({ title, description }) from client code.',
   props: {
     dismissLabel: { type: 'string', default: "'Dismiss'", description: 'Your own words on the button that closes a toast.' },
