@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'How far a run is, in steps that are really finished.',
+  keywords: 'progress bar, steps',
   whenToUse: ['For a run with a known number of steps, when how far it is matters more than what it did.'],
   whenNotToUse: ['To show each step, who took it and why it stopped: use a RunTimeline.', 'When the total is not known: use an AgentStatus.'],
   related: ['component/task-card', 'screen/ai-chat', 'component/run-timeline', 'component/agent-status'],

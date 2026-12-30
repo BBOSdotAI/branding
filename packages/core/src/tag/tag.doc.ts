@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'A neutral label, such as a project, a team or a version. It also marks what is overdue.',
+  keywords: 'chip, label',
   related: ['component/badge', 'component/priority-tag'],
   props: {
     overdue: { type: 'boolean', default: 'false', description: 'Past its due date: the tag is inverted.' },

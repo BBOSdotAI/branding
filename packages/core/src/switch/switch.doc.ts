@@ -7,6 +7,7 @@ export const doc = {
   status: 'experimental',
   delivery: 'package',
   description: 'Turns one setting on or off, and the change counts at once. className, style and hidden go to the label around it, ref and every other prop to the input.',
+  keywords: 'toggle, on off',
   whenToUse: ['A setting that works as soon as it is turned, such as pausing an agent.'],
   whenNotToUse: ['In a form with a save button: use a Checkbox.', 'To choose one of a few: use Radio.'],
   related: ['primitive/checkbox', 'primitive/radio'],

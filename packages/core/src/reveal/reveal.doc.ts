@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'The children rise one after another: at once when in view, otherwise when scrolled into view. For marketing pages.',
+  keywords: 'scroll animation, fade in',
   related: ['motion/particle-canvas', 'screen/landing-hero'],
   props: {},
   guidelines: {

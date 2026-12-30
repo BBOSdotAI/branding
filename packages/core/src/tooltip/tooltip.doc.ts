@@ -7,6 +7,7 @@ export const doc = {
   status: 'experimental',
   delivery: 'package',
   description: 'A few extra words beside a control, shown when the pointer rests on it or the keyboard reaches it.',
+  keywords: 'hint, help',
   whenToUse: ['A short hint that people can do without, such as what an icon button does.'],
   whenNotToUse: ['For what the person must know: write it on the page.', 'For links, buttons or fields: use a Popover.'],
   related: ['primitive/popover', 'primitive/button'],

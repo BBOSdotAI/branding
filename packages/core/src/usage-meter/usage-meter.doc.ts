@@ -7,6 +7,7 @@ export const doc = {
   status: 'experimental',
   delivery: 'package',
   description: 'How much of the context of a model is used and by what, how much is left, and what it has cost.',
+  keywords: 'token usage, context window, cost, budget, quota',
   whenToUse: ['Beside a chat or a run, where the person can still do something about it: take out a file, start again.'],
   whenNotToUse: ['For the processor, memory and storage of a machine: use a CloudComputerCard.', 'For steps that are done: use TaskProgress.', 'For use over time: use a LineChart.'],
   related: ['component/cloud-computer-card', 'component/chat-composer', 'primitive/kpi-tile'],

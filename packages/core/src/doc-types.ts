@@ -11,6 +11,8 @@ export type ResourceDoc = {
   /** package: imported from @88os/core. copy: "88os add" writes its files into the project. */
   delivery: 'package' | 'copy'
   description: string
+  /** Other names that people search for, in English: "modal, popup". */
+  keywords?: string
   whenToUse?: string[]
   whenNotToUse?: string[]
   aiNotes?: string[]

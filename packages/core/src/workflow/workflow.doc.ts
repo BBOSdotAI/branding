@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'One trigger, a few agents that work at the same time, one result, joined by lines. In a narrow place it stacks.',
+  keywords: 'diagram, graph, pipeline',
   whenToUse: ['To explain at a glance what starts a run, which agents work and what comes out.'],
   whenNotToUse: ['For what happened in one run, and when: use a RunTimeline.', 'For several stages: use a diagram tool.'],
   related: ['component/agent-node', 'screen/landing-hero', 'component/run-timeline'],

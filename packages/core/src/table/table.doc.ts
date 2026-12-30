@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'Compares many columns. A wide table scrolls inside its own frame.',
+  keywords: 'data grid',
   related: ['primitive/dense-list', 'screen/run-history'],
   props: {
     label: { type: 'string', description: 'Names the frame for screen readers, so it is required.' },

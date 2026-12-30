@@ -8,6 +8,8 @@ export type CardItem = {
   href: string
   name: string
   description: string
+  /** Other names for it, for the search. Not shown. */
+  keywords?: string
   kind: string
   group: string
   preview: CardPreview

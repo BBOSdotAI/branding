@@ -18,6 +18,7 @@ export async function libraryCards(items: Item[], locale: Locale, withKind = fal
       href: itemPath(item),
       name,
       description,
+      keywords: doc.keywords,
       kind: doc.kind,
       group: doc.group,
       lang: englishOnly ? 'en' : undefined,

@@ -11,6 +11,7 @@ export const doc = {
   status: 'experimental',
   delivery: 'package',
   description: 'The versions of one piece of work, who decided on each, and why one was sent back. The reason stands between the version it is about and the one that answers it.',
+  keywords: 'version history, revisions, feedback',
   whenToUse: ['For work that an agent makes and a person checks, when it can go back and forth.'],
   whenNotToUse: ['For one action that needs permission: use an ApprovalCard.', 'For everything that happened in a run: use a RunTimeline.'],
   related: ['component/approval-card', 'component/run-timeline', 'component/artifact-row'],

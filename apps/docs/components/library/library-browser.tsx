@@ -34,7 +34,7 @@ function Browser({ groups, kinds = [], topics = [], filters, onChange }: Lists &
   const found = groups
     .map((group) => ({
       ...group,
-      items: group.items.filter((item) => (!kind || item.kind === kind) && (!topic || item.group === topic) && matchesSearch(query, `${item.name} ${item.description} ${group.title ?? ''}`)),
+      items: group.items.filter((item) => (!kind || item.kind === kind) && (!topic || item.group === topic) && matchesSearch(query, `${item.name} ${item.description} ${item.keywords ?? ''} ${group.title ?? ''}`)),
     }))
     .filter(({ items }) => items.length)
   const count = found.reduce((total, { items }) => total + items.length, 0)

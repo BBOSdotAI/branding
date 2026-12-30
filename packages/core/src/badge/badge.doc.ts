@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'The status of a task.',
+  keywords: 'status chip, pill, label',
   whenToUse: ['Wherever a task shows where its work stands.'],
   whenNotToUse: ['For what an agent is doing: use an AgentStatus.', 'For how much a task matters: use a PriorityTag.'],
   related: ['component/agent-status', 'component/priority-tag', 'primitive/tag', 'component/task-card'],

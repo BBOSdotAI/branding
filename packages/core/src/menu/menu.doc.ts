@@ -7,6 +7,7 @@ export const doc = {
   status: 'experimental',
   delivery: 'package',
   description: 'A list of actions that opens from a button.',
+  keywords: 'dropdown, actions',
   whenToUse: ['Three or more actions on one thing, when the most used one already has its own button.'],
   whenNotToUse: ['To choose a value in a form: use a Select.', 'For fields or longer text: use a Popover.', 'For one or two actions: show the buttons.'],
   related: ['primitive/button', 'primitive/popover', 'primitive/command-palette'],

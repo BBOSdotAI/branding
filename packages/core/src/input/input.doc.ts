@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'One line of text the person types. className, style and hidden go to the outer element, ref and every other prop to the input.',
+  keywords: 'text field',
   related: ['primitive/textarea', 'primitive/select', 'primitive/field', 'screen/login'],
   props: {
     label: { type: 'ReactNode', description: 'The name of the field, always visible.' },

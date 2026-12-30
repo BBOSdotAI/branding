@@ -23,7 +23,7 @@ export async function GET(_request: Request, { params }: RouteContext<'/[locale]
       label: t(`library.kinds.${kind}.title`),
       items: items.map((item) => {
         const { name, description } = itemText(item, locale)
-        return { id: itemPath(item), label: name, keywords: `${description} ${item.slug} ${t(`library.groups.${item.doc.group}.title`)}` }
+        return { id: itemPath(item), label: name, keywords: `${description} ${item.slug} ${item.doc.keywords ?? ''} ${t(`library.groups.${item.doc.group}.title`)}` }
       }),
     })),
     {

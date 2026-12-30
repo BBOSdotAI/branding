@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'Stands where the content would be: nothing there yet, or it did not load.',
+  keywords: 'no data, blank, error',
   related: ['primitive/skeleton', 'screen/run-history'],
   props: {
     title: { type: 'ReactNode', description: 'What happened, in a few words.' },

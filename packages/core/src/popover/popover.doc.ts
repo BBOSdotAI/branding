@@ -7,6 +7,7 @@ export const doc = {
   status: 'experimental',
   delivery: 'package',
   description: 'A small panel beside the button that opens it, for a few controls or details. The page behind stays in use.',
+  keywords: 'popup, dropdown, filter',
   whenToUse: ['A few filters or settings that count at once.', 'Details that most people do not need.'],
   whenNotToUse: ['For a question that must be answered, or text that must not be lost: use a Dialog.', 'For a list of actions: use a Menu.', 'For a few words only: use a Tooltip.'],
   related: ['primitive/dialog', 'primitive/menu', 'primitive/tooltip'],

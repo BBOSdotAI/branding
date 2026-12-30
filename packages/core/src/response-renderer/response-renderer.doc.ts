@@ -9,6 +9,7 @@ export const doc = {
   status: 'experimental',
   delivery: 'package',
   description: 'The answer of an agent, also while it still arrives. It takes blocks of text, code, quotes and artifacts, and never a string of HTML.',
+  keywords: 'markdown, answer, message, streaming',
   whenToUse: ['For an answer in a chat, or the text result of a run.'],
   whenNotToUse: ['For the steps on the way to the answer: use a RunTimeline.', 'For the list of files a run made: use ArtifactRow by itself.'],
   related: ['component/chat-composer', 'component/artifact-row', 'component/tool-call'],

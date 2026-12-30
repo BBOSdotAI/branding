@@ -7,6 +7,7 @@ export const doc = {
   status: 'experimental',
   delivery: 'package',
   description: 'A person or an agent as a small picture, or as initials when there is none. A person is round, an agent is square.',
+  keywords: 'profile picture, user, initials',
   whenToUse: ['Who made, sent or decided something, next to the name.'],
   whenNotToUse: ['As the only sign of who it is, when the name fits.', 'For the brand: use the Logo.'],
   related: ['component/agent-card', 'illustration/logo'],

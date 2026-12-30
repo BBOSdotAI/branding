@@ -11,6 +11,7 @@ export const doc = {
   status: 'experimental',
   delivery: 'package',
   description: 'What the agents did in a run, step by step, and where it stands now. A step that waits for a person stands out more than one that runs.',
+  keywords: 'activity, log, history, steps, trace',
   whenToUse: ['On the page of one run, for the person who follows it or has to find out why it stopped.'],
   whenNotToUse: ['To show agents that work side by side: use a Workflow.', 'For the versions of one document: use a ReviewTrail.', 'For how far a run is: use TaskProgress.'],
   related: ['component/tool-call', 'component/review-trail', 'component/workflow', 'component/task-progress'],

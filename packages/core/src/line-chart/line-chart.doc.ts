@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'One number over time, as a line, with the numbers in a table below it.',
+  keywords: 'graph, trend, analytics',
   related: ['primitive/kpi-tile', 'primitive/table', 'screen/task-dashboard'],
   props: {
     title: { type: 'ReactNode', description: 'What is counted.' },

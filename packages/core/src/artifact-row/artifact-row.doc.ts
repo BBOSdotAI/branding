@@ -7,6 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'A file an agent made: name, author and version. The whole row is one link. Put rows in an ArtifactList.',
+  keywords: 'file, attachment, document',
   whenToUse: ['For the files a run leaves behind, each opening on its own page.'],
   whenNotToUse: ['For links that are not files: use a DenseList.', 'For the versions of one document: use a ReviewTrail.'],
   related: ['component/approval-card', 'screen/ai-chat', 'component/response-renderer', 'component/review-trail'],

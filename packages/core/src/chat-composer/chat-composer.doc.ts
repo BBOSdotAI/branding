@@ -9,6 +9,7 @@ export const doc = {
   status: 'experimental',
   delivery: 'package',
   description: 'Where a person gives an agent a task: the text, files, the model, and what the agent may do. Sends once, and stops an answer that runs.',
+  keywords: 'prompt, message box, chat input, model selector',
   whenToUse: ['Under a chat with an agent, or to start a run with a written task.'],
   whenNotToUse: ['For a comment between people, or a form with fixed fields: use a Textarea.', 'To search or run a command: use a CommandPalette.'],
   related: ['component/response-renderer', 'component/usage-meter', 'component/approval-card'],

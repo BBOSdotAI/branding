@@ -36,6 +36,10 @@ test('Ctrl K finds an item without accents and opens its page; the index loads o
   assert.ok((await options(page).allTextContents()).includes('StatusBadge'))
   await page.getByRole('combobox').fill('input') // also in the text of Checkbox, which is higher in the list
   assert.equal(await options(page).first().textContent(), 'Input')
+  for (const [other, name] of [['dropdown', 'Menu'], ['Modal', 'Dialog'], ['toggle', 'Switch'], ['context window', 'UsageMeter']]) {
+    await page.getByRole('combobox').fill(other)
+    assert.ok((await options(page).allTextContents()).includes(name), other)
+  }
   await page.getByRole('combobox').fill('dang nhap')
   assert.equal(await options(page).first().textContent(), 'Đăng nhập')
   await page.keyboard.press('Enter')

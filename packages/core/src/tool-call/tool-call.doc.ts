@@ -7,6 +7,7 @@ export const doc = {
   status: 'experimental',
   delivery: 'package',
   description: 'Which tool an agent called, and what came of it. One line, which opens to show what went in and what came out.',
+  keywords: 'function call, execution, trace',
   whenToUse: ['In a run, for each call of a tool, an API or another agent.'],
   whenNotToUse: ['For what the agent prepared for a person: use an ArtifactRow.', 'Before a call that needs permission: use an ApprovalCard.'],
   related: ['component/run-timeline', 'component/approval-card', 'component/agent-status'],

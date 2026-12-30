@@ -20,7 +20,7 @@ A form control has an element around it for layout. `className`, `style` and `hi
    - `index.ts`: `export { Name, type NameProps } from './<name>.tsx'`
    - `<name>.test.tsx`: what the person and the screen reader get, not class names.
    - `<name>.doc.ts`: `satisfies ComponentDoc`. List every prop of the component's own. `kind` is its place in the library: a primitive is a basic control or container, a component is made for work with agents and tasks.
-     `related` names other items as `kind/slug`. `playground` is one element of the component and the props that the reader can change on its page.
+     `whenToUse` and `whenNotToUse` help a person and an AI to choose; `keywords` are other names that people search for, such as "modal". `related` names other items as `kind/slug`. `playground` is one element of the component and the props that the reader can change on its page.
    - `<name>.doc.vi.ts` and `<name>.doc.zh.ts`, optional: without them the site shows the English docs. `satisfies Translation<typeof english>`. Words of the site are in `../apps/docs/messages/`. For an example that shows words, add `previews`: the same code with them translated, also the words the component writes by itself. The docs site shows it next to the English code.
 2. Add `export * from './<name>/index.ts'` to `core/src/index.ts`.
 3. Add `"./<name>": { "types": "./dist/<name>/index.d.ts", "default": "./dist/<name>/index.js" }` to `exports` in `core/package.json`.
