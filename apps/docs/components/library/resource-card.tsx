@@ -8,6 +8,8 @@ export type CardItem = {
   href: string
   name: string
   description: string
+  kind: string
+  group: string
   preview: CardPreview
   /** Words of the kind, and of the status when it is not stable. */
   tags: string[]

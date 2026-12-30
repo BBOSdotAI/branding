@@ -43,7 +43,7 @@ export default async function KindPage({ params }: PageProps<'/[locale]/library/
         <Breadcrumbs links={[{ href: LIBRARY, title: t('nav') }]} />
         <PageHeader title={t(`kinds.${kind}.title`)} description={t(`kinds.${kind}.description`)} />
       </div>
-      <LibraryBrowser groups={groups} />
+      <LibraryBrowser groups={groups} topics={isLong(items) ? byGroup(items).map(({ group }) => ({ value: group, label: t(`groups.${group}.title`) })) : undefined} />
     </Stack>
   )
 }

@@ -11,6 +11,15 @@
     "footer": "页脚",
     "language": "语言"
   },
+  "search": {
+    "open": "搜索",
+    "label": "搜索本站",
+    "placeholder": "搜索资源库和文档",
+    "none": "没有找到",
+    "loading": "正在加载",
+    "failed": "搜索未能加载。请关闭后重试。",
+    "close": "关闭"
+  },
   "sections": {
     "library": {
       "title": "资源库",
@@ -158,7 +167,12 @@
     "count": "{count} 项",
     "none": "没有找到",
     "noneText": "没有与“{query}”匹配的内容。请换一个词试试。",
-    "clear": "清除搜索",
+    "noneFilters": "没有符合这些筛选条件的内容。",
+    "clear": "显示全部",
+    "kind": "类型",
+    "allKinds": "全部类型",
+    "topic": "主题",
+    "allTopics": "全部主题",
     "kinds": {
       "primitive": {
         "title": "基础组件",

@@ -5,11 +5,13 @@ import { byKind, ITEMS, itemPath } from '../lib/resources.ts'
 import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
 
 const LOCALES = ['en', 'vi', 'zh']
+// Not every li: a preview can have a list of its own.
+const CARD = 'main section li:has(> div > a[href*="/library/"])'
 
 for (const locale of LOCALES) {
   test(`${locale}/library: every item is listed, and the search narrows the list`, async (t) => {
     const page = await openPage(t, `/${locale}/library`)
-    const cards = page.locator('main section li')
+    const cards = page.locator(CARD)
     assert.equal(await cards.count(), ITEMS.length)
     assert.deepEqual(await axeViolations(page), [])
     const search = page.locator('main input[type=search]')
@@ -33,7 +35,7 @@ test('every kind has a list with its items, and the preview of a card takes no f
     const links = await page.locator('main section li a[href^="/en/library/"]').evaluateAll((elements) => elements.map((element) => element.getAttribute('href')))
     assert.deepEqual(links.sort(), items.map((item) => `/en${itemPath(item)}`).sort())
     assert.deepEqual(await axeViolations(page), [], kind)
-    await page.locator('main input[type=search]').focus()
+    await page.locator('main :is(input[type=search], select)').last().focus()
     await page.keyboard.press('Tab')
     assert.equal(await page.evaluate(() => document.activeElement.closest('[inert]') === null && document.activeElement.matches('main section li a')), true, kind)
   }

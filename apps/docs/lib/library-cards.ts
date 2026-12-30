@@ -18,6 +18,8 @@ export async function libraryCards(items: Item[], locale: Locale, withKind = fal
       href: itemPath(item),
       name,
       description,
+      kind: doc.kind,
+      group: doc.group,
       lang: englishOnly ? 'en' : undefined,
       tags: [...(withKind ? [t(`kinds.${doc.kind}.title`)] : []), ...(doc.status === 'stable' ? [] : [t(`status.${doc.status}`)])],
       preview: entry

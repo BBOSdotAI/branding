@@ -11,6 +11,15 @@
     "footer": "Cuối trang",
     "language": "Ngôn ngữ"
   },
+  "search": {
+    "open": "Tìm kiếm",
+    "label": "Tìm trong trang",
+    "placeholder": "Tìm trong thư viện và tài liệu",
+    "none": "Không tìm thấy",
+    "loading": "Đang tải",
+    "failed": "Chưa tải được phần tìm kiếm. Hãy đóng lại và thử lần nữa.",
+    "close": "Đóng"
+  },
   "sections": {
     "library": {
       "title": "Thư viện",
@@ -158,7 +167,12 @@
     "count": "{count} mục",
     "none": "Không tìm thấy",
     "noneText": "Không có mục nào khớp với “{query}”. Hãy thử từ khác.",
-    "clear": "Xóa tìm kiếm",
+    "noneFilters": "Không có mục nào khớp với bộ lọc này.",
+    "clear": "Xem tất cả",
+    "kind": "Loại",
+    "allKinds": "Mọi loại",
+    "topic": "Chủ đề",
+    "allTopics": "Mọi chủ đề",
     "kinds": {
       "primitive": {
         "title": "Thành phần cơ bản",

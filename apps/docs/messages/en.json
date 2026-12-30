@@ -11,6 +11,15 @@
     "footer": "Footer",
     "language": "Language"
   },
+  "search": {
+    "open": "Search",
+    "label": "Search the site",
+    "placeholder": "Search the library and the docs",
+    "none": "Nothing found",
+    "loading": "Loading",
+    "failed": "The search did not load. Close it and try again.",
+    "close": "Close"
+  },
   "sections": {
     "library": {
       "title": "Library",
@@ -158,7 +167,12 @@
     "count": "{count, plural, one {# item} other {# items}}",
     "none": "Nothing found",
     "noneText": "Nothing matches “{query}”. Try another word.",
-    "clear": "Clear search",
+    "noneFilters": "No item fits these filters.",
+    "clear": "Show everything",
+    "kind": "Kind",
+    "allKinds": "All kinds",
+    "topic": "Topic",
+    "allTopics": "All topics",
     "kinds": {
       "primitive": {
         "title": "Primitives",

@@ -1,9 +1,10 @@
 import { ButtonLink, Logo, TopBar } from '@88os/core'
 import * as stylex from '@stylexjs/stylex'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { LanguageMenu } from '@/components/language-menu'
 import { MobileMenu } from '@/components/mobile-menu'
 import { SectionLinks } from '@/components/section-links'
+import { SiteSearch } from '@/components/site-search'
 import { Link } from '@/i18n/navigation'
 import { GET_STARTED } from '@/lib/site'
 import { media } from '../lib/breakpoints.stylex.ts'
@@ -31,6 +32,7 @@ export function SiteHeader() {
       </nav>
       <div {...stylex.props(styles.actions)}>
         <ButtonLink render={<Link href={GET_STARTED} />} {...stylex.props(styles.start)}>{t('site.getStarted')}</ButtonLink>
+        <SiteSearch key={useLocale()} />
         <LanguageMenu />
         <MobileMenu />
       </div>
