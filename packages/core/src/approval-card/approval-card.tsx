@@ -1,25 +1,25 @@
 'use client'
 
 import * as stylex from '@stylexjs/stylex'
-import { useId, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
+import { useId, type ComponentProps, type ReactNode } from 'react'
 import { AgentStatus } from '../agent-status/agent-status.tsx'
-import { Button } from '../button/button.tsx'
+import type { Answer } from '../answer.ts'
 import { cardStyles } from '../card-styles.ts'
 import { classNames } from '../class-names.ts'
+import { DECISION_LABELS, DecisionBar } from '../decision-bar.tsx'
 import type { DialogProps } from '../dialog/dialog.tsx'
 import { factsStyles } from '../facts-styles.ts'
 import { hasContent } from '../has-content.ts'
-import { color, type } from '../theme/tokens.stylex.ts'
-import { RejectDialog } from './reject-dialog.tsx'
-import { useDecision, type Answer, type Id } from './use-decision.ts'
+import { type } from '../theme/tokens.stylex.ts'
+import { useDecision, type Id } from '../use-decision.ts'
 
 const styles = stylex.create({
   state: { fontSize: type['--os-size-ui'] },
   word: { boxSizing: 'border-box' },
-  error: { boxSizing: 'border-box', margin: 0, color: color['--os-danger'], fontSize: type['--os-size-ui'] },
 })
 
 const LABELS = {
+  ...DECISION_LABELS,
   pending: 'Approval required',
   approved: 'Approved',
   rejected: 'Rejected',
@@ -28,16 +28,7 @@ const LABELS = {
   permission: 'Permission',
   expires: 'Expires',
   decidedBy: 'Decided by',
-  reason: 'Reason',
   prepared: 'What the agent prepared',
-  approve: 'Approve',
-  approving: 'Approving',
-  reject: 'Reject',
-  rejecting: 'Rejecting',
-  rejectTitle: 'Reject request',
-  rejectHint: 'The agent will not do this. It gets your reason.',
-  cancel: 'Cancel',
-  error: 'Could not send the decision. Check your connection and try again.',
 }
 
 export type ApprovalStatus = 'pending' | 'approved' | 'rejected' | 'expired'
@@ -82,30 +73,12 @@ export function ApprovalCard(props: ApprovalCardProps) {
 
 function Request({
   requestId, revision, action, requestedBy, permission, expires, status = 'pending', decidedBy, reason, primary = true, children, icon, labels,
-  titleAs: Heading = 'h3', container, onApprove, onReject, className, decision: { sending, refusal, send }, ...props
+  titleAs: Heading = 'h3', container, onApprove, onReject, className, decision, ...props
 }: ApprovalCardProps & { decision: ReturnType<typeof useDecision> }) {
   const text = { ...LABELS, ...labels }
   const actionId = `${useId()}-action`
-  const [rejecting, setRejecting] = useState(false)
-  const seen = useRef(revision) // the request can change while the person types
-  const draft = useRef('') // out here: the dialog goes away while the next revision loads
   const Subheading = Heading === 'h2' ? 'h3' : 'h4'
   const facts = [[text.requestedBy, requestedBy], [text.permission, permission], [text.expires, expires], [text.decidedBy, decidedBy], [text.reason, reason]]
-  const locked = { 'aria-disabled': sending ? true : undefined, 'aria-describedby': actionId }
-
-  // A dialog whose button went away must not come back by itself.
-  if (rejecting && !(status === 'pending' && onReject)) setRejecting(false)
-
-  // A held Enter repeats the click.
-  function once(event: KeyboardEvent) {
-    if (event.repeat) event.preventDefault()
-  }
-
-  function openDialog(open: boolean) {
-    if (open && sending) return
-    if (open) seen.current = revision
-    setRejecting(open)
-  }
 
   return (
     <article aria-labelledby={actionId} {...props} className={classNames(stylex.props(cardStyles.card).className, className)}>
@@ -121,40 +94,17 @@ function Request({
       </dl>
       {hasContent(children) && <Subheading {...stylex.props(cardStyles.mono, cardStyles.eyebrow)}>{text.prepared}</Subheading>}
       {children}
-      {status === 'pending' && (onApprove || onReject) && (
-        <>
-          {refusal && <div {...stylex.props(styles.error)} role="alert">{refusal}</div>}
-          <div {...stylex.props(cardStyles.row)}>
-            {onApprove && (
-              <Button
-                variant={primary ? 'primary' : 'secondary'}
-                loading={sending === 'approve'}
-                {...locked}
-                onKeyDown={once}
-                // The second click of a double click can land on the next request of a queue.
-                onClick={(event) => { if (event.detail < 2) send('approve', revision, () => onApprove(requestId, revision)) }}
-              >
-                {sending === 'approve' ? text.approving : text.approve}
-              </Button>
-            )}
-            {onReject && (
-              <RejectDialog
-                text={text}
-                draft={draft}
-                container={container}
-                open={rejecting}
-                onOpenChange={openDialog}
-                trigger={<Button loading={sending === 'reject'} {...locked}>{sending === 'reject' ? text.rejecting : text.reject}</Button>}
-                onReason={(typed) => {
-                  setRejecting(false)
-                  const revisionSeen = seen.current
-                  send('reject', revisionSeen, () => onReject(requestId, revisionSeen, typed))
-                }}
-              />
-            )}
-          </div>
-        </>
-      )}
+      <DecisionBar
+        decision={decision}
+        revision={revision}
+        pending={status === 'pending'}
+        primary={primary}
+        describedBy={actionId}
+        text={text}
+        container={container}
+        onApprove={onApprove && ((seen) => onApprove(requestId, seen))}
+        onReject={onReject && ((seen, typed) => onReject(requestId, seen, typed))}
+      />
     </article>
   )
 }

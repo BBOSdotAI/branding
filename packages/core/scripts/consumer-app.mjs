@@ -10,6 +10,7 @@ import { AGENTS_PAGE } from './consumer-agents-page.mjs'
 import { APPROVAL_FILES } from './consumer-approvals-page.mjs'
 import { BRAND_FILES } from './consumer-brand-page.mjs'
 import { CARDS_PAGE, PASSED_FILES } from './consumer-cards-page.mjs'
+import { CONTROLS_FILES } from './consumer-controls-page.mjs'
 import { DATA_FILES } from './consumer-data-page.mjs'
 import { MOTION_FILES } from './consumer-motion-page.mjs'
 import { COLOUR_FIELD, FORMS_PAGE, NAV_FILES } from './consumer-forms-page.mjs'
@@ -17,6 +18,7 @@ import { NAVIGATION_PAGE } from './consumer-navigation-page.mjs'
 import { OVERLAY_FILES } from './consumer-overlays-page.mjs'
 import { PALETTE_FILES } from './consumer-palette-page.mjs'
 import { PROBE_FILES } from './consumer-probe-page.mjs'
+import { RUNS_FILES } from './consumer-runs-page.mjs'
 import { WORKFLOW_FILES } from './consumer-workflow-page.mjs'
 
 export { PROBE } from './consumer-probe-page.mjs'
@@ -67,11 +69,16 @@ export default function Page() {
   ...OVERLAY_FILES,
   ...PALETTE_FILES,
   ...DATA_FILES,
+  ...CONTROLS_FILES,
+  ...RUNS_FILES,
   ...BRAND_FILES,
   ...WORKFLOW_FILES,
   ...MOTION_FILES,
   ...PASSED_FILES,
-  'app/hidden/page.tsx': `import { AgentCard, AgentNode, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Button, ButtonLink, Card, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, PageHeader, ParticleCanvas, Pattern, PriorityTag, Radio, Reveal, SectionTitle, Skeleton, StatusBadge, Table, Tabs, Tag, TaskCard, TaskProgress, TopBar, Workflow } from '@88os/core'
+  'app/hidden/actions.ts': `'use server'
+export async function hold() {}`,
+  'app/hidden/page.tsx': `import { hold } from './actions'
+import { AgentCard, AgentNode, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Avatar, Button, ButtonLink, Card, ChatComposer, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, PageHeader, ParticleCanvas, Pattern, PriorityTag, Radio, ResponseRenderer, Reveal, ReviewTrail, RunTimeline, SectionTitle, Skeleton, StatusBadge, Switch, Table, Tabs, Tag, TaskCard, TaskProgress, ToolCall, TopBar, UsageMeter, Workflow } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
@@ -110,6 +117,14 @@ export default function Page() {
       <Workflow label="Flow" start={{ name: 'a' }} agents={[]} end={{ name: 'b' }} hidden />
       <ParticleCanvas hidden />
       <Reveal hidden><p>Held</p></Reveal>
+      <Switch label="On" hidden />
+      <Avatar name="Lan" hidden />
+      <ToolCall call={{ id: 'c', tool: 't', state: 'done', input: 'i', durationMs: null }} hidden />
+      <RunTimeline label="Run" events={[]} hidden />
+      <ReviewTrail label="Review" revisions={[]} hidden />
+      <UsageMeter title="Use" parts={[]} limit={null} hidden />
+      <ResponseRenderer blocks={[]} hidden />
+      <ChatComposer onSend={hold} hidden />
   </main>
 }`,
   'app/themed/page.tsx': `import { Button } from '@88os/core/button'

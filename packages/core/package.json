@@ -41,6 +41,10 @@
       "types": "./dist/artifact-row/index.d.ts",
       "default": "./dist/artifact-row/index.js"
     },
+    "./avatar": {
+      "types": "./dist/avatar/index.d.ts",
+      "default": "./dist/avatar/index.js"
+    },
     "./badge": {
       "types": "./dist/badge/index.d.ts",
       "default": "./dist/badge/index.js"
@@ -56,6 +60,10 @@
     "./card": {
       "types": "./dist/card/index.d.ts",
       "default": "./dist/card/index.js"
+    },
+    "./chat-composer": {
+      "types": "./dist/chat-composer/index.d.ts",
+      "default": "./dist/chat-composer/index.js"
     },
     "./checkbox": {
       "types": "./dist/checkbox/index.d.ts",
@@ -105,6 +113,10 @@
       "types": "./dist/logo/index.d.ts",
       "default": "./dist/logo/index.js"
     },
+    "./menu": {
+      "types": "./dist/menu/index.d.ts",
+      "default": "./dist/menu/index.js"
+    },
     "./particle-canvas": {
       "types": "./dist/particle-canvas/index.d.ts",
       "default": "./dist/particle-canvas/index.js"
@@ -116,6 +128,22 @@
     "./page-header": {
       "types": "./dist/page-header/index.d.ts",
       "default": "./dist/page-header/index.js"
+    },
+    "./popover": {
+      "types": "./dist/popover/index.d.ts",
+      "default": "./dist/popover/index.js"
+    },
+    "./response-renderer": {
+      "types": "./dist/response-renderer/index.d.ts",
+      "default": "./dist/response-renderer/index.js"
+    },
+    "./review-trail": {
+      "types": "./dist/review-trail/index.d.ts",
+      "default": "./dist/review-trail/index.js"
+    },
+    "./run-timeline": {
+      "types": "./dist/run-timeline/index.d.ts",
+      "default": "./dist/run-timeline/index.js"
     },
     "./section-title": {
       "types": "./dist/section-title/index.d.ts",
@@ -145,6 +173,10 @@
       "types": "./dist/skeleton/index.d.ts",
       "default": "./dist/skeleton/index.js"
     },
+    "./switch": {
+      "types": "./dist/switch/index.d.ts",
+      "default": "./dist/switch/index.js"
+    },
     "./table": {
       "types": "./dist/table/index.d.ts",
       "default": "./dist/table/index.js"
@@ -173,9 +205,21 @@
       "types": "./dist/toaster/index.d.ts",
       "default": "./dist/toaster/index.js"
     },
+    "./tool-call": {
+      "types": "./dist/tool-call/index.d.ts",
+      "default": "./dist/tool-call/index.js"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip/index.d.ts",
+      "default": "./dist/tooltip/index.js"
+    },
     "./top-bar": {
       "types": "./dist/top-bar/index.d.ts",
       "default": "./dist/top-bar/index.js"
+    },
+    "./usage-meter": {
+      "types": "./dist/usage-meter/index.d.ts",
+      "default": "./dist/usage-meter/index.js"
     },
     "./workflow": {
       "types": "./dist/workflow/index.d.ts",

@@ -15,9 +15,10 @@ export const PROBE = Object.fromEntries(Object.entries(tokens).flatMap(([group, 
 export const PROBE_FILES = {
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { AgentCard, AgentNode, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Button, ButtonLink, Card, Checkbox, CloudComputerCard, CommandPalette, DenseList, Dialog, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, ParticleCanvas, SectionTitle, Skeleton, Table, Tabs, Tag, TaskCard, TaskProgress, Textarea, toast, Toaster, TopBar, Workflow } from '@88os/core'
+import { AgentCard, AgentNode, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Avatar, Button, ButtonLink, Card, ChatComposer, Checkbox, CloudComputerCard, CommandPalette, DenseList, Dialog, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, Menu, ParticleCanvas, Popover, ResponseRenderer, ReviewTrail, RunTimeline, SectionTitle, Skeleton, Switch, Table, Tabs, Tag, TaskCard, TaskProgress, Textarea, toast, Toaster, ToolCall, Tooltip, TopBar, UsageMeter, Workflow } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
+const actor = { kind: 'agent', name: 'Probe' } as const
 export default function Page() {
   const [part, setPart] = useState<HTMLDivElement | null>(null)
   return <>
@@ -50,6 +51,17 @@ export default function Page() {
       <Workflow data-case="workflow" label="Probe flow" start={{ name: 'a' }} agents={[{ name: 'b' }]} end={{ name: 'c' }} />
       <ParticleCanvas data-case="particles" />
       <Tabs label="Views" tabs={[{ value: 'a', label: 'Board', content: 'x' }, { value: 'b', label: 'List', content: 'y' }]} />
+      <Switch label="Probe switch" />
+      <Avatar data-case="avatar" name="Probe" />
+      <ToolCall data-case="call" defaultOpen call={{ id: 'c', tool: 'probe', state: 'done', input: 'x', durationMs: 1 }} />
+      <RunTimeline data-case="run" label="Probe run" events={[{ id: 'e', at: '14:02', actor, state: 'done', title: 'Step' }]} />
+      <ReviewTrail data-case="trail" label="Probe trail" revisions={[{ id: 'v', version: 1, at: '14:02', author: actor, summary: 'Draft', decision: { by: actor, at: '14:03', result: 'rejected', reason: 'Long' } }]} />
+      <UsageMeter data-case="meter" title="Probe use" parts={[{ label: 'Files', tokens: 1 }]} limit={2} />
+      <ResponseRenderer data-case="answer" blocks={[{ id: 'q', type: 'quote', text: 'Quote', source: 'Book' }]} />
+      <ChatComposer data-case="composer" container={part} permissions={[{ value: 'a', label: 'Read' }]} onSend={async () => {}} />
+      <Popover container={part} title="Probe popover" trigger={<Button>Probe filter</Button>} />
+      <Menu container={part} trigger={<Button>Probe menu</Button>} groups={[{ items: [{ id: 'a', label: 'Open' }] }]} />
+      <Tooltip container={part} text="Probe words" trigger={<Button>Probe hint</Button>} />
       <Button onClick={() => toast({ title: 'Probe' })}>Notify</Button>
       {part && <Toaster container={part} />}
       {part && <CommandPalette container={part} hotkey={false} trigger={<Button>Palette</Button>} groups={[{ label: 'Actions', items: [{ id: 'a', label: 'Create task', shortcut: 'C' }] }]} onSelect={() => {}} />}

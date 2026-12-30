@@ -1,9 +1,9 @@
 import * as stylex from '@stylexjs/stylex'
 import type { FormEvent, ReactElement, RefObject } from 'react'
-import { Button } from '../button/button.tsx'
-import { Dialog, DialogClose, type DialogProps } from '../dialog/dialog.tsx'
-import { Textarea } from '../textarea/textarea.tsx'
-import { size } from '../theme/tokens.stylex.ts'
+import { Button } from './button/button.tsx'
+import { Dialog, DialogClose, type DialogProps } from './dialog/dialog.tsx'
+import { Textarea } from './textarea/textarea.tsx'
+import { size } from './theme/tokens.stylex.ts'
 
 const styles = stylex.create({
   form: { boxSizing: 'border-box', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: size['--os-space-4'], margin: 0 },

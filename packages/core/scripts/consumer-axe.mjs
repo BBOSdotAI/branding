@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { axeViolations, openPage } from './consumer-browser.mjs'
 
-export const LOOKS_LIKE_A_PROJECT = ['/', '/forms', '/cards', '/agents', '/approvals', '/brand', '/data', '/navigation', '/overlays', '/palette', '/passed', '/workflow', '/particles', '/reveal']
+export const LOOKS_LIKE_A_PROJECT = ['/', '/forms', '/cards', '/agents', '/approvals', '/brand', '/controls', '/data', '/navigation', '/overlays', '/palette', '/passed', '/runs', '/workflow', '/particles', '/reveal']
 
 for (const path of LOOKS_LIKE_A_PROJECT) {
   test(`axe: no WCAG A or AA violation on ${path}`, async (t) => {

@@ -1,9 +1,8 @@
 import { useRef, useState } from 'react'
+import { readAnswer, type Answer } from './answer.ts'
 
 export type Decision = 'approve' | 'reject'
 export type Id = string | number
-/** The message to show when the server refuses, or nothing when it accepts. */
-export type Answer = Promise<string | void>
 
 /** answer: undefined while the server is busy, '' when it accepted, or why it refused. */
 type Sent = { revision: Id, decision: Decision, answer?: string }
@@ -33,15 +32,7 @@ export function useDecision(requestId: Id, revision: Id, pending: boolean, error
     busy.current.add(requestId)
     const keep = (answer?: string) => setAll((now) => new Map(now).set(requestId, { revision: seen, decision, answer }))
     keep()
-    let answer: string
-    try {
-      const result: unknown = await request()
-      // Anything but nothing is a refusal, so a handler that returns a response object shows up at once.
-      answer = result == null ? '' : (typeof result === 'string' && result) || errorText
-    } catch (error) {
-      // Next rejects the promise of a Server Action that called redirect(), after the server did its work.
-      answer = String((error as { digest?: unknown } | null)?.digest).startsWith('NEXT_REDIRECT') ? '' : errorText
-    }
+    const answer = await readAnswer(request, errorText)
     busy.current.delete(requestId)
     keep(answer)
   }

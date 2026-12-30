@@ -4,10 +4,10 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { app, openPage } from './consumer-browser.mjs'
 
-const PAGES = ['/', '/agents', '/approvals', '/brand', '/cards', '/data', '/forms', '/navigation', '/overlays', '/particles', '/reveal', '/workflow']
+const PAGES = ['/', '/agents', '/approvals', '/brand', '/cards', '/controls', '/data', '/forms', '/navigation', '/overlays', '/particles', '/reveal', '/runs', '/workflow']
 
 // What a finger must hit on a touch screen.
-const TARGETS = { '/': 'main button', '/approvals': 'main button', '/navigation': 'header a, nav a', '/overlays': '[role="tab"]' }
+const TARGETS = { '/': 'main button', '/approvals': 'main button', '/controls': 'main button, main label', '/runs': 'main button, main summary', '/navigation': 'header a, nav a', '/overlays': '[role="tab"]' }
 // The rows of a list are that tall with a mouse too.
 const ALWAYS = { '/data': '[data-case="list"] a' }
 

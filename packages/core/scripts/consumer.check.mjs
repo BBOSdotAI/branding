@@ -8,6 +8,7 @@ import './consumer-axe.mjs'
 import './consumer-brand.mjs'
 import './consumer-cards.mjs'
 import './consumer-chart.mjs'
+import './consumer-controls.mjs'
 import './consumer-data.mjs'
 import './consumer-forms.mjs'
 import './consumer-layout.mjs'
@@ -17,6 +18,8 @@ import './consumer-palette-keys.mjs'
 import './consumer-palette.mjs'
 import './consumer-particles.mjs'
 import './consumer-reveal.mjs'
+import './consumer-runs-theme.mjs'
+import './consumer-runs.mjs'
 import './consumer-theme.mjs'
 import './consumer-themes.mjs'
 import './consumer-workflow.mjs'
@@ -104,7 +107,7 @@ test('the hidden attribute hides a component, as a prop and set on the element',
     element.hidden = hidden
     return `${element.tagName} ${getComputedStyle(element).display !== 'none'}`
   })))
-  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE', 'SPAN', 'DIV', 'DIV', 'HEADER', 'DIV', 'DIV', 'CANVAS', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
+  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE', 'SPAN', 'DIV', 'DIV', 'HEADER', 'DIV', 'DIV', 'CANVAS', 'DIV', 'LABEL', 'SPAN', 'DIV', 'DIV', 'DIV', 'ARTICLE', 'DIV', 'FORM'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
 })
 
 test('base.css: a dark page with the brand font, and the ring on a link of the project', async (t) => {
