@@ -92,6 +92,7 @@ test('menu: arrow keys and letters move, Enter runs once, a locked row and Escap
   await menu.waitFor({ state: 'detached' })
   assert.deepEqual([await done(), await focused(button)], ['', true])
   await open()
+  await row('Run again') // the focus comes a frame after the menu; a key before that is lost
   await page.keyboard.press('ArrowDown')
   await row('Pause')
   await page.keyboard.press('Enter')
