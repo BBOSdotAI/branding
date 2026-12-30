@@ -31,6 +31,7 @@ const styles = stylex.create({
     height: { default: 'auto', [media.desktop]: 'calc(100svh - 57px)' },
     overflowY: { default: 'visible', [media.desktop]: 'auto' },
     paddingInlineEnd: { default: 0, [media.desktop]: 'var(--os-space-2)' },
+    overflowWrap: 'anywhere',
   },
   open: { display: 'grid' },
   title: { paddingInline: 'var(--os-space-2)', paddingBottom: 'var(--os-space-2)' },
