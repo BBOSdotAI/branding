@@ -41,7 +41,7 @@ test('get_template gives the source of both files', async (t) => {
   assert.equal(isError, false)
   assert.match(texts[0], /^# login \(template\)/)
   for (const [index, file] of ['login.tsx', 'login.css'].entries()) {
-    const source = readFileSync(new URL(`../templates/login/${file}`, import.meta.url), 'utf8')
+    const source = readFileSync(new URL(`../resources/screens/login/${file}`, import.meta.url), 'utf8')
     assert.equal(texts[index + 1], `${file}\n\n\`\`\`${file.split('.')[1]}\n${source}\`\`\``)
   }
 })

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { readComponents } from '../../../apps/docs/scripts/generate-previews.mjs'
+import { RESOURCES } from '../resources/index.ts'
 import { run } from './run-cli.mjs'
 
 const components = await readComponents()
@@ -12,7 +13,8 @@ test('list names every component with docs, and --json gives the same as data', 
   for (const { en } of components) assert.match(stdout, new RegExp(`^  ${en.name} `, 'm'), en.name)
   assert.match(stdout, /dos-and-donts/)
   const json = JSON.parse(run(['list', '--json']).stdout)
-  assert.deepEqual(json.filter(({ kind }) => kind === 'component').map(({ name }) => name).sort(), components.map(({ en }) => en.name).sort())
+  const kinds = (items) => items.map(({ name, kind }) => `${name}: ${kind}`).sort()
+  assert.deepEqual(kinds(json.filter(({ delivery }) => delivery === 'package')), kinds(components.map(({ en }) => en)))
 })
 
 test('docs prints a component by name or folder, in any case', () => {
@@ -38,7 +40,7 @@ test('add copies a template into src/components, or into components without a sr
   const withSrc = run(['add', 'login'], { 'src/app/page.tsx': '' }, { read })
   assert.equal(withSrc.status, 0, withSrc.stdout)
   assert.deepEqual(Object.keys(withSrc.files), read.slice(0, 2))
-  assert.equal(withSrc.files[read[0]], readFileSync(new URL('../templates/login/login.tsx', import.meta.url), 'utf8'))
+  assert.equal(withSrc.files[read[0]], readFileSync(new URL('../resources/screens/login/login.tsx', import.meta.url), 'utf8'))
   assert.match(withSrc.stdout, /npm install @88os\/core/)
   assert.deepEqual(Object.keys(run(['add', 'Login'], {}, { read }).files), [read[2]])
   assert.deepEqual(Object.keys(run(['add', 'login', 'ui'], {}, { read: ['ui/login.tsx'] }).files), ['ui/login.tsx'])
@@ -61,7 +63,7 @@ test('add --print gives the source of both files and writes nothing', () => {
     assert.equal(status, 0, stdout)
     assert.deepEqual(files, {})
     for (const type of ['tsx', 'css']) {
-      const source = readFileSync(new URL(`../templates/run-history/run-history.${type}`, import.meta.url), 'utf8')
+      const source = readFileSync(new URL(`../resources/screens/run-history/run-history.${type}`, import.meta.url), 'utf8')
       assert.ok(stdout.includes(`run-history.${type}\n\n\`\`\`${type}\n${source}\`\`\``), type)
     }
   }
@@ -69,10 +71,13 @@ test('add --print gives the source of both files and writes nothing', () => {
 })
 
 test('list and docs know the templates, and every template folder is one of them', () => {
-  const folders = readdirSync(new URL('../templates/', import.meta.url)).sort()
-  const listed = JSON.parse(run(['list', '--json']).stdout).filter(({ kind }) => kind === 'template').map(({ name }) => name).sort()
-  assert.deepEqual(listed, folders)
-  for (const name of folders) {
+  const root = new URL('../resources/', import.meta.url)
+  const folders = readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory())
+    .flatMap(({ name: kind }) => readdirSync(new URL(`${kind}/`, root)).map((name) => `${kind}/${name}`))
+  const listed = JSON.parse(run(['list', '--json']).stdout).filter(({ delivery }) => delivery === 'copy')
+  assert.deepEqual(listed.map(({ kind, name }) => `${kind}s/${name}`).sort(), folders.sort())
+  assert.deepEqual(listed.map(({ name }) => name), Object.keys(RESOURCES))
+  for (const { name } of listed) {
     assert.match(run(['list']).stdout, new RegExp(`^  ${name} `, 'm'))
     assert.match(run(['docs', name]).stdout, new RegExp(`npx @88os/cli add ${name}`))
   }

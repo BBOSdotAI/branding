@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { TEMPLATES } from '../../../packages/cli/src/template-list.mjs'
-import { templatesModule } from './generate-templates.mjs'
+import { RESOURCES } from '../../../packages/cli/resources/index.ts'
+import { templatesModule, unknownRelated } from './generate-templates.mjs'
 
-const names = Object.keys(TEMPLATES)
+const names = Object.keys(RESOURCES)
 
-test('every template folder is listed and has its code on the site', async () => {
-  assert.deepEqual(readdirSync(new URL('../../../packages/cli/templates/', import.meta.url)).sort(), [...names].sort())
+test('every template has its code on the site', async () => {
   const module = await templatesModule()
   for (const name of names) assert.ok(module.includes(`"name":"${name}.tsx"`) && module.includes(`"name":"${name}.css"`), name)
 })
@@ -16,6 +15,11 @@ test('the site describes each template in three languages, in English as the CLI
   for (const locale of ['en', 'vi', 'zh']) {
     const { items } = JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8')).templates
     assert.deepEqual(Object.keys(items), names, locale)
-    if (locale === 'en') for (const name of names) assert.equal(items[name].description, TEMPLATES[name])
+    if (locale === 'en') for (const name of names) assert.deepEqual(items[name], { title: RESOURCES[name].name, description: RESOURCES[name].description })
   }
+})
+
+test('a related item that does not exist is reported', () => {
+  const card = { kind: 'primitive', related: ['screen/login', 'primitive/login'] }
+  assert.deepEqual(unknownRelated([['card', card], ['login', { kind: 'screen' }]]), ['card: no item "primitive/login"'])
 })

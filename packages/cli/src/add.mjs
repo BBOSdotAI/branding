@@ -1,22 +1,23 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { DATA, plain } from './data.mjs'
-import { TEMPLATES } from './template-list.mjs'
 
-export { TEMPLATES }
+export const TEMPLATE_NAMES = DATA.templates.map(({ name }) => name)
 
-export const findTemplate = (query = '') => Object.keys(TEMPLATES).find((name) => plain(name) === plain(query))
+export const findTemplate = (query = '') => DATA.templates.find(({ name }) => plain(name) === plain(query))
 
-const source = (name, file) => new URL(`../templates/${name}/${file}`, import.meta.url)
+const source = ({ kind, name }, file) => new URL(`../resources/${kind}s/${name}/${file}`, import.meta.url)
 
 /** The two files of a template, each under its name in a fenced block. */
-export const templateFiles = (name) => ['tsx', 'css'].map((type) => `${name}.${type}\n\n\`\`\`${type}\n${readFileSync(source(name, `${name}.${type}`), 'utf8')}\`\`\``)
+export const templateFiles = (template) => ['tsx', 'css'].map((type) => {
+  const file = `${template.name}.${type}`
+  return `${file}\n\n\`\`\`${type}\n${readFileSync(source(template, file), 'utf8')}\`\`\``
+})
 
-export function templateDocs(query) {
-  const name = findTemplate(query)
-  return name && `# ${name} (template)
+export function templateDocs({ name, description }) {
+  return `# ${name} (template)
 
-${TEMPLATES[name]}
+${description}
 
 Copy it into a project: \`npx @88os/cli add ${name}\`. That gives \`${name}.tsx\` and \`${name}.css\`, which are yours to change. It needs \`@88os/core\` ${DATA.version} or later. To read the two files first, add \`--print\`.
 
@@ -26,15 +27,16 @@ Before you ship, replace the example words and data, and the server call if ther
 /** Copies one template, or prints it with --print. Writes nothing when one of its files is already there. */
 export function add(args, cwd, print) {
   let [query, dir] = args.filter((arg) => arg !== '--print')
-  const name = findTemplate(query)
-  if (!name) {
-    print(`${query ? `No template named "${query}".` : 'Name a template.'} There are: ${Object.keys(TEMPLATES).join(', ')}.`)
+  const template = findTemplate(query)
+  if (!template) {
+    print(`${query ? `No template named "${query}".` : 'Name a template.'} There are: ${TEMPLATE_NAMES.join(', ')}.`)
     return 1
   }
   if (args.includes('--print')) {
-    print(templateFiles(name).join('\n\n'))
+    print(templateFiles(template).join('\n\n'))
     return 0
   }
+  const { name } = template
   dir ??= existsSync(join(cwd, 'src')) ? 'src/components' : 'components'
   const files = [`${name}.tsx`, `${name}.css`]
   const taken = files.filter((file) => existsSync(resolve(cwd, dir, file)))
@@ -43,7 +45,7 @@ export function add(args, cwd, print) {
     return 1
   }
   mkdirSync(resolve(cwd, dir), { recursive: true })
-  for (const file of files) copyFileSync(source(name, file), resolve(cwd, dir, file))
+  for (const file of files) copyFileSync(source(template, file), resolve(cwd, dir, file))
   print(`Added ${files.join(' and ')} to ${dir}.
 
 Then, in the project:

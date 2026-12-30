@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { TOKEN_GROUPS } from '../lib/tokens.ts'
 import { SITE_URL } from '../lib/site.ts'
-import { TEMPLATES } from '../../../packages/cli/src/template-list.mjs'
+import { RESOURCES } from '../../../packages/cli/resources/index.ts'
 import { importLine, pretty, readComponents } from './generate-previews.mjs'
 
 const app = new URL('..', import.meta.url)
@@ -38,7 +38,7 @@ export async function componentSection({ en, names }) {
 export const templateSection = () => [
   '## Templates',
   `Whole screens to start from, built from these components. Their code is at ${SITE_URL}/en/templates. \`npx @88os/cli add <name>\` copies one into a project.`,
-  table(['Template', 'What it is'], Object.entries(TEMPLATES).map(([name, description]) => [`\`${name}\``, description])),
+  table(['Template', 'What it is'], Object.entries(RESOURCES).map(([name, { description }]) => [`\`${name}\``, description])),
 ].join('\n\n')
 
 export async function designFile() {

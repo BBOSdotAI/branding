@@ -12,8 +12,8 @@
     "bin",
     "src",
     "data",
-    "templates",
-    "!templates/*/text.*.ts",
+    "resources",
+    "!resources/**/*.ts",
     "THIRD-PARTY-NOTICES.md"
   ],
   "engines": {
@@ -25,7 +25,7 @@
     "typecheck": "tsc",
     "check": "pnpm build && tsc && pnpm test",
     "check:consumer": "pnpm build && node --test tests/templates.check.mjs",
-    "check:repo": "pnpm build && node bin/88os.mjs check ../../apps/docs/app ../../apps/docs/components ../../apps/docs/lib templates",
+    "check:repo": "pnpm build && node bin/88os.mjs check ../../apps/docs/app ../../apps/docs/components ../../apps/docs/lib resources",
     "prepublishOnly": "pnpm build"
   },
   "devDependencies": {

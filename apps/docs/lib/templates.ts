@@ -1,8 +1,8 @@
-import { TEMPLATES } from '../../../packages/cli/src/template-list.mjs'
+import { RESOURCES } from '../../../packages/cli/resources/index.ts'
 
-export type TemplateName = keyof typeof TEMPLATES
+export type TemplateName = keyof typeof RESOURCES
 
-export const TEMPLATE_NAMES = Object.keys(TEMPLATES) as TemplateName[]
+export const TEMPLATE_NAMES = Object.keys(RESOURCES) as TemplateName[]
 
 export const templatePath = (name: string) => `/templates/${name}`
 

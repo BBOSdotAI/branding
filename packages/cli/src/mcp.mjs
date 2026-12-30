@@ -4,7 +4,7 @@ import { McpServer } from '@modelcontextprotocol/server'
 import { serveStdio } from '@modelcontextprotocol/server/stdio'
 import { extname } from 'node:path'
 import * as z from 'zod'
-import { findTemplate, templateDocs, templateFiles, TEMPLATES } from './add.mjs'
+import { findTemplate, templateDocs, templateFiles, TEMPLATE_NAMES } from './add.mjs'
 import { checkSource } from './check-rules.mjs'
 import { EXTENSIONS, findingLine } from './check.mjs'
 import { run } from './commands.mjs'
@@ -28,7 +28,7 @@ function command(args) {
 
 function getTemplate(query) {
   const found = findTemplate(query)
-  if (!found) return refusal(`No template named "${query}". Did you mean ${closest(query, Object.keys(TEMPLATES), []).join(', ')}?`)
+  if (!found) return refusal(`No template named "${query}". Did you mean ${closest(query, TEMPLATE_NAMES, []).join(', ')}?`)
   return answer(`${templateDocs(found)}\n\nOr write the two files below into the project yourself.`, ...templateFiles(found))
 }
 

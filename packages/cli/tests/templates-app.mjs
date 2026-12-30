@@ -7,10 +7,10 @@ import { after, before } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { startConsumerApp } from '../../core/scripts/consumer-app.mjs'
-import { TEMPLATES } from '../src/add.mjs'
+import { TEMPLATE_NAMES } from '../src/add.mjs'
 
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
-export const names = Object.keys(TEMPLATES)
+export const names = TEMPLATE_NAMES
 // Their server call always refuses. A copy where it succeeds stands for a connected project.
 const CONNECTED = ['login', 'settings-form', 'ai-chat', 'agent-approval']
 

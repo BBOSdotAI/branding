@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { RESOURCES } from '../../../packages/cli/resources/index.ts'
 import { FIXED_SIZES, TEMPLATE_NAMES } from '../lib/templates.ts'
 import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
 import { strings, untranslated } from './translations.mjs'
@@ -25,7 +26,7 @@ for (const name of TEMPLATE_NAMES) {
     const codes = await page.locator('main pre code').allTextContents()
     assert.equal(codes[0], `npx @88os/cli add ${name}`)
     for (const [index, file] of [`${name}.tsx`, `${name}.css`].entries()) {
-      assert.equal(codes[index + 1], readFileSync(new URL(`../../../packages/cli/templates/${name}/${file}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n').trimEnd())
+      assert.equal(codes[index + 1], readFileSync(new URL(`../../../packages/cli/resources/${RESOURCES[name].kind}s/${name}/${file}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n').trimEnd())
     }
     assert.equal(await page.locator('main iframe').getAttribute('src'), `/en/preview/${name}`)
     await page.frameLocator('main iframe').locator('main').first().waitFor()

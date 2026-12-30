@@ -1,4 +1,4 @@
-import { add, templateDocs, TEMPLATES } from './add.mjs'
+import { add, findTemplate, templateDocs, TEMPLATE_NAMES } from './add.mjs'
 import { check } from './check.mjs'
 import { closest, DATA, find } from './data.mjs'
 import { init } from './init.mjs'
@@ -20,7 +20,8 @@ It does not see layout, contrast, keyboard use or wording: 0 errors does not mea
 const HELP = {
   list: `88os list [--json]
 
-Prints the components by group, the templates and the names of the design text sections. --json gives them as data.`,
+Prints the components by group, the templates and the names of the design text sections. --json gives them as data, each
+with its kind.`,
   docs: `88os docs <name>
 
 Prints one component, template or section of the design text as Markdown. The name works in any case, with or
@@ -51,31 +52,31 @@ what ships with this package.`,
 }
 
 function list(args, print) {
-  const { components, sections } = DATA
+  const { components, templates, sections } = DATA
   if (args.includes('--json')) {
     print(JSON.stringify([
-      ...components.map(({ name, group, description }) => ({ name, kind: 'component', group, description })),
-      ...Object.entries(TEMPLATES).map(([name, description]) => ({ name, kind: 'template', description })),
+      ...[...components, ...templates].map(({ name, kind, group, status, delivery, description }) => ({ name, kind, group, status, delivery, description })),
       ...sections.map(({ slug, title }) => ({ name: slug, kind: 'section', description: title })),
     ], null, 2))
     return 0
   }
-  const width = Math.max(...[...components.map(({ name }) => name), ...Object.keys(TEMPLATES)].map((name) => name.length))
+  const width = Math.max(...[...components, ...templates].map(({ name }) => name.length))
   for (const group of [...new Set(components.map((component) => component.group))].sort()) {
     print(`${group}`)
     for (const { name, description } of components.filter((component) => component.group === group)) print(`  ${name.padEnd(width)}  ${description}`)
   }
   print('\nTemplates: whole screens to copy with "88os add <name>"')
-  for (const [name, description] of Object.entries(TEMPLATES)) print(`  ${name.padEnd(width)}  ${description}`)
+  for (const { name, description } of templates) print(`  ${name.padEnd(width)}  ${description}`)
   print(`\nSections of the design text: ${sections.map(({ slug }) => slug).join(', ')}`)
   return 0
 }
 
 function docs([name], print) {
   // "kanban-board" is both a component and a template: show both.
-  const found = name ? [find(name)?.markdown, templateDocs(name)].filter(Boolean) : []
+  const template = findTemplate(name)
+  const found = name ? [find(name)?.markdown, template && templateDocs(template)].filter(Boolean) : []
   if (found.length) print(found.join('\n\n'))
-  else if (name) print(`Nothing is named "${name}". Did you mean ${closest(name, Object.keys(TEMPLATES)).join(', ')}?`)
+  else if (name) print(`Nothing is named "${name}". Did you mean ${closest(name, TEMPLATE_NAMES).join(', ')}?`)
   else print('Name a component, a template or a section: "88os list" shows them.')
   return found.length ? 0 : 1
 }
