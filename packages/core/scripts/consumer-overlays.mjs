@@ -36,6 +36,8 @@ test('tabs: the arrow keys, Home and End switch, the ring stays inside, and a na
   for (const [key, name] of [['ArrowRight', 'List'], ['End', 'Customer onboarding pipeline'], ['Home', 'Board'], ['ArrowLeft', 'Customer onboarding pipeline']]) {
     await page.keyboard.press(key)
     assert.deepEqual(await focused(page), ['tab', name])
+    // The old panel stays for a frame, for a closing transition.
+    await page.waitForFunction(() => document.querySelectorAll('[role=tabpanel]').length === 1)
     assert.equal(await page.getByRole('tabpanel').textContent(), `Panel of ${name}`)
   }
   const ring = await page.locator(':focus').evaluate((tab) => {
