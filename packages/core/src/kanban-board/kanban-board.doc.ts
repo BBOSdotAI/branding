@@ -7,7 +7,9 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'One column for each status, with its count. The board scrolls sideways, not the page.',
-  related: ['component/task-card', 'screen/kanban-board'],
+  whenToUse: ['For the tasks of a team, when people ask where each one stands.'],
+  whenNotToUse: ['To compare tasks by owner, date or priority: use a Table.', 'For the steps of one run: use a RunTimeline.'],
+  related: ['component/task-card', 'screen/kanban-board', 'component/badge', 'primitive/table'],
   props: {
     label: { type: 'string', description: 'Names the board for screen readers, so it is required.' },
     columns: { type: '{ status, statusLabel?, cards }[]', description: 'The columns in order, one per status. Give each card a key. statusLabel is your own word for the status.' },

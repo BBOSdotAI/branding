@@ -7,6 +7,8 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'One task: ID, title, owner, priority, due date and status. The child is the title as a link, and it covers the card.',
+  whenToUse: ['In a column of a KanbanBoard, or in a short list of tasks.'],
+  whenNotToUse: ['For a long list that people sort and compare: use a Table.', 'For a step that an agent took: use a RunTimeline.'],
   related: ['component/kanban-board', 'component/badge', 'component/priority-tag'],
   props: {
     taskId: { type: 'string', description: 'The ID people say when they talk about the task.' },

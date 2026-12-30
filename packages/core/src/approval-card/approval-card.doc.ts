@@ -7,7 +7,9 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'An agent asks a person before it acts. The card shows what will happen, who asks, the permission it needs and when it expires, and sends one decision.',
-  related: ['component/artifact-row', 'screen/agent-approval'],
+  whenToUse: ['Before an agent does what is hard to undo, or what needs a permission it does not have.'],
+  whenNotToUse: ['For a document that goes back and forth: use a ReviewTrail.', 'To make sure that a person means their own action: use a Dialog.'],
+  related: ['component/artifact-row', 'screen/agent-approval', 'component/review-trail', 'component/run-timeline', 'primitive/dialog'],
   props: {
     requestId: { type: 'string | number', description: 'The request. The lock and the error stay with it when the card switches to another one and back.' },
     revision: { type: 'string | number', description: 'The version on screen. It is sent with the decision, and the server must refuse an old one.' },

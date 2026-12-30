@@ -7,7 +7,9 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'How much of one machine is in use: CPU, memory and storage.',
-  related: ['component/agent-card'],
+  whenToUse: ['For a machine that agents work on, where a person has to see that it runs out of room.'],
+  whenNotToUse: ['For the tokens or the context of a chat: use a UsageMeter.', 'For one number: use a KpiTile.'],
+  related: ['component/agent-card', 'component/usage-meter'],
   props: {
     name: { type: 'string', description: 'The machine.' },
     cpu: { type: 'number | null | undefined', description: 'Use in percent, 0 to 100. null or undefined when not known.' },

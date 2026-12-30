@@ -7,7 +7,9 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'The status of a task.',
-  related: ['component/agent-status', 'component/priority-tag', 'primitive/tag'],
+  whenToUse: ['Wherever a task shows where its work stands.'],
+  whenNotToUse: ['For what an agent is doing: use an AgentStatus.', 'For how much a task matters: use a PriorityTag.'],
+  related: ['component/agent-status', 'component/priority-tag', 'primitive/tag', 'component/task-card'],
   props: {
     status: { type: "'backlog' | 'todo' | 'progress' | 'review' | 'done' | 'blocked'", description: 'Sets the colour of the dot and the English label.' },
     as: { type: "'span' | 'h2'", default: "'span'", description: 'Use h2 at the head of a board column.' },

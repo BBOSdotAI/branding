@@ -7,6 +7,8 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'An agent or a step as a box: a name, a second line and a dot for its state.',
+  whenToUse: ['Beside other steps in a diagram, or alone where one line says enough.'],
+  whenNotToUse: ['In a list of agents that open a page: use an AgentCard.', 'For a trigger, a few agents and a result: Workflow draws the boxes and the lines.'],
   related: ['component/workflow', 'component/agent-card'],
   props: {
     name: { type: 'ReactNode', description: 'The agent or the step.' },

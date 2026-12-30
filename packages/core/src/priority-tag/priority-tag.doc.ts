@@ -7,7 +7,9 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'How much a task matters.',
-  related: ['component/badge', 'primitive/tag'],
+  whenToUse: ['Beside a task, where people choose what to do first.'],
+  whenNotToUse: ['For where the work stands: use a StatusBadge.', 'When every task has the same priority: it says nothing then.'],
+  related: ['component/badge', 'primitive/tag', 'component/task-card'],
   props: {
     priority: { type: "'p0' | 'p1' | 'p2' | 'p3'", description: 'Sets the colour and the English label.' },
   },
