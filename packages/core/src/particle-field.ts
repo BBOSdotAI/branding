@@ -81,6 +81,9 @@ export function createParticleField(canvas: HTMLCanvasElement, mode: ParticleMod
     onScreen = entries.at(-1)!.isIntersecting // entries can be batched, oldest first
     play()
   })
+  // A field that stands still has no next frame to take the new colour.
+  const themeObserver = new MutationObserver(play)
+  themeObserver.observe(document, { subtree: true, attributeFilter: ['data-theme'] })
   resizeObserver.observe(canvas)
   intersectionObserver.observe(canvas)
   document.addEventListener('visibilitychange', play)
@@ -99,6 +102,7 @@ export function createParticleField(canvas: HTMLCanvasElement, mode: ParticleMod
       onScreen = false // a late setMode() must not start the loop again
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
+      themeObserver.disconnect()
       document.removeEventListener('visibilitychange', play)
       reducedMotion.removeEventListener('change', play)
     },
