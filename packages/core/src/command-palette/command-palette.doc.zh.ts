@@ -4,7 +4,7 @@ import type { doc as english } from './command-palette.doc.ts'
 export const doc = {
   description: '用键盘搜索并运行命令，按 Ctrl K 或 ⌘K 打开。',
   props: {
-    groups: '按标题分组的命令。每个 id 只使用一次。快捷键仅用于显示：命令面板不会绑定它。',
+    groups: '按标题分组的命令。每个 id 只使用一次。关键词用于查找命令，不会显示。快捷键仅用于显示：命令面板不会绑定它。',
     onSelect: '运行一个命令。此时面板已关闭，因此命令打开的内容会保留焦点。',
     open: '面板是否打开，当由项目保存该值时使用。',
     defaultOpen: '首次渲染时即打开。',
@@ -29,7 +29,7 @@ export const doc = {
   },
   a11y: {
     keyboard: 'Ctrl K 或 ⌘K 打开面板，方向键移动，Enter 运行高亮的命令，Escape 关闭。焦点回到原来的位置。',
-    search: '输入内容即可按名称和详情查找命令，不区分大小写和声调。',
+    search: '输入内容即可先按名称和详情、再按关键词查找命令，不区分大小写和声调。',
     once: '每个命令只运行一次：按住 Enter、在空搜索框中按空格以及输入法的 Enter 不会再触发任何操作。',
   },
   examples: {

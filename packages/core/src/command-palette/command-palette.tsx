@@ -8,7 +8,8 @@ import { flushSync } from 'react-dom'
 import { classNames } from '../class-names.ts'
 import { paletteStyles as styles } from '../command-palette-styles.ts'
 
-export type Command = { id: string; label: string; detail?: string; shortcut?: string }
+/** keywords: words that also find the command. They are not shown. */
+export type Command = { id: string; label: string; detail?: string; keywords?: string; shortcut?: string }
 type Group = { label: string; items: Command[] }
 type Words = { label: string; placeholder: string; emptyLabel: string; closeLabel: string }
 
@@ -40,13 +41,30 @@ function dropEnterRepeats(event: KeyboardEvent) {
   }
 }
 
+const nameOf = (command: Command) => `${command.label} ${command.detail ?? ''}`.normalize('NFC')
+
+/** The commands that match, those found by name before those found by keywords. */
+function useFound(groups: Group[], query: string) {
+  const { contains } = Autocomplete.useFilter()
+  return groups
+    .map((group) => {
+      const named = group.items.filter((command) => contains(nameOf(command), query))
+      const others = group.items.filter((command) => !named.includes(command) && contains(command.keywords?.normalize('NFC') ?? '', query))
+      return { ...group, items: [...named, ...others], first: named.length > 0 }
+    })
+    .filter(({ items }) => items.length)
+    .sort((a, b) => Number(b.first) - Number(a.first))
+}
+
 function Search({ groups, onRun, input, label, placeholder, emptyLabel, closeLabel }: Words & {
   groups: Group[]
   onRun: (id: string, byKeys: boolean) => void
   input: RefObject<HTMLInputElement | null>
 }) {
+  const [query, setQuery] = useState('')
+  const found = useFound(groups, query.trim())
   return (
-    <Autocomplete.Root inline open items={groups} autoHighlight="always" keepHighlight itemToStringValue={(command: Command) => `${command.label} ${command.detail ?? ''}`.normalize('NFC')}>
+    <Autocomplete.Root inline open items={groups} filteredItems={found} value={query} onValueChange={setQuery} autoHighlight="always" keepHighlight itemToStringValue={nameOf}>
       <div {...stylex.props(styles.search)}>
         <svg {...stylex.props(styles.icon)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" />

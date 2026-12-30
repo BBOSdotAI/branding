@@ -9,7 +9,7 @@ export const doc = {
   description: 'Search and run a command from the keyboard, opened with Ctrl K or ⌘K.',
   related: ['primitive/dialog', 'primitive/top-bar'],
   props: {
-    groups: { type: '{ label, items: { id, label, detail?, shortcut? }[] }[]', description: 'The commands, under headings. Each id is used once. A shortcut is shown only: the palette does not bind it.' },
+    groups: { type: '{ label, items: { id, label, detail?, keywords?, shortcut? }[] }[]', description: 'The commands, under headings. Each id is used once. Keywords find a command and are not shown. A shortcut is shown only: the palette does not bind it.' },
     onSelect: { type: '(id: string) => void', description: 'Runs a command. The palette is already closed, so what the command opens keeps the focus.' },
     open: { type: 'boolean', description: 'Whether the palette is open, when the project keeps it.' },
     defaultOpen: { type: 'boolean', default: 'false', description: 'Open on the first render.' },
@@ -34,7 +34,7 @@ export const doc = {
   },
   a11y: {
     keyboard: 'Ctrl K or ⌘K opens it, the arrow keys move, Enter runs the highlighted command, and Escape closes it. The focus goes back where it was.',
-    search: 'Typing finds a command by its name and detail, without regard to case or accents.',
+    search: 'Typing finds a command by its name and detail, then by its keywords, without regard to case or accents.',
     once: 'A command runs once: a held Enter, Space in an empty field and the Enter of an input method run nothing more.',
   },
   examples: {

@@ -4,7 +4,7 @@ import { expect, test, vi } from 'vitest'
 import { CommandPalette, type CommandPaletteProps } from './command-palette.tsx'
 
 const GROUPS = [
-  { label: 'Actions', items: [{ id: 'create', label: 'Tạo công việc', shortcut: 'C' }, { id: 'assign', label: 'Đổi người làm' }] },
+  { label: 'Actions', items: [{ id: 'create', label: 'Tạo công việc', keywords: 'đổi người, sync', shortcut: 'C' }, { id: 'assign', label: 'Đổi người làm', keywords: 'phân công' }] },
   { label: 'Tasks', items: [{ id: 'sync', label: 'MCP Sync Server', detail: 'TASK-031' }] },
 ]
 const input = () => screen.getByRole('combobox')
@@ -66,10 +66,11 @@ test('groups have names, the first command is highlighted, and the arrow keys mo
 
 test.each([
   ['tao', ['Tạo công việcC']],
-  ['DOI NGUOI', ['Đổi người làm']],
+  ['DOI NGUOI', ['Đổi người làm', 'Tạo công việcC']],
+  ['phan cong', ['Đổi người làm']],
   ['task-031', ['MCP Sync ServerTASK-031']],
-  ['sync', ['MCP Sync ServerTASK-031']],
-])('typing %s finds by label and detail, without case or accents', async (query, found) => {
+  ['sync', ['MCP Sync ServerTASK-031', 'Tạo công việcC']],
+])('typing %s finds by label and detail first, then by keywords, without case or accents', async (query, found) => {
   await open()
   await userEvent.type(input(), query)
   expect(options()).toEqual(found)
