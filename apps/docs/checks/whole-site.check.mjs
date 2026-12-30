@@ -6,7 +6,7 @@ import { byKind, ITEMS } from '../lib/resources.ts'
 import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
 
 const LOCALES = ['en', 'vi', 'zh']
-const PAGES = 1 + DOC_PAGES.length + 1 + byKind().length + ITEMS.length + 1 // home, docs, the library, its kinds and its items, Glass UI v2
+const PAGES = 1 + DOC_PAGES.length + 1 + byKind().length + ITEMS.length + 1 // home, docs, the library, its kinds and its items, the changelog
 const sitemap = async () => [...(await (await fetch(`${url}/sitemap.xml`)).text()).matchAll(/<loc>https:\/\/branding\.88os\.ai([^<]*)<\/loc>/g)].map(([, path]) => path)
 
 for (const locale of LOCALES) {
@@ -57,6 +57,9 @@ test('home: an approval can be answered, also by keyboard, in the language of th
   await page.getByRole('button', { name: 'Duyệt' }).click()
   await page.getByText('Đã duyệt').waitFor()
   assert.equal(await page.getByRole('button', { name: 'Duyệt' }).count(), 0)
+  // The run goes on: Publish Agent finishes, in the diagram and in its card.
+  await page.locator('main progress[value="3"]').waitFor()
+  assert.deepEqual(await axeViolations(page), [])
 })
 
 test('home: the dots move, and with reduced motion nothing does', async (t) => {

@@ -11,6 +11,12 @@
     "footer": "Footer",
     "language": "Language"
   },
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "dark": "Dark",
+    "light": "Light"
+  },
   "search": {
     "open": "Search",
     "label": "Search the site",
@@ -28,10 +34,6 @@
     "docs": {
       "title": "Docs",
       "description": "Use the package, load the fonts and read the brand rules section by section, with prompts that are ready to give to an AI."
-    },
-    "v2": {
-      "title": "Glass UI v2",
-      "description": "The Liquid Glass version of 88OS: components, a playground, agent workflows, a voice agent and product templates. It runs in English with example data."
     }
   },
   "notFound": {
@@ -40,9 +42,87 @@
     "home": "Go to home"
   },
   "home": {
-    "text": "Components, tokens and brand rules. Give them to a person or an AI, and the interface they build is on brand.",
-    "browse": "Browse components",
-    "start": "Start where you are"
+    "text": "88OS is an operating system for work run by people and AI agents. This is its design system: the components, screens and rules that both of them build with.",
+    "browse": "Browse the library",
+    "parts": {
+      "title": "One source, many ways in",
+      "text": "What you read on this site, your agent reads from the command line. Both get the same answer.",
+      "library": {
+        "title": "Library",
+        "text": "{items} items to try live, each with its code and its rules."
+      },
+      "core": {
+        "text": "{components} React components with their own styles, ready to install."
+      },
+      "cli": {
+        "text": "Copies whole screens into a project, prepares it for an agent and checks its code against the rules."
+      },
+      "mcp": {
+        "text": "Answers an agent directly, over the Model Context Protocol."
+      },
+      "design": {
+        "text": "All the rules in one file, for an AI that cannot run commands."
+      }
+    },
+    "run": {
+      "title": "Agents do the work. People decide.",
+      "text": "This run waits for you. Approve or reject the request, and watch the agent go on or stop."
+    },
+    "foundation": {
+      "title": "A system before a style",
+      "text": "Components take every colour, corner, typeface and duration from a token, so one file changes the look of everything.",
+      "temporary": "The look you see here is temporary.",
+      "action": "See the tokens",
+      "rules": {
+        "person": {
+          "title": "A person has the last word",
+          "text": "An agent shows what it prepared and asks before it acts."
+        },
+        "words": {
+          "title": "Colour never speaks alone",
+          "text": "Every status is a dot and a word, so it reads without colour."
+        },
+        "keyboard": {
+          "title": "Keyboard and small screens count",
+          "text": "Pages are checked without a mouse and at 320px wide."
+        }
+      }
+    },
+    "screens": {
+      "title": "Start from a whole screen",
+      "text": "Copy one into your project with a single command, then change what you need.",
+      "action": "All screens"
+    },
+    "developers": {
+      "title": "For developers and their agents",
+      "text": "Three steps, and a new project knows the components and the rules.",
+      "action": "Read the docs",
+      "install": {
+        "title": "Install the components",
+        "text": "The page Getting started shows how to import the styles and the fonts.",
+        "label": "Terminal"
+      },
+      "init": {
+        "title": "Tell the agent the rules",
+        "text": "Adds them to AGENTS.md or CLAUDE.md in your project.",
+        "label": "Terminal"
+      },
+      "mcp": {
+        "title": "Connect a tool that speaks MCP",
+        "text": "The server only reads what ships with the package. It touches no file of yours.",
+        "label": "MCP settings"
+      }
+    },
+    "release": {
+      "title": "Latest release",
+      "text": "Both packages are open source, on npm and on GitHub.",
+      "all": "All changes",
+      "source": "Source on GitHub"
+    }
+  },
+  "changelog": {
+    "title": "Changelog",
+    "description": "What changed in each version of the npm packages."
   },
   "docs": {
     "nav": "Docs pages",
@@ -299,8 +379,6 @@
     "select": "Select the text to copy"
   },
   "samples": {
-    "title": "One system for people and agents",
-    "text": "The components below are live and come straight from the package. Try Approve or Reject.",
     "exampleData": "Example data",
     "approval": {
       "action": "Publish a post to the company page",
@@ -329,26 +407,19 @@
         "error": "Could not send the decision. Check your connection and try again."
       }
     },
-    "progress": "Competitor report",
-    "taskDue": "Due 24 Dec",
-    "openTasks": "Open tasks",
-    "openTasksChange": "+8 vs last week",
-    "inReview": "In review",
-    "inReviewChange": "−3 vs last week",
+    "progress": "Weekly report",
     "trigger": "Trigger",
-    "triggerDetail": "New lead",
+    "triggerDetail": "Every Friday",
     "report": "Report",
-    "priority": "P0 Critical",
-    "status": "In Progress",
+    "status": "In Review",
     "role": "Specialist",
     "states": {
       "running": "Running",
       "approval": "Approval required",
-      "done": "Done"
+      "done": "Done",
+      "cancelled": "Cancelled"
     },
     "steps": "steps",
-    "memory": "Memory",
-    "storage": "Storage",
-    "workflow": "Lead intake"
+    "workflow": "Weekly report"
   }
 }

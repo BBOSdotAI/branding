@@ -8,6 +8,8 @@ const lightValues: Record<string, Token> = light.color
 
 /** The values are not final: what shows them says so. */
 export const TEMPORARY = foundation.status === 'temporary'
+/** For the browser's own bars. */
+export const PAGE_COLORS = { dark: source.color.bg.$value, light: lightValues.bg.$value }
 /** What a look of this foundation may use, for the brand check. */
 export const STYLE_RULES = foundation.rules
 

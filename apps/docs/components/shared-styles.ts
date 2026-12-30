@@ -11,6 +11,22 @@ export const shared = stylex.create({
   muted: { color: 'var(--os-muted)' },
   // Read by screen readers only.
   hidden: { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' },
+  // A native popover under a button of the header.
+  headerMenu: {
+    position: 'fixed',
+    top: '56px',
+    right: { default: 'var(--os-space-4)', [media.tablet]: 'var(--os-space-8)' },
+    bottom: 'auto',
+    left: 'auto',
+    margin: 0,
+    padding: 'var(--os-space-2)',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'var(--os-border)',
+    borderRadius: 'var(--os-radius)',
+    backgroundColor: 'var(--os-bg)',
+    color: 'var(--os-text)',
+  },
   eyebrow: {
     color: 'var(--os-muted)',
     fontFamily: 'var(--os-font-mono)',

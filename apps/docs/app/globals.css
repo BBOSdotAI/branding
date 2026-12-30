@@ -35,7 +35,6 @@
 }
 
 html {
-  color-scheme: dark;
   scroll-padding-top: 72px; /* keeps a focused element and a jump target below the sticky header */
 }
 

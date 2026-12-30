@@ -40,7 +40,7 @@ after(async () => {
 
 /** Every message in the console and every script error fails the test, except those about an expected 404. */
 export async function openPage(t, path, { status = 200, ...options } = {}) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options })
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark', ...options })
   const problems = []
   const page = await context.newPage()
   page.setDefaultTimeout(10000)

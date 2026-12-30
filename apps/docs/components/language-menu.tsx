@@ -5,26 +5,11 @@ import * as stylex from '@stylexjs/stylex'
 import { Languages } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useRef } from 'react'
+import { shared } from '@/components/shared-styles'
 import { Link, usePathname } from '@/i18n/navigation'
 import { LANGUAGE_NAMES, routing } from '@/i18n/routing'
-import { media } from '../lib/breakpoints.stylex.ts'
 
 const styles = stylex.create({
-  menu: {
-    position: 'fixed',
-    top: '56px',
-    right: { default: 'var(--os-space-4)', [media.tablet]: 'var(--os-space-8)' },
-    bottom: 'auto',
-    left: 'auto',
-    margin: 0,
-    padding: 'var(--os-space-2)',
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: 'var(--os-border)',
-    borderRadius: 'var(--os-radius)',
-    backgroundColor: 'var(--os-bg)',
-    color: 'var(--os-text)',
-  },
   list: { display: 'grid' },
   link: {
     justifyContent: 'flex-start',
@@ -54,7 +39,7 @@ export function LanguageMenu() {
       <Button variant="ghost" iconOnly aria-label={t('language')} popoverTarget="language-menu">
         <Languages size={20} aria-hidden />
       </Button>
-      <nav ref={menu} id="language-menu" popover="auto" aria-label={t('language')} {...stylex.props(styles.menu)}>
+      <nav ref={menu} id="language-menu" popover="auto" aria-label={t('language')} {...stylex.props(shared.headerMenu)}>
         <div {...stylex.props(styles.list)}>
           {routing.locales.map((locale) => (
             <ButtonLink key={locale} variant="ghost" {...stylex.props(styles.link)}

@@ -3,8 +3,9 @@ import { ITEMS, itemPath, kindPath, LIBRARY, previewPath } from './resources.ts'
 
 const LOCALE = `/:locale(${routing.locales.join('|')})`
 
-/** The addresses from before the library: 308, so that links and search results move to the new ones. */
+/** The addresses from before the library and the new home page: 308, so that links and search results move to the new ones. */
 export const oldAddresses = () => [
+  ['/v2', ''],
   ['/components', LIBRARY],
   ['/templates', kindPath('screen')],
   ...ITEMS.flatMap((item) => item.doc.delivery === 'package'

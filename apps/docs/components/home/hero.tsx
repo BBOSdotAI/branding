@@ -38,8 +38,8 @@ export function Hero() {
         <h1>Intelligence in Motion</h1>
         <p {...stylex.props(shared.muted)}>{t('home.text')}</p>
         <div {...stylex.props(styles.actions)}>
-          <ButtonLink variant="primary" render={<Link href={GET_STARTED} />}>{t('site.getStarted')}</ButtonLink>
-          <ButtonLink render={<Link href="/library" />}>{t('home.browse')}</ButtonLink>
+          <ButtonLink variant="primary" render={<Link href="/library" />}>{t('home.browse')}</ButtonLink>
+          <ButtonLink render={<Link href={GET_STARTED} />}>{t('site.getStarted')}</ButtonLink>
         </div>
       </div>
       <ParticleCanvas mode="wave" {...stylex.props(styles.canvas)} />

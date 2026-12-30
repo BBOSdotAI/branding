@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex'
 import { useTranslations } from 'next-intl'
 import { shared } from '@/components/shared-styles'
 import { Link } from '@/i18n/navigation'
-import { SECTIONS } from '@/lib/site'
+import { CHANGELOG, NPM, REPOSITORY, SECTIONS } from '@/lib/site'
 
 const styles = stylex.create({
   footer: { borderTopWidth: '1px', borderTopStyle: 'solid', borderTopColor: 'var(--os-border)' },
@@ -36,6 +36,9 @@ export function SiteFooter() {
         <Link href="/" {...stylex.props(styles.link, styles.brand)}><Logo /></Link>
         <nav aria-label={t('nav.footer')} {...stylex.props(styles.nav)}>
           {SECTIONS.map(({ href, key }) => <Link key={href} href={href} {...stylex.props(styles.link)}>{t(`sections.${key}.title`)}</Link>)}
+          <Link href={CHANGELOG} {...stylex.props(styles.link)}>{t('changelog.title')}</Link>
+          <a href={REPOSITORY} {...stylex.props(styles.link)}>GitHub</a>
+          <a href={`${NPM}/core`} {...stylex.props(styles.link)}>npm</a>
         </nav>
       </div>
     </footer>

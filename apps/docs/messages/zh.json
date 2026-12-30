@@ -11,6 +11,12 @@
     "footer": "页脚",
     "language": "语言"
   },
+  "theme": {
+    "label": "主题",
+    "system": "跟随系统",
+    "dark": "深色",
+    "light": "浅色"
+  },
   "search": {
     "open": "搜索",
     "label": "搜索本站",
@@ -28,10 +34,6 @@
     "docs": {
       "title": "文档",
       "description": "使用软件包、加载字体、逐节阅读品牌规则，还有可以直接交给 AI 的提示词。"
-    },
-    "v2": {
-      "title": "Glass UI v2",
-      "description": "这是 88OS 设计系统的 Liquid Glass 版本，包含可直接试用的组件、用于调整参数的演练场、多种业务场景的智能体工作流、订单跟踪、语音智能体界面、品牌规范，以及可以逐个打开查看的产品模板。页面内容为英文，所有数据均为示例数据，不会发送到任何服务器。"
     }
   },
   "notFound": {
@@ -40,9 +42,87 @@
     "home": "返回首页"
   },
   "home": {
-    "text": "组件、Token 和品牌规则。交给人或 AI，做出来的界面就符合品牌。",
-    "browse": "浏览组件",
-    "start": "从你需要的地方开始"
+    "text": "88OS 是人与 AI Agent 协同工作的操作系统。这里是它的设计系统：双方共同使用的组件、页面和规则。",
+    "browse": "浏览资源库",
+    "parts": {
+      "title": "同一来源，多种入口",
+      "text": "你在本站读到的内容，Agent 可以从命令行读到，得到的答案完全一致。",
+      "library": {
+        "title": "资源库",
+        "text": "{items} 项内容，均可直接试用，并附代码和使用规则。"
+      },
+      "core": {
+        "text": "{components} 个自带样式的 React 组件，安装即可使用。"
+      },
+      "cli": {
+        "text": "把整个页面复制到项目中，为 Agent 准备项目，并按规则检查代码。"
+      },
+      "mcp": {
+        "text": "通过 Model Context Protocol 直接回答 Agent。"
+      },
+      "design": {
+        "text": "所有规则集中在一个文件中，供无法运行命令的 AI 使用。"
+      }
+    },
+    "run": {
+      "title": "Agent 执行，人来决定。",
+      "text": "这次运行正在等你。批准或拒绝请求，看 Agent 继续执行还是停下。"
+    },
+    "foundation": {
+      "title": "先有系统，再谈风格",
+      "text": "组件的颜色、圆角、字体和时长全部来自 Token，改一个文件就能改变整体外观。",
+      "temporary": "你现在看到的外观是临时的。",
+      "action": "查看 Token",
+      "rules": {
+        "person": {
+          "title": "最终由人决定",
+          "text": "Agent 会展示准备好的内容，并在行动前先询问。"
+        },
+        "words": {
+          "title": "颜色从不单独表达含义",
+          "text": "每个状态都由圆点和文字组成，不看颜色也能读懂。"
+        },
+        "keyboard": {
+          "title": "重视键盘和小屏幕",
+          "text": "页面会在不使用鼠标以及 320px 宽度下接受检查。"
+        }
+      }
+    },
+    "screens": {
+      "title": "从完整页面开始",
+      "text": "用一条命令复制到项目中，再按需修改。",
+      "action": "全部页面"
+    },
+    "developers": {
+      "title": "面向开发者和他们的 Agent",
+      "text": "只需三步，新项目就能了解组件和规则。",
+      "action": "阅读文档",
+      "install": {
+        "title": "安装组件",
+        "text": "“开始使用”页面说明如何引入样式和字体。",
+        "label": "终端"
+      },
+      "init": {
+        "title": "让 Agent 了解规则",
+        "text": "把规则加入项目的 AGENTS.md 或 CLAUDE.md。",
+        "label": "终端"
+      },
+      "mcp": {
+        "title": "连接支持 MCP 的工具",
+        "text": "服务器只读取包内自带的内容，不会接触你的任何文件。",
+        "label": "MCP 设置"
+      }
+    },
+    "release": {
+      "title": "最新版本",
+      "text": "两个包都是开源的，可在 npm 和 GitHub 上获取。",
+      "all": "全部更新",
+      "source": "GitHub 源代码"
+    }
+  },
+  "changelog": {
+    "title": "更新日志",
+    "description": "npm 包每个版本的变化。内容为英文。"
   },
   "docs": {
     "nav": "文档页面",
@@ -299,8 +379,6 @@
     "select": "请手动选中文字复制"
   },
   "samples": {
-    "title": "人和 Agent 共用一套系统",
-    "text": "下面的组件都能实际运行，直接来自组件库。试试点击“批准”或“拒绝”。",
     "exampleData": "示例数据",
     "approval": {
       "action": "在公司主页发布一篇帖子",
@@ -329,26 +407,19 @@
         "error": "决定未能发送。请检查网络后重试。"
       }
     },
-    "progress": "竞品报告",
-    "taskDue": "12月24日截止",
-    "openTasks": "未完成任务",
-    "openTasksChange": "比上周 +8",
-    "inReview": "审核中",
-    "inReviewChange": "比上周 −3",
+    "progress": "周报",
     "trigger": "触发器",
-    "triggerDetail": "新线索",
+    "triggerDetail": "每周五",
     "report": "报告",
-    "priority": "P0 严重",
-    "status": "进行中",
+    "status": "审核中",
     "role": "专家",
     "states": {
       "running": "运行中",
       "approval": "待批准",
-      "done": "已结束"
+      "done": "已结束",
+      "cancelled": "已取消"
     },
     "steps": "步",
-    "memory": "内存",
-    "storage": "存储",
-    "workflow": "线索接收"
+    "workflow": "周报"
   }
 }

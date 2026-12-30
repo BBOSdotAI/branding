@@ -11,6 +11,12 @@
     "footer": "Cuối trang",
     "language": "Ngôn ngữ"
   },
+  "theme": {
+    "label": "Giao diện sáng tối",
+    "system": "Hệ thống",
+    "dark": "Tối",
+    "light": "Sáng"
+  },
   "search": {
     "open": "Tìm kiếm",
     "label": "Tìm trong trang",
@@ -28,10 +34,6 @@
     "docs": {
       "title": "Tài liệu",
       "description": "Dùng gói, nạp phông chữ và đọc từng phần của luật thương hiệu. Có sẵn câu lệnh mẫu để giao việc cho AI."
-    },
-    "v2": {
-      "title": "Glass UI v2",
-      "description": "Phiên bản Liquid Glass của 88OS: component, playground, workflow của agent, voice agent và template sản phẩm. Nội dung bằng tiếng Anh, dùng dữ liệu mẫu."
     }
   },
   "notFound": {
@@ -40,9 +42,87 @@
     "home": "Về trang chủ"
   },
   "home": {
-    "text": "Thành phần, token và luật thương hiệu. Giao cho người hoặc AI, giao diện làm ra sẽ đúng thương hiệu.",
-    "browse": "Xem các thành phần",
-    "start": "Bắt đầu từ việc bạn cần"
+    "text": "88OS là hệ điều hành cho công việc do người và AI agent cùng làm. Đây là hệ thống thiết kế của nó: thành phần, màn hình và luật mà cả hai cùng dùng để dựng giao diện.",
+    "browse": "Xem thư viện",
+    "parts": {
+      "title": "Một nguồn, nhiều lối vào",
+      "text": "Những gì bạn đọc trên trang này, agent của bạn đọc được từ dòng lệnh. Cả hai nhận cùng một câu trả lời.",
+      "library": {
+        "title": "Thư viện",
+        "text": "{items} mục để thử trực tiếp, mỗi mục kèm mã và luật sử dụng."
+      },
+      "core": {
+        "text": "{components} thành phần React có sẵn kiểu dáng, cài là dùng."
+      },
+      "cli": {
+        "text": "Chép cả màn hình vào dự án, chuẩn bị dự án cho agent và kiểm tra mã theo luật."
+      },
+      "mcp": {
+        "text": "Trả lời thẳng cho agent qua Model Context Protocol."
+      },
+      "design": {
+        "text": "Toàn bộ luật trong một tệp, cho AI không chạy được lệnh."
+      }
+    },
+    "run": {
+      "title": "Agent làm việc. Con người quyết định.",
+      "text": "Lượt chạy này đang chờ bạn. Hãy duyệt hoặc từ chối yêu cầu, rồi xem agent làm tiếp hay dừng lại."
+    },
+    "foundation": {
+      "title": "Hệ thống trước, phong cách sau",
+      "text": "Mọi màu, góc bo, kiểu chữ và thời lượng của thành phần đều lấy từ token, nên chỉ một tệp là đổi được diện mạo của tất cả.",
+      "temporary": "Diện mạo bạn đang thấy chỉ là tạm thời.",
+      "action": "Xem các token",
+      "rules": {
+        "person": {
+          "title": "Con người có tiếng nói cuối cùng",
+          "text": "Agent cho xem những gì đã chuẩn bị và hỏi trước khi hành động."
+        },
+        "words": {
+          "title": "Màu không bao giờ đứng một mình",
+          "text": "Mỗi trạng thái gồm một dấu chấm và một từ, nên không cần màu vẫn đọc được."
+        },
+        "keyboard": {
+          "title": "Bàn phím và màn hình nhỏ đều quan trọng",
+          "text": "Các trang được kiểm tra khi không dùng chuột và ở chiều rộng 320px."
+        }
+      }
+    },
+    "screens": {
+      "title": "Bắt đầu từ cả một màn hình",
+      "text": "Chép vào dự án bằng một lệnh, rồi sửa những gì bạn cần.",
+      "action": "Tất cả màn hình"
+    },
+    "developers": {
+      "title": "Cho lập trình viên và agent của họ",
+      "text": "Ba bước để một dự án mới nắm được các thành phần và luật.",
+      "action": "Đọc tài liệu",
+      "install": {
+        "title": "Cài các thành phần",
+        "text": "Trang Bắt đầu sử dụng chỉ cách nạp kiểu dáng và phông chữ.",
+        "label": "Dòng lệnh"
+      },
+      "init": {
+        "title": "Cho agent biết luật",
+        "text": "Thêm luật vào AGENTS.md hoặc CLAUDE.md trong dự án của bạn.",
+        "label": "Dòng lệnh"
+      },
+      "mcp": {
+        "title": "Nối công cụ hỗ trợ MCP",
+        "text": "Máy chủ chỉ đọc những gì có trong gói, không đụng tới tệp nào của bạn.",
+        "label": "Cài đặt MCP"
+      }
+    },
+    "release": {
+      "title": "Phiên bản mới nhất",
+      "text": "Cả hai gói đều là mã nguồn mở, có trên npm và GitHub.",
+      "all": "Mọi thay đổi",
+      "source": "Mã nguồn trên GitHub"
+    }
+  },
+  "changelog": {
+    "title": "Nhật ký thay đổi",
+    "description": "Những gì đã đổi trong từng phiên bản của các gói npm. Nội dung bằng tiếng Anh."
   },
   "docs": {
     "nav": "Các trang tài liệu",
@@ -299,8 +379,6 @@
     "select": "Hãy bôi đen chữ để chép"
   },
   "samples": {
-    "title": "Một hệ thống cho cả người và agent",
-    "text": "Các thành phần dưới đây chạy thật, lấy thẳng từ gói. Bấm thử Duyệt hoặc Từ chối.",
     "exampleData": "Dữ liệu mẫu",
     "approval": {
       "action": "Đăng một bài lên trang công ty",
@@ -329,26 +407,19 @@
         "error": "Chưa gửi được quyết định. Kiểm tra kết nối rồi thử lại."
       }
     },
-    "progress": "Báo cáo về đối thủ",
-    "taskDue": "Hạn 24/12",
-    "openTasks": "Việc đang mở",
-    "openTasksChange": "+8 so với tuần trước",
-    "inReview": "Đang duyệt",
-    "inReviewChange": "−3 so với tuần trước",
+    "progress": "Báo cáo tuần",
     "trigger": "Kích hoạt",
-    "triggerDetail": "Khách tiềm năng mới",
+    "triggerDetail": "Thứ Sáu hằng tuần",
     "report": "Báo cáo",
-    "priority": "P0 Nghiêm trọng",
-    "status": "Đang làm",
+    "status": "Đang duyệt",
     "role": "Chuyên môn",
     "states": {
       "running": "Đang chạy",
       "approval": "Cần duyệt",
-      "done": "Xong"
+      "done": "Xong",
+      "cancelled": "Đã hủy"
     },
     "steps": "bước",
-    "memory": "Bộ nhớ",
-    "storage": "Lưu trữ",
-    "workflow": "Tiếp nhận khách tiềm năng"
+    "workflow": "Báo cáo tuần"
   }
 }

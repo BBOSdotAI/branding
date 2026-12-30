@@ -43,7 +43,7 @@ test('every kind has a list with its items, and the preview of a card takes no f
 
 test('the theme and the width of a preview change by keyboard', async (t) => {
   const page = await openPage(t, '/en/library/primitive/button')
-  const stage = page.locator('[data-theme]')
+  const stage = page.locator('[data-preview], [data-playground]').first()
   const press = async (name) => { await page.getByRole('button', { name, exact: true }).focus(); await page.keyboard.press('Enter') }
   const background = () => stage.evaluate((element) => getComputedStyle(element).backgroundColor)
   const dark = await background()
@@ -81,7 +81,7 @@ test('a changed prop changes the preview and the code', async (t) => {
 })
 
 test('every address from before the library goes to the page of the same item', async () => {
-  const old = [['/components', '/library'], ['/templates', '/library/screen'],
+  const old = [['/v2', ''], ['/components', '/library'], ['/templates', '/library/screen'],
     ...ITEMS.flatMap((item) => item.doc.delivery === 'package'
       ? [[`/components/${item.slug}`, itemPath(item)]]
       : [[`/templates/${item.slug}`, itemPath(item)], [`/preview/${item.slug}`, itemPath(item).replace('/library', '/preview')]])]
