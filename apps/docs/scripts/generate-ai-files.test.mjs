@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { sitePaths } from '../lib/site-paths.ts'
 import { designFile, llmsFile } from './generate-ai-files.mjs'
 import { readComponents } from './generate-previews.mjs'
 
 const design = await designFile()
+const llms = await llmsFile()
 
 test('DESIGN.md has a section for every component and names every export', async () => {
   const components = await readComponents()
@@ -14,8 +16,16 @@ test('DESIGN.md has a section for every component and names every export', async
   assert.match(design, /\| `--os-bg` \| `#080808` \|/)
 })
 
+test('llms.txt has every docs page and library item once, with its address and a line about it', () => {
+  const links = [...llms.matchAll(/^- \[.+?\]\(https:\/\/branding\.88os\.ai(\S+)\): .+$/gm)].map(([, path]) => path)
+  assert.equal(new Set(links).size, links.length)
+  // The home page and the lists of one kind lead to nothing that is not here.
+  const pages = sitePaths().filter((path) => path !== '/' && !/^\/library\/\w+$/.test(path)).map((path) => `/en${path}`)
+  assert.deepEqual(links.sort(), [...pages, '/DESIGN.md'].sort())
+})
+
 test('no text for people or an AI names a class or a file of the old kit', () => {
-  const texts = { 'DESIGN.md': design, 'llms.txt': llmsFile() }
+  const texts = { 'DESIGN.md': design, 'llms.txt': llms }
   for (const file of ['content/design.vi.md', 'content/design.zh.md', 'content/agents-snippet.md', 'messages/en.json', 'messages/vi.json', 'messages/zh.json']) {
     texts[file] = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
   }

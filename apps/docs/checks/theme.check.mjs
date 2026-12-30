@@ -34,7 +34,7 @@ test('a chosen theme is there before the first paint of the next page, and after
   assert.equal(await background(page), white)
   await page.getByRole('button', { name: 'Language' }).click()
   await page.getByRole('link', { name: 'Tiếng Việt' }).click()
-  await page.getByRole('heading', { level: 1, name: 'Bắt đầu sử dụng' }).waitFor()
+  await page.getByRole('heading', { level: 1, name: 'Tài liệu' }).waitFor()
   assert.equal(await themeOf(page), 'light')
   await page.goto(`${url}/en/docs`, { waitUntil: 'networkidle' })
   await choose(page, 'System')
@@ -56,7 +56,7 @@ test('a preview follows the site until it gets a theme of its own', async (t) =>
 })
 
 test('every kind of page passes in light, and on a phone the choice is in the menu', async (t) => {
-  for (const path of ['/en', '/vi/library', '/zh/docs/colors', '/en/docs/tokens', '/en/library/component/approval-card', '/en/library/screen/task-dashboard', '/en/changelog']) {
+  for (const path of ['/en', '/vi/library', '/zh/docs/foundations/colors', '/en/docs/tokens/css-variables', '/en/library/component/approval-card', '/en/library/screen/task-dashboard', '/en/changelog']) {
     const page = await openPage(t, path, { colorScheme: 'light' })
     assert.deepEqual(await axeViolations(page), [], path)
   }

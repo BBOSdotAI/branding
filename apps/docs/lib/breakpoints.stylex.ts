@@ -4,4 +4,5 @@ import * as stylex from '@stylexjs/stylex'
 export const media = stylex.defineConsts({
   tablet: '@media (min-width: 640px)',
   desktop: '@media (min-width: 1024px)',
+  wide: '@media (min-width: 1280px)',
 })

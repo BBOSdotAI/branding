@@ -33,7 +33,7 @@
     },
     "docs": {
       "title": "Tài liệu",
-      "description": "Dùng gói, nạp phông chữ và đọc từng phần của luật thương hiệu. Có sẵn câu lệnh mẫu để giao việc cho AI."
+      "description": "Hệ thống hoạt động ra sao: thiết lập dự án, dùng token, đổi giao diện và làm việc với AI agent."
     }
   },
   "notFound": {
@@ -99,7 +99,7 @@
       "action": "Đọc tài liệu",
       "install": {
         "title": "Cài các thành phần",
-        "text": "Trang Bắt đầu sử dụng chỉ cách nạp kiểu dáng và phông chữ.",
+        "text": "Trang Cài đặt chỉ cách nạp kiểu dáng và phông chữ.",
         "label": "Dòng lệnh"
       },
       "init": {
@@ -127,94 +127,146 @@
   "docs": {
     "nav": "Các trang tài liệu",
     "groups": {
-      "start": "Bắt đầu",
+      "introduction": "Giới thiệu",
+      "getting-started": "Bắt đầu",
       "foundations": "Nền tảng",
-      "guidelines": "Hướng dẫn"
+      "tokens": "Token thiết kế",
+      "library": "Dùng Thư viện",
+      "customization": "Tùy chỉnh",
+      "ai": "Làm việc với AI",
+      "resources": "Tham khảo"
     },
     "pages": {
-      "start": {
-        "title": "Bắt đầu sử dụng",
-        "description": "Ba bước để một dự án mới làm đúng thương hiệu mà không phải giải thích lại."
-      },
-      "overview": {
+      "introduction/overview": {
         "title": "Tổng quan",
-        "description": "88OS là gì, cách dùng gói, và các bước cho mỗi việc làm giao diện."
+        "description": "88OS là gì, trang này có những gì, và bắt đầu từ đâu."
       },
-      "colors": {
+      "introduction/philosophy": {
+        "title": "Triết lý",
+        "description": "Những ý quyết định thứ gì được vào hệ thống, dù giao diện trông thế nào."
+      },
+      "introduction/architecture": {
+        "title": "Kiến trúc",
+        "description": "Bốn tầng, các gói, và cách một nguồn tạo ra trang web, các file và dòng lệnh."
+      },
+      "getting-started/installation": {
+        "title": "Cài đặt",
+        "description": "Cài gói, nạp kiểu dáng và phông chữ, và thấy nút đầu tiên."
+      },
+      "getting-started/quick-start": {
+        "title": "Bắt đầu nhanh",
+        "description": "Dựng một trang từ các thành phần, và chép trang thứ hai."
+      },
+      "getting-started/project-setup": {
+        "title": "Thiết lập dự án",
+        "description": "Dòng lệnh, luật cho agent, kiểm tra trong CI, ngôn ngữ và theme."
+      },
+      "foundations/colors": {
         "title": "Màu sắc",
         "description": "Đen, trắng và xám. Màu chỉ dành cho trạng thái công việc, trạng thái agent và mức ưu tiên."
       },
-      "typography": {
+      "foundations/typography": {
         "title": "Kiểu chữ",
         "description": "Ba bộ chữ, mỗi bộ dùng cho việc gì, cỡ chữ và cách viết số."
       },
-      "layout": {
+      "foundations/layout": {
         "title": "Bố cục",
         "description": "Lưới 8px, vùng chạm 44px và bố cục chạy tốt từ 360px trở lên."
       },
-      "elevation-depth": {
-        "title": "Lớp và chiều sâu",
-        "description": "Chiều sâu đến từ ba mức nền và viền 1px, không có bóng đổ."
-      },
-      "shapes": {
+      "foundations/shapes": {
         "title": "Hình dạng",
         "description": "Góc bo, viền, biểu tượng theo nghĩa, hình của vai trò agent và cách dùng logo."
       },
-      "icons": {
+      "foundations/elevation": {
+        "title": "Lớp và chiều sâu",
+        "description": "Chiều sâu đến từ ba mức nền và viền 1px, không có bóng đổ."
+      },
+      "foundations/motion": {
+        "title": "Chuyển động",
+        "description": "Chuyển động giải thích một thay đổi, không để trang trí. Có thể bấm thử năm kiểu hạt."
+      },
+      "foundations/icons": {
         "title": "Biểu tượng",
         "description": "Mỗi nghĩa một biểu tượng Lucide. Tên biểu tượng là tên của nó trong lucide-react."
       },
-      "tokens": {
-        "title": "Token",
-        "description": "Mọi giá trị là một biến --os-*. Bấm Sao chép để lấy tên biến."
-      },
-      "motion-micro-interaction": {
-        "title": "Chuyển động và tương tác nhỏ",
-        "description": "Chuyển động giải thích một thay đổi, không để trang trí. Có thể bấm thử năm kiểu hạt."
-      },
-      "voice-content-strategy": {
-        "title": "Giọng văn và chiến lược nội dung",
+      "foundations/voice": {
+        "title": "Giọng văn và nội dung",
         "description": "Mỗi màn hình một ngôn ngữ, cách viết nút và báo lỗi, và tin nhắn của bot Telegram."
       },
-      "components": {
-        "title": "Thành phần",
-        "description": "Luật dùng thành phần, và các điểm về khả năng tiếp cận cần kiểm tra."
+      "tokens/architecture": {
+        "title": "Kiến trúc token",
+        "description": "Token là gì, đặt tên thế nào, và file duy nhất chứa tất cả."
       },
-      "dos-and-donts": {
+      "tokens/css-variables": {
+        "title": "Biến CSS",
+        "description": "Mọi giá trị là một biến --os-*. Bấm Sao chép để lấy tên biến."
+      },
+      "tokens/themes": {
+        "title": "Theme",
+        "description": "Tối và sáng, cho cả trang hoặc một phần, và cách theo cài đặt của người đọc."
+      },
+      "library/primitives": {
+        "title": "Phần tử cơ bản",
+        "description": "Điểm chung của mọi điều khiển đơn giản: props gốc, ô nhập, liên kết và câu chữ."
+      },
+      "library/components": {
+        "title": "Thành phần",
+        "description": "Trạng thái, quyết định và giá trị chưa biết trong các phần làm cho agent, và luật chung cho mọi thành phần."
+      },
+      "library/blocks-and-screens": {
+        "title": "Khối và màn hình",
+        "description": "Chép cả một trang vào dự án, biến nó thành của bạn, và giữ nó luôn mới."
+      },
+      "customization/theming": {
+        "title": "Tạo theme",
+        "description": "Đổi giao diện bằng một file CSS: màu, phông chữ, góc bo, cho cả trang hoặc một phần."
+      },
+      "customization/styling": {
+        "title": "Kiểu dáng",
+        "description": "Bố cục, class, Tailwind, StyleX và CSS cũ quanh các thành phần."
+      },
+      "customization/extending": {
+        "title": "Mở rộng thành phần",
+        "description": "Bọc một thành phần thay vì chép nó, và thành phần mới phải đạt những gì."
+      },
+      "ai/cli": {
+        "title": "Dòng lệnh",
+        "description": "Tra cứu, chép màn hình, chuẩn bị dự án và kiểm tra code bằng @88os/cli."
+      },
+      "ai/mcp": {
+        "title": "Máy chủ MCP",
+        "description": "Đưa tài liệu, màn hình và lệnh kiểm tra thương hiệu cho agent dưới dạng công cụ."
+      },
+      "ai/agent-instructions": {
+        "title": "Chỉ dẫn cho agent",
+        "description": "Đặt gì vào AGENTS.md hoặc vào cuộc trò chuyện, kèm câu lệnh mẫu."
+      },
+      "ai/design-md-and-llms-txt": {
+        "title": "DESIGN.md và llms.txt",
+        "description": "Hai file làm riêng cho AI: mỗi file chứa gì và khi nào dùng."
+      },
+      "resources/accessibility": {
+        "title": "Khả năng tiếp cận",
+        "description": "Thành phần lo những gì, bạn còn phải kiểm tra gì, và trang này được kiểm tra thế nào."
+      },
+      "resources/dos-and-donts": {
         "title": "Nên và không nên",
         "description": "Những điều nên và không nên làm, để đối chiếu nhanh trước khi báo xong."
+      },
+      "resources/migration": {
+        "title": "Chuyển phiên bản",
+        "description": "Cách lên phiên bản mới, và những gì đã đổi từ 0.3."
       }
     },
+    "onThisPage": "Trong trang này",
+    "steps": "Trang trước và trang sau",
+    "previous": "Trang trước",
+    "next": "Trang sau",
     "forAi": "Dành cho AI",
     "forAiText": "Một file gồm mọi luật và mọi thành phần. Gửi cho AI, hoặc dán vào công cụ không đọc được địa chỉ web.",
     "copyRules": "Chép DESIGN.md",
     "openFile": "Mở DESIGN.md",
     "plainText": "Văn bản",
-    "start": {
-      "use": "1. Dùng gói",
-      "useText": "Cài gói, rồi nạp style của gói một lần và nạp ba phông chữ, như layout gốc của Next.js dưới đây. Trang của từng thành phần cho biết cần import gì.",
-      "browse": "Xem các thành phần",
-      "tell": "2. Báo cho agent",
-      "tellText": "Lệnh dưới đây ghi luật vào AGENTS.md hoặc CLAUDE.md, cho agent chạy được lệnh. Công cụ không chạy được lệnh thì dán đoạn văn bên dưới vào phần chỉ dẫn của nó. AI không theo thương hiệu khi không ai bảo.",
-      "ask": "3. Giao việc",
-      "askText": "Câu lệnh mẫu. Đổi nội dung cho đúng dự án của bạn.",
-      "prompts": {
-        "dashboard": {
-          "label": "Bảng tổng quan",
-          "text": "Đọc https://branding.88os.ai/DESIGN.md, rồi làm một trang tổng quan cho dự án này: 4 KPI, một biểu đồ đường và một bảng công việc. Chỉ dùng thành phần của @88os/core và các biến --os-*. Kiểm tra bằng bàn phím và ở bề rộng 320px trước khi báo xong."
-        },
-        "restyle": {
-          "label": "Đổi giao diện một trang",
-          "text": "Đọc https://branding.88os.ai/DESIGN.md, rồi đổi trang này sang thương hiệu 88OS. Giữ nguyên nội dung và hành vi. Báo lại những gì không làm được bằng thành phần của @88os/core."
-        },
-        "telegram": {
-          "label": "Tin nhắn Telegram",
-          "text": "Đọc phần Voice & Content Strategy trong https://branding.88os.ai/DESIGN.md, rồi viết hàm tạo tin nhắn bot khi một công việc đổi trạng thái: emoji, nhãn, mã công việc và một hành động chính. Escape HTML cho mọi giá trị động."
-        }
-      },
-      "install": "Cài đặt",
-      "init": "Thêm luật"
-    },
     "tokens": {
       "groups": {
         "color": "Màu",

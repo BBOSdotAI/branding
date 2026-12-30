@@ -46,6 +46,7 @@ The website is in English, Vietnamese and Chinese.
 
 - A component has its docs in `<name>.doc.ts`. `<name>.doc.vi.ts` and `<name>.doc.zh.ts` are optional: without them the site shows the English docs. When you change a doc that has them, change them too.
 - When you change a section of `apps/docs/content/design.en.md`, change it in `design.vi.md` and `design.zh.md` too. A test fails until you do.
+- The same is true for a page in `apps/docs/content/docs/`. A new page also gets a line in `apps/docs/lib/docs-pages.ts` and a title in `apps/docs/messages/`.
 
 If you cannot write Vietnamese or Chinese, open the pull request anyway and ask for the translation.
 

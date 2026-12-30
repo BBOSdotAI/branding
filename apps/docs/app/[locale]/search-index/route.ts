@@ -3,7 +3,7 @@ import { hasLocale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
-import { DOC_PAGES, docKey, docPath } from '@/lib/docs-pages'
+import { DOC_PAGES, docHref } from '@/lib/docs-pages'
 import { byKind, itemPath, itemText } from '@/lib/resources'
 
 export const dynamic = 'force-static'
@@ -28,7 +28,7 @@ export async function GET(_request: Request, { params }: RouteContext<'/[locale]
     })),
     {
       label: t('sections.docs.title'),
-      items: DOC_PAGES.map(({ slug }) => ({ id: docPath(slug), label: t(`docs.pages.${docKey(slug)}.title`), keywords: `${t(`docs.pages.${docKey(slug)}.description`)} ${slug}` })),
+      items: DOC_PAGES.map(({ path }) => ({ id: docHref(path), label: t(`docs.pages.${path}.title`), keywords: `${t(`docs.pages.${path}.description`)} ${path}` })),
     },
   ]
   return Response.json(index)

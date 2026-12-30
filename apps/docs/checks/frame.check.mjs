@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
 
 const NARROW = { viewport: { width: 320, height: 640 }, hasTouch: true }
-const PATHS = ['', '/docs', '/docs/colors', '/library', '/library/screen']
+const PATHS = ['', '/docs', '/docs/foundations/colors', '/library', '/library/screen']
 const LANGUAGES = { en: 'Docs', vi: 'Tài liệu', zh: '文档' }
 const current = (page) => page.evaluate(() => document.activeElement.textContent || document.activeElement.getAttribute('aria-label'))
 
@@ -67,13 +67,13 @@ test('the first Tab shows the skip link, and Enter goes to the content', async (
 })
 
 test('language menu: by keyboard, to the same page, and the choice is kept', async (t) => {
-  const page = await openPage(t, '/en/docs/colors')
+  const page = await openPage(t, '/en/docs/foundations/colors')
   await page.getByRole('button', { name: 'Language' }).focus()
   await page.keyboard.press('Enter')
   const menu = page.getByRole('navigation', { name: 'Language' })
   assert.equal(await menu.getByRole('link', { name: 'English' }).getAttribute('aria-current'), 'true')
   await menu.getByRole('link', { name: 'Tiếng Việt' }).click()
-  await page.waitForURL(`${url}/vi/docs/colors`)
+  await page.waitForURL(`${url}/vi/docs/foundations/colors`)
   await page.getByRole('heading', { level: 1, name: 'Màu sắc' }).waitFor()
   assert.equal(await page.locator('#language-menu').isVisible(), false)
   const saved = (await page.context().cookies()).find(({ name }) => name === 'NEXT_LOCALE')
@@ -101,25 +101,25 @@ test('mobile menu: opens by keyboard, closes on Escape and after a choice', asyn
 })
 
 test('side column: always there on a wide screen, behind a button on a narrow one', async (t) => {
-  const wide = await openPage(t, '/en/docs/colors')
+  const wide = await openPage(t, '/en/docs/foundations/colors')
   const nav = wide.getByRole('navigation', { name: 'Docs pages' })
   assert.equal(await nav.getByRole('link', { name: 'Colors' }).getAttribute('aria-current'), 'page')
   assert.equal(await wide.getByRole('button', { name: 'Docs pages' }).isVisible(), false)
 
-  const page = await openPage(t, '/en/docs/colors', NARROW)
+  const page = await openPage(t, '/en/docs/foundations/colors', NARROW)
   const toggle = page.getByRole('button', { name: 'Docs pages' })
   const links = page.locator('#side-nav')
   assert.equal(await links.isVisible(), false)
   await toggle.click()
   assert.equal(await toggle.getAttribute('aria-expanded'), 'true')
   await links.getByRole('link', { name: 'Typography' }).click()
-  await page.waitForURL(`${url}/en/docs/typography`)
+  await page.waitForURL(`${url}/en/docs/foundations/typography`)
   await page.getByRole('heading', { level: 1, name: 'Typography' }).waitFor()
   assert.equal(await links.isVisible(), false)
 })
 
 test('a section is marked as current in the header', async (t) => {
-  const page = await openPage(t, '/en/docs/colors')
+  const page = await openPage(t, '/en/docs/foundations/colors')
   const header = page.getByRole('navigation', { name: 'Main' })
   assert.equal(await header.getByRole('link', { name: 'Docs' }).getAttribute('aria-current'), 'true')
   assert.equal(await header.getByRole('link', { name: 'Library' }).getAttribute('aria-current'), null)

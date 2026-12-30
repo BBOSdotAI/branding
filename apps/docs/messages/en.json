@@ -33,7 +33,7 @@
     },
     "docs": {
       "title": "Docs",
-      "description": "Use the package, load the fonts and read the brand rules section by section, with prompts that are ready to give to an AI."
+      "description": "How the system works: set up a project, use the tokens, change the look, and work with AI agents."
     }
   },
   "notFound": {
@@ -99,7 +99,7 @@
       "action": "Read the docs",
       "install": {
         "title": "Install the components",
-        "text": "The page Getting started shows how to import the styles and the fonts.",
+        "text": "The page Installation shows how to import the styles and the fonts.",
         "label": "Terminal"
       },
       "init": {
@@ -127,94 +127,146 @@
   "docs": {
     "nav": "Docs pages",
     "groups": {
-      "start": "Start",
+      "introduction": "Introduction",
+      "getting-started": "Getting started",
       "foundations": "Foundations",
-      "guidelines": "Guidelines"
+      "tokens": "Design tokens",
+      "library": "Using the Library",
+      "customization": "Customization",
+      "ai": "Working with AI",
+      "resources": "Resources"
     },
     "pages": {
-      "start": {
-        "title": "Getting started",
-        "description": "Three steps to get a new project on brand without explaining the brand again."
-      },
-      "overview": {
+      "introduction/overview": {
         "title": "Overview",
-        "description": "What 88OS is, how to use the package, and the steps for every UI task."
+        "description": "What 88OS is, what this site holds, and where to start."
       },
-      "colors": {
+      "introduction/philosophy": {
+        "title": "Philosophy",
+        "description": "The ideas that decide what goes into the system, whatever it looks like."
+      },
+      "introduction/architecture": {
+        "title": "Architecture",
+        "description": "The four layers, the packages, and how one source gives the site, the files and the command line."
+      },
+      "getting-started/installation": {
+        "title": "Installation",
+        "description": "Install the package, load its styles and the fonts, and see a first button."
+      },
+      "getting-started/quick-start": {
+        "title": "Quick start",
+        "description": "Build one page from components, and copy a second one."
+      },
+      "getting-started/project-setup": {
+        "title": "Project setup",
+        "description": "The command line, the rules for agents, a check in CI, the language and the theme."
+      },
+      "foundations/colors": {
         "title": "Colors",
         "description": "Black, white and grey. Colour is only for status, agent state and priority."
       },
-      "typography": {
+      "foundations/typography": {
         "title": "Typography",
         "description": "Three typefaces, what each one is for, the text sizes and how to write numbers."
       },
-      "layout": {
+      "foundations/layout": {
         "title": "Layout",
         "description": "An 8px grid, 44px touch targets, and layouts that work from 360px up."
       },
-      "elevation-depth": {
-        "title": "Elevation & Depth",
-        "description": "Depth comes from three background levels and a 1px border, not from shadows."
-      },
-      "shapes": {
+      "foundations/shapes": {
         "title": "Shapes",
         "description": "Corners, borders, icons by meaning, the shapes of agent roles and how to use the logo."
       },
-      "icons": {
+      "foundations/elevation": {
+        "title": "Elevation",
+        "description": "Depth comes from three background levels and a 1px border, not from shadows."
+      },
+      "foundations/motion": {
+        "title": "Motion",
+        "description": "Motion explains a change and never decorates. You can try the five particle modes."
+      },
+      "foundations/icons": {
         "title": "Icons",
         "description": "One Lucide icon for each meaning. The name of the icon is its name in lucide-react."
       },
-      "tokens": {
-        "title": "Tokens",
-        "description": "Every value is an --os-* variable. Press Copy to get it."
-      },
-      "motion-micro-interaction": {
-        "title": "Motion & Micro-interaction",
-        "description": "Motion explains a change and never decorates. You can try the five particle modes."
-      },
-      "voice-content-strategy": {
-        "title": "Voice & Content Strategy",
+      "foundations/voice": {
+        "title": "Voice and content",
         "description": "One language on a screen, how to write buttons and errors, and the messages of the Telegram bot."
       },
-      "components": {
-        "title": "Components",
-        "description": "Rules for using the components, and the accessibility points to check."
+      "tokens/architecture": {
+        "title": "Token architecture",
+        "description": "What a token is, how it is named, and the one file that holds all of them."
       },
-      "dos-and-donts": {
+      "tokens/css-variables": {
+        "title": "CSS variables",
+        "description": "Every value is an --os-* variable. Press Copy to get it."
+      },
+      "tokens/themes": {
+        "title": "Themes",
+        "description": "Dark and light, for the whole page or a part of it, and how to follow the setting of the reader."
+      },
+      "library/primitives": {
+        "title": "Primitives",
+        "description": "What all basic controls share: native props, fields, links and words."
+      },
+      "library/components": {
+        "title": "Components",
+        "description": "State, decisions and unknown values in the parts made for agents, and the rules for all components."
+      },
+      "library/blocks-and-screens": {
+        "title": "Blocks and screens",
+        "description": "Copy a whole page into a project, make it yours, and keep it up to date."
+      },
+      "customization/theming": {
+        "title": "Theming",
+        "description": "Change the look with one CSS file: colours, fonts, corners, for a page or a part of it."
+      },
+      "customization/styling": {
+        "title": "Styling",
+        "description": "Layout, classes, Tailwind, StyleX and old CSS around the components."
+      },
+      "customization/extending": {
+        "title": "Extending components",
+        "description": "Wrap a component instead of copying it, and what a new one must do."
+      },
+      "ai/cli": {
+        "title": "Command line",
+        "description": "Look something up, copy a screen, prepare a project and check its code with @88os/cli."
+      },
+      "ai/mcp": {
+        "title": "MCP server",
+        "description": "Give an agent the docs, the screens and the brand check as tools."
+      },
+      "ai/agent-instructions": {
+        "title": "Agent instructions",
+        "description": "What to put in AGENTS.md or in a chat, with sample prompts."
+      },
+      "ai/design-md-and-llms-txt": {
+        "title": "DESIGN.md and llms.txt",
+        "description": "The two files made for an AI: what each one holds and when to use it."
+      },
+      "resources/accessibility": {
+        "title": "Accessibility",
+        "description": "What the components bring, what is left for you to test, and how this site is tested."
+      },
+      "resources/dos-and-donts": {
         "title": "Do's and Don'ts",
         "description": "What to do and what not to do, for a quick check before you finish."
+      },
+      "resources/migration": {
+        "title": "Migration",
+        "description": "How to move to a new version, and what changed since 0.3."
       }
     },
+    "onThisPage": "On this page",
+    "steps": "Previous and next page",
+    "previous": "Previous",
+    "next": "Next",
     "forAi": "For AI",
     "forAiText": "One file with all the rules and every component. Send it to an AI, or paste it into a tool that cannot read addresses.",
     "copyRules": "Copy DESIGN.md",
     "openFile": "Open DESIGN.md",
     "plainText": "Text",
-    "start": {
-      "use": "1. Use the package",
-      "useText": "Install the package, then import its styles once and load the three fonts, as in this root layout of Next.js. Each component page shows what to import.",
-      "browse": "Browse components",
-      "tell": "2. Tell the agent",
-      "tellText": "The command below adds the rules to AGENTS.md or CLAUDE.md, for an agent that can run commands. For a tool that cannot, paste the text under it into its instructions. An AI does not follow the brand when nobody tells it to.",
-      "ask": "3. Ask for work",
-      "askText": "Sample prompts. Change the content to fit your project.",
-      "prompts": {
-        "dashboard": {
-          "label": "Dashboard",
-          "text": "Read https://branding.88os.ai/DESIGN.md, then build a dashboard page for this project: 4 KPIs, a line chart and a table of tasks. Use only the components of @88os/core and the --os-* variables. Check it with the keyboard and at 320px before you report it as done."
-        },
-        "restyle": {
-          "label": "Restyle a page",
-          "text": "Read https://branding.88os.ai/DESIGN.md, then change this page to the 88OS brand. Keep its content and behaviour. Report what you could not do with the components of @88os/core."
-        },
-        "telegram": {
-          "label": "Telegram message",
-          "text": "Read the section Voice & Content Strategy of https://branding.88os.ai/DESIGN.md, then write a function that makes the bot message for a task that changes its status: emoji, label, task ID and one main action. Escape HTML in every dynamic value."
-        }
-      },
-      "install": "Install",
-      "init": "Add the rules"
-    },
     "tokens": {
       "groups": {
         "color": "Color",

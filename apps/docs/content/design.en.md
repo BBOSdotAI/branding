@@ -85,6 +85,8 @@ This section is temporary: the look is not final. Use the `--os-*` variables, so
 
 ## Layout
 
+This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
+
 - Spacing follows an 8px grid, with 4px for tight gaps. Use the `--os-space-*` tokens.
 - Touch targets are at least 44px on touch screens. Controls are 36px high with a mouse.
 - Layouts work from 360px wide with no sideways page scroll. Wide tables and boards scroll inside their own container.
@@ -184,6 +186,8 @@ Pixel patterns are static art for a cover, a slide or a section divider. Each on
 
 ## Motion & Micro-interaction
 
+This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
+
 - Motion explains a change of state; it never decorates. Product UI uses CSS transitions with `--os-duration-*` and `--os-ease`. Name the properties; never `transition: all`.
 - `fast` is hover and press, `base` is menus and toasts, `slow` is dialogs and panels.
 - Everything must respect `prefers-reduced-motion`. The duration tokens become 0ms on their own; scripted motion must handle it.
@@ -251,7 +255,9 @@ Telegram Mini App: set Telegram's bars to `bg`, leave room for the safe area, an
 - Interactive elements use `cursor: pointer`; disabled ones use `not-allowed`.
 - Load a project's old CSS inside a layer, or it overrides the components: `@import "legacy.css" layer(base)`.
 
-Accessibility. The target is WCAG 2.2 AA; this list is what to test, not a claim that a page complies:
+## Accessibility
+
+The target is WCAG 2.2 AA; this list is what to test, not a claim that a page complies:
 
 - Everything works with the keyboard alone, in a logical order, and a sticky bar or dialog never hides the focused element.
 - Every control has a name: a visible label, or `aria-label` on an icon button. An error is text next to its field, linked with `aria-describedby`.

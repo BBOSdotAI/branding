@@ -41,7 +41,7 @@ export function Foundation() {
   const site = useTranslations('site')
   const samples = useTranslations('samples')
   return (
-    <HomeSection title={t('title')} text={`${t('text')}${TEMPORARY ? ` ${t('temporary')}` : ''}`} action={<ButtonLink render={<Link href="/docs/tokens" />}>{t('action')}</ButtonLink>}>
+    <HomeSection title={t('title')} text={`${t('text')}${TEMPORARY ? ` ${t('temporary')}` : ''}`} action={<ButtonLink render={<Link href="/docs/tokens/css-variables" />}>{t('action')}</ButtonLink>}>
       <div {...stylex.props(styles.themes)}>
         {(['dark', 'light'] as const).map((theme) => (
           <div key={theme} data-theme={theme} {...stylex.props(styles.theme)}>

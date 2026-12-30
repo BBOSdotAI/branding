@@ -1,55 +1,48 @@
-import { ButtonLink } from '@88os/core'
 import * as stylex from '@stylexjs/stylex'
-import { readFile } from 'node:fs/promises'
 import { getTranslations } from 'next-intl/server'
-import { CodeBlock } from '@/components/code-block'
 import { PageHeader } from '@/components/page-header'
 import { shared } from '@/components/shared-styles'
+import { Section, Stack } from '@/components/stack'
 import { Link } from '@/i18n/navigation'
 import { pageLocale } from '@/i18n/page-locale'
-import { designSection } from '@/lib/design'
-import { docsMetadata } from '@/lib/docs-metadata'
+import { pageAlternates } from '@/lib/alternates'
+import { DOC_GROUPS, DOCS, docHref } from '@/lib/docs-pages'
+
+type Props = PageProps<'/[locale]/docs'>
 
 export const dynamicParams = false
 
-export const generateMetadata = async ({ params }: PageProps<'/[locale]/docs'>) => docsMetadata(await pageLocale(params), '')
-
-const PROMPTS = ['dashboard', 'restyle', 'telegram'] as const
+export async function generateMetadata({ params }: Props) {
+  const locale = await pageLocale(params)
+  return { description: (await getTranslations('sections.docs'))('description'), alternates: pageAlternates(locale, DOCS) }
+}
 
 const styles = stylex.create({
-  content: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--os-space-12)' },
-  section: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'start', gap: 'var(--os-space-4)' },
+  list: { display: 'grid', gap: 'var(--os-space-2)', margin: 0, padding: 0, listStyleType: 'none' },
+  item: { display: 'grid', alignContent: 'center', minHeight: 'var(--os-touch)' },
+  link: { justifySelf: 'start' },
   text: { maxWidth: '65ch' },
 })
 
-export default async function GettingStartedPage({ params }: PageProps<'/[locale]/docs'>) {
-  const locale = await pageLocale(params)
-  const t = await getTranslations('docs.start')
-  const page = await getTranslations('docs.pages.start')
-  // The setup code of the overview, so that there is one copy of it.
-  const layout = (await designSection('en', 'overview')).markdown.match(/^```tsx\n([\s\S]*?)\n```$/m)![1]
-  const snippet = await readFile('content/agents-snippet.md', 'utf8')
+/** Every page of the docs, by group. */
+export default async function DocsPage({ params }: Props) {
+  await pageLocale(params)
+  const t = await getTranslations()
   return (
-    <div {...stylex.props(styles.content)}>
-      <PageHeader title={page('title')} description={page('description')} />
-      <section {...stylex.props(styles.section)}>
-        <h2>{t('use')}</h2>
-        <p {...stylex.props(shared.muted, styles.text)}>{t('useText')}</p>
-        <CodeBlock text="npm install @88os/core" label={t('install')} name={t('install')} />
-        <CodeBlock text={layout} label="app/layout.tsx" name="app/layout.tsx" />
-        <ButtonLink render={<Link href="/library" />}>{t('browse')}</ButtonLink>
-      </section>
-      <section {...stylex.props(styles.section)}>
-        <h2>{t('tell')}</h2>
-        <p {...stylex.props(shared.muted, styles.text)}>{t('tellText')}</p>
-        <CodeBlock text="npx @88os/cli init" label={t('init')} name={t('init')} />
-        <CodeBlock text={snippet.trimEnd()} label="AGENTS.md" name="AGENTS.md" />
-      </section>
-      <section {...stylex.props(styles.section)}>
-        <h2>{t('ask')}</h2>
-        <p {...stylex.props(shared.muted, styles.text)}>{t('askText')}</p>
-        {PROMPTS.map((name) => <CodeBlock key={name} lang={locale} text={t(`prompts.${name}.text`)} label={t(`prompts.${name}.label`)} name={t(`prompts.${name}.label`)} />)}
-      </section>
-    </div>
+    <Stack>
+      <PageHeader title={t('sections.docs.title')} description={t('sections.docs.description')} />
+      {DOC_GROUPS.map(({ group, paths }) => (
+        <Section key={group} title={t(`docs.groups.${group}`)}>
+          <ul {...stylex.props(styles.list)}>
+            {paths.map((path) => (
+              <li key={path} {...stylex.props(styles.item)}>
+                <Link href={docHref(path)} {...stylex.props(styles.link)}>{t(`docs.pages.${path}.title`)}</Link>
+                <span {...stylex.props(shared.muted, styles.text)}>{t(`docs.pages.${path}.description`)}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ))}
+    </Stack>
   )
 }

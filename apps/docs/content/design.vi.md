@@ -83,7 +83,9 @@ Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `
 - Số dùng Inter với `font-variant-numeric: tabular-nums`, trừ phần chữ mono ở trên.
 - Cả ba phông chữ phải nạp bộ ký tự tiếng Việt. Không dùng nét mảnh trong bảng.
 
-## Bố cục <!-- en: 3ae952f2 -->
+## Bố cục <!-- en: a1d93230 -->
+
+Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
 - Khoảng cách theo lưới 8px, và 4px cho khe hẹp. Dùng các token `--os-space-*`.
 - Vùng chạm tối thiểu 44px trên màn hình cảm ứng. Khi dùng chuột, phần tử điều khiển cao 36px.
@@ -182,7 +184,9 @@ Họa tiết pixel là hình tĩnh cho ảnh bìa, slide hoặc phần ngăn gi�
 - Hiệu ứng hạt hoặc họa tiết, không bao giờ có cả hai trên một màn hình. Phần mở đầu, trạng thái đang tải và trạng thái trống có thể dùng hiệu ứng hạt, không dùng họa tiết. Ảnh bìa, slide và phần ngăn giữa các mục dùng cái nào cũng được.
 - Mỗi màn hình có tối đa một họa tiết, đặt cạnh chữ và không bao giờ nằm sau chữ. Họa tiết không chuyển động, và không phải là logo, biểu tượng hay trạng thái.
 
-## Chuyển động và tương tác nhỏ <!-- en: 38533608 -->
+## Chuyển động và tương tác nhỏ <!-- en: 95befc5f -->
+
+Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
 - Chuyển động giải thích một thay đổi trạng thái, không bao giờ để trang trí. Giao diện sản phẩm dùng CSS transition với `--os-duration-*` và `--os-ease`. Ghi rõ tên thuộc tính; không bao giờ dùng `transition: all`.
 - `fast` cho rê chuột và nhấn, `base` cho menu và thông báo nhanh, `slow` cho hộp thoại và bảng bên.
@@ -234,7 +238,7 @@ MCP Sync Server
 
 Telegram Mini App: đặt màu các thanh của Telegram thành `bg`, chừa chỗ cho vùng an toàn, và kiểm tra `initData` trên máy chủ. Không bao giờ cấp quyền dựa vào `initDataUnsafe`.
 
-## Thành phần <!-- en: 5691b826 -->
+## Thành phần <!-- en: 766c5c86 -->
 
 - Dùng thành phần của `@88os/core` trước khi tự làm, và không thêm thư viện thành phần khác cho những gì gói đã có. Không bao giờ chép ra rồi sửa một thành phần; theme đổi các biến `--os-*` của nó.
 - `<Button variant="primary">` là hành động chính; không có `variant` thì nút là nút phụ.
@@ -251,7 +255,9 @@ Telegram Mini App: đặt màu các thanh của Telegram thành `bg`, chừa ch�
 - Phần tử bấm được dùng `cursor: pointer`; phần tử bị tắt dùng `not-allowed`.
 - Nạp CSS cũ của dự án trong một layer, nếu không nó sẽ đè lên các thành phần: `@import "legacy.css" layer(base)`.
 
-Khả năng tiếp cận. Mục tiêu là WCAG 2.2 AA; danh sách này là những điều cần kiểm tra, không phải lời khẳng định rằng một trang đã đạt chuẩn:
+## Khả năng tiếp cận <!-- en: 45ca6fa0 -->
+
+Mục tiêu là WCAG 2.2 AA; danh sách này là những điều cần kiểm tra, không phải lời khẳng định rằng một trang đã đạt chuẩn:
 
 - Mọi thứ dùng được chỉ với bàn phím, theo thứ tự hợp lý, và thanh ghim cố định hay hộp thoại không bao giờ che phần tử đang có focus.
 - Mọi phần tử điều khiển đều có tên: một nhãn nhìn thấy được, hoặc `aria-label` trên nút chỉ có biểu tượng. Báo lỗi là chữ nằm cạnh ô của nó, được nối bằng `aria-describedby`.
