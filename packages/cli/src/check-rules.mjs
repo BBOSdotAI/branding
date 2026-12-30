@@ -2,7 +2,12 @@
 import { DATA } from './data.mjs'
 
 const TOKENS = new Set(DATA.tokens.map(({ name }) => name))
-const COLORS = DATA.tokens.map(({ value }) => value).filter((value) => /^#[\da-f]{6}$/i.test(value))
+const COLORS = DATA.tokens.flatMap(({ value, light }) => [value, light]).filter((value) => /^#[\da-f]{6}$/i.test(value))
+// The look comes from the tokens, so that a new foundation brings its own limits.
+const values = (prefix) => DATA.tokens.filter(({ name }) => name.startsWith(prefix)).map(({ value }) => value)
+const RADII = values('--os-radius').map(parseFloat).sort((a, b) => a - b)
+const GRID = Math.min(...values('--os-space-').map(parseFloat))
+const FONTS = values('--os-font-').map((value) => value.match(/"([^"]+)"/)[1].toLowerCase())
 
 const isStylesheet = (path) => /\.(?:css|scss|less)$/.test(path)
 // "image/*" and "./app/**/*.tsx" are not comment openers.
@@ -46,7 +51,7 @@ const unknownToken = (line) => [...line.matchAll(/(?:var\(\s*|-\()(--os-[\w-]+)\
 const hasLargeRadius = (line) => [...line.matchAll(/border[\w-]*radius["']?\s*:\s*([^;},]+)|\brounded(?:-[a-z]{1,2})?-\[([^\]]+)\]/gi)]
   .some(([, css, utility]) => [...(css ?? utility).matchAll(/([\d.]+)(px|rem|%)?/g)].some(([, number, unit]) => {
     const px = unit === '%' ? 0 : Number(number) * (unit === 'rem' ? 16 : 1)
-    return px > 8 // 999px is a pill; a circle is 50%
+    return px > RADII.at(-1) // 999px is a pill; a circle is 50%
   }))
 
 const SHADOW = /\b(?:box|text)-?shadow["']?\s*[:=]\s*["'`{]*([^;"'`}]+)|\bshadow-\[([^\]]+)\]/gi
@@ -65,7 +70,7 @@ function castsShadow(line) {
   })
 }
 
-const BRAND_FONTS = new Set(['inter', 'plus jakarta sans', 'ibm plex mono', 'var', 'inherit', 'initial', 'unset', 'revert', 'revert-layer'])
+const BRAND_FONTS = new Set([...FONTS, 'var', 'inherit', 'initial', 'unset', 'revert', 'revert-layer'])
 // The first family of a declaration. A JavaScript expression, with no quote after fontFamily, is not a literal.
 const FONT_FAMILY = /(?:\bfont-family\s*:|\bfont-?family["']?\s*[:=](?=\s*\{?\s*["'`]))[\s{"'`]*([a-z-][\w -]*?)\s*(?=[,;!"'`}<(]|$)/i
 const FONT_SHORTHAND = /(?<![-\w])font\s*[:=]\s*["'`]?[^;"'`{}]*?\d(?:px|rem|em|pt|%)(?:\s*\/\s*[\d.]+(?:px|rem|em|%)?)?\s+["']?([a-z-][\w -]*?)\s*(?=[,;!"'`}<(]|$)/i
@@ -97,7 +102,7 @@ function offGrid(line) {
   const css = withoutMath(line)
   return [...css.matchAll(SPACING), ...css.matchAll(UTILITY_SPACING)]
     .flatMap(([, value]) => value.match(/(?<![a-z\d.])(?:\d*\.)?\d+(?:px|rem)(?![a-z\d-])/gi) ?? [])
-    .find((length) => pixels(length) > 2 && pixels(length) % 4 !== 0)
+    .find((length) => pixels(length) > 2 && pixels(length) % GRID !== 0)
 }
 
 const offScale = (line) => TYPE_SIZE.flatMap((pattern) => [...line.matchAll(pattern)])
@@ -107,17 +112,17 @@ const LINE_RULES = [
   ['raw-color', 'error', 'use an --os-* token', hasRawColor],
   ['unknown-name', 'error', 'is not an 88OS token: see "88os docs tokens"', unknownToken],
   ['tailwind-palette', 'error', 'use an --os-* token', (line) => PALETTE.test(line)],
-  ['gradient', 'warn', 'gradients are not part of the brand', (line) =>
+  !DATA.rules.gradient && ['gradient', 'warn', 'gradients are not part of the brand', (line) =>
     !/mask/.test(line) && /\b(?:linear|radial|conic)-gradient\(|\bbg-(?:gradient|linear|radial|conic)-/.test(line)],
-  ['radius', 'warn', 'corners are 4px or 8px; a dot or avatar is 50%', hasLargeRadius],
+  ['radius', 'warn', `corners are ${RADII.map((px) => `${px}px`).join(' or ')}; a dot or avatar is 50%`, hasLargeRadius],
   ['font', 'warn', 'is not an 88OS font: use --os-font-sans, --os-font-display or --os-font-mono', foreignFont],
-  ['effect', 'warn', 'depth comes from surfaces and borders, not shadow or blur', (line) =>
+  !DATA.rules.shadow && ['effect', 'warn', 'depth comes from surfaces and borders, not shadow or blur', (line) =>
     /\bshadow-(?:xs|sm|md|lg|xl|2xl)\b|\bdrop-shadow(?:\(|-(?!none))|\bbackdrop-(?:blur|filter)/.test(line) || castsShadow(line)],
-  ['off-grid-space', 'warn', 'is off the 4px grid: use an --os-space-* token', offGrid],
+  ['off-grid-space', 'warn', `is off the ${GRID}px grid: use an --os-space-* token`, offGrid],
   ['off-scale-type', 'warn', 'is not an 88OS type size: use an --os-size-* token', offScale],
   ['transition-all', 'warn', 'name the properties that change', (line) =>
     /\btransition(?:-?property)?["']?\s*:\s*["'`]?all\b|\btransition-all\b/i.test(line)],
-]
+].filter(Boolean)
 
 /** Returns [{ line, level: 'error' | 'warn' | 'allowed', rule, message }]. */
 export function checkSource(path, text) {

@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { componentSection, tokenSection } from '../../../apps/docs/scripts/generate-ai-files.mjs'
 import { readComponents } from '../../../apps/docs/scripts/generate-previews.mjs'
 import { parseSections, slugify } from '../../../apps/docs/lib/design.ts'
-import { TOKEN_GROUPS } from '../../../apps/docs/lib/tokens.ts'
+import { STYLE_RULES, TOKEN_GROUPS } from '../../../apps/docs/lib/tokens.ts'
 
 const out = new URL('../data/', import.meta.url)
 const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
@@ -25,8 +25,8 @@ const sections = [
   }),
   { slug: 'tokens', title: 'Tokens', markdown: tokenSection() },
 ]
-const tokens = TOKEN_GROUPS.flatMap((group) => group.tokens.map(({ name, value, media }) => ({ name, value, ...(media.length && { media }) })))
+const tokens = TOKEN_GROUPS.flatMap((group) => group.tokens.map(({ name, value, light, media }) => ({ name, value, ...(light && { light }), ...(media.length && { media }) })))
 
 await mkdir(out, { recursive: true })
-await writeFile(new URL('docs.json', out), JSON.stringify({ version, components, sections, tokens }))
+await writeFile(new URL('docs.json', out), JSON.stringify({ version, components, sections, tokens, rules: STYLE_RULES }))
 console.log(`data: ${components.length} components, ${sections.length} sections, ${tokens.length} tokens`)

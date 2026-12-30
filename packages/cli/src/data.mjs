@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 
-/** { version, components, sections, tokens }, as scripts/build-data.mjs wrote it. */
+/** { version, components, sections, tokens, rules }, as scripts/build-data.mjs wrote it. */
 export const DATA = JSON.parse(readFileSync(new URL('../data/docs.json', import.meta.url), 'utf8'))
 
 export const plain = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, '')
