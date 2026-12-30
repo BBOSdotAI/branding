@@ -238,12 +238,13 @@ MCP Sync Server
 
 Telegram Mini App: đặt màu các thanh của Telegram thành `bg`, chừa chỗ cho vùng an toàn, và kiểm tra `initData` trên máy chủ. Không bao giờ cấp quyền dựa vào `initDataUnsafe`.
 
-## Thành phần <!-- en: 766c5c86 -->
+## Thành phần <!-- en: c5720eee -->
 
 - Dùng thành phần của `@88os/core` trước khi tự làm, và không thêm thư viện thành phần khác cho những gì gói đã có. Không bao giờ chép ra rồi sửa một thành phần; theme đổi các biến `--os-*` của nó.
 - `<Button variant="primary">` là hành động chính; không có `variant` thì nút là nút phụ.
 - Dàn trang bằng CSS của bạn và các token. Gói không có trợ giúp bố cục.
-- `Tabs`, `Dialog` và `CommandPalette` đã có sẵn thao tác bàn phím, và thông báo nhanh tự biến mất.
+- `Tabs`, `Dialog`, `Popover`, `Menu` và `CommandPalette` đã có sẵn thao tác bàn phím, và thông báo nhanh tự biến mất.
+- `Switch` có hiệu lực ngay; `Checkbox` chờ bấm Lưu. `Tooltip` chỉ bổ sung cho những gì đã có trên màn hình: trên màn hình cảm ứng không ai thấy nó.
 - Thẻ công việc hiện mã, tên, người làm, mức ưu tiên, hạn và trạng thái. Bảng kanban có một cột cho mỗi trạng thái đang dùng, kể cả “Bị chặn”. Trên bảng kanban, đầu cột đã ghi trạng thái nên thẻ bỏ phần này. Danh sách công việc của riêng một người thì bỏ tên người làm.
 - Thẻ duyệt nói điều gì sắp xảy ra, ai yêu cầu, cần quyền gì và khi nào hết hạn. Cả bốn thông tin đều đến từ máy chủ, không bao giờ lấy từ chữ do agent viết trong trình duyệt. Nút “Duyệt” và “Từ chối” gửi kèm số phiên bản đang hiện trên màn hình; máy chủ từ chối phiên bản cũ, yêu cầu đã hết hạn và người không có quyền quyết định.
 - Nội dung agent đã chuẩn bị nằm trong thẻ, phía trên các nút, đầy đủ: đoạn chữ sẽ gửi, bảng các giá trị sẽ đổi, hoặc một `ArtifactList` gồm các file. Tải nội dung từ máy chủ theo đúng phiên bản đang hiện. Hiện nó dưới dạng chữ, không bao giờ dưới dạng HTML, và giữ các chỗ xuống dòng (`white-space: pre-wrap`). Nó bổ sung cho bốn thông tin trên và không bao giờ thay thông tin nào. Khi nội dung chưa tải xong thì bỏ `onApprove` và `onReject`.

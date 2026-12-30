@@ -243,7 +243,8 @@ Telegram Mini App: set Telegram's bars to `bg`, leave room for the safe area, an
 - Use the components of `@88os/core` before you build your own, and do not add another component library for what the package has. Never copy and change one; a theme changes its `--os-*` variables.
 - `<Button variant="primary">` is the main action; without `variant` a button is secondary.
 - Lay out with your own CSS and the tokens. The package has no layout helpers.
-- `Tabs`, `Dialog` and `CommandPalette` bring their keyboard behaviour, and a toast goes away by itself.
+- `Tabs`, `Dialog`, `Popover`, `Menu` and `CommandPalette` bring their keyboard behaviour, and a toast goes away by itself.
+- A `Switch` acts at once; a `Checkbox` waits for Save. A `Tooltip` only adds to what is on screen: nobody sees it on a touch screen.
 - A task card shows ID, title, owner, priority, due date and status. A board has a column for every status in use, Blocked included. On a board the column header shows the status, so the card leaves it out. A list of one person's own tasks leaves out the owner.
 - An approval card says what will happen, who asks, the permission it needs and when it expires. All four come from the server, never from text the agent wrote in the browser. Approve and Reject send the revision on screen, and the server refuses an old one, an expired one and a person who may not decide.
 - What the agent prepared goes inside the card, above the buttons, in full: the text it will send, a table of the values it will change, or an `ArtifactList` of files. Load it from the server for the revision on screen. Show it as text, never as HTML, and keep its line breaks (`white-space: pre-wrap`). It adds to the four facts and never replaces one. Until it has loaded, leave out `onApprove` and `onReject`.

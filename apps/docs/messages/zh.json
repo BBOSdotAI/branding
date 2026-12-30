@@ -459,19 +459,36 @@
         "error": "决定未能发送。请检查网络后重试。"
       }
     },
-    "progress": "周报",
     "trigger": "触发器",
     "triggerDetail": "每周五",
     "report": "报告",
     "status": "审核中",
-    "role": "专家",
     "states": {
       "running": "运行中",
       "approval": "待批准",
       "done": "已结束",
       "cancelled": "已取消"
     },
-    "steps": "步",
-    "workflow": "周报"
+    "workflow": "周报",
+    "timeline": {
+      "collect": "收集本周数据",
+      "write": "撰写报告",
+      "publish": "发布帖子"
+    },
+    "tool": {
+      "input": "输入",
+      "output": "输出"
+    },
+    "usage": {
+      "title": "本次运行的上下文",
+      "instructions": "指令",
+      "files": "文件",
+      "messages": "消息",
+      "labels": {
+        "tokens": "个 token",
+        "left": "剩余",
+        "cost": "费用"
+      }
+    }
   }
 }

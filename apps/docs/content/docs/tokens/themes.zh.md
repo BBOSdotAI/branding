@@ -1,4 +1,4 @@
-<!-- en: 628191ba -->
+<!-- en: 21701678 -->
 有深色和浅色两个主题。默认为深色。在视觉基础确定之前，两者都是暂定的。
 
 ## 选择主题
@@ -37,7 +37,7 @@ const followSystem = "document.documentElement.dataset.theme = matchMedia('(pref
 <section data-theme="light" style={{ background: 'var(--os-bg)', color: 'var(--os-text)' }}>
 ```
 
-`Dialog`、`CommandPalette` 和 `Toaster` 在 `<body>` 中打开，所以使用页面的主题。传入 `container` 可以让它们在该部分内部打开。
+所有在页面上方打开的内容，例如 `Dialog`、`Menu` 或 `Toaster`，都在 `<body>` 中打开，所以使用页面的主题。传入 `container` 可以让它在该部分内部打开。
 
 ## 两个主题都要检查
 

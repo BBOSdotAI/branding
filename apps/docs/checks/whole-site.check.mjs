@@ -57,8 +57,8 @@ test('home: an approval can be answered, also by keyboard, in the language of th
   await page.getByRole('button', { name: 'Duyệt' }).click()
   await page.getByText('Đã duyệt').waitFor()
   assert.equal(await page.getByRole('button', { name: 'Duyệt' }).count(), 0)
-  // The run goes on: Publish Agent finishes, in the diagram and in its card.
-  await page.locator('main progress[value="3"]').waitFor()
+  // The run goes on: Publish Agent finishes, in the diagram and in the list of steps.
+  await page.getByRole('log').getByRole('listitem').last().getByText('Xong', { exact: true }).waitFor()
   assert.deepEqual(await axeViolations(page), [])
 })
 

@@ -1,4 +1,4 @@
-<!-- en: 628191ba -->
+<!-- en: 21701678 -->
 Có hai theme, tối và sáng. Tối là mặc định. Cả hai đều tạm thời, cho đến khi nền tảng được chốt.
 
 ## Chọn theme
@@ -37,7 +37,7 @@ Một phần của trang có thể mang theme kia. Nó cần nền và màu ch�
 <section data-theme="light" style={{ background: 'var(--os-bg)', color: 'var(--os-text)' }}>
 ```
 
-`Dialog`, `CommandPalette` và `Toaster` mở ra trong `<body>`, nên chúng lấy theme của trang. Truyền `container` để mở một trong số đó bên trong phần ấy.
+Mọi thứ mở ra bên trên trang, như `Dialog`, `Menu` hay `Toaster`, đều mở trong `<body>`, nên lấy theme của trang. Truyền `container` để mở bên trong phần ấy.
 
 ## Kiểm tra cả hai
 

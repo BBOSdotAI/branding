@@ -21,15 +21,17 @@ async function approve(id: string | number, revision: string | number) {
 }
 ```
 
+Every component that asks the server for something works like this: [ReviewTrail](/library/component/review-trail), [ToolCall](/library/component/tool-call) and [ChatComposer](/library/component/chat-composer) too.
+
 The buttons are locked until the answer is there. Who may decide, whether the request has expired and whether the revision is the current one are questions for the server: a page can be old, or changed by hand.
 
 ## Unknown is not zero
 
-Pass `null` for a value that is not known, such as the storage of a [CloudComputerCard](/library/component/cloud-computer-card) or a day of a [LineChart](/library/primitive/line-chart). The first says that it does not know, the second leaves a gap. A 0 would be read as a fact.
+Pass `null` for a value that is not known, such as the storage of a [CloudComputerCard](/library/component/cloud-computer-card) or a day of a [LineChart](/library/primitive/line-chart). The first says that it does not know, the second leaves a gap. In a [UsageMeter](/library/component/usage-meter), one unknown part makes the sum unknown too. A 0 would be read as a fact.
 
 ## Words and dates
 
-Pass text that is ready to read. The components do not format dates or money, because only you know the language, the time zone and the currency. [Voice and content](/docs/foundations/voice) has the rules.
+Pass text that is ready to read. The components do not format dates, because only you know the language and the time zone. Only a `UsageMeter` writes numbers and money, in the `locale` and the currency that you give it. [Voice and content](/docs/foundations/voice) has the rules.
 
 ## Rules
 

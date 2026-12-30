@@ -94,12 +94,13 @@ To add the MCP server to a client:
 | Group | Components |
 |---|---|
 | Actions | `Button`, `ButtonLink` |
-| Forms | `Checkbox`, `Field`, `Fieldset`, `Input`, `Radio`, `Select`, `Textarea` |
-| Badges | `AgentStatus`, `PriorityTag`, `StatusBadge`, `Tag` |
+| Forms | `Checkbox`, `Field`, `Fieldset`, `Input`, `Radio`, `Select`, `Switch`, `Textarea` |
+| Badges | `AgentStatus`, `Avatar`, `PriorityTag`, `StatusBadge`, `Tag` |
 | Cards | `AgentCard`, `ApprovalCard`, `ArtifactRow`, `Card`, `CloudComputerCard`, `KpiTile`, `TaskCard`, `TaskProgress` |
+| Agents | `ChatComposer`, `ResponseRenderer`, `ReviewTrail`, `RunTimeline`, `ToolCall`, `UsageMeter` |
 | Data | `DenseList`, `KanbanBoard`, `LineChart`, `Table` |
 | Navigation | `AppDock`, `PageHeader`, `Tabs`, `TopBar` |
-| Overlays | `CommandPalette`, `Dialog`, `Toaster` |
+| Overlays | `CommandPalette`, `Dialog`, `Menu`, `Popover`, `Toaster`, `Tooltip` |
 | States | `EmptyState`, `Skeleton` |
 | Fabric | `AgentNode`, `Workflow` |
 | Brand and motion | `Logo`, `ParticleCanvas`, `Pattern`, `Reveal`, `SectionTitle` |

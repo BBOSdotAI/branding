@@ -459,19 +459,36 @@
         "error": "Could not send the decision. Check your connection and try again."
       }
     },
-    "progress": "Weekly report",
     "trigger": "Trigger",
     "triggerDetail": "Every Friday",
     "report": "Report",
     "status": "In Review",
-    "role": "Specialist",
     "states": {
       "running": "Running",
       "approval": "Approval required",
       "done": "Done",
       "cancelled": "Cancelled"
     },
-    "steps": "steps",
-    "workflow": "Weekly report"
+    "workflow": "Weekly report",
+    "timeline": {
+      "collect": "Collect the numbers of the week",
+      "write": "Write the report",
+      "publish": "Publish the post"
+    },
+    "tool": {
+      "input": "Input",
+      "output": "Output"
+    },
+    "usage": {
+      "title": "Context of this run",
+      "instructions": "Instructions",
+      "files": "Files",
+      "messages": "Messages",
+      "labels": {
+        "tokens": "tokens",
+        "left": "Left",
+        "cost": "Cost"
+      }
+    }
   }
 }

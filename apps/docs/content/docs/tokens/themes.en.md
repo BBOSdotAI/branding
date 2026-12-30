@@ -36,7 +36,7 @@ A part can have the other theme. It needs its own background and text colour, be
 <section data-theme="light" style={{ background: 'var(--os-bg)', color: 'var(--os-text)' }}>
 ```
 
-A `Dialog`, a `CommandPalette` and a `Toaster` open in `<body>`, so they take the theme of the page. Pass `container` to open one inside the part.
+Everything that opens over the page, such as a `Dialog`, a `Menu` or a `Toaster`, opens in `<body>`, so it takes the theme of the page. Pass `container` to open it inside the part.
 
 ## Check both
 

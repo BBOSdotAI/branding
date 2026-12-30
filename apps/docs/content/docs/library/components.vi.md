@@ -1,4 +1,4 @@
-<!-- en: 95b8ef98 -->
+<!-- en: d0406e40 -->
 [Thành phần](/library/component) được làm cho việc với agent và công việc: một lần duyệt, trạng thái của một lần chạy, một công việc trên bảng. Chúng làm nên nét riêng của màn hình 88OS, và có luật về dữ liệu, không chỉ về hình thức.
 
 ## Trạng thái đến từ máy chủ
@@ -22,15 +22,17 @@ async function approve(id: string | number, revision: string | number) {
 }
 ```
 
-Hai nút bị khóa cho đến khi có câu trả lời. Ai được quyết định, yêu cầu đã hết hạn chưa và phiên bản có phải bản hiện tại không là việc của máy chủ: trang có thể đã cũ, hoặc bị sửa bằng tay.
+Mọi thành phần gửi yêu cầu đến máy chủ đều làm như vậy, kể cả [ReviewTrail](/library/component/review-trail), [ToolCall](/library/component/tool-call) và [ChatComposer](/library/component/chat-composer).
+
+Các nút bị khóa cho đến khi có câu trả lời. Ai được quyết định, yêu cầu đã hết hạn chưa và phiên bản có phải bản hiện tại không là việc của máy chủ: trang có thể đã cũ, hoặc bị sửa bằng tay.
 
 ## Chưa biết khác với không có
 
-Truyền `null` cho giá trị chưa biết, như dung lượng lưu trữ của [CloudComputerCard](/library/component/cloud-computer-card) hoặc một ngày của [LineChart](/library/primitive/line-chart). Thẻ thứ nhất nói là chưa biết, biểu đồ thì để trống một khoảng. Số 0 sẽ bị đọc như một sự thật.
+Truyền `null` cho giá trị chưa biết, như dung lượng lưu trữ của [CloudComputerCard](/library/component/cloud-computer-card) hoặc một ngày của [LineChart](/library/primitive/line-chart). Thẻ thứ nhất nói là chưa biết, biểu đồ thì để trống một khoảng. Trong [UsageMeter](/library/component/usage-meter), một phần chưa biết thì tổng cũng chưa biết. Số 0 sẽ bị đọc như một sự thật.
 
 ## Chữ và ngày tháng
 
-Hãy truyền chữ đã sẵn sàng để đọc. Thành phần không định dạng ngày hay tiền, vì chỉ bạn biết ngôn ngữ, múi giờ và loại tiền. [Giọng văn và nội dung](/docs/foundations/voice) có các luật này.
+Hãy truyền chữ đã sẵn sàng để đọc. Thành phần không định dạng ngày, vì chỉ bạn biết ngôn ngữ và múi giờ. Chỉ `UsageMeter` tự viết số và tiền, theo `locale` và loại tiền mà bạn đưa vào. [Giọng văn và nội dung](/docs/foundations/voice) có các luật này.
 
 ## Luật chung
 

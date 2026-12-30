@@ -1,4 +1,4 @@
-<!-- en: 95b8ef98 -->
+<!-- en: d0406e40 -->
 [组件](/library/component)是为 Agent 和任务相关工作而做的：一次审批、一次运行的状态、看板上的一个任务。它们让界面具有 88OS 的特点，并且附带关于数据的规则，而不仅仅是外观。
 
 ## 状态来自服务器
@@ -22,15 +22,17 @@ async function approve(id: string | number, revision: string | number) {
 }
 ```
 
+所有向服务器发出请求的组件都是这样工作的，包括 [ReviewTrail](/library/component/review-trail)、[ToolCall](/library/component/tool-call) 和 [ChatComposer](/library/component/chat-composer)。
+
 在得到答复之前，按钮保持锁定。谁可以决定、请求是否已过期、版本是否为当前版本，这些都由服务器判断：页面可能已经过时，也可能被手工改动。
 
 ## 未知不等于零
 
-未知的值传入 `null`，例如 [CloudComputerCard](/library/component/cloud-computer-card) 的存储用量，或 [LineChart](/library/primitive/line-chart) 中的某一天。前者会说明该值未知，后者会留出空隙。写成 0 会被当作事实。
+未知的值传入 `null`，例如 [CloudComputerCard](/library/component/cloud-computer-card) 的存储用量，或 [LineChart](/library/primitive/line-chart) 中的某一天。前者会说明该值未知，后者会留出空隙。在 [UsageMeter](/library/component/usage-meter) 中，只要有一部分未知，总数也就未知。写成 0 会被当作事实。
 
 ## 文字与日期
 
-请传入可以直接阅读的文字。组件不会格式化日期或金额，因为只有你知道语言、时区和币种。规则见[语气与内容](/docs/foundations/voice)。
+请传入可以直接阅读的文字。组件不会格式化日期，因为只有你知道语言和时区。只有 `UsageMeter` 会按照你传入的 `locale` 和币种书写数字和金额。规则见[语气与内容](/docs/foundations/voice)。
 
 ## 规则
 

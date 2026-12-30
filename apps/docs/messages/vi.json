@@ -459,19 +459,36 @@
         "error": "Chưa gửi được quyết định. Kiểm tra kết nối rồi thử lại."
       }
     },
-    "progress": "Báo cáo tuần",
     "trigger": "Kích hoạt",
     "triggerDetail": "Thứ Sáu hằng tuần",
     "report": "Báo cáo",
     "status": "Đang duyệt",
-    "role": "Chuyên môn",
     "states": {
       "running": "Đang chạy",
       "approval": "Cần duyệt",
       "done": "Xong",
       "cancelled": "Đã hủy"
     },
-    "steps": "bước",
-    "workflow": "Báo cáo tuần"
+    "workflow": "Báo cáo tuần",
+    "timeline": {
+      "collect": "Lấy số liệu trong tuần",
+      "write": "Viết báo cáo",
+      "publish": "Đăng bài"
+    },
+    "tool": {
+      "input": "Đầu vào",
+      "output": "Đầu ra"
+    },
+    "usage": {
+      "title": "Ngữ cảnh của lượt chạy này",
+      "instructions": "Chỉ dẫn",
+      "files": "Tệp",
+      "messages": "Tin nhắn",
+      "labels": {
+        "tokens": "token",
+        "left": "Còn lại",
+        "cost": "Chi phí"
+      }
+    }
   }
 }
