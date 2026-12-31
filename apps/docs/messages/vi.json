@@ -7,15 +7,41 @@
   },
   "nav": {
     "main": "Điều hướng chính",
-    "menu": "Menu",
     "footer": "Cuối trang",
-    "language": "Ngôn ngữ"
+    "language": "Ngôn ngữ",
+    "docs": {
+      "start": {
+        "title": "Bắt đầu",
+        "text": "Cài đặt và đặt component đầu tiên"
+      },
+      "foundations": {
+        "title": "Nền tảng",
+        "text": "Màu, chữ, hình dạng, chuyển động"
+      },
+      "tokens": {
+        "title": "Token",
+        "text": "Mọi biến --os-*"
+      },
+      "customize": {
+        "title": "Tùy chỉnh",
+        "text": "Màu nhấn và theme của bạn"
+      }
+    }
   },
   "theme": {
-    "label": "Giao diện sáng tối",
-    "system": "Hệ thống",
+    "label": "Giao diện",
+    "light": "Sáng",
     "dark": "Tối",
-    "light": "Sáng"
+    "system": "Hệ thống",
+    "accent": "Màu nhấn",
+    "accents": {
+      "mono": "Đen trắng",
+      "blue": "Xanh dương",
+      "violet": "Tím",
+      "teal": "Xanh ngọc",
+      "orange": "Cam"
+    },
+    "copy": "Chép theme"
   },
   "search": {
     "open": "Tìm kiếm",
@@ -307,32 +333,39 @@
     "allTopics": "Mọi chủ đề",
     "kinds": {
       "primitive": {
-        "title": "Thành phần cơ bản",
-        "description": "Nút, ô nhập, khung chứa. Dùng được cho mọi sản phẩm."
+        "title": "Primitive",
+        "description": "Nút, ô nhập, khung chứa. Dùng được cho mọi sản phẩm.",
+        "brief": "Nút, ô nhập, menu, hộp thoại"
       },
       "component": {
-        "title": "Thành phần chuyên dụng",
-        "description": "Thành phần làm riêng cho việc của agent và công việc."
+        "title": "Component",
+        "description": "Thành phần làm riêng cho việc của agent và công việc.",
+        "brief": "Bảng việc, biểu đồ, dòng thời gian, chat"
       },
       "block": {
         "title": "Khối",
-        "description": "Một phần của trang, ghép từ các thành phần."
+        "description": "Một phần của trang, ghép từ các thành phần.",
+        "brief": "Một phần trang, chép về rồi sửa"
       },
       "screen": {
         "title": "Màn hình",
-        "description": "Cả một trang để chép vào dự án rồi sửa."
+        "description": "Cả một trang để chép vào dự án rồi sửa.",
+        "brief": "Cả trang, chép về rồi sửa"
       },
       "template": {
         "title": "Ứng dụng mẫu",
-        "description": "Cả một ứng dụng để bắt đầu."
+        "description": "Cả một ứng dụng để bắt đầu.",
+        "brief": "Cả ứng dụng để bắt đầu"
       },
       "motion": {
         "title": "Chuyển động",
-        "description": "Hạt và chuyển động cho trang giới thiệu."
+        "description": "Hạt và chuyển động cho trang giới thiệu.",
+        "brief": "Hạt, và hiện dần khi cuộn"
       },
       "illustration": {
         "title": "Minh họa",
-        "description": "Logo, họa tiết và hình làm từ chúng."
+        "description": "Logo, họa tiết và hình làm từ chúng.",
+        "brief": "Ảnh bìa, slide, họa tiết, logo"
       }
     },
     "groups": {

@@ -7,15 +7,41 @@
   },
   "nav": {
     "main": "主导航",
-    "menu": "菜单",
     "footer": "页脚",
-    "language": "语言"
+    "language": "语言",
+    "docs": {
+      "start": {
+        "title": "开始使用",
+        "text": "安装并放置第一个组件"
+      },
+      "foundations": {
+        "title": "设计基础",
+        "text": "颜色、字体、形状、动效"
+      },
+      "tokens": {
+        "title": "Token",
+        "text": "全部 --os-* 变量"
+      },
+      "customize": {
+        "title": "自定义",
+        "text": "你的强调色与主题"
+      }
+    }
   },
   "theme": {
     "label": "主题",
-    "system": "跟随系统",
+    "light": "浅色",
     "dark": "深色",
-    "light": "浅色"
+    "system": "跟随系统",
+    "accent": "强调色",
+    "accents": {
+      "mono": "黑白",
+      "blue": "蓝色",
+      "violet": "紫色",
+      "teal": "青色",
+      "orange": "橙色"
+    },
+    "copy": "复制主题"
   },
   "search": {
     "open": "搜索",
@@ -308,31 +334,38 @@
     "kinds": {
       "primitive": {
         "title": "基础组件",
-        "description": "基本控件和容器，适用于任何产品。"
+        "description": "基本控件和容器，适用于任何产品。",
+        "brief": "按钮、输入框、菜单、对话框"
       },
       "component": {
-        "title": "专用组件",
-        "description": "专为 Agent 和任务设计的组件。"
+        "title": "组件",
+        "description": "专为 Agent 和任务设计的组件。",
+        "brief": "看板、图表、时间线、聊天"
       },
       "block": {
         "title": "区块",
-        "description": "由组件拼成的页面局部。"
+        "description": "由组件拼成的页面局部。",
+        "brief": "可复制并修改的页面局部"
       },
       "screen": {
         "title": "页面",
-        "description": "可复制到项目中再修改的完整页面。"
+        "description": "可复制到项目中再修改的完整页面。",
+        "brief": "可复制并修改的完整页面"
       },
       "template": {
         "title": "应用模板",
-        "description": "可直接起步的完整应用。"
+        "description": "可直接起步的完整应用。",
+        "brief": "可直接起步的完整应用"
       },
       "motion": {
         "title": "动效",
-        "description": "用于营销页面的粒子和动效。"
+        "description": "用于营销页面的粒子和动效。",
+        "brief": "粒子与滚动显现"
       },
       "illustration": {
         "title": "插图",
-        "description": "Logo、图案，以及用它们制作的图片。"
+        "description": "Logo、图案，以及用它们制作的图片。",
+        "brief": "封面、幻灯片、图案、标志"
       }
     },
     "groups": {

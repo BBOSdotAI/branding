@@ -4,23 +4,29 @@ import { Button, CommandPalette } from '@88os/core'
 import * as stylex from '@stylexjs/stylex'
 import { Search } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import type { SearchIndex } from '@/app/[locale]/search-index/route'
+import { shared } from '@/components/shared-styles'
 import { getPathname, useRouter } from '@/i18n/navigation'
 import { media } from '../lib/breakpoints.stylex.ts'
 
 const styles = stylex.create({
-  // Only the icon on a narrow screen. The word stays the name of the button.
-  button: { paddingInline: { default: '11px', [media.desktop]: 'var(--os-space-4)' } },
-  word: {
-    position: { default: 'absolute', [media.desktop]: 'static' },
-    width: { default: '1px', [media.desktop]: 'auto' },
-    height: { default: '1px', [media.desktop]: 'auto' },
-    overflow: 'hidden',
-    clipPath: { default: 'inset(50%)', [media.desktop]: 'none' },
-    whiteSpace: 'nowrap',
+  button: { paddingInline: { default: '12px', [media.desktop]: 'var(--os-space-4)' } },
+  keys: {
+    display: { default: 'none', [media.desktop]: 'inline' },
+    marginInlineEnd: 'calc(-1 * var(--os-space-1))',
+    paddingInline: 'var(--os-space-1)',
+    borderRadius: 'var(--os-radius-sm)',
+    backgroundColor: 'var(--os-tile)',
+    color: 'var(--os-muted)',
+    fontFamily: 'inherit',
+    fontSize: 'var(--os-size-small)',
   },
 })
+
+const never = () => () => {}
+/** The key of a Mac is known only in the browser. */
+const useShortcut = () => useSyncExternalStore(never, () => (/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'), () => 'Ctrl K')
 
 /** Finds a page of the library or the docs, from the button or with Ctrl K. */
 export function SiteSearch() {
@@ -51,9 +57,10 @@ export function SiteSearch() {
       emptyLabel={index ? t('none') : t(failed ? 'failed' : 'loading')}
       closeLabel={t('close')}
       trigger={
-        <Button variant="ghost" aria-keyshortcuts="Control+K Meta+K" {...stylex.props(styles.button)}>
-          <Search size={20} aria-hidden />
-          <span {...stylex.props(styles.word)}>{t('open')}</span>
+        <Button aria-keyshortcuts="Control+K Meta+K" {...stylex.props(styles.button)}>
+          <Search size={16} aria-hidden />
+          <span {...stylex.props(shared.wideWord)}>{t('open')}</span>
+          <span aria-hidden {...stylex.props(styles.keys)}>{useShortcut()}</span>
         </Button>
       }
     />

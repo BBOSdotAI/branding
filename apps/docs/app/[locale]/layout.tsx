@@ -5,6 +5,7 @@ import { IBM_Plex_Mono, Inter } from 'next/font/google'
 import { ThemeScript } from '@/components/shell/theme-script'
 import { pageLocale } from '@/i18n/page-locale'
 import { routing } from '@/i18n/routing'
+import { ACCENT_CSS } from '@/lib/accents'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 import { PAGE_COLORS } from '@/lib/tokens'
 import '@88os/core/base.css'
@@ -41,9 +42,10 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children, params }: LayoutProps<'/[locale]'>) {
   const locale = await pageLocale(params)
   return (
-    // The script sets data-theme before React starts.
+    // The script sets data-theme and data-accent before React starts.
     <html lang={locale} className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
+        <style href="accents" precedence="default">{ACCENT_CSS}</style>
         <ThemeScript />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

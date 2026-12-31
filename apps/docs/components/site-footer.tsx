@@ -1,28 +1,30 @@
 import { Logo } from '@88os/core'
 import * as stylex from '@stylexjs/stylex'
 import { useTranslations } from 'next-intl'
+import { LanguageLinks } from '@/components/language-links'
 import { shared } from '@/components/shared-styles'
 import { Link } from '@/i18n/navigation'
-import { CHANGELOG, NPM, REPOSITORY, SECTIONS } from '@/lib/site'
+import { CHANGELOG, REPOSITORY, SECTIONS } from '@/lib/site'
+import { media } from '../lib/breakpoints.stylex.ts'
 
 const styles = stylex.create({
-  footer: { borderTopWidth: '1px', borderTopStyle: 'solid', borderTopColor: 'var(--os-border)' },
   row: {
     display: 'flex',
     flexWrap: 'wrap',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    columnGap: 'var(--os-space-8)',
-    rowGap: 'var(--os-space-4)',
-    paddingBlock: 'var(--os-space-8)',
+    columnGap: 'var(--os-space-6)',
+    rowGap: 'var(--os-space-2)',
+    paddingTop: 'var(--os-space-12)',
+    paddingBottom: 'var(--os-space-8)',
   },
-  nav: { display: 'flex', flexWrap: 'wrap', columnGap: 'var(--os-space-6)', fontSize: 'var(--os-size-ui)' },
+  links: { display: 'flex', flexWrap: 'wrap', columnGap: 'var(--os-space-6)', fontSize: 'var(--os-size-ui)' },
+  end: { marginInlineStart: { default: null, [media.tablet]: 'auto' } },
   link: {
     display: 'flex',
     alignItems: 'center',
     minWidth: 'var(--os-control)',
     minHeight: 'var(--os-control)',
-    color: { default: 'var(--os-muted)', ':hover': 'var(--os-text)' },
+    color: { default: 'var(--os-muted)', ':hover': 'var(--os-text)', '[aria-current]': 'var(--os-text)' },
     textDecoration: 'none',
   },
   brand: { color: 'var(--os-text)' },
@@ -31,16 +33,14 @@ const styles = stylex.create({
 export function SiteFooter() {
   const t = useTranslations()
   return (
-    <footer {...stylex.props(styles.footer)}>
-      <div {...stylex.props(shared.container, styles.row)}>
-        <Link href="/" {...stylex.props(styles.link, styles.brand)}><Logo /></Link>
-        <nav aria-label={t('nav.footer')} {...stylex.props(styles.nav)}>
-          {SECTIONS.map(({ href, key }) => <Link key={href} href={href} {...stylex.props(styles.link)}>{t(`sections.${key}.title`)}</Link>)}
-          <Link href={CHANGELOG} {...stylex.props(styles.link)}>{t('changelog.title')}</Link>
-          <a href={REPOSITORY} {...stylex.props(styles.link)}>GitHub</a>
-          <a href={`${NPM}/core`} {...stylex.props(styles.link)}>npm</a>
-        </nav>
-      </div>
+    <footer {...stylex.props(shared.container, styles.row)}>
+      <Link href="/" {...stylex.props(styles.link, styles.brand)}><Logo /></Link>
+      <div role="group" aria-label={t('nav.language')} {...stylex.props(styles.links)}><LanguageLinks look={styles.link} /></div>
+      <nav aria-label={t('nav.footer')} {...stylex.props(styles.links, styles.end)}>
+        {SECTIONS.map(({ href, key }) => <Link key={href} href={href} {...stylex.props(styles.link)}>{t(`sections.${key}.title`)}</Link>)}
+        <Link href={CHANGELOG} {...stylex.props(styles.link)}>{t('changelog.title')}</Link>
+        <a href={REPOSITORY} {...stylex.props(styles.link)}>GitHub</a>
+      </nav>
     </footer>
   )
 }

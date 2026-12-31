@@ -56,11 +56,14 @@ export async function openPage(t, path, { status = 200, ...options } = {}) {
   return page
 }
 
-export async function axeViolations(page) {
+export async function axeViolations(page, exclude = []) {
   await page.addScriptTag({ path: axe })
-  const found = await page.evaluate(async () => (await window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations)
+  const found = await page.evaluate(async (exclude) => (await window.axe.run({ exclude }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations, exclude)
   return found.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(' ')).join(', ')}`)
 }
+
+/** What moves has arrived. Particles are no animation of the browser, and what follows the scrolling never ends. */
+export const settled = (page) => page.waitForFunction(() => document.getAnimations().every(({ playState, timeline }) => playState !== 'running' || timeline !== document.timeline))
 
 /** Two frames after a resize: an open tooltip or menu is moved only in the first one. */
 export const scrollsSideways = (page) => page.evaluate(async () => {

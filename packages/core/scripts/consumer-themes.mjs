@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { ACCENT_COLORS, ACCENTS, accentCode } from '../../../apps/docs/lib/accents.ts'
 import { LOOKS_LIKE_A_PROJECT } from './consumer-axe.mjs'
 import { app, axeViolations, openPage } from './consumer-browser.mjs'
 
@@ -60,4 +61,19 @@ test('the accent is the text colour of the theme, until a theme sets it', async 
   assert.deepEqual(await accent(':root'), ['#abcdef', '#123456'])
   await page.addStyleTag({ content: ':root { --os-accent: #fedcba }' })
   assert.deepEqual(await accent(':root'), ['#fedcba', '#123456'])
+})
+
+test('the CSS that "Copy theme" of the site gives works in a project, in dark, light and a part of the page', async (t) => {
+  for (const accent of ACCENTS) {
+    const page = await openPage(t, '/', { reducedMotion: 'reduce' })
+    await page.evaluate(() => document.querySelector('main').insertAdjacentHTML('beforeend', '<p data-theme="light"></p><p data-theme="dark"></p>'))
+    const accents = () => page.evaluate(() => [':root', 'p[data-theme=light]', 'p[data-theme=dark]'].map((selector) => getComputedStyle(document.querySelector(selector)).getPropertyValue('--os-accent').trim()))
+    const { dark, light } = ACCENT_COLORS[accent] ?? { dark: '#f5f5f6', light: '#0a0a0a' }
+    await page.addStyleTag({ content: accentCode(accent) })
+    assert.deepEqual(await accents(), [dark, light, dark], accent)
+    assert.deepEqual(await axeViolations(page), [], accent)
+    await page.evaluate(() => { document.documentElement.dataset.theme = 'light' })
+    assert.deepEqual(await accents(), [light, light, dark], accent)
+    assert.deepEqual(await axeViolations(page), [], accent)
+  }
 })

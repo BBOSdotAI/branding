@@ -7,15 +7,41 @@
   },
   "nav": {
     "main": "Main",
-    "menu": "Menu",
     "footer": "Footer",
-    "language": "Language"
+    "language": "Language",
+    "docs": {
+      "start": {
+        "title": "Get started",
+        "text": "Install it and place the first component"
+      },
+      "foundations": {
+        "title": "Foundations",
+        "text": "Colour, type, shape, motion"
+      },
+      "tokens": {
+        "title": "Tokens",
+        "text": "Every --os-* variable"
+      },
+      "customize": {
+        "title": "Customize",
+        "text": "Your accent, your theme"
+      }
+    }
   },
   "theme": {
     "label": "Theme",
-    "system": "System",
+    "light": "Light",
     "dark": "Dark",
-    "light": "Light"
+    "system": "System",
+    "accent": "Colour",
+    "accents": {
+      "mono": "Mono",
+      "blue": "Blue",
+      "violet": "Violet",
+      "teal": "Teal",
+      "orange": "Orange"
+    },
+    "copy": "Copy theme"
   },
   "search": {
     "open": "Search",
@@ -308,31 +334,38 @@
     "kinds": {
       "primitive": {
         "title": "Primitives",
-        "description": "Basic controls and containers. They fit any product."
+        "description": "Basic controls and containers. They fit any product.",
+        "brief": "Buttons, fields, menus, dialogs"
       },
       "component": {
         "title": "Components",
-        "description": "Parts made for work with agents and tasks."
+        "description": "Parts made for work with agents and tasks.",
+        "brief": "Boards, charts, timelines, chat"
       },
       "block": {
         "title": "Blocks",
-        "description": "Parts of a page, built from components."
+        "description": "Parts of a page, built from components.",
+        "brief": "Parts of a page to copy and change"
       },
       "screen": {
         "title": "Screens",
-        "description": "Whole pages to copy into a project and change."
+        "description": "Whole pages to copy into a project and change.",
+        "brief": "Whole pages to copy and change"
       },
       "template": {
         "title": "Templates",
-        "description": "Whole apps to start from."
+        "description": "Whole apps to start from.",
+        "brief": "Whole apps to start from"
       },
       "motion": {
         "title": "Motion",
-        "description": "Particles and motion for marketing pages."
+        "description": "Particles and motion for marketing pages.",
+        "brief": "Particles, and reveal on scroll"
       },
       "illustration": {
         "title": "Illustrations",
-        "description": "The logo, the patterns, and pictures made with them."
+        "description": "The logo, the patterns, and pictures made with them.",
+        "brief": "Covers, slides, patterns, the logo"
       }
     },
     "groups": {

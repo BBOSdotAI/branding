@@ -1,32 +1,47 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { THEME_KEY, type ThemeChoice, THEMES } from '@/lib/theme'
+import { type Accent, ACCENTS } from '@/lib/accents'
+import { ACCENT_KEY, THEME_KEY, type ThemeChoice, THEMES } from '@/lib/theme'
+import { type Press, wipe } from '@/lib/theme-transition'
 
 function onChoice(changed: () => void) {
   window.addEventListener('storage', changed)
   return () => window.removeEventListener('storage', changed)
 }
 
-function readChoice(): ThemeChoice {
+function read<Choice extends string>(key: string, choices: readonly Choice[], standard: Choice) {
   try {
-    return THEMES.find((theme) => theme === localStorage.getItem(THEME_KEY)) ?? 'system'
+    return choices.find((choice) => choice === localStorage.getItem(key)) ?? standard
   } catch {
-    return 'system' // storage is blocked
+    return standard // storage is blocked
   }
 }
 
-export const useThemeChoice = () => useSyncExternalStore(onChoice, readChoice, () => 'system' as const)
-
-/** The script in the page listens. The browser itself tells only the other pages. */
-export const applyTheme = () => { window.dispatchEvent(new StorageEvent('storage', { key: THEME_KEY })) }
-
-export function chooseTheme(choice: ThemeChoice) {
+function save(key: string, choice: string, standard: string) {
   try {
-    if (choice === 'system') localStorage.removeItem(THEME_KEY)
-    else localStorage.setItem(THEME_KEY, choice)
+    if (choice === standard) localStorage.removeItem(key)
+    else localStorage.setItem(key, choice)
   } catch {}
-  applyTheme()
+}
+
+/** The script in the page listens. The browser itself tells only the other pages. Without a key: both choices. */
+export const applyTheme = (key?: string) => { window.dispatchEvent(new StorageEvent('storage', { key })) }
+
+export const useThemeChoice = () => useSyncExternalStore(onChoice, () => read(THEME_KEY, THEMES, 'system'), () => 'system' as const)
+export const useAccent = () => useSyncExternalStore(onChoice, () => read(ACCENT_KEY, ACCENTS, 'mono'), () => 'mono' as const)
+
+export function chooseTheme(choice: ThemeChoice, press: Press) {
+  save(THEME_KEY, choice, 'system')
+  const next = choice === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : choice
+  const apply = () => applyTheme(THEME_KEY)
+  if (next === document.documentElement.dataset.theme) apply()
+  else wipe(press, apply)
+}
+
+export function chooseAccent(choice: Accent) {
+  save(ACCENT_KEY, choice, 'mono')
+  applyTheme(ACCENT_KEY)
 }
 
 function onTheme(changed: () => void) {

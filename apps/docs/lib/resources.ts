@@ -9,7 +9,7 @@ import type { ComponentEntry } from './component-entry.ts'
 export type Item = { slug: string, doc: ResourceDoc, entry?: ComponentEntry }
 
 /** In the order of the lists and the side column. */
-const KINDS: Kind[] = ['primitive', 'component', 'block', 'screen', 'template', 'motion', 'illustration']
+const KINDS: Kind[] = ['primitive', 'component', 'block', 'screen', 'template', 'illustration', 'motion']
 const GROUPS: ResourceDoc['group'][] = ['logo', 'patterns', 'motion', 'buttons', 'forms', 'badges', 'cards', 'data', 'overlays', 'navigation', 'fabric', 'agents', 'states']
 
 export const ITEMS: Item[] = [

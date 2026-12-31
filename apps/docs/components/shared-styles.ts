@@ -1,31 +1,95 @@
 import * as stylex from '@stylexjs/stylex'
 import { media } from '../lib/breakpoints.stylex.ts'
 
+const REDUCED = '@media (prefers-reduced-motion: reduce)'
+const ANCHORED = '@supports (top: anchor(bottom))'
+
 export const shared = stylex.create({
   container: {
     width: '100%',
-    maxWidth: '1280px',
+    maxWidth: '1312px',
     marginInline: 'auto',
-    paddingInline: { default: 'var(--os-space-4)', [media.tablet]: 'var(--os-space-8)' },
+    paddingInline: { default: 'var(--os-space-4)', [media.tablet]: 'var(--os-space-6)' },
   },
   muted: { color: 'var(--os-muted)' },
   // Read by screen readers only.
   hidden: { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' },
-  // A native popover under a button of the header.
+  // The word of a button that shows only its icon on a narrow screen. It stays the name of the button.
+  wideWord: {
+    position: { default: 'absolute', [media.desktop]: 'static' },
+    width: { default: '1px', [media.desktop]: 'auto' },
+    height: { default: '1px', [media.desktop]: 'auto' },
+    overflow: 'hidden',
+    clipPath: { default: 'inset(50%)', [media.desktop]: 'none' },
+    whiteSpace: 'nowrap',
+  },
+  // A native popover under its button in the header, and at the edge of the page in a browser without anchors.
   headerMenu: {
     position: 'fixed',
-    top: '56px',
-    right: { default: 'var(--os-space-4)', [media.tablet]: 'var(--os-space-8)' },
+    positionAnchor: 'auto',
+    top: { default: '60px', [ANCHORED]: 'anchor(bottom)' },
+    right: { default: 'var(--os-space-4)', [ANCHORED]: 'anchor(right)' },
     bottom: 'auto',
     left: 'auto',
     margin: 0,
-    padding: 'var(--os-space-2)',
-    borderWidth: '1px',
+    marginTop: { default: 0, [ANCHORED]: 'var(--os-space-2)' },
+    padding: 'var(--os-space-1)',
+    borderWidth: 'var(--os-stroke)',
     borderStyle: 'solid',
-    borderColor: 'var(--os-border)',
+    borderColor: 'transparent', // forced colours drop the shadow and draw this
     borderRadius: 'var(--os-radius)',
-    backgroundColor: 'var(--os-bg)',
+    backgroundColor: 'var(--os-surface)',
+    boxShadow: 'var(--os-shadow-overlay)',
     color: 'var(--os-text)',
+    opacity: { default: 0, ':popover-open': { default: 1, '@starting-style': 0 } },
+    transform: { default: 'scale(0.97)', ':popover-open': { default: 'none', '@starting-style': 'scale(0.92)' } },
+    transformOrigin: 'calc(100% - 24px) 0',
+    transitionProperty: 'opacity, transform, display, overlay',
+    transitionBehavior: 'allow-discrete',
+    transitionDuration: { default: 'var(--os-duration-fast)', ':popover-open': { default: 'var(--os-duration-base)', [REDUCED]: '0s' }, [REDUCED]: '0s' },
+    transitionTimingFunction: 'var(--os-ease-out)',
+  },
+  // A row of a menu. Its highlight is the one of the list: useRowGlide() says where it is.
+  row: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 'var(--os-space-2)',
+    width: '100%',
+    minHeight: 'var(--os-control)',
+    margin: 0,
+    paddingBlock: 0,
+    paddingInline: 'var(--os-space-2)',
+    borderWidth: 0,
+    borderRadius: 'var(--os-radius-sm)',
+    backgroundColor: 'transparent',
+    color: 'var(--os-text)',
+    fontFamily: 'inherit',
+    fontSize: 'var(--os-size-ui)',
+    lineHeight: 1.5,
+    textAlign: 'start',
+    textDecoration: 'none',
+    cursor: 'pointer',
+    outlineOffset: '-2px',
+  },
+  tick: { flex: 'none', marginInlineStart: 'auto' },
+  glide: {
+    position: 'relative',
+    isolation: 'isolate',
+    '::before': {
+      content: '""',
+      position: 'absolute',
+      zIndex: -1,
+      top: 0,
+      insetInline: 0,
+      height: 'var(--glide-height, 0)',
+      borderRadius: 'var(--os-radius-sm)',
+      backgroundColor: 'var(--os-surface-raised)',
+      opacity: 'var(--glide-shown, 0)',
+      transform: 'translateY(var(--glide-top, 0))',
+      transitionProperty: 'transform, height, opacity',
+      transitionDuration: { default: 'var(--glide-time, var(--os-duration-base)), var(--glide-time, var(--os-duration-base)), var(--os-duration-fast)', [REDUCED]: '0s' },
+      transitionTimingFunction: 'var(--os-ease-out)',
+    },
   },
   eyebrow: {
     color: 'var(--os-muted)',

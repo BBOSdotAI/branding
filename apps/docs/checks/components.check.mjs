@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readComponents } from '../scripts/generate-previews.mjs'
-import { axeViolations, openPage } from './site.mjs'
+import { axeViolations, openPage, settled } from './site.mjs'
 import { strings, untranslated } from './translations.mjs'
 
 const components = await readComponents()
@@ -47,7 +47,7 @@ for (const [slug, { role, inside = 'button', open }] of Object.entries(OVERLAYS)
       const overlay = role === 'region' ? page.locator('body [role=region]:not(main *)') : page.getByRole(role)
       await overlay.getByRole(inside).first().waitFor()
       // axe reads the colours of a dialog that is still fading in as too faint.
-      await page.waitForFunction(() => document.getAnimations().every(({ playState }) => playState !== 'running'))
+      await settled(page)
       // axe leaves the text in parentheses out of a name, so "Close (Esc)" does not count as naming the Esc key.
       const found = (await axeViolations(page)).filter((violation) => slug !== 'command-palette' || !violation.startsWith('label-content-name-mismatch'))
       assert.deepEqual(found, [], locale)

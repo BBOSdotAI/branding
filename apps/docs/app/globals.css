@@ -14,7 +14,7 @@
 
   h1, h2 {
     font-family: var(--os-font-display);
-    font-weight: 600;
+    font-weight: 500;
     text-wrap: balance;
   }
 
@@ -35,7 +35,33 @@
 }
 
 html {
-  scroll-padding-top: 72px; /* keeps a focused element and a jump target below the sticky header */
+  scroll-padding-top: 80px; /* keeps a focused element and a jump target below the sticky header */
+}
+
+/* A colour that is registered can fade, and everything that uses it fades along. */
+@property --os-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: gray;
+}
+
+@property --os-on-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: gray;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    transition: --os-accent 350ms ease-out, --os-on-accent 350ms ease-out;
+  }
+}
+
+/* lib/theme-transition.ts opens the new theme as a circle over the old one. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* The live examples: small parts stand in a row, a part that is a block takes the whole line. */
