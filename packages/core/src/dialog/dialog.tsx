@@ -4,20 +4,12 @@ import { Dialog as Base } from '@base-ui/react/dialog'
 import * as stylex from '@stylexjs/stylex'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { classNames } from '../class-names.ts'
-import { color, elevation, layer, motion, size, type } from '../theme/tokens.stylex.ts'
+import { popupStyles } from '../popup-styles.ts'
+import { color, elevation, layer, size, type } from '../theme/tokens.stylex.ts'
 
 const styles = stylex.create({
   // Above sticky bars of the page. The native <dialog> had the top layer for this.
   layer: { position: 'fixed', inset: 0, zIndex: layer['--os-z-overlay'] },
-  fade: {
-    opacity: { default: 1, '[data-starting-style]': 0, '[data-ending-style]': 0 },
-    transitionDuration: { default: motion['--os-duration-slow'], '@media (prefers-reduced-motion: reduce)': '0s' },
-    transitionTimingFunction: motion['--os-ease'],
-  },
-  backdrop: {
-    backgroundColor: `color-mix(in srgb, ${color['--os-black']} 70%, transparent)`,
-    transitionProperty: 'opacity',
-  },
   popup: {
     boxSizing: 'border-box',
     display: 'grid',
@@ -31,8 +23,8 @@ const styles = stylex.create({
     padding: size['--os-space-6'],
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
-    borderColor: color['--os-border'],
-    borderRadius: size['--os-radius'],
+    borderColor: 'transparent', // forced colours drop the shadow and draw this
+    borderRadius: size['--os-radius-lg'],
     backgroundColor: color['--os-surface'],
     boxShadow: elevation['--os-shadow-overlay'],
     color: color['--os-text'],
@@ -40,18 +32,13 @@ const styles = stylex.create({
     fontSize: type['--os-size-body'],
     lineHeight: 1.5,
     outline: 'none',
-    transform: {
-      default: 'none',
-      '[data-starting-style]': `translateY(${size['--os-space-2']})`,
-      '[data-ending-style]': `translateY(${size['--os-space-2']})`,
-    },
-    transitionProperty: 'opacity, transform',
   },
   title: {
     margin: 0,
     fontFamily: type['--os-font-display'],
     fontSize: type['--os-size-h2'],
-    fontWeight: 600,
+    fontWeight: 500,
+    letterSpacing: type['--os-tracking-h1'],
     lineHeight: 1.2,
     textWrap: 'balance',
   },
@@ -82,8 +69,8 @@ export function Dialog({ title, description, trigger, actions, children, classNa
     <Base.Root disablePointerDismissal open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {trigger && <Base.Trigger render={trigger} />}
       <Base.Portal container={container ?? undefined}>
-        <Base.Backdrop {...stylex.props(styles.layer, styles.fade, styles.backdrop)} />
-        <Base.Popup {...props} className={classNames(stylex.props(styles.layer, styles.fade, styles.popup).className, className)}>
+        <Base.Backdrop {...stylex.props(styles.layer, popupStyles.backdrop)} />
+        <Base.Popup {...props} className={classNames(stylex.props(styles.layer, popupStyles.modal, styles.popup).className, className)}>
           <Base.Title {...stylex.props(styles.title)}>{title}</Base.Title>
           {description && <Base.Description {...stylex.props(styles.description)}>{description}</Base.Description>}
           {children}

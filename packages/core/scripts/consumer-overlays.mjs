@@ -148,5 +148,5 @@ test('overlays: a theme on a part of the page reaches the tabs, and the toast ad
   await pick('[role="tab"][aria-selected="true"]', { color: probe('text'), 'font-size': probe('size-ui'), 'padding-left': probe('space-4') })
   await pick('[role="tablist"] > :first-child', { 'background-color': probe('selected'), 'box-shadow': CARD_SHADOW })
   await pick('[role="tab"][aria-selected="false"]', { color: probe('muted') })
-  await pick('[role="region"] [role="dialog"]', { 'background-color': probe('surface'), 'border-top-color': probe('border'), 'padding-left': probe('space-4'), color: probe('text') })
+  await pick('[role="region"] [role="dialog"]', { 'background-color': probe('surface'), 'border-top-color': 'rgba(0, 0, 0, 0)', 'padding-left': probe('space-4'), color: probe('text') })
 })

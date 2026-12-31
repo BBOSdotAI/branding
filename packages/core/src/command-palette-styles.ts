@@ -4,12 +4,11 @@ import { color, elevation, layer, size, type } from './theme/tokens.stylex.ts'
 
 const HIGH_CONTRAST = '@media (forced-colors: active)'
 const TOUCH = '@media (pointer: coarse)'
-const RING = `2px solid ${color['--os-text']}`
+const RING = `2px solid ${color['--os-accent']}`
 const TOP = 'min(15dvh, 120px)'
 
 export const paletteStyles = stylex.create({
   layer: { position: 'fixed', zIndex: layer['--os-z-overlay'] },
-  backdrop: { inset: 0, backgroundColor: `color-mix(in srgb, ${color['--os-black']} 70%, transparent)` },
   popup: {
     boxSizing: 'border-box',
     display: { default: 'flex', '[hidden]': 'none' },
@@ -22,8 +21,8 @@ export const paletteStyles = stylex.create({
     marginInline: 'auto',
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
-    borderColor: color['--os-border'],
-    borderRadius: size['--os-radius'],
+    borderColor: 'transparent', // forced colours drop the shadow and draw this
+    borderRadius: size['--os-radius-lg'],
     backgroundColor: color['--os-surface'],
     boxShadow: elevation['--os-shadow-overlay'],
     color: color['--os-text'],
@@ -74,8 +73,9 @@ export const paletteStyles = stylex.create({
     paddingInline: size['--os-space-1'],
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
-    borderColor: color['--os-border'],
+    borderColor: 'transparent',
     borderRadius: size['--os-radius-sm'],
+    backgroundColor: color['--os-tile'],
     color: color['--os-muted'],
     fontFamily: type['--os-font-mono'],
     fontSize: type['--os-size-small'],
@@ -101,6 +101,7 @@ export const paletteStyles = stylex.create({
     paddingInline: { default: size['--os-space-2'], ':empty': 0 },
     // A highlighted row near an edge stays clear of it when the arrow keys scroll the list.
     scrollPaddingBlock: size['--os-space-2'],
+    '::before': { insetInline: size['--os-space-2'] },
   },
   heading: {
     boxSizing: 'border-box',
@@ -124,8 +125,7 @@ export const paletteStyles = stylex.create({
     fontSize: type['--os-size-ui'],
     overflowWrap: 'anywhere',
     cursor: 'pointer',
-    backgroundColor: { default: null, '[data-highlighted]': color['--os-surface-raised'] },
-    // Forced colours drop the background, which would hide the row that Enter runs.
+    // Forced colours drop the background of the highlight, which would hide the row that Enter runs.
     outline: { default: null, '[data-highlighted]': { default: null, [HIGH_CONTRAST]: '2px solid Highlight' } },
     outlineOffset: { default: null, '[data-highlighted]': { default: null, [HIGH_CONTRAST]: '-2px' } },
   },

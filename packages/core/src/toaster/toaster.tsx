@@ -8,7 +8,8 @@ import { color, elevation, layer, motion, size, type } from '../theme/tokens.sty
 
 const manager = Toast.createToastManager()
 
-const RING = `2px solid ${color['--os-text']}`
+const REDUCED = '@media (prefers-reduced-motion: reduce)'
+const RING = `2px solid ${color['--os-accent']}`
 
 const styles = stylex.create({
   // Above the Dialog, so that it can be dismissed while one is open.
@@ -38,7 +39,7 @@ const styles = stylex.create({
     padding: size['--os-space-4'],
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
-    borderColor: color['--os-border'],
+    borderColor: 'transparent', // forced colours drop the shadow and draw this
     borderRadius: size['--os-radius'],
     backgroundColor: color['--os-surface'],
     boxShadow: elevation['--os-shadow-overlay'],
@@ -49,14 +50,14 @@ const styles = stylex.create({
     opacity: { default: 1, '[data-starting-style]': 0, '[data-ending-style]': 0 },
     transform: {
       default: 'none',
-      '[data-starting-style]': `translateY(${size['--os-space-2']})`,
-      '[data-ending-style]': `translateY(${size['--os-space-2']})`,
+      '[data-starting-style]': `translateY(${size['--os-space-6']}) scale(0.9)`,
+      '[data-ending-style]': `translateY(${size['--os-space-4']}) scale(0.94)`,
     },
     transitionProperty: 'opacity, transform',
-    transitionDuration: { default: motion['--os-duration-base'], '@media (prefers-reduced-motion: reduce)': '0s' },
-    transitionTimingFunction: motion['--os-ease'],
+    transitionDuration: { default: motion['--os-duration-slow'], [REDUCED]: '0s', '[data-ending-style]': { default: motion['--os-duration-fast'], [REDUCED]: '0s' } },
+    transitionTimingFunction: motion['--os-ease-out'],
   },
-  title: { margin: 0, fontSize: type['--os-size-body'], fontWeight: 700, lineHeight: 1.5 },
+  title: { margin: 0, fontSize: type['--os-size-body'], fontWeight: 500, lineHeight: 1.5 },
   description: { margin: 0, color: color['--os-muted'], fontSize: type['--os-size-ui'] },
 })
 

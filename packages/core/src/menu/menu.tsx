@@ -6,12 +6,32 @@ import { useId, type ComponentProps, type KeyboardEvent, type ReactElement, type
 import { classNames } from '../class-names.ts'
 import { popupStyles, type Side } from '../popup-styles.ts'
 import { renderLink } from '../render-link.ts'
-import { color, size, type } from '../theme/tokens.stylex.ts'
+import { color, motion, size, type } from '../theme/tokens.stylex.ts'
+import { useGlide } from '../use-glide.ts'
 
 const HIGH_CONTRAST = '@media (forced-colors: active)'
 
+// Not farther than the padding of the popup, or it would scroll for a moment.
+const rise = stylex.keyframes({ from: { opacity: 0, transform: `translateY(${size['--os-space-1']})`, filter: 'blur(2px)' } })
+
 const styles = stylex.create({
-  popup: { minWidth: 'max(180px, var(--anchor-width))', padding: size['--os-space-1'], overflow: 'auto' },
+  popup: {
+    minWidth: 'max(180px, var(--anchor-width))',
+    padding: size['--os-space-1'],
+    overflow: 'auto',
+    '::before': {
+      insetInline: size['--os-space-1'],
+      backgroundColor: { default: color['--os-surface-raised'], ':has([data-danger][data-highlighted])': `color-mix(in srgb, ${color['--os-danger']} 12%, ${color['--os-surface']})` },
+    },
+  },
+  // The rows come one after another.
+  rise: {
+    animationName: { default: rise, '@media (prefers-reduced-motion: reduce)': 'none' },
+    animationDuration: motion['--os-duration-slow'],
+    animationTimingFunction: motion['--os-ease-out'],
+    animationFillMode: 'backwards',
+  },
+  delay: (ms: number) => ({ animationDelay: `${ms}ms` }),
   group: {
     boxSizing: 'border-box',
     borderTopWidth: { default: size['--os-stroke'], ':first-child': 0 },
@@ -40,8 +60,7 @@ const styles = stylex.create({
     color: { default: color['--os-text'], '[data-disabled]': color['--os-border-strong'] },
     textDecoration: 'none',
     cursor: { default: 'pointer', '[data-disabled]': 'not-allowed' },
-    backgroundColor: { default: null, '[data-highlighted]': color['--os-surface-raised'] },
-    // Forced colours drop the background, which would hide the row that Enter runs.
+    // Forced colours drop the background of the highlight, which would hide the row that Enter runs.
     outline: { default: 'none', '[data-highlighted]': { default: 'none', [HIGH_CONTRAST]: '2px solid Highlight' } },
     outlineOffset: { default: null, '[data-highlighted]': { default: null, [HIGH_CONTRAST]: '-2px' } },
   },
@@ -73,28 +92,30 @@ function dropRepeats(event: KeyboardEvent) {
   event.stopPropagation()
 }
 
-function Row({ action, onSelect }: { action: MenuAction; onSelect: MenuProps['onSelect'] }) {
-  const { className } = stylex.props(styles.item, action.danger && styles.danger)
+function Row({ action, index, onSelect }: { action: MenuAction; index: number; onSelect: MenuProps['onSelect'] }) {
+  const look = { ...stylex.props(styles.item, action.danger && styles.danger, styles.rise, styles.delay(Math.min(index, 8) * 28)), 'data-danger': action.danger || undefined }
   const content = <>{action.icon}{action.label}</>
   if (action.href === undefined || action.disabled) {
-    return <Base.Item label={action.label} disabled={action.disabled} onClick={() => onSelect?.(action.id)} className={className}>{content}</Base.Item>
+    return <Base.Item label={action.label} disabled={action.disabled} onClick={() => onSelect?.(action.id)} {...look}>{content}</Base.Item>
   }
   const link = action.render && renderLink(action.render, undefined, undefined, null, { href: action.href })
-  return <Base.LinkItem closeOnClick label={action.label} href={action.href} render={link} className={className}>{content}</Base.LinkItem>
+  return <Base.LinkItem closeOnClick label={action.label} href={action.href} render={link} {...look}>{content}</Base.LinkItem>
 }
 
 export function Menu({ trigger, groups, onSelect, side = 'bottom', align = 'start', className, container, open, defaultOpen, onOpenChange, ...props }: MenuProps) {
   const id = useId()
+  const glide = useGlide()
+  const order = groups.flatMap(({ items }) => items)
   return (
     <Base.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       <Base.Trigger render={trigger} />
       <Base.Portal container={container ?? undefined}>
-        <Base.Positioner side={side} align={align} sideOffset={6} collisionPadding={8} {...stylex.props(popupStyles.positioner)}>
-          <Base.Popup {...props} onKeyDownCapture={dropRepeats} className={classNames(stylex.props(popupStyles.popup, styles.popup).className, className)}>
+        <Base.Positioner ref={glide} side={side} align={align} sideOffset={6} collisionPadding={8} {...stylex.props(popupStyles.positioner)}>
+          <Base.Popup {...props} onKeyDownCapture={dropRepeats} className={classNames(stylex.props(popupStyles.popup, popupStyles.glide, styles.popup).className, className)}>
             {groups.map((group, index) => (
               <Base.Group key={`${id} ${index}`} {...stylex.props(styles.group)}>
                 {group.label && <Base.GroupLabel {...stylex.props(styles.heading)}>{group.label}</Base.GroupLabel>}
-                {group.items.map((action) => <Row key={action.id} action={action} onSelect={onSelect} />)}
+                {group.items.map((action) => <Row key={action.id} action={action} index={order.indexOf(action)} onSelect={onSelect} />)}
               </Base.Group>
             ))}
           </Base.Popup>

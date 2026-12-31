@@ -9,4 +9,5 @@
 - In the light theme `--os-surface` is now white, like the page. A grey block of your own that used it takes `--os-tile`.
 - `--os-font-display` is now the text font. A project that wants its own font for headings sets `--os-font-display`; `--font-jakarta` is no longer read.
 - `--os-shadow-overlay` is no longer `none`.
+- Dialog and CommandPalette take their corners from `--os-radius-lg`. A theme that sets `--os-radius` sets that one too.
 - `88os check` accepts a pill, `999px` or more, and the new corners up to 20px. It warns about "Plus Jakarta Sans".

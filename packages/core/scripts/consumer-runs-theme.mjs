@@ -25,7 +25,7 @@ test('runs: a theme on a part of the page reaches them and, with "container", wh
   await pick('[data-case="answer"] blockquote', { 'border-left-color': probe('border-strong') })
   await pick('[data-case="composer"] textarea', { 'border-top-color': probe('border-strong') })
 
-  const popup = { 'background-color': probe('surface'), color: probe('text'), 'border-top-color': probe('border'), 'box-shadow': 'rgb(1, 100, 200) 0px 0px 1px 0px' }
+  const popup = { 'background-color': probe('surface'), color: probe('text'), 'border-top-color': 'rgba(0, 0, 0, 0)', 'box-shadow': 'rgb(1, 100, 200) 0px 0px 1px 0px' }
   for (const [name, role] of [['Probe filter', 'dialog'], ['Probe menu', 'menu'], ['Permissions', 'dialog']]) {
     await page.getByRole('button', { name }).click()
     await page.getByRole(role).waitFor()
@@ -35,5 +35,5 @@ test('runs: a theme on a part of the page reaches them and, with "container", wh
   }
   await page.getByRole('button', { name: 'Probe hint' }).hover()
   await page.getByRole('tooltip').waitFor()
-  await pick('[role="tooltip"]', { ...popup, 'font-size': probe('size-small') })
+  await pick('[role="tooltip"]', { 'background-color': probe('text'), color: probe('bg'), 'border-top-color': 'rgba(0, 0, 0, 0)', 'box-shadow': 'none', 'font-size': probe('size-small') })
 })

@@ -42,7 +42,7 @@ for (const [name, apply] of Object.entries(THEMES)) {
     const style = (locator, property) => locator.evaluate((element, property) => getComputedStyle(element)[property], property)
     assert.equal(await style(page.locator('html'), 'backgroundColor'), await computed(page, await token(page, '--os-bg')))
     assert.equal(await style(dialog, 'backgroundColor'), await computed(page, await token(page, '--os-surface')))
-    assert.equal(await style(dialog, 'borderTopLeftRadius'), await token(page, '--os-radius'))
+    assert.equal(await style(dialog, 'borderTopLeftRadius'), await token(page, '--os-radius-lg'))
     const shadow = await style(dialog, 'boxShadow')
     assert.notEqual(shadow, 'none')
     assert.equal(shadow, await computed(page, await token(page, '--os-shadow-overlay'), 'boxShadow'))

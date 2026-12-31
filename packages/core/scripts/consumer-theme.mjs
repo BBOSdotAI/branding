@@ -20,7 +20,7 @@ test('a theme on a part of the page changes that part only, also the dialog adde
     'font-family': font(probe('font-sans')), 'transition-duration': ['duration-fast', 'duration-fast', 'duration-slow'].map(probe).join(', '), 'transition-timing-function': ['ease', 'ease', 'ease-bounce'].map(probe).join(', '),
   })
   await pick(dialog, {
-    'background-color': probe('surface'), color: probe('text'), 'border-top-color': probe('border'), 'padding-left': probe('space-6'),
+    'background-color': probe('surface'), color: probe('text'), 'border-top-color': 'rgba(0, 0, 0, 0)', 'padding-left': probe('space-6'),
     'row-gap': probe('space-4'), 'font-size': probe('size-body'), 'transition-duration': probe('duration-slow'),
     'box-shadow': 'rgb(1, 100, 200) 0px 0px 1px 0px',
   })

@@ -7,6 +7,8 @@ import { type ComponentProps, type MouseEvent, type ReactElement, type RefObject
 import { flushSync } from 'react-dom'
 import { classNames } from '../class-names.ts'
 import { paletteStyles as styles } from '../command-palette-styles.ts'
+import { popupStyles } from '../popup-styles.ts'
+import { useGlide } from '../use-glide.ts'
 
 /** keywords: words that also find the command. They are not shown. */
 export type Command = { id: string; label: string; detail?: string; keywords?: string; shortcut?: string }
@@ -63,6 +65,7 @@ function Search({ groups, onRun, input, label, placeholder, emptyLabel, closeLab
 }) {
   const [query, setQuery] = useState('')
   const found = useFound(groups, query.trim())
+  const glide = useGlide()
   return (
     <Autocomplete.Root inline open items={groups} filteredItems={found} value={query} onValueChange={setQuery} autoHighlight="always" keepHighlight itemToStringValue={nameOf}>
       <div {...stylex.props(styles.search)}>
@@ -86,7 +89,7 @@ function Search({ groups, onRun, input, label, placeholder, emptyLabel, closeLab
         <Base.Close render={<kbd />} nativeButton={false} aria-label={`${closeLabel} (Esc)`} {...stylex.props(styles.key, styles.close)}>Esc</Base.Close>
       </div>
       <Autocomplete.Empty {...stylex.props(styles.empty)}>{emptyLabel}</Autocomplete.Empty>
-      <Autocomplete.List aria-label={label} {...stylex.props(styles.list)}>
+      <Autocomplete.List ref={glide} aria-label={label} {...stylex.props(popupStyles.glide, styles.list)}>
         {(group: Group) => (
           <Autocomplete.Group key={group.label} items={group.items}>
             <Autocomplete.GroupLabel {...stylex.props(styles.heading)}>{group.label}</Autocomplete.GroupLabel>
@@ -139,6 +142,7 @@ export function CommandPalette({
     onOpenChange?.(next)
   }
   const run = (id: string, byKeys: boolean) => {
+    if (!stillShown.current) return // it is on its way out
     if (byKeys) for (const type of ['keydown', 'keyup'] as const) window.addEventListener(type, dropEnterRepeats, true)
     flushSync(() => setOpen(false))
     // Taken off the page before the command runs: nothing more can be pressed in it, and the command finds the focus where it was.
@@ -169,7 +173,7 @@ export function CommandPalette({
     <Base.Root open={shown} onOpenChange={setOpen} actionsRef={actions}>
       {trigger && <Base.Trigger render={trigger} />}
       <Base.Portal container={container ?? undefined}>
-        <Base.Backdrop onMouseDown={keepFocus} {...stylex.props(styles.layer, styles.backdrop)} />
+        <Base.Backdrop onMouseDown={keepFocus} {...stylex.props(styles.layer, popupStyles.backdrop)} />
         <Base.Popup
           {...props}
           aria-label={label}
@@ -179,7 +183,7 @@ export function CommandPalette({
             onMouseDown?.(event)
             keepFocus(event)
           }}
-          className={classNames(stylex.props(styles.layer, styles.popup).className, className)}
+          className={classNames(stylex.props(styles.layer, popupStyles.modal, styles.popup).className, className)}
         >
           <Search groups={groups} onRun={run} input={input} label={label} placeholder={placeholder} emptyLabel={emptyLabel} closeLabel={closeLabel} />
         </Base.Popup>

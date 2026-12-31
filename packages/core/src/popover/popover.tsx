@@ -16,7 +16,7 @@ const styles = stylex.create({
     padding: size['--os-space-4'],
     overflow: 'auto',
   },
-  title: { boxSizing: 'border-box', margin: 0, fontFamily: type['--os-font-sans'], fontSize: type['--os-size-ui'], fontWeight: 600, lineHeight: 1.5 },
+  title: { boxSizing: 'border-box', margin: 0, fontFamily: type['--os-font-sans'], fontSize: type['--os-size-ui'], fontWeight: 500, lineHeight: 1.5 },
   description: { boxSizing: 'border-box', margin: 0, color: color['--os-muted'] },
 })
 

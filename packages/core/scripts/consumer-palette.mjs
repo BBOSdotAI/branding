@@ -12,6 +12,7 @@ const open = async (page) => {
   await page.locator('[role="option"][data-highlighted]').waitFor()
   // The dialog moves the focus a frame later: keys typed before that go to the field behind it.
   await page.locator('[role="combobox"]:focus').waitFor()
+  await readStyles(palette(page)) // half faded in, it has less contrast
 }
 const start = async (t, options) => {
   const page = await openPage(t, '/palette', options)
@@ -23,6 +24,7 @@ test('palette: on a small touch screen the list scrolls, rows are 44px, and Esc 
   const page = await openPage(t, '/palette', { viewport: { width: 320, height: 320 }, hasTouch: true, isMobile: true })
   await page.getByRole('button', { name: 'Search' }).tap()
   await page.getByRole('listbox').waitFor()
+  await readStyles(palette(page)) // it is smaller while it opens
   assert.ok(await page.getByRole('listbox').evaluate((element) => element.scrollHeight > element.clientHeight))
   const [bounds, close] = [await palette(page).boundingBox(), page.getByRole('button', { name: 'Close (Esc)' })]
   assert.ok(bounds.y + bounds.height <= 320 && bounds.width <= 320, JSON.stringify(bounds))
@@ -72,11 +74,12 @@ test('palette: a theme on a part of the page reaches the palette added to it', a
   await page.getByRole('button', { name: 'Palette' }).click()
   await page.locator('.probe [role="option"][data-highlighted]').waitFor()
   const probe = (name) => PROBE[`--os-${name}`]
-  const pick = async (selector, expected) => {
-    const styles = await readStyles(page.locator(`.probe [role="dialog"]${selector}`).first())
+  const pick = async (selector, expected, pseudo) => {
+    const styles = await readStyles(page.locator(`.probe [role="dialog"]${selector}`).first(), pseudo)
     assert.deepEqual(Object.fromEntries(Object.keys(expected).map((name) => [name, styles[name]])), expected, selector)
   }
-  await pick('', { 'background-color': probe('surface'), 'border-top-color': probe('border'), color: probe('text') })
-  await pick(' [role="option"]', { 'background-color': probe('surface-raised'), 'font-size': probe('size-ui'), 'padding-left': probe('space-2') })
-  await pick(' kbd', { color: probe('muted'), 'font-size': probe('size-small'), 'border-top-left-radius': probe('radius-sm') })
+  await pick('', { 'background-color': probe('surface'), 'border-top-color': 'rgba(0, 0, 0, 0)', 'border-top-left-radius': probe('radius-lg'), color: probe('text') })
+  await pick(' [role="option"]', { 'font-size': probe('size-ui'), 'padding-left': probe('space-2') })
+  await pick(' [role="listbox"]', { 'background-color': probe('surface-raised'), 'border-top-left-radius': probe('radius-sm'), left: probe('space-2') }, '::before')
+  await pick(' kbd', { color: probe('muted'), 'background-color': probe('tile'), 'font-size': probe('size-small'), 'border-top-left-radius': probe('radius-sm') })
 })

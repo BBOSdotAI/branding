@@ -6,7 +6,7 @@ import { cloneElement, useId, type ComponentProps, type ReactElement } from 'rea
 import { classNames } from '../class-names.ts'
 import { elementOf } from '../element-of.ts'
 import { popupStyles, type Side } from '../popup-styles.ts'
-import { size, type } from '../theme/tokens.stylex.ts'
+import { color, motion, size, type } from '../theme/tokens.stylex.ts'
 
 const styles = stylex.create({
   popup: {
@@ -15,7 +15,12 @@ const styles = stylex.create({
     paddingBlock: size['--os-space-1'],
     paddingInline: size['--os-space-2'],
     borderRadius: size['--os-radius-sm'],
+    backgroundColor: color['--os-text'],
+    boxShadow: 'none',
+    color: color['--os-bg'],
+    transitionDuration: { default: motion['--os-duration-fast'], '@media (prefers-reduced-motion: reduce)': '0s' },
     fontSize: type['--os-size-small'],
+    fontWeight: 500,
   },
 })
 
