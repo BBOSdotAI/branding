@@ -42,7 +42,7 @@ test('the site overrides the style of a component and leaves the others as they 
   // Button sets 16px and the site 12px on a narrow screen; the other buttons keep the 16px of the package.
   assert.equal(await style('[popovertarget=theme-menu]', 'paddingLeft'), '12px')
   assert.equal(await style('header', 'position'), 'sticky')
-  assert.equal(await style('main a', 'paddingLeft'), '16px')
+  assert.equal(await style('main [data-head] a', 'paddingLeft'), '16px')
   assert.equal(await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((font) => font.family === 'Inter' && font.status === 'loaded') }), true)
 })
 

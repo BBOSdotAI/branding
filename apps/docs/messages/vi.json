@@ -68,83 +68,27 @@
     "home": "Về trang chủ"
   },
   "home": {
-    "text": "88OS là hệ điều hành cho công việc do người và AI agent cùng làm. Đây là hệ thống thiết kế của nó: thành phần, màn hình và luật mà cả hai cùng dùng để dựng giao diện.",
+    "title": "Giao diện của mọi thứ 88OS",
+    "text": "{items} component, màn hình và chuyển động. Dùng thử ngay ở đây, rồi lấy code.",
     "browse": "Xem thư viện",
-    "parts": {
-      "title": "Một nguồn, nhiều lối vào",
-      "text": "Những gì bạn đọc trên trang này, agent của bạn đọc được từ dòng lệnh. Cả hai nhận cùng một câu trả lời.",
-      "library": {
-        "title": "Thư viện",
-        "text": "{items} mục để thử trực tiếp, mỗi mục kèm mã và luật sử dụng."
-      },
-      "core": {
-        "text": "{components} thành phần React có sẵn kiểu dáng, cài là dùng."
-      },
-      "cli": {
-        "text": "Chép cả màn hình vào dự án, chuẩn bị dự án cho agent và kiểm tra mã theo luật."
-      },
-      "mcp": {
-        "text": "Trả lời thẳng cho agent qua Model Context Protocol."
-      },
-      "design": {
-        "text": "Toàn bộ luật trong một tệp, cho AI không chạy được lệnh."
-      }
+    "stage": {
+      "state": "Trạng thái",
+      "idle": "Chờ",
+      "listening": "Nghe",
+      "thinking": "Nghĩ",
+      "speaking": "Nói",
+      "shape": "Hình",
+      "previous": "Hình trước",
+      "next": "Hình sau",
+      "pause": "Dừng",
+      "play": "Chạy"
     },
-    "run": {
-      "title": "Agent làm việc. Con người quyết định.",
-      "text": "Lượt chạy này đang chờ bạn. Hãy duyệt hoặc từ chối yêu cầu, rồi xem agent làm tiếp hay dừng lại."
-    },
-    "foundation": {
-      "title": "Hệ thống trước, phong cách sau",
-      "text": "Mọi màu, góc bo, kiểu chữ và thời lượng của thành phần đều lấy từ token, nên chỉ một tệp là đổi được diện mạo của tất cả.",
-      "temporary": "Diện mạo bạn đang thấy chỉ là tạm thời.",
-      "action": "Xem các token",
-      "rules": {
-        "person": {
-          "title": "Con người có tiếng nói cuối cùng",
-          "text": "Agent cho xem những gì đã chuẩn bị và hỏi trước khi hành động."
-        },
-        "words": {
-          "title": "Màu không bao giờ đứng một mình",
-          "text": "Mỗi trạng thái gồm một dấu chấm và một từ, nên không cần màu vẫn đọc được."
-        },
-        "keyboard": {
-          "title": "Bàn phím và màn hình nhỏ đều quan trọng",
-          "text": "Các trang được kiểm tra khi không dùng chuột và ở chiều rộng 320px."
-        }
-      }
-    },
-    "screens": {
-      "title": "Bắt đầu từ cả một màn hình",
-      "text": "Chép vào dự án bằng một lệnh, rồi sửa những gì bạn cần.",
-      "action": "Tất cả màn hình"
-    },
-    "developers": {
-      "title": "Cho lập trình viên và agent của họ",
-      "text": "Ba bước để một dự án mới nắm được các thành phần và luật.",
-      "action": "Đọc tài liệu",
-      "install": {
-        "title": "Cài các thành phần",
-        "text": "Trang Cài đặt chỉ cách nạp kiểu dáng và phông chữ.",
-        "label": "Dòng lệnh"
-      },
-      "init": {
-        "title": "Cho agent biết luật",
-        "text": "Thêm luật vào AGENTS.md hoặc CLAUDE.md trong dự án của bạn.",
-        "label": "Dòng lệnh"
-      },
-      "mcp": {
-        "title": "Nối công cụ hỗ trợ MCP",
-        "text": "Máy chủ chỉ đọc những gì có trong gói, không đụng tới tệp nào của bạn.",
-        "label": "Cài đặt MCP"
-      }
-    },
-    "release": {
-      "title": "Phiên bản mới nhất",
-      "text": "Cả hai gói đều là mã nguồn mở, có trên npm và GitHub.",
-      "all": "Mọi thay đổi",
-      "source": "Mã nguồn trên GitHub"
-    }
+    "try": "Dùng thử vài cái",
+    "tryText": "Tất cả đều chạy thật. Cứ bấm, gõ, gạt.",
+    "all": "Xem cả {items}",
+    "toasts": "Thông báo",
+    "dismiss": "Đóng",
+    "kinds": "Trong thư viện"
   },
   "changelog": {
     "title": "Nhật ký thay đổi",
@@ -464,64 +408,6 @@
     "select": "Hãy bôi đen chữ để chép"
   },
   "samples": {
-    "exampleData": "Dữ liệu mẫu",
-    "approval": {
-      "action": "Đăng một bài lên trang công ty",
-      "permission": "Đăng lên Facebook",
-      "expires": "17:00, 24/12",
-      "you": "Bạn",
-      "content": "Tuần 51: 42 công việc đã hoàn thành, 3 công việc đang chờ duyệt. Báo cáo đầy đủ ở bình luận đầu tiên.",
-      "labels": {
-        "pending": "Cần duyệt",
-        "approved": "Đã duyệt",
-        "rejected": "Đã từ chối",
-        "requestedBy": "Bên yêu cầu",
-        "permission": "Quyền",
-        "expires": "Hết hạn",
-        "decidedBy": "Người quyết định",
-        "reason": "Lý do",
-        "prepared": "Nội dung agent đã chuẩn bị",
-        "approve": "Duyệt",
-        "approving": "Đang gửi",
-        "reject": "Từ chối",
-        "rejecting": "Đang gửi",
-        "rejectTitle": "Từ chối yêu cầu",
-        "rejectHint": "Agent sẽ không làm việc này và sẽ nhận được lý do của bạn.",
-        "cancel": "Hủy",
-        "expired": "Đã hết hạn",
-        "error": "Chưa gửi được quyết định. Kiểm tra kết nối rồi thử lại."
-      }
-    },
-    "trigger": "Kích hoạt",
-    "triggerDetail": "Thứ Sáu hằng tuần",
-    "report": "Báo cáo",
-    "status": "Đang duyệt",
-    "states": {
-      "running": "Đang chạy",
-      "approval": "Cần duyệt",
-      "done": "Xong",
-      "cancelled": "Đã hủy"
-    },
-    "workflow": "Báo cáo tuần",
-    "timeline": {
-      "collect": "Lấy số liệu trong tuần",
-      "write": "Viết báo cáo",
-      "publish": "Đăng bài"
-    },
-    "tool": {
-      "input": "Đầu vào",
-      "output": "Đầu ra"
-    },
-    "usage": {
-      "title": "Ngữ cảnh của lượt chạy này",
-      "instructions": "Chỉ dẫn",
-      "files": "Tệp",
-      "messages": "Tin nhắn",
-      "labels": {
-        "tokens": "token",
-        "left": "Còn lại",
-        "cost": "Chi phí"
-      }
-    }
+    "exampleData": "Dữ liệu mẫu"
   }
 }

@@ -68,83 +68,27 @@
     "home": "返回首页"
   },
   "home": {
-    "text": "88OS 是人与 AI Agent 协同工作的操作系统。这里是它的设计系统：双方共同使用的组件、页面和规则。",
+    "title": "88OS 的全部界面",
+    "text": "{items} 个组件、页面与动效。在这里试用，然后取走代码。",
     "browse": "浏览资源库",
-    "parts": {
-      "title": "同一来源，多种入口",
-      "text": "你在本站读到的内容，Agent 可以从命令行读到，得到的答案完全一致。",
-      "library": {
-        "title": "资源库",
-        "text": "{items} 项内容，均可直接试用，并附代码和使用规则。"
-      },
-      "core": {
-        "text": "{components} 个自带样式的 React 组件，安装即可使用。"
-      },
-      "cli": {
-        "text": "把整个页面复制到项目中，为 Agent 准备项目，并按规则检查代码。"
-      },
-      "mcp": {
-        "text": "通过 Model Context Protocol 直接回答 Agent。"
-      },
-      "design": {
-        "text": "所有规则集中在一个文件中，供无法运行命令的 AI 使用。"
-      }
+    "stage": {
+      "state": "状态",
+      "idle": "待机",
+      "listening": "聆听",
+      "thinking": "思考",
+      "speaking": "说话",
+      "shape": "形状",
+      "previous": "上一个形状",
+      "next": "下一个形状",
+      "pause": "暂停",
+      "play": "播放"
     },
-    "run": {
-      "title": "Agent 执行，人来决定。",
-      "text": "这次运行正在等你。批准或拒绝请求，看 Agent 继续执行还是停下。"
-    },
-    "foundation": {
-      "title": "先有系统，再谈风格",
-      "text": "组件的颜色、圆角、字体和时长全部来自 Token，改一个文件就能改变整体外观。",
-      "temporary": "你现在看到的外观是临时的。",
-      "action": "查看 Token",
-      "rules": {
-        "person": {
-          "title": "最终由人决定",
-          "text": "Agent 会展示准备好的内容，并在行动前先询问。"
-        },
-        "words": {
-          "title": "颜色从不单独表达含义",
-          "text": "每个状态都由圆点和文字组成，不看颜色也能读懂。"
-        },
-        "keyboard": {
-          "title": "重视键盘和小屏幕",
-          "text": "页面会在不使用鼠标以及 320px 宽度下接受检查。"
-        }
-      }
-    },
-    "screens": {
-      "title": "从完整页面开始",
-      "text": "用一条命令复制到项目中，再按需修改。",
-      "action": "全部页面"
-    },
-    "developers": {
-      "title": "面向开发者和他们的 Agent",
-      "text": "只需三步，新项目就能了解组件和规则。",
-      "action": "阅读文档",
-      "install": {
-        "title": "安装组件",
-        "text": "“安装”页面说明如何引入样式和字体。",
-        "label": "终端"
-      },
-      "init": {
-        "title": "让 Agent 了解规则",
-        "text": "把规则加入项目的 AGENTS.md 或 CLAUDE.md。",
-        "label": "终端"
-      },
-      "mcp": {
-        "title": "连接支持 MCP 的工具",
-        "text": "服务器只读取包内自带的内容，不会接触你的任何文件。",
-        "label": "MCP 设置"
-      }
-    },
-    "release": {
-      "title": "最新版本",
-      "text": "两个包都是开源的，可在 npm 和 GitHub 上获取。",
-      "all": "全部更新",
-      "source": "GitHub 源代码"
-    }
+    "try": "试一试",
+    "tryText": "这些都是真的，可以点、可以输入。",
+    "all": "查看全部 {items} 个",
+    "toasts": "通知",
+    "dismiss": "关闭",
+    "kinds": "资源库里有什么"
   },
   "changelog": {
     "title": "更新日志",
@@ -464,64 +408,6 @@
     "select": "请手动选中文字复制"
   },
   "samples": {
-    "exampleData": "示例数据",
-    "approval": {
-      "action": "在公司主页发布一篇帖子",
-      "permission": "发布到 Facebook",
-      "expires": "12月24日 17:00",
-      "you": "你",
-      "content": "第 51 周：42 个任务已完成，3 个等待批准。完整报告在第一条评论里。",
-      "labels": {
-        "pending": "待批准",
-        "approved": "已批准",
-        "rejected": "已拒绝",
-        "requestedBy": "请求方",
-        "permission": "权限",
-        "expires": "到期时间",
-        "decidedBy": "审批人",
-        "reason": "理由",
-        "prepared": "Agent 准备的内容",
-        "approve": "批准",
-        "approving": "正在批准",
-        "reject": "拒绝",
-        "rejecting": "正在拒绝",
-        "rejectTitle": "拒绝请求",
-        "rejectHint": "Agent 不会执行此操作，并会收到你的理由。",
-        "cancel": "取消",
-        "expired": "已过期",
-        "error": "决定未能发送。请检查网络后重试。"
-      }
-    },
-    "trigger": "触发器",
-    "triggerDetail": "每周五",
-    "report": "报告",
-    "status": "审核中",
-    "states": {
-      "running": "运行中",
-      "approval": "待批准",
-      "done": "已结束",
-      "cancelled": "已取消"
-    },
-    "workflow": "周报",
-    "timeline": {
-      "collect": "收集本周数据",
-      "write": "撰写报告",
-      "publish": "发布帖子"
-    },
-    "tool": {
-      "input": "输入",
-      "output": "输出"
-    },
-    "usage": {
-      "title": "本次运行的上下文",
-      "instructions": "指令",
-      "files": "文件",
-      "messages": "消息",
-      "labels": {
-        "tokens": "个 token",
-        "left": "剩余",
-        "cost": "费用"
-      }
-    }
+    "exampleData": "示例数据"
   }
 }

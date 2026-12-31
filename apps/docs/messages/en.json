@@ -68,83 +68,27 @@
     "home": "Go to home"
   },
   "home": {
-    "text": "88OS is an operating system for work run by people and AI agents. This is its design system: the components, screens and rules that both of them build with.",
-    "browse": "Browse the library",
-    "parts": {
-      "title": "One source, many ways in",
-      "text": "What you read on this site, your agent reads from the command line. Both get the same answer.",
-      "library": {
-        "title": "Library",
-        "text": "{items} items to try live, each with its code and its rules."
-      },
-      "core": {
-        "text": "{components} React components with their own styles, ready to install."
-      },
-      "cli": {
-        "text": "Copies whole screens into a project, prepares it for an agent and checks its code against the rules."
-      },
-      "mcp": {
-        "text": "Answers an agent directly, over the Model Context Protocol."
-      },
-      "design": {
-        "text": "All the rules in one file, for an AI that cannot run commands."
-      }
+    "title": "The interface of everything 88OS",
+    "text": "{items} components, screens and motion pieces. Try them here, take the code.",
+    "browse": "Browse library",
+    "stage": {
+      "state": "State",
+      "idle": "Idle",
+      "listening": "Listening",
+      "thinking": "Thinking",
+      "speaking": "Speaking",
+      "shape": "Shape",
+      "previous": "Previous shape",
+      "next": "Next shape",
+      "pause": "Pause",
+      "play": "Play"
     },
-    "run": {
-      "title": "Agents do the work. People decide.",
-      "text": "This run waits for you. Approve or reject the request, and watch the agent go on or stop."
-    },
-    "foundation": {
-      "title": "A system before a style",
-      "text": "Components take every colour, corner, typeface and duration from a token, so one file changes the look of everything.",
-      "temporary": "The look you see here is temporary.",
-      "action": "See the tokens",
-      "rules": {
-        "person": {
-          "title": "A person has the last word",
-          "text": "An agent shows what it prepared and asks before it acts."
-        },
-        "words": {
-          "title": "Colour never speaks alone",
-          "text": "Every status is a dot and a word, so it reads without colour."
-        },
-        "keyboard": {
-          "title": "Keyboard and small screens count",
-          "text": "Pages are checked without a mouse and at 320px wide."
-        }
-      }
-    },
-    "screens": {
-      "title": "Start from a whole screen",
-      "text": "Copy one into your project with a single command, then change what you need.",
-      "action": "All screens"
-    },
-    "developers": {
-      "title": "For developers and their agents",
-      "text": "Three steps, and a new project knows the components and the rules.",
-      "action": "Read the docs",
-      "install": {
-        "title": "Install the components",
-        "text": "The page Installation shows how to import the styles and the fonts.",
-        "label": "Terminal"
-      },
-      "init": {
-        "title": "Tell the agent the rules",
-        "text": "Adds them to AGENTS.md or CLAUDE.md in your project.",
-        "label": "Terminal"
-      },
-      "mcp": {
-        "title": "Connect a tool that speaks MCP",
-        "text": "The server only reads what ships with the package. It touches no file of yours.",
-        "label": "MCP settings"
-      }
-    },
-    "release": {
-      "title": "Latest release",
-      "text": "Both packages are open source, on npm and on GitHub.",
-      "all": "All changes",
-      "source": "Source on GitHub"
-    }
+    "try": "Try a few",
+    "tryText": "These are live. Press, type, switch.",
+    "all": "See all {items}",
+    "toasts": "Notifications",
+    "dismiss": "Dismiss",
+    "kinds": "In the library"
   },
   "changelog": {
     "title": "Changelog",
@@ -464,64 +408,6 @@
     "select": "Select the text to copy"
   },
   "samples": {
-    "exampleData": "Example data",
-    "approval": {
-      "action": "Publish a post to the company page",
-      "permission": "Post to Facebook",
-      "expires": "24 Dec 17:00",
-      "you": "You",
-      "content": "Week 51: 42 tasks are completed and 3 wait for approval. The full report is in the first comment.",
-      "labels": {
-        "pending": "Approval required",
-        "approved": "Approved",
-        "rejected": "Rejected",
-        "requestedBy": "Requested by",
-        "permission": "Permission",
-        "expires": "Expires",
-        "decidedBy": "Decided by",
-        "reason": "Reason",
-        "prepared": "What the agent prepared",
-        "approve": "Approve",
-        "approving": "Approving",
-        "reject": "Reject",
-        "rejecting": "Rejecting",
-        "rejectTitle": "Reject request",
-        "rejectHint": "The agent will not do this. It gets your reason.",
-        "cancel": "Cancel",
-        "expired": "Expired",
-        "error": "Could not send the decision. Check your connection and try again."
-      }
-    },
-    "trigger": "Trigger",
-    "triggerDetail": "Every Friday",
-    "report": "Report",
-    "status": "In Review",
-    "states": {
-      "running": "Running",
-      "approval": "Approval required",
-      "done": "Done",
-      "cancelled": "Cancelled"
-    },
-    "workflow": "Weekly report",
-    "timeline": {
-      "collect": "Collect the numbers of the week",
-      "write": "Write the report",
-      "publish": "Publish the post"
-    },
-    "tool": {
-      "input": "Input",
-      "output": "Output"
-    },
-    "usage": {
-      "title": "Context of this run",
-      "instructions": "Instructions",
-      "files": "Files",
-      "messages": "Messages",
-      "labels": {
-        "tokens": "tokens",
-        "left": "Left",
-        "cost": "Cost"
-      }
-    }
+    "exampleData": "Example data"
   }
 }
