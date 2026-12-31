@@ -33,9 +33,18 @@ test('switch: the thumb and the track of on, off and locked are not the same', a
   }))
   assert.deepEqual(looks, [
     ['rgb(245, 245, 246)', 'matrix(1, 0, 0, 1, 16, 0)'],
-    ['rgb(0, 0, 0)', 'none'],
+    ['rgb(120, 120, 128)', 'none'],
     ['rgb(40, 40, 44)', 'matrix(1, 0, 0, 1, 16, 0)'],
   ])
+})
+
+test('switch: with forced colours the thumb shows, on, off and locked', async (t) => {
+  const page = await openPage(t, '/controls', { ...calm, forcedColors: 'active' })
+  for (const name of ['notify', 'pause', 'log']) {
+    const input = page.locator(`[name="${name}"]`)
+    const [track, thumb] = await Promise.all([readStyles(input), readStyles(input, '::before')])
+    assert.notEqual(thumb['background-color'], track['background-color'], name)
+  }
 })
 
 test('tooltip: opens on focus and on the mouse, Escape closes it, and it describes the button all the time', async (t) => {

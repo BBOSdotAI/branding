@@ -11,7 +11,7 @@ export const doc = {
   props: {
     variant: { type: "'primary' | 'secondary' | 'ghost' | 'danger'", default: "'secondary'", description: 'How much the action stands out. Danger is for what cannot be undone.' },
     loading: { type: 'boolean', default: 'false', description: 'Shows a spinner and ignores clicks. The button keeps the focus.' },
-    iconOnly: { type: 'boolean', default: 'false', description: 'A square button with only an icon. It needs aria-label.' },
+    iconOnly: { type: 'boolean', default: 'false', description: 'A round button with only an icon. It needs aria-label.' },
     'aria-label': { type: 'string', description: 'The name of the button when it has no text.' },
   },
   guidelines: {

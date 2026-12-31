@@ -6,7 +6,7 @@ export const doc = {
   props: {
     variant: '操作的突出程度。Danger 用于无法撤销的操作。',
     loading: '显示旋转图标并忽略点击。按钮保留焦点。',
-    iconOnly: '只有图标的方形按钮，必须提供 aria-label。',
+    iconOnly: '只有图标的圆形按钮，必须提供 aria-label。',
     'aria-label': '按钮没有文字时的名称。',
   },
   guidelines: {

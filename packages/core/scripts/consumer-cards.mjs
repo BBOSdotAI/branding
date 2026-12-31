@@ -29,7 +29,7 @@ test('cards: a theme on a part of the page reaches every card and state in it', 
     'border-top-left-radius': probe('radius'), 'padding-left': probe('space-4'), 'row-gap': probe('space-2'), 'font-family': font(probe('font-sans')), 'font-size': probe('size-body'),
   })
   await pick('article h3 + div', { color: probe('muted'), 'font-size': probe('size-ui') })
-  await pick('a', { 'min-height': probe('control'), 'border-top-color': probe('border-strong'), 'font-size': probe('size-ui') })
+  await pick('a', { 'min-height': probe('control'), 'background-color': probe('surface-raised'), 'font-size': probe('size-ui') })
   await pick('[data-case="state"]', { 'border-top-color': probe('border-strong'), 'padding-top': probe('space-12'), color: probe('text') })
   await pick('[data-case="state"] h3 + div', { color: probe('muted'), 'font-size': probe('size-ui') })
   await pick('[data-case="state"] > div:first-child', { color: probe('muted') })

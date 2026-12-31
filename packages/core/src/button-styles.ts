@@ -18,7 +18,8 @@ export const buttonStyles = stylex.create({
     paddingInline: size['--os-space-4'],
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
-    borderRadius: size['--os-radius'],
+    borderColor: 'transparent', // forced colours drop the fill and draw this
+    borderRadius: size['--os-radius-full'],
     fontFamily: type['--os-font-sans'],
     fontSize: type['--os-size-ui'],
     fontVariantNumeric: 'tabular-nums',
@@ -27,11 +28,16 @@ export const buttonStyles = stylex.create({
     textAlign: 'center',
     textDecoration: 'none',
     cursor: { default: 'pointer', ':disabled': 'not-allowed' },
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-text']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
-    transitionProperty: 'background-color, border-color',
-    transitionDuration: { default: motion['--os-duration-fast'], '@media (prefers-reduced-motion: reduce)': '0s' },
-    transitionTimingFunction: motion['--os-ease'],
+    scale: { default: 'none', ':not(:disabled):active': { default: '0.96', '@media (prefers-reduced-motion: reduce)': 'none' } },
+    transitionProperty: 'background-color, color, scale',
+    transitionDuration: {
+      default: `${motion['--os-duration-fast']}, ${motion['--os-duration-fast']}, ${motion['--os-duration-slow']}`,
+      ':active': motion['--os-duration-fast'],
+      '@media (prefers-reduced-motion: reduce)': '0s',
+    },
+    transitionTimingFunction: `${motion['--os-ease']}, ${motion['--os-ease']}, ${motion['--os-ease-bounce']}`,
   },
   iconOnly: {
     width: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
@@ -39,33 +45,37 @@ export const buttonStyles = stylex.create({
   },
   // Not :hover alone: in StyleX it beats :disabled.
   secondary: {
-    borderColor: { default: color['--os-border-strong'], ':not(:disabled):hover': color['--os-text'], ':disabled': color['--os-border'] },
-    backgroundColor: { default: color['--os-bg'], ':not(:disabled):hover': color['--os-surface-raised'], ':disabled': color['--os-surface-raised'] },
+    backgroundColor: {
+      default: color['--os-surface-raised'],
+      ':not(:disabled):hover': `color-mix(in srgb, ${color['--os-text']} 8%, ${color['--os-surface-raised']})`,
+    },
     color: { default: color['--os-text'], ':disabled': color['--os-border-strong'] },
   },
   primary: {
-    borderColor: { default: color['--os-text'], ':not(:disabled):hover': 'transparent', ':disabled': color['--os-border'] },
     backgroundColor: {
-      default: color['--os-text'],
-      ':not(:disabled):hover': `color-mix(in srgb, ${color['--os-text']} 88%, ${color['--os-bg']})`,
+      default: color['--os-accent'],
+      // More of the page, and white words on an orange or a teal accent are below 4.5:1.
+      ':not(:disabled):hover': `color-mix(in srgb, ${color['--os-accent']} 92%, ${color['--os-bg']})`,
       ':disabled': color['--os-surface-raised'],
     },
-    color: { default: color['--os-bg'], ':disabled': color['--os-border-strong'] },
+    color: { default: color['--os-on-accent'], ':disabled': color['--os-border-strong'] },
   },
   ghost: {
-    borderColor: { default: 'transparent', ':disabled': color['--os-border'] },
-    backgroundColor: { default: 'transparent', ':not(:disabled):hover': color['--os-surface-raised'], ':disabled': color['--os-surface-raised'] },
+    backgroundColor: { default: 'transparent', ':not(:disabled):hover': color['--os-surface-raised'] },
     color: { default: color['--os-text'], ':disabled': color['--os-border-strong'] },
   },
   danger: {
-    borderColor: { default: color['--os-danger'], ':disabled': color['--os-border'] },
-    backgroundColor: { default: color['--os-bg'], ':not(:disabled):hover': color['--os-surface-raised'], ':disabled': color['--os-surface-raised'] },
+    backgroundColor: {
+      default: `color-mix(in srgb, ${color['--os-danger']} 12%, ${color['--os-bg']})`,
+      ':not(:disabled):hover': `color-mix(in srgb, ${color['--os-danger']} 18%, ${color['--os-bg']})`,
+      ':disabled': color['--os-surface-raised'],
+    },
     color: { default: color['--os-danger'], ':disabled': color['--os-border-strong'] },
   },
   inactive: {
-    borderColor: color['--os-border'],
     backgroundColor: color['--os-surface-raised'],
     color: color['--os-border-strong'],
     cursor: 'not-allowed',
+    scale: 'none',
   },
 })

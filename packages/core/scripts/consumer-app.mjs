@@ -137,7 +137,7 @@ import './theme.css'
 import '@88os/core/tokens.css'
 export default function Page() { return <><Button data-case="themed">Create task</Button><Input label="Name" name="themed" /><Checkbox label="Tick" name="themed-tick" /><TopBar brand={{ label: '88OS', href: '#top' }} crumbs={[{ label: 'Tasks', href: '#tasks' }]} /><Tabs label="Views" tabs={[{ value: 'a', label: 'Board', content: 'x' }]} />${dialog('defaultOpen><p style={{ height: 2000 }}>Long</p></Dialog>')}</> }`,
   // In "base", as Tailwind projects write it, with values that must not beat a touch screen or reduced motion.
-  'app/themed/theme.css': '@layer base { :root { --os-text: rgb(1, 2, 3); --os-radius: 2px; --os-control: 30px; --os-size-body: 12px; --os-duration-fast: 1s; --os-duration-slow: 1s } }',
+  'app/themed/theme.css': '@layer base { :root { --os-text: rgb(1, 2, 3); --os-radius: 2px; --os-radius-full: 2px; --os-control: 30px; --os-size-body: 12px; --os-duration-fast: 1s; --os-duration-slow: 1s } }',
   ...PROBE_FILES,
   // Chrome asks for it once, and the 404 would fail whichever test loads the first page.
   'public/favicon.ico': '',

@@ -12,11 +12,12 @@ export const badgeStyles = stylex.create({
     minHeight: '24px',
     margin: 0,
     paddingBlock: 0,
-    paddingInline: size['--os-space-2'],
+    paddingInline: `calc(${size['--os-space-1']} * 2.5)`,
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
-    borderColor: color['--os-border'],
-    borderRadius: size['--os-radius-sm'],
+    borderColor: 'transparent', // forced colours drop the fill and draw this
+    borderRadius: size['--os-radius-full'],
+    backgroundColor: color['--os-surface-raised'],
     color: color['--os-text'],
     fontFamily: type['--os-font-sans'], // also on a heading
     fontSize: type['--os-size-small'],

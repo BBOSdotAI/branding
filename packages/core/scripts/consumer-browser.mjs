@@ -30,7 +30,7 @@ export async function openPage(t, path, options) {
 /** All computed properties, after the running transitions. The spinner never ends, so it is left out. */
 export const readStyles = (locator, pseudo) => locator.evaluate(async (element, pseudo) => {
   await new Promise((resolve) => requestAnimationFrame(resolve))
-  await Promise.all(element.getAnimations().filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished))
+  await Promise.all(element.getAnimations({ subtree: Boolean(pseudo) }).filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished))
   const computed = getComputedStyle(element, pseudo)
   return Object.fromEntries([...computed].map((name) => [name, computed.getPropertyValue(name)]))
 }, pseudo)

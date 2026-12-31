@@ -15,9 +15,9 @@ test('a theme on a part of the page changes that part only, also the dialog adde
   }
   const font = (value) => value.replace(/^"(.+)", serif$/, '"$1", serif')
   await pick(page.locator('[data-case="inside"]'), {
-    'background-color': probe('text'), color: probe('bg'), 'border-top-left-radius': probe('radius'), 'border-top-width': probe('stroke'),
+    'background-color': probe('accent'), color: probe('on-accent'), 'border-top-left-radius': probe('radius-full'), 'border-top-width': probe('stroke'),
     'min-height': probe('control'), 'padding-left': probe('space-4'), 'column-gap': probe('space-2'), 'font-size': probe('size-ui'),
-    'font-family': font(probe('font-sans')), 'transition-duration': probe('duration-fast'), 'transition-timing-function': probe('ease'),
+    'font-family': font(probe('font-sans')), 'transition-duration': ['duration-fast', 'duration-fast', 'duration-slow'].map(probe).join(', '), 'transition-timing-function': ['ease', 'ease', 'ease-bounce'].map(probe).join(', '),
   })
   await pick(dialog, {
     'background-color': probe('surface'), color: probe('text'), 'border-top-color': probe('border'), 'padding-left': probe('space-6'),
@@ -25,9 +25,9 @@ test('a theme on a part of the page changes that part only, also the dialog adde
     'box-shadow': 'rgb(1, 100, 200) 0px 0px 1px 0px',
   })
   await pick(dialog.getByText('Why'), { color: probe('muted') })
-  await pick(page.locator('[data-case="border"]'), { 'border-top-color': probe('border-strong') })
+  await pick(page.locator('[data-case="border"]'), { 'background-color': probe('surface-raised') })
   // color-mix() of the probe black, rgb(1, 100, 200)
   assert.match(await page.locator('.probe [role="presentation"][data-open]').first().evaluate((element) => getComputedStyle(element).backgroundColor), /^color\(srgb 0\.0039/)
   await pick(dialog.getByRole('heading'), { 'font-family': font(probe('font-display')), 'font-size': probe('size-h2') })
-  await pick(page.locator('[data-case="outside"]'), { 'background-color': 'rgb(245, 245, 246)', 'border-top-left-radius': '14px', 'font-size': '14px' })
+  await pick(page.locator('[data-case="outside"]'), { 'background-color': 'rgb(245, 245, 246)', 'border-top-left-radius': '999px', 'font-size': '14px' })
 })

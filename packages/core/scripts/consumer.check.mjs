@@ -14,6 +14,7 @@ import './consumer-forms.mjs'
 import './consumer-layout.mjs'
 import './consumer-navigation.mjs'
 import './consumer-overlays.mjs'
+import './consumer-press.mjs'
 import './consumer-palette-keys.mjs'
 import './consumer-palette.mjs'
 import './consumer-particles.mjs'
@@ -27,7 +28,7 @@ import './consumer-workflow.mjs'
 test('the project wins with a class in "utilities", and its reset in "base" loses', async (t) => {
   const page = await openPage(t, '/')
   const styles = await readStyles(page.locator('[data-case="wide"]'))
-  assert.deepEqual([styles['padding-left'], styles['background-color'], styles['border-top-left-radius']], ['40px', 'rgb(0, 0, 0)', '14px'])
+  assert.deepEqual([styles['padding-left'], styles['background-color'], styles['border-top-left-radius']], ['40px', 'rgb(40, 40, 44)', '999px'])
 })
 
 test('built with Turbopack, and the button is in the HTML from the server', async () => {

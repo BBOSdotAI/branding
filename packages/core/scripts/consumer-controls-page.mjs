@@ -15,6 +15,21 @@ export function RunMenu() {
     <output data-case="done">{done.join(' ')}</output>
   </>
 }`,
+  'app/press/page.tsx': `'use client'
+import { Button, Checkbox, Input, Radio } from '@88os/core'
+import { useState } from 'react'
+export default function Page() {
+  const [error, setError] = useState('')
+  return <main>
+    <Input label="Address" name="address" error={error} />
+    <Input label="Owner" name="owner" error="Choose one." />
+    <Button variant="primary" onClick={() => setError('Only lowercase letters.')}>Save</Button>
+    <Button disabled>Wait</Button>
+    <Checkbox label="All" name="all" ref={(box) => { if (box) box.indeterminate = true }} />
+    <Checkbox label="One" name="one" /><Checkbox label="Two" name="two" defaultChecked /><Checkbox label="Three" name="three" disabled defaultChecked />
+    <Radio label="Low" name="level" value="low" /><Radio label="High" name="level" value="high" />
+  </main>
+}`,
   // A Server Component.
   'app/controls/page.tsx': `import { Avatar, Button, Checkbox, Popover, PopoverClose, Switch, Tooltip } from '@88os/core'
 import { RunMenu } from './run-menu'

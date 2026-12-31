@@ -6,7 +6,7 @@ export const doc = {
   props: {
     variant: 'Mức nổi bật của hành động. Danger dành cho việc không hoàn tác được.',
     loading: 'Hiện vòng quay và bỏ qua cú bấm. Nút vẫn giữ tiêu điểm.',
-    iconOnly: 'Nút vuông chỉ có biểu tượng. Phải có aria-label.',
+    iconOnly: 'Nút tròn chỉ có biểu tượng. Phải có aria-label.',
     'aria-label': 'Tên của nút khi nút không có chữ.',
   },
   guidelines: {

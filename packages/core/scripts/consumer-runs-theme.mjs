@@ -14,7 +14,7 @@ test('runs: a theme on a part of the page reaches them and, with "container", wh
   }
   await page.keyboard.press('Escape')
   await page.getByRole('dialog').waitFor({ state: 'detached' })
-  await pick('[role="switch"]', { 'border-top-color': probe('border-strong'), 'background-color': probe('bg') })
+  await pick('[role="switch"]', { 'border-top-color': 'rgba(0, 0, 0, 0)', 'background-color': probe('border-strong') })
   await pick('[data-case="avatar"]', { 'background-color': probe('surface-raised'), 'font-size': probe('size-small') })
   await pick('[data-case="run"] li p', { 'font-size': probe('size-body') })
   await pick('[data-case="run"] li div div', { color: probe('muted'), 'font-size': probe('size-ui') })
