@@ -66,12 +66,12 @@ test('agents: a theme on a part of the page reaches the agent card and the marks
   await pick('[data-case="agent"] > div > span', { 'background-color': probe('status-review') }, '::before')
   await pick('[data-case="tag"]', { 'background-color': probe('surface-raised'), 'font-size': probe('size-small') })
   await pick('[data-case="late"]', { 'background-color': probe('text'), color: probe('bg') })
-  await pick('[data-case="progress"] progress', { 'background-color': probe('border'), 'border-top-left-radius': probe('radius-sm') })
+  await pick('[data-case="progress"] progress', { 'background-color': probe('surface-raised'), 'border-top-left-radius': probe('radius-full') })
   await page.keyboard.press('Escape') // the backdrop of the open dialog would dim the screenshot
   await page.getByRole('dialog').waitFor({ state: 'detached' })
   for (const bar of ['progress', 'meter']) {
     const [used] = await coloursAt(page, await page.locator(`.probe ${bar}`).screenshot(), [0.1])
-    assert.equal(used, probe('text'), bar)
+    assert.equal(used, probe('accent'), bar)
   }
   await pick('[data-case="computer"] dl', { 'column-gap': probe('space-4'), 'row-gap': probe('space-1'), 'font-size': probe('size-ui') })
   await pick('[data-case="computer"] dt', { color: probe('muted') })

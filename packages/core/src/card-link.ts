@@ -2,25 +2,27 @@
 import * as stylex from '@stylexjs/stylex'
 import { cloneElement, type ReactElement } from 'react'
 import { classNames } from './class-names.ts'
-import { color, motion, size } from './theme/tokens.stylex.ts'
+import { color, elevation, motion, size } from './theme/tokens.stylex.ts'
 
 export const cardLinkStyles = stylex.create({
   card: {
     position: 'relative',
-    borderColor: { default: color['--os-border'], ':hover': color['--os-border-strong'] },
+    boxShadow: { default: elevation['--os-shadow-card'], ':hover': elevation['--os-shadow-overlay'] },
+    translate: { default: 'none', ':hover': { default: '0 -3px', '@media (prefers-reduced-motion: reduce)': 'none' } },
     // 2px off the inside of the border, as the ring of the link itself would be.
-    outline: { default: null, ':has(:focus-visible)': `2px solid ${color['--os-text']}` },
+    outline: { default: null, ':has(:focus-visible)': `2px solid ${color['--os-accent']}` },
     outlineOffset: { default: null, ':has(:focus-visible)': `calc(2px - ${size['--os-stroke']})` },
-    transitionProperty: 'border-color',
-    transitionDuration: { default: motion['--os-duration-fast'], '@media (prefers-reduced-motion: reduce)': '0s' },
-    transitionTimingFunction: motion['--os-ease'],
+    transitionProperty: 'translate, box-shadow',
+    transitionDuration: { default: motion['--os-duration-base'], '@media (prefers-reduced-motion: reduce)': '0s' },
+    transitionTimingFunction: motion['--os-ease-out'],
   },
   link: {
     boxSizing: 'border-box',
     color: 'inherit',
     textDecoration: 'none',
     outline: { default: null, ':focus-visible': 'none' },
-    '::after': { content: '""', position: 'absolute', inset: 0, borderRadius: size['--os-radius'] },
+    // Longer by what the card is lifted, or a pointer at the lower edge would leave the card and make it fall.
+    '::after': { content: '""', position: 'absolute', top: 0, insetInline: 0, bottom: { default: 0, ':hover': '-3px' }, borderRadius: size['--os-radius'] },
   },
 })
 

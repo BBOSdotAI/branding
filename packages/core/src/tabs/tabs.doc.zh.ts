@@ -19,7 +19,7 @@ export const doc = {
   },
   a11y: {
     keyboard: 'Tab 键进入当前打开的标签页，方向键、Home 和 End 切换标签页，再按 Tab 进入其面板。',
-    contrast: '当前标签页下方有一条线，高对比度模式下也是如此。',
+    contrast: '当前标签页有自己的底色，在高对比度模式下四周有边线。',
   },
   examples: {
     views: '任务视图',

@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex'
 import { Fragment, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 import { classNames } from '../class-names.ts'
 import { renderLink } from '../render-link.ts'
-import { color, motion, size, type } from '../theme/tokens.stylex.ts'
+import { color, elevation, motion, size, type } from '../theme/tokens.stylex.ts'
 
 const styles = stylex.create({
   dock: {
@@ -16,9 +16,10 @@ const styles = stylex.create({
     padding: size['--os-space-1'],
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
-    borderColor: color['--os-border'],
+    borderColor: 'transparent', // forced colours drop the shadow and draw this
     borderRadius: size['--os-radius'],
     backgroundColor: color['--os-surface'],
+    boxShadow: elevation['--os-shadow-card'],
     color: color['--os-text'],
     fontFamily: type['--os-font-sans'],
     fontSize: type['--os-size-body'],
@@ -38,7 +39,7 @@ const styles = stylex.create({
     color: { default: color['--os-muted'], ':hover': color['--os-text'] },
     fontSize: type['--os-size-small'],
     textDecorationLine: 'none',
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-text']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
     // Inside: the dock hides what overflows it.
     outlineOffset: { default: null, ':focus-visible': '-2px' },
     transitionProperty: 'background-color, color',

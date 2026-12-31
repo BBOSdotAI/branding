@@ -7,10 +7,9 @@ import { classNames } from '../class-names.ts'
 import { elementOf } from '../element-of.ts'
 import { PriorityTag, type Priority } from '../priority-tag/priority-tag.tsx'
 import { Tag } from '../tag/tag.tsx'
-import { color, type } from '../theme/tokens.stylex.ts'
+import { type } from '../theme/tokens.stylex.ts'
 
 const styles = stylex.create({
-  card: { backgroundColor: color['--os-bg'] },
   heading: { fontSize: type['--os-size-ui'] },
 })
 
@@ -35,7 +34,7 @@ export type TaskCardProps = Omit<ComponentProps<'article'>, 'title' | 'children'
 
 export function TaskCard({ taskId, priority, due, overdue, owner, status, priorityLabel, statusLabel, titleAs: Heading = 'h3', className, children, ...props }: TaskCardProps) {
   return (
-    <article {...props} className={classNames(stylex.props(cardStyles.card, cardLinkStyles.card, styles.card).className, className)}>
+    <article {...props} className={classNames(stylex.props(cardStyles.card, cardLinkStyles.card).className, className)}>
       <div {...stylex.props(cardStyles.between)}>
         <span {...stylex.props(cardStyles.mono)}>{taskId}</span>
         <PriorityTag priority={priority}>{priorityLabel}</PriorityTag>

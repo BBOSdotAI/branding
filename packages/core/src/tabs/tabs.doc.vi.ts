@@ -19,7 +19,7 @@ export const doc = {
   },
   a11y: {
     keyboard: 'Phím Tab đến thẻ đang mở, các phím mũi tên, Home và End đổi thẻ, và Tab đi tiếp vào bảng của nó.',
-    contrast: 'Thẻ đang mở có gạch ở dưới, cả ở chế độ tương phản cao.',
+    contrast: 'Thẻ đang mở có nền riêng, và có viền bao quanh ở chế độ tương phản cao.',
   },
   examples: {
     views: 'Các cách xem công việc',

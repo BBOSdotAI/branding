@@ -12,6 +12,9 @@ export const PROBE = Object.fromEntries(Object.entries(tokens).flatMap(([group, 
   return [`--os-${name}`, value]
 })))
 
+/** As the browser gives it back. */
+export const CARD_SHADOW = PROBE['--os-shadow-card'].replace(/^0 0 (\S+) (.+)$/, '$2 0px 0px $1 0px')
+
 export const PROBE_FILES = {
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'

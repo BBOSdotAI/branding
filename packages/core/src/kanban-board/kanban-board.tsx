@@ -31,7 +31,7 @@ const styles = stylex.create({
     gap: size['--os-space-2'],
     padding: size['--os-space-2'],
     borderRadius: size['--os-radius'],
-    backgroundColor: color['--os-surface'],
+    backgroundColor: color['--os-tile'],
   },
   head: { boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: size['--os-space-8'] },
   // :is() outranks the border colour of the badge, whichever rule comes first in the stylesheet.

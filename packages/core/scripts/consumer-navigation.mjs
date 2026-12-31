@@ -1,7 +1,7 @@
 // The top bar and the dock. consumer.check.mjs imports it.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { PROBE } from './consumer-app.mjs'
+import { CARD_SHADOW, PROBE } from './consumer-app.mjs'
 import { bareDifferences, openPage, readStyles } from './consumer-browser.mjs'
 
 const inCase = (page, name) => page.locator(`[data-case="${name}"]`)
@@ -61,6 +61,6 @@ test('navigation: a theme on a part of the page reaches the top bar and the dock
   }
   await pick('header', { 'border-bottom-color': probe('border'), 'border-bottom-width': probe('stroke'), 'padding-left': probe('space-4'), color: probe('text') })
   await pick('header ol', { color: probe('muted'), 'font-size': probe('size-ui') })
-  await pick('[aria-label="Apps"]', { 'background-color': probe('surface'), 'border-top-color': probe('border') })
+  await pick('[aria-label="Apps"]', { 'background-color': probe('surface'), 'border-top-color': 'rgba(0, 0, 0, 0)', 'box-shadow': CARD_SHADOW })
   await pick('[aria-label="Apps"] a[aria-current]', { 'background-color': probe('surface-raised'), 'font-size': probe('size-small') })
 })

@@ -22,8 +22,8 @@ const styles = stylex.create({
     lineHeight: 1.5,
   },
   words: { boxSizing: 'border-box', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: size['--os-space-4'] },
-  heading: { boxSizing: 'border-box', margin: 0, fontWeight: 600 },
-  h2: { fontFamily: type['--os-font-display'], fontSize: type['--os-size-h2'], lineHeight: 1.2, textWrap: 'balance' },
+  heading: { boxSizing: 'border-box', margin: 0, fontWeight: 500 },
+  h2: { fontFamily: type['--os-font-display'], fontSize: type['--os-size-h2'], letterSpacing: type['--os-tracking-h1'], lineHeight: 1.2, textWrap: 'balance' },
   h3: { fontFamily: type['--os-font-sans'], fontSize: type['--os-size-body'] },
 })
 

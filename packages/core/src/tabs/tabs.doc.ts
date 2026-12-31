@@ -24,7 +24,7 @@ export const doc = {
   },
   a11y: {
     keyboard: 'Tab goes to the open tab, the arrow keys, Home and End change it, and Tab goes on to its panel.',
-    contrast: 'The open tab has a line under it, also in high contrast mode.',
+    contrast: 'The open tab stands on a surface of its own, and has a line around it in high contrast mode.',
   },
   examples: {
     views: { title: 'Views of the tasks', code: '<Tabs label="Task views" tabs={[{ value: \'board\', label: \'Board\', content: \'The board\' }, { value: \'list\', label: \'List\', content: \'The list\' }]} />' },

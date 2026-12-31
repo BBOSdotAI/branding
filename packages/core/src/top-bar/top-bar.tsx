@@ -39,8 +39,9 @@ const styles = stylex.create({
   },
   brandLink: {
     minHeight: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-text']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
+    borderRadius: size['--os-radius-sm'],
   },
   nav: { boxSizing: 'border-box', minWidth: 0 },
   list: {
@@ -75,8 +76,9 @@ const styles = stylex.create({
     lineHeight: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
     textDecoration: 'none',
     textOverflow: 'ellipsis',
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-text']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
+    borderRadius: size['--os-radius-sm'],
   },
   current: { color: color['--os-text'] },
   side: { boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: size['--os-space-4'], marginInlineStart: 'auto' },

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
-import { PROBE } from './consumer-app.mjs'
+import { CARD_SHADOW, PROBE } from './consumer-app.mjs'
 import { axeViolations, bareDifferences, differences, openPage, readStyles } from './consumer-browser.mjs'
 import { TITLE } from './consumer-overlays-page.mjs'
 
@@ -144,8 +144,9 @@ test('overlays: a theme on a part of the page reaches the tabs, and the toast ad
     const styles = await readStyles(page.locator(`.probe ${selector}`).first())
     assert.deepEqual(Object.fromEntries(Object.keys(expected).map((name) => [name, styles[name]])), expected, selector)
   }
-  await pick('[role="tablist"]', { 'border-bottom-color': probe('border'), 'column-gap': probe('space-4') })
-  await pick('[role="tab"][aria-selected="true"]', { 'border-bottom-color': probe('text'), 'font-size': probe('size-ui') })
+  await pick('[role="tablist"]', { 'background-color': probe('surface-raised'), 'border-top-left-radius': probe('radius-full') })
+  await pick('[role="tab"][aria-selected="true"]', { color: probe('text'), 'font-size': probe('size-ui'), 'padding-left': probe('space-4') })
+  await pick('[role="tablist"] > :first-child', { 'background-color': probe('selected'), 'box-shadow': CARD_SHADOW })
   await pick('[role="tab"][aria-selected="false"]', { color: probe('muted') })
   await pick('[role="region"] [role="dialog"]', { 'background-color': probe('surface'), 'border-top-color': probe('border'), 'padding-left': probe('space-4'), color: probe('text') })
 })

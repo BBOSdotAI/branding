@@ -21,7 +21,7 @@ import { PROBE_FILES } from './consumer-probe-page.mjs'
 import { RUNS_FILES } from './consumer-runs-page.mjs'
 import { WORKFLOW_FILES } from './consumer-workflow-page.mjs'
 
-export { PROBE } from './consumer-probe-page.mjs'
+export { CARD_SHADOW, PROBE } from './consumer-probe-page.mjs'
 
 const core = fileURLToPath(new URL('..', import.meta.url))
 const { devDependencies: dev } = JSON.parse(readFileSync(join(core, 'package.json'), 'utf8'))

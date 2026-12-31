@@ -17,8 +17,9 @@ const styles = stylex.create({
     paddingInline: size['--os-space-4'],
     borderWidth: size['--os-stroke'],
     borderStyle: 'dashed',
-    borderColor: color['--os-border-strong'],
+    borderColor: 'transparent', // forced colours drop the fill and draw this
     borderRadius: size['--os-radius'],
+    backgroundColor: color['--os-tile'],
     color: color['--os-text'],
     fontFamily: type['--os-font-sans'],
     fontSize: type['--os-size-body'],
@@ -27,7 +28,7 @@ const styles = stylex.create({
     textAlign: 'center',
   },
   icon: { display: 'flex', color: color['--os-muted'] },
-  heading: { boxSizing: 'border-box', margin: 0, fontFamily: type['--os-font-sans'], fontSize: type['--os-size-body'], fontWeight: 600 },
+  heading: { boxSizing: 'border-box', margin: 0, fontFamily: type['--os-font-sans'], fontSize: type['--os-size-body'], fontWeight: 500 },
   text: { boxSizing: 'border-box', maxWidth: '44ch', margin: 0, color: color['--os-muted'], fontSize: type['--os-size-ui'] },
   action: { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: size['--os-space-2'], marginTop: size['--os-space-2'] },
 })

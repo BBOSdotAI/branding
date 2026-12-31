@@ -1,4 +1,4 @@
-// The /particles, /particles-below and /reveal pages of the consumer app.
+// The /moves, /particles, /particles-below and /reveal pages of the consumer app.
 export const MODES = ['wave', 'attract', 'disperse', 'orbit', 'sphere']
 
 const CARDS = [['Assign', 'Give work to a person or an agent.'], ['Review', 'An admin approves the work before it is completed.'], ['Report', 'Reports go straight to Telegram.']]
@@ -7,6 +7,20 @@ const grid = "style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, m
 const stack = "style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}"
 
 export const MOTION_FILES = {
+  'app/moves/page.tsx': `'use client'
+import { Button, KanbanBoard, KpiTile, Tabs, TaskCard, TaskProgress } from '@88os/core'
+import { useState } from 'react'
+export default function Page() {
+  const [later, setLater] = useState(false)
+  return <main>
+      <Button onClick={() => setLater(true)}>Refresh</Button>
+      <Tabs label="Views" defaultValue="b" tabs={[{ value: 'a', label: later ? 'All the work of the team' : 'Board', content: 'A' }, { value: 'b', label: 'List', content: 'B' }, { value: 'c', label: 'Timeline', content: 'C' }]} />
+      <KpiTile data-case="kpi" label="Open" value={later ? '1,264' : '1,248'} />
+      <KpiTile data-case="node" label="Owner" value={<b>Lan</b>} />
+      <TaskProgress title="Run" done={later ? 4 : 1} total={4} />
+      <KanbanBoard label="Tasks" columns={[{ status: 'todo', cards: [<TaskCard key="1" taskId="TASK-1" priority="p1" due="Today"><a href="#card">Card</a></TaskCard>] }]} />
+  </main>
+}`,
   // A Server Component, also the cards inside Reveal.
   'app/reveal/page.tsx': `import { ButtonLink, Card, Reveal } from '@88os/core'
 export default function Page() {

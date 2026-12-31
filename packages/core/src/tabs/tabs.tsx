@@ -2,10 +2,11 @@
 
 import { Tabs as Base } from '@base-ui/react/tabs'
 import * as stylex from '@stylexjs/stylex'
-import type { ComponentProps, ReactNode } from 'react'
+import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
 import { classNames } from '../class-names.ts'
-import { color, motion, size, type } from '../theme/tokens.stylex.ts'
+import { color, elevation, motion, size, type } from '../theme/tokens.stylex.ts'
 
+const PAD = '3px'
 const HIGH_CONTRAST = '@media (forced-colors: active)'
 
 const styles = stylex.create({
@@ -20,30 +21,29 @@ const styles = stylex.create({
   },
   list: {
     boxSizing: 'border-box',
+    position: 'relative',
     display: 'flex',
-    gap: size['--os-space-4'],
+    width: 'fit-content',
+    maxWidth: '100%',
+    padding: PAD,
     overflowX: 'auto',
-    borderBottomWidth: size['--os-stroke'],
-    borderBottomStyle: 'solid',
-    borderBottomColor: color['--os-border'],
+    scrollbarWidth: 'none', // it would cover the pill; a tab that is cut off is still pressed, and comes into view
+    borderRadius: size['--os-radius-full'],
+    backgroundColor: color['--os-surface-raised'],
   },
   tab: {
     boxSizing: 'border-box',
-    minHeight: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
+    position: 'relative', // above the thumb
+    flex: 'none',
+    minHeight: { default: `calc(${size['--os-control']} - 2 * ${PAD})`, '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
     margin: 0,
     paddingBlock: 0,
-    paddingInline: size['--os-space-1'],
-    borderWidth: 0,
-    borderStyle: 'none',
-    borderColor: 'currentColor',
-    borderBottomStyle: 'solid',
-    borderBottomWidth: '2px',
+    paddingInline: size['--os-space-4'],
+    borderWidth: size['--os-stroke'],
+    borderStyle: 'solid',
     // Forced colours paint a transparent border, which would mark every tab as selected.
-    borderBottomColor: {
-      default: 'transparent',
-      [HIGH_CONTRAST]: 'Canvas',
-      '[aria-selected="true"]': { default: color['--os-text'], [HIGH_CONTRAST]: 'Highlight' },
-    },
+    borderColor: { default: 'transparent', [HIGH_CONTRAST]: 'Canvas', '[aria-selected="true"]': { default: 'transparent', [HIGH_CONTRAST]: 'Highlight' } },
+    borderRadius: size['--os-radius-full'],
     backgroundColor: 'transparent',
     color: { default: color['--os-muted'], ':hover': color['--os-text'], '[aria-selected="true"]': color['--os-text'] },
     fontFamily: type['--os-font-sans'],
@@ -54,16 +54,33 @@ const styles = stylex.create({
     whiteSpace: 'nowrap',
     cursor: 'pointer',
     // Inside: the row scrolls, so it would cut a ring around a tab.
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-text']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
     outlineOffset: { default: null, ':focus-visible': '-2px' },
-    transitionProperty: 'color, border-color',
+    transitionProperty: 'color',
     transitionDuration: { default: motion['--os-duration-fast'], '@media (prefers-reduced-motion: reduce)': '0s' },
     transitionTimingFunction: motion['--os-ease'],
+  },
+  // Until the script has measured the open tab for the thumb.
+  unmeasured: { backgroundColor: { default: 'transparent', '[aria-selected="true"]': color['--os-selected'] } },
+  thumb: {
+    boxSizing: 'border-box',
+    position: 'absolute',
+    top: PAD,
+    bottom: PAD,
+    left: 0,
+    width: 'var(--active-tab-width)',
+    borderRadius: size['--os-radius-full'],
+    backgroundColor: color['--os-selected'],
+    boxShadow: elevation['--os-shadow-card'],
+    transform: 'translateX(var(--active-tab-left))',
+    transitionProperty: 'transform, width',
+    transitionDuration: { default: motion['--os-duration-slow'], '@media (prefers-reduced-motion: reduce)': '0s' },
+    transitionTimingFunction: motion['--os-ease-out'],
   },
   panel: {
     boxSizing: 'border-box',
     paddingBlockStart: size['--os-space-4'],
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-text']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
   },
 })
@@ -80,6 +97,8 @@ export type TabsProps = Omit<ComponentProps<'div'>, 'children' | 'defaultValue' 
 }
 
 export function Tabs({ tabs, label, value, defaultValue, onValueChange, className, ...props }: TabsProps) {
+  const [measured, setMeasured] = useState(false)
+  useEffect(() => setMeasured(true), [])
   return (
     <Base.Root
       {...props}
@@ -89,7 +108,8 @@ export function Tabs({ tabs, label, value, defaultValue, onValueChange, classNam
       onValueChange={(next) => onValueChange?.(next as string)}
     >
       <Base.List activateOnFocus aria-label={label} {...stylex.props(styles.list)}>
-        {tabs.map((tab) => <Base.Tab key={tab.value} value={tab.value} {...stylex.props(styles.tab)}>{tab.label}</Base.Tab>)}
+        <Base.Indicator {...stylex.props(styles.thumb)} />
+        {tabs.map((tab) => <Base.Tab key={tab.value} value={tab.value} {...stylex.props(styles.tab, !measured && styles.unmeasured)}>{tab.label}</Base.Tab>)}
       </Base.List>
       {tabs.map((tab) => <Base.Panel key={tab.value} value={tab.value} {...stylex.props(styles.panel)}>{tab.content}</Base.Panel>)}
     </Base.Root>

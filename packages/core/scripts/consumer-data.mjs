@@ -102,6 +102,6 @@ test('data: a theme on a part of the page reaches the table, the dense list and 
   await pick(['table', 'th'], { color: probe('muted'), 'border-bottom-color': probe('border'), 'padding-left': probe('space-4') })
   await pick(['list', 'li'], { 'border-bottom-color': probe('border'), 'border-bottom-width': probe('stroke') })
   await pick(['list', 'a'], { 'font-size': probe('size-ui'), 'column-gap': probe('space-4') })
-  await pick(['board', 'section'], { 'background-color': probe('surface'), 'row-gap': probe('space-2') })
+  await pick(['board', 'section'], { 'background-color': probe('tile'), 'row-gap': probe('space-2') })
   await pick(['board', 'h2'], { color: probe('text'), 'border-top-color': 'rgba(0, 0, 0, 0)' })
 })
