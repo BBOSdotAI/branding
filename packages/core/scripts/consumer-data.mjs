@@ -89,7 +89,7 @@ test('data: with forced colours the selected row is underlined, and no other', a
 })
 
 test('data: with styles.css alone, without base.css, they look the same', async (t) => {
-  assert.deepEqual(await bareDifferences(t, '/data', 'main > div :not(path, title)'), [])
+  assert.deepEqual(await bareDifferences(t, '/data', 'main > div :not(path)'), [])
 })
 
 test('data: a theme on a part of the page reaches the table, the dense list and the board', async (t) => {
@@ -100,6 +100,7 @@ test('data: a theme on a part of the page reaches the table, the dense list and 
     assert.deepEqual(Object.fromEntries(Object.keys(expected).map((name) => [name, styles[name]])), expected, selector.join(' '))
   }
   await pick(['table', 'th'], { color: probe('muted'), 'border-bottom-color': probe('border'), 'padding-left': probe('space-4') })
+  await pick(['table', ''], { 'border-top-color': 'rgba(0, 0, 0, 0)' })
   await pick(['list', 'li'], { 'border-bottom-color': probe('border'), 'border-bottom-width': probe('stroke') })
   await pick(['list', 'a'], { 'font-size': probe('size-ui'), 'column-gap': probe('space-4') })
   await pick(['board', 'section'], { 'background-color': probe('tile'), 'row-gap': probe('space-2') })

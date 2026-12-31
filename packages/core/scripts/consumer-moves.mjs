@@ -46,6 +46,7 @@ test('card: it comes up under the pointer and stays there at its lower edge, and
   const page = await openPage(t, '/moves')
   const card = page.locator('article').filter({ hasText: 'TASK-1' })
   const board = page.getByRole('region', { name: 'Tasks' })
+  await card.scrollIntoViewIfNeeded()
   const { x, y, width, height } = await card.boundingBox()
   const shadow = (await readStyles(card))['box-shadow']
   await page.mouse.move(x + width / 2, y + height - 1)

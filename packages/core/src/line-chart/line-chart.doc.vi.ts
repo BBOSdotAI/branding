@@ -19,6 +19,7 @@ export const doc = {
   },
   a11y: {
     table: 'Cùng số liệu đó nằm trong một bảng, mở được bằng bàn phím, màn hình cảm ứng và trình đọc màn hình.',
+    pointer: 'Đưa con trỏ hoặc ngón tay lên hình vẽ thì thấy số của điểm gần nhất. Đây chỉ là lối tắt, bảng vẫn có đủ các số.',
     colours: 'Đường vẫn nhìn thấy khi bật forced colours.',
   },
   examples: {

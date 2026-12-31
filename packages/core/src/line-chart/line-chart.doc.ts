@@ -25,6 +25,7 @@ export const doc = {
   },
   a11y: {
     table: 'The same numbers are in a table, which a keyboard, a touch screen and a screen reader can open.',
+    pointer: 'The pointer or a finger anywhere over the drawing shows the number of the nearest point. It is only a shorter way to what the table holds.',
     colours: 'The line stays visible in forced colours.',
   },
   examples: {

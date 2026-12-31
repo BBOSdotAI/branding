@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { expect, test } from 'vitest'
 import { LineChart, type LineChartProps } from './line-chart.tsx'
 
@@ -6,8 +6,17 @@ const week = [['Mon', 8], ['Tue', 11], ['Wed', 10], ['Thu', 14], ['Fri', 13], ['
 const chart = (props: Partial<LineChartProps> = {}) => render(<LineChart title="Throughput" label="Completed tasks per day" points={week} {...props} />).container
 
 const paths = (container: HTMLElement) => [...container.querySelectorAll('svg path')]
-const marks = (container: HTMLElement) => paths(container).filter((path) => !path.querySelector('title')).slice(1).map((path) => path.getAttribute('d'))
-const hits = (container: HTMLElement) => paths(container).filter((path) => path.querySelector('title')).map((path) => [path.getAttribute('d'), path.textContent])
+const marks = (container: HTMLElement) => paths(container).slice(1).map((path) => path.getAttribute('d'))
+/** What shows with the pointer at these places of a drawing 600 wide: the number, its label, and where it stands. */
+const under = (container: HTMLElement, ...places: number[]) => {
+  const svg = container.querySelector('svg')!
+  svg.getBoundingClientRect = () => ({ left: 100, width: 600 }) as DOMRect
+  return places.map((x) => {
+    fireEvent.pointerMove(svg, { clientX: 100 + x })
+    const [, mark, value] = container.querySelector('svg ~ div:last-child')!.children as unknown as HTMLElement[]
+    return [value.textContent, mark.getAttribute('style')!.match(/[\d.]+%/g)!.join(' ')]
+  })
+}
 const axis = (container: HTMLElement, at: number) => [...container.querySelectorAll('[aria-hidden="true"]')[at].children].map((span) => span.textContent)
 const cells = (container: HTMLElement) => [...container.querySelectorAll('tbody tr')].map((row) => [...row.children].map((cell) => cell.textContent))
 const series = (...values: (number | null)[]) => values.map((value, index) => ({ label: `${index + 1}`, value }))
@@ -18,7 +27,9 @@ test('a drawing with a name, three y labels, the days and the numbers in a table
   expect(screen.getByRole('img', { name: 'Completed tasks per day' }).tagName).toBe('svg')
   expect(axis(container, 0)).toEqual(['20', '10', '0'])
   expect(marks(container)).toEqual(['M0 120L100 90L200 100L300 60L400 70L500 140L600 30', 'M600 30h.01'])
-  expect(hits(container)[1]).toEqual(['M100 90h.01', 'Tue: 11'])
+  expect(under(container, 0, 149, 151, 700)).toEqual([['8 Mon', '0% 60%'], ['11 Tue', '16.666666666666664% 45%'], ['10 Wed', '33.33333333333333% 50%'], ['17 Sun', '100% 15%']])
+  fireEvent.pointerLeave(container.querySelector('svg')!)
+  expect(container.querySelectorAll('[aria-hidden="true"]')).toHaveLength(2)
   expect(axis(container, 1)).toEqual(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
   expect(container.querySelector('details > summary')?.textContent).toBe('View data')
   expect([...container.querySelectorAll('th')].map((head) => head.textContent)).toEqual(['Day', 'Completed'])
@@ -41,7 +52,7 @@ test('max sets the top, and a value outside the plot is drawn on its edge', () =
 test('a missing value is a gap in the line and a dash in the table', () => {
   const container = chart({ points: series(4, null, 6, 8, NaN), max: 10 })
   expect(marks(container)).toEqual(['M0 120h.01M300 80L450 40', 'M450 40h.01'])
-  expect(hits(container).map(([, title]) => title)).toEqual(['1: 4', '3: 6', '4: 8'])
+  expect(under(container, 100, 200, 400, 600).map(([text]) => text)).toEqual(['4 1', '6 3', '8 4', '8 4'])
   expect(cells(container).map(([, value]) => value)).toEqual(['4', '—', '6', '8', '—'])
 })
 
@@ -53,6 +64,7 @@ test('one point stands in the middle', () => {
 test.each([[series()], [series(null, null)]])('nothing to draw leaves the grid alone', (points) => {
   const container = chart({ points })
   expect(paths(container)).toHaveLength(1)
+  fireEvent.pointerMove(container.querySelector('svg')!)
   expect(container.innerHTML).not.toContain('NaN')
 })
 

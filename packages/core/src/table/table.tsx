@@ -12,14 +12,14 @@ const styles = stylex.create({
     overflowX: 'auto',
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
-    borderColor: color['--os-border'],
+    borderColor: 'transparent', // forced colours draw it
     borderRadius: size['--os-radius'],
     color: color['--os-text'],
     fontFamily: type['--os-font-sans'],
     fontSize: type['--os-size-body'],
     fontVariantNumeric: 'tabular-nums',
     lineHeight: 1.5,
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-text']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
   },
 })

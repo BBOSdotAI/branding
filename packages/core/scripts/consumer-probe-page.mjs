@@ -45,7 +45,7 @@ export default function Page() {
       <TopBar brand={{ label: '88OS', href: '#top' }} crumbs={[{ label: 'Projects', href: '#projects' }, { label: 'Task OS', href: '#os' }]} />
       <AppDock items={[{ label: 'Home', href: '#top', icon: 'h', current: true }, { label: 'Tasks', href: '#tasks', icon: 't' }]} />
       <Table data-case="table" label="Probe table" columns={[{ key: 'a', header: 'ID' }]} rows={[{ id: '1', cells: { a: 'x' } }]} />
-      <DenseList data-case="list" items={[{ href: '#top', title: 'Row' }]} />
+      <DenseList data-case="list" items={[{ href: '#top', title: 'Row' }, { href: '#last', title: 'Last' }]} />
       <KanbanBoard data-case="board" label="Probe board" columns={[{ status: 'todo', cards: [] }]} />
       <LineChart data-case="chart" title="Probe" label="Probe line" points={[{ label: 'a', value: 1 }, { label: 'b', value: 2 }]} />
       <Logo data-case="logo" />
