@@ -10,7 +10,7 @@ Làm lại phần nhìn trên khung của đợt 1: mặc định đen trắng, 
 |---|---|---|
 | 1 | Token: màu, bo góc, cỡ chữ, bóng, thời gian chuyển động, màu nhấn | ✅ Xong |
 | 2 | Giao diện và chuyển động cho 52 component | ✅ Xong |
-| 3 | Hạt chuyển động: 12 hình, 4 trạng thái | Chưa làm |
+| 3 | Hạt chuyển động: 12 hình, 4 trạng thái | ✅ Xong |
 | 4 | Khung site, nút Theme, Home | Chưa làm |
 | 5 | Library và trang chi tiết | Chưa làm |
 | 6 | Docs, mục để copy, lời văn | Chưa làm |

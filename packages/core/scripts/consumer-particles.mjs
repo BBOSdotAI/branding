@@ -125,9 +125,9 @@ test('particles: with forced colours, light, the dots are drawn in the colour of
 test('particles: a theme on a part of the page colours the dots', async (t) => {
   const page = await openPage(t, '/probe', still)
   const canvas = page.locator('.probe [data-case="particles"]')
-  assert.equal((await readStyles(canvas)).color, PROBE['--os-text'])
+  assert.equal((await readStyles(canvas)).color, PROBE['--os-accent'])
   await canvas.scrollIntoViewIfNeeded()
-  const [red, green, blue] = PROBE['--os-text'].match(/\d+/g).map(Number)
+  const [red, green, blue] = PROBE['--os-accent'].match(/\d+/g).map(Number)
   const { colour } = await dots(canvas)
   assert.ok([red, green, blue].every((value, index) => Math.abs(colour[index] - value) <= 3), `${colour}`)
 })

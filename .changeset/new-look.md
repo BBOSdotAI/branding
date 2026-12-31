@@ -23,4 +23,5 @@ What people see in the components. No export, prop or subpath was removed or ren
 - LineChart draws itself when it is scrolled into view, changes shape when `points` change, and shows the value nearest to the pointer. A point with a gap on both sides is a full dot. The drawing is now a client component; the table stays in the HTML of the server.
 - Table has no outline and KanbanBoard has grey columns. DenseList and ArtifactList have no line under the last row.
 - Workflow is a grey block with its nodes raised on it. Code in ToolCall and ResponseRenderer is on a grey fill. ToolCall has its own arrow and opens over its height, at once in a browser that cannot.
+- `ParticleCanvas` has a new prop `shape`: twelve figures, or a function that says where each dot goes. With a shape, `state` shows what a voice agent is doing (`idle`, `listening`, `thinking`, `speaking`) and `spread` drives the dots apart. `paused` stops the dots, with a `mode` too. The five modes move as before; their dots now take `--os-accent`.
 - The parts of UsageMeter stay shades of the text colour, whatever the accent is.

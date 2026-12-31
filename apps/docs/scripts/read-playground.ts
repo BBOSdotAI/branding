@@ -11,7 +11,8 @@ function control(doc: ComponentDoc, name: string, written: string | undefined): 
     const standard = prop.default === 'true'
     return { name, standard, initial: written === undefined ? standard : written !== '{false}' }
   }
-  const options = prop.type.split(' | ').map((option) => /^'([^']*)'$/.exec(option)?.[1])
+  // A function is for code, not for a list to choose from.
+  const options = prop.type.split(' | ').filter((option) => !option.includes('=>')).map((option) => /^'([^']*)'$/.exec(option)?.[1])
   if (!options.every((option) => option !== undefined)) throw new Error(`${doc.name}: the playground cannot change "${name}" of type ${prop.type}`)
   const standard = prop.default && unquote(prop.default)
   return { name, options: options as string[], standard, initial: written ? JSON.parse(written) : standard }

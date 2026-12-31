@@ -1,4 +1,4 @@
-// The /moves, /particles, /particles-below and /reveal pages of the consumer app.
+// The /moves, /particles, /shapes, /particles-below and /reveal pages of the consumer app.
 export const MODES = ['wave', 'attract', 'disperse', 'orbit', 'sphere']
 
 const CARDS = [['Assign', 'Give work to a person or an agent.'], ['Review', 'An admin approves the work before it is completed.'], ['Report', 'Reports go straight to Telegram.']]
@@ -50,6 +50,29 @@ export default function Page() {
       <ParticleCanvas data-case="live" mode={mode} />
       <Button onClick={() => setMode('sphere')}>Change mode</Button>
       <EmptyState data-case="empty" title="Agents are working" icon={<ParticleCanvas mode="sphere" style={{ width: 160, height: 160 }} />}>The report appears here.</EmptyState>
+  </div></main>
+}`,
+  'app/shapes/page.tsx': `'use client'
+import { Button, ParticleCanvas, type ParticleShape, type ParticleState } from '@88os/core'
+import { useState } from 'react'
+const row: ParticleShape = (index, count) => ({ x: (index / count) * 2 - 1, y: 0, z: 1 })
+export default function Page() {
+  const [shape, setShape] = useState<ParticleShape | undefined>('sphere')
+  const [state, setState] = useState<ParticleState>('idle')
+  const [spread, setSpread] = useState(0)
+  const [paused, setPaused] = useState(false)
+  return <main><div ${stack}>
+      <div>
+        <Button onClick={() => setShape('wave')}>Wave</Button>
+        <Button onClick={() => setShape(() => row)}>Row</Button>
+        <Button onClick={() => setShape(undefined)}>No shape</Button>
+        <Button onClick={() => setState('thinking')}>Think</Button>
+        <Button onClick={() => setSpread(0.5)}>Spread</Button>
+        <Button onClick={() => setPaused(!paused)}>Pause</Button>
+      </div>
+      <ParticleCanvas data-case="live" shape={shape} state={state} spread={spread} paused={paused} style={{ height: 400 }} />
+      <ParticleCanvas data-case="tall" shape="galaxy" style={{ width: 200, height: 400 }} />
+      <div style={{ height: 1500 }} />
   </div></main>
 }`,
   'app/particles-below/page.tsx': `'use client'
