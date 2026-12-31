@@ -1,7 +1,7 @@
 // The agent nodes and the workflow. consumer.check.mjs imports it.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { PROBE } from './consumer-app.mjs'
+import { CARD_SHADOW, PROBE } from './consumer-app.mjs'
 import { bareDifferences, openPage, readStyles } from './consumer-browser.mjs'
 
 const inCase = (page, name) => page.locator(`[data-case="${name}"]`)
@@ -77,9 +77,9 @@ test('workflow: a theme on a part of the page reaches the node and the diagram',
     const styles = await readStyles(page.locator(`.probe [data-case="${name}"]`).locator(selector).first(), pseudo)
     assert.deepEqual(Object.fromEntries(Object.keys(expected).map((key) => [key, styles[key]])), expected, `${name} ${selector}`)
   }
-  await pick('node', ':scope', { 'background-color': probe('surface'), 'border-top-color': probe('border-strong'), 'column-gap': probe('space-4') })
+  await pick('node', ':scope', { 'background-color': probe('surface'), 'border-top-color': 'rgba(0, 0, 0, 0)', 'box-shadow': CARD_SHADOW, 'column-gap': probe('space-4') })
   await pick('node', 'small', { color: probe('muted'), 'font-size': probe('size-small') })
   await pick('node', ':scope', { 'background-color': probe('status-done') }, '::before')
-  await pick('workflow', ':scope', { 'background-color': probe('bg'), 'border-top-color': probe('border'), 'padding-left': probe('space-6') })
+  await pick('workflow', ':scope', { 'background-color': probe('tile'), 'border-top-color': 'rgba(0, 0, 0, 0)', 'padding-left': probe('space-6') })
   await pick('workflow', 'path', { stroke: probe('border-strong') })
 })

@@ -5,7 +5,7 @@ export const doc = {
   description: '以方框表示一个智能体或步骤：名称、第二行和表示状态的圆点。',
   props: {
     name: '智能体或步骤。',
-    state: '添加圆点并用文字写出状态。只有 running 会闪动并带浅色边框。',
+    state: '添加圆点并用文字写出状态。只有 running 会闪动并带强调色边框。',
     stateLabel: '项目使用自己的语言时，状态的自定义文字。',
     detail: '位于第二行、状态之前，例如 "Telegram"。',
     icon: '自带尺寸的 svg，通常为 20px。',

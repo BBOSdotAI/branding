@@ -138,14 +138,15 @@ export function LineChartPlot({ label, points, top }: { label: string; points: {
   const share = (index: number) => points.length > 1 ? index / (points.length - 1) : 0.5
   const places = points.map(({ value }, index) =>
     value === null ? null : { x: round(share(index) * WIDTH), y: round(HEIGHT - Math.min(Math.max(value / top, 0), 1) * HEIGHT) })
-  const morph = useMorph(places.map((place) => place && place.y), WIDTH)
-  // A point with a gap on both sides is drawn as a dot.
+  // A point with a gap on both sides has no line, so it gets a dot.
+  const alone = (index: number) => !places[index - 1] && !places[index + 1]
   const line = places.map((place, index) => {
-    if (!place) return ''
-    const joined = !!places[index - 1]
-    return `${joined ? 'L' : 'M'}${place.x} ${place.y}${joined || places[index + 1] ? '' : 'h.01'}`
+    if (!place || alone(index)) return ''
+    return `${places[index - 1] ? 'L' : 'M'}${place.x} ${place.y}`
   }).join('')
   const end = places.findLast((place) => place !== null)
+  const dots = places.map((place, index) => place && (place === end || alone(index)) ? `M${place.x} ${place.y}h.01` : '').join('')
+  const morph = useMorph(places.map((place) => place && place.y), WIDTH, [line, dots])
   const near = active === null ? null : places[active]
   const read = (event: PointerEvent<SVGSVGElement>) => {
     const { left, width } = event.currentTarget.getBoundingClientRect()
@@ -175,7 +176,7 @@ export function LineChartPlot({ label, points, top }: { label: string; points: {
         {end && (
           <g {...stylex.props(styles.series, waiting && styles.waiting)}>
             <path ref={morph.line} {...stylex.props(styles.path, styles.line)} d={line} />
-            <path ref={morph.dot} {...stylex.props(styles.path, styles.dot)} d={`M${end.x} ${end.y}h.01`} />
+            <path ref={morph.dot} {...stylex.props(styles.path, styles.dot)} d={dots} />
           </g>
         )}
       </svg>

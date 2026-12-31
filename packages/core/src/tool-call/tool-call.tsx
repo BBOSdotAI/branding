@@ -11,31 +11,59 @@ import { classNames } from '../class-names.ts'
 import { CodeBox } from '../code-box.tsx'
 import { noticeStyles } from '../notice-styles.ts'
 import type { ToolCallData } from '../run-types.ts'
-import { color, size, type } from '../theme/tokens.stylex.ts'
+import { color, motion, size, type } from '../theme/tokens.stylex.ts'
 import { useRequest } from '../use-request.ts'
 import { duration } from './duration.ts'
 
+const still = '@media (prefers-reduced-motion: reduce)'
+
 const styles = stylex.create({
   call: { gap: 0, padding: 0, fontSize: type['--os-size-ui'] },
+  // The content opens over its own height where the browser can, and at once where it cannot.
+  details: {
+    interpolateSize: 'allow-keywords',
+    '::details-content': {
+      height: { default: 0, ':is([open])': 'auto' },
+      overflow: 'clip',
+      transitionProperty: 'height, content-visibility',
+      transitionBehavior: 'allow-discrete',
+      transitionDuration: { default: motion['--os-duration-base'], [still]: '0s' },
+      transitionTimingFunction: motion['--os-ease-out'],
+    },
+  },
   summary: {
     boxSizing: 'border-box',
+    display: 'flex', // the arrow of the browser goes away with it
+    alignItems: 'center',
+    gap: size['--os-space-4'],
     paddingBlock: size['--os-space-2'],
     paddingInline: size['--os-space-4'],
     borderRadius: size['--os-radius'],
     cursor: 'pointer',
     minHeight: { default: null, '@media (pointer: coarse)': size['--os-touch'] },
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-text']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
   },
-  // Inside the summary: the arrow of the browser goes away when the summary itself is a flex box.
   line: {
     boxSizing: 'border-box',
-    display: 'inline-flex',
+    display: 'flex',
+    flex: 1,
     flexWrap: 'wrap',
     alignItems: 'center',
     columnGap: size['--os-space-4'],
-    width: 'calc(100% - 24px)',
-    verticalAlign: 'middle',
+    minWidth: 0,
+  },
+  arrow: {
+    boxSizing: 'border-box',
+    display: 'block',
+    flex: 'none',
+    width: '16px',
+    height: '16px',
+    color: color['--os-muted'],
+    rotate: { default: null, [stylex.when.ancestor('[open]')]: '180deg' },
+    transitionProperty: 'rotate',
+    transitionDuration: { default: motion['--os-duration-base'], [still]: '0s' },
+    transitionTimingFunction: motion['--os-ease-out'],
   },
   tool: { boxSizing: 'border-box', flex: '1 1 auto', minWidth: 0, maxWidth: '100%', fontFamily: type['--os-font-mono'] },
   body: {
@@ -85,13 +113,14 @@ function Call({ call, defaultOpen, onRetry, labels, className, ...props }: ToolC
   const canRetry = onRetry && (call.state === 'failed' || call.state === 'cancelled')
   return (
     <div role="group" aria-labelledby={nameId} {...props} className={classNames(stylex.props(cardStyles.card, styles.call).className, className)}>
-      <details open={defaultOpen}>
+      <details open={defaultOpen} {...stylex.props(styles.details, stylex.defaultMarker())}>
         <summary {...stylex.props(styles.summary)}>
           <span {...stylex.props(styles.line)}>
             <span id={nameId} {...stylex.props(styles.tool)}>{call.tool}</span>
             <AgentStatus state={call.state}>{text[call.state]}</AgentStatus>
             {time && <span {...stylex.props(cardStyles.mono)}>{time}</span>}
           </span>
+          <svg {...stylex.props(styles.arrow)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </summary>
         <div {...stylex.props(styles.body)}>
           <div {...stylex.props(cardStyles.mono, cardStyles.eyebrow)}>{text.input}</div>

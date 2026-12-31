@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { AGENT_STATES, stateDots, type AgentState } from '../agent-state-styles.ts'
 import { classNames } from '../class-names.ts'
 import { hasContent } from '../has-content.ts'
-import { color, size, type } from '../theme/tokens.stylex.ts'
+import { color, elevation, size, type } from '../theme/tokens.stylex.ts'
 
 const forced = '@media (forced-colors: active)'
 
@@ -20,9 +20,10 @@ const styles = stylex.create({
     paddingInline: size['--os-space-4'],
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
-    borderColor: color['--os-border-strong'],
+    borderColor: 'transparent', // forced colours drop the shadow and draw this
     borderRadius: size['--os-radius'],
     backgroundColor: color['--os-surface'],
+    boxShadow: elevation['--os-shadow-card'],
     color: color['--os-text'],
     fontFamily: type['--os-font-sans'],
     fontSize: type['--os-size-ui'],
@@ -30,7 +31,7 @@ const styles = stylex.create({
     fontWeight: 500,
     lineHeight: 1.4,
   },
-  running: { borderColor: color['--os-text'] },
+  running: { borderColor: color['--os-accent'] },
   // The dot comes before the words in the markup and after them on screen.
   dot: {
     '::before': {

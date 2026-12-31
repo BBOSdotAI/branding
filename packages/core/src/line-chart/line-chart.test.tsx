@@ -51,14 +51,14 @@ test('max sets the top, and a value outside the plot is drawn on its edge', () =
 
 test('a missing value is a gap in the line and a dash in the table', () => {
   const container = chart({ points: series(4, null, 6, 8, NaN), max: 10 })
-  expect(marks(container)).toEqual(['M0 120h.01M300 80L450 40', 'M450 40h.01'])
+  expect(marks(container)).toEqual(['M300 80L450 40', 'M0 120h.01M450 40h.01'])
   expect(under(container, 100, 200, 400, 600).map(([text]) => text)).toEqual(['4 1', '6 3', '8 4', '8 4'])
   expect(cells(container).map(([, value]) => value)).toEqual(['4', '—', '6', '8', '—'])
 })
 
 test('one point stands in the middle', () => {
   const container = chart({ points: series(5) })
-  expect(marks(container)).toEqual(['M300 0h.01', 'M300 0h.01'])
+  expect(marks(container)).toEqual(['', 'M300 0h.01'])
 })
 
 test.each([[series()], [series(null, null)]])('nothing to draw leaves the grid alone', (points) => {

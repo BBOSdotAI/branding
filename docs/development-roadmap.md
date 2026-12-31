@@ -9,14 +9,14 @@ Làm lại phần nhìn trên khung của đợt 1: mặc định đen trắng, 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
 | 1 | Token: màu, bo góc, cỡ chữ, bóng, thời gian chuyển động, màu nhấn | ✅ Xong |
-| 2 | Giao diện và chuyển động cho 52 component | Chưa làm |
+| 2 | Giao diện và chuyển động cho 52 component | ✅ Xong |
 | 3 | Hạt chuyển động: 12 hình, 4 trạng thái | Chưa làm |
 | 4 | Khung site, nút Theme, Home | Chưa làm |
 | 5 | Library và trang chi tiết | Chưa làm |
 | 6 | Docs, mục để copy, lời văn | Chưa làm |
 | 7 | Rà soát và bàn giao | Chưa làm |
 
-Giữa bước 1 và bước 4 site trông nửa cũ nửa mới.
+Tới khi xong bước 4 site trông nửa cũ nửa mới.
 
 ## Nền tảng 88OS, đợt 1
 

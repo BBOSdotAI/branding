@@ -5,7 +5,7 @@ export const doc = {
   description: 'Một agent hoặc một bước dạng hộp: tên, dòng thứ hai và dấu chấm cho trạng thái.',
   props: {
     name: 'Agent hoặc bước.',
-    state: 'Thêm dấu chấm và ghi trạng thái bằng chữ. Chỉ running nhấp nháy và có viền sáng.',
+    state: 'Thêm dấu chấm và ghi trạng thái bằng chữ. Chỉ running nhấp nháy và có viền màu nhấn.',
     stateLabel: 'Từ của bạn cho trạng thái, khi dự án dùng ngôn ngữ riêng.',
     detail: 'Nằm ở dòng thứ hai, trước trạng thái, ví dụ "Telegram".',
     icon: 'Một svg có sẵn kích thước, thường 20px.',

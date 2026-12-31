@@ -40,7 +40,7 @@ const styles = stylex.create({
   source: { boxSizing: 'border-box', paddingInlineStart: size['--os-space-4'], color: color['--os-muted'], fontSize: type['--os-size-ui'] },
   link: {
     color: color['--os-text'],
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-text']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
   },
   caret: {
@@ -49,7 +49,7 @@ const styles = stylex.create({
     width: '8px',
     height: '1em',
     marginInlineStart: size['--os-space-1'],
-    backgroundColor: { default: color['--os-text'], '@media (forced-colors: active)': 'CanvasText' },
+    backgroundColor: { default: color['--os-accent'], '@media (forced-colors: active)': 'CanvasText' },
     verticalAlign: 'text-bottom',
     animationName: { default: blink, '@media (prefers-reduced-motion: reduce)': 'none' },
     animationDuration: motion['--os-duration-loop'],

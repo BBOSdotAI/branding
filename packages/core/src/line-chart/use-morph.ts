@@ -10,7 +10,7 @@ const sample = (heights: number[]) => Array.from({ length: STEPS + 1 }, (_, step
 })
 
 /** Draws the way from the old line to the new one, over the transition-duration of the line. A line with a gap changes at once. */
-export function useMorph(heights: (number | null)[], width: number) {
+export function useMorph(heights: (number | null)[], width: number, exact: [line: string, dot: string]) {
   const line = useRef<SVGPathElement>(null)
   const dot = useRef<SVGPathElement>(null)
   const shown = useRef<number[]>(null)
@@ -19,18 +19,20 @@ export function useMorph(heights: (number | null)[], width: number) {
     const from = shown.current
     const to = whole.length > 1 && whole.length === heights.length ? sample(whole) : null
     shown.current = to
-    if (!from || !to || !line.current || !dot.current) return
+    if (!line.current || !dot.current) return
     const [path, end] = [line.current, dot.current]
+    const settle = () => [path, end].forEach((element, index) => element.setAttribute('d', exact[index]))
+    settle() // React does not know what a morph that was cut short has drawn
+    if (!from || !to) return
     const time = parseFloat(getComputedStyle(path).transitionDuration) * 1000
     if (!(time > 0)) return
-    const exact = [path, end].map((element) => element.getAttribute('d')!)
     const start = performance.now()
     let frame = 0
     const draw = (now: number) => {
       const left = (1 - Math.min(1, Math.max(0, now - start) / time)) ** 4
       if (!left) {
         shown.current = to
-        return [path, end].forEach((element, index) => element.setAttribute('d', exact[index]))
+        return settle()
       }
       const heightsNow = to.map((height, step) => height + (from[step] - height) * left)
       shown.current = heightsNow

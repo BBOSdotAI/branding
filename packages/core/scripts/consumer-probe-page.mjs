@@ -40,7 +40,7 @@ export default function Page() {
       <Tag data-case="tag">Team</Tag><Tag data-case="late" overdue>Late</Tag>
       <TaskProgress data-case="progress" title="Probe run" done={1} total={2} />
       <CloudComputerCard data-case="computer" name="Probe" cpu={50} memory={null} storage={null} />
-      <ArtifactList data-case="files"><ArtifactRow name="f" author="a" version={1} href="#top" /></ArtifactList>
+      <ArtifactList data-case="files"><ArtifactRow name="f" author="a" version={1} href="#top" /><ArtifactRow name="g" author="a" version={1} href="#top" /></ArtifactList>
       <ApprovalCard data-case="approval" requestId="r" revision={1} action="Act" requestedBy="b" permission="c" expires="d" container={part} onReject={async () => {}}>x</ApprovalCard>
       <TopBar brand={{ label: '88OS', href: '#top' }} crumbs={[{ label: 'Projects', href: '#projects' }, { label: 'Task OS', href: '#os' }]} />
       <AppDock items={[{ label: 'Home', href: '#top', icon: 'h', current: true }, { label: 'Tasks', href: '#tasks', icon: 't' }]} />

@@ -15,7 +15,7 @@ import { useDecision, type Id } from '../use-decision.ts'
 
 const styles = stylex.create({
   state: { fontSize: type['--os-size-ui'] },
-  word: { boxSizing: 'border-box' },
+  word: { boxSizing: 'border-box', fontWeight: 500 },
 })
 
 const LABELS = {

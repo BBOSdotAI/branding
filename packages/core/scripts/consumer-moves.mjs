@@ -82,6 +82,44 @@ test('progress: the bar grows to its new length, and has it at once with reduced
   assert.deepEqual([await grown('no-preference'), await grown('reduce')], [false, true])
 })
 
+/** The widths or heights an element goes through while something happens. */
+const sizes = async (page, selector, side, happen) => {
+  await page.evaluate(([selector, side]) => {
+    window.sizes = []
+    const element = document.querySelector(selector)
+    const look = () => { window.sizes.push(element.getBoundingClientRect()[side]); requestAnimationFrame(look) }
+    look()
+  }, [selector, side])
+  await happen()
+  await page.waitForTimeout(600)
+  const seen = await page.evaluate(() => window.sizes)
+  return { from: seen[0], to: seen.at(-1), between: seen.filter((size) => size > Math.min(seen[0], seen.at(-1)) + 2 && size < Math.max(seen[0], seen.at(-1)) - 2).length }
+}
+
+test('usage: a part grows to its new share, and has it at once with reduced motion', async (t) => {
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const page = await openPage(t, '/moves', { reducedMotion })
+    const { from, to, between } = await sizes(page, '[role="meter"] > :first-child', 'width', () => refresh(page))
+    assert.equal(Math.round(to / from), 6)
+    assert.equal(between > 3, reducedMotion !== 'reduce', `${between} widths between`)
+  }
+})
+
+test('tool call: what is inside opens and closes over its own height, or at once with reduced motion', async (t) => {
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const page = await openPage(t, '/moves', { reducedMotion })
+    const press = () => page.locator('details summary', { hasText: 'search' }).click()
+    const call = '[role="group"]:has(> details)'
+    const opened = await sizes(page, call, 'height', press)
+    assert.ok(opened.to > opened.from + 80)
+    assert.equal(await page.getByText('Found', { exact: true }).isVisible(), true)
+    assert.equal((await readStyles(page.locator(`${call} summary svg`))).rotate, '180deg')
+    const closed = await sizes(page, call, 'height', press)
+    assert.equal(closed.to, opened.from)
+    for (const { between } of [opened, closed]) assert.equal(between > 3, reducedMotion !== 'reduce', `${between} heights between`)
+  }
+})
+
 test('moves: with reduced motion nothing moves, and the thumb is in place at once', async (t) => {
   const page = await openPage(t, '/moves', { reducedMotion: 'reduce' })
   await page.evaluate(() => {

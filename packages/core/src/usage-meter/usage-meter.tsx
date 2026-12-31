@@ -3,7 +3,7 @@ import { Fragment, type ComponentProps } from 'react'
 import { cardStyles } from '../card-styles.ts'
 import { classNames } from '../class-names.ts'
 import { factsStyles } from '../facts-styles.ts'
-import { color, size, type } from '../theme/tokens.stylex.ts'
+import { color, motion, size, type } from '../theme/tokens.stylex.ts'
 
 const forced = '@media (forced-colors: active)'
 const shade = (percent: number) => `color-mix(in srgb, ${color['--os-text']} ${percent}%, ${color['--os-surface']})`
@@ -16,20 +16,29 @@ const styles = stylex.create({
     borderWidth: { default: 0, [forced]: size['--os-stroke'] },
     borderStyle: 'solid',
     borderColor: 'CanvasText',
-    borderRadius: size['--os-radius-sm'],
-    backgroundColor: color['--os-border'],
+    borderRadius: size['--os-radius-full'],
+    backgroundColor: color['--os-surface-raised'],
     overflow: 'hidden',
   },
-  part: { boxSizing: 'border-box', flex: 'none', borderInlineEndWidth: '2px', borderInlineEndStyle: 'solid', borderInlineEndColor: { default: color['--os-surface'], [forced]: 'Canvas' } },
+  part: {
+    boxSizing: 'border-box',
+    flex: 'none',
+    borderInlineEndWidth: '2px',
+    borderInlineEndStyle: 'solid',
+    borderInlineEndColor: { default: color['--os-surface'], [forced]: 'Canvas' },
+    transitionProperty: 'width',
+    transitionDuration: { default: motion['--os-duration-slow'], '@media (prefers-reduced-motion: reduce)': '0s' },
+    transitionTimingFunction: motion['--os-ease-out'],
+  },
   width: (percent: number) => ({ width: `${percent}%` }),
   term: { display: 'flex', alignItems: 'baseline', gap: size['--os-space-2'] },
-  sample: { boxSizing: 'border-box', flex: 'none', width: '10px', height: '10px' },
+  sample: { boxSizing: 'border-box', flex: 'none', width: '10px', height: '10px', borderRadius: '50%' },
   number: { textAlign: 'end' },
-  over: { color: color['--os-danger'], fontWeight: 600 },
+  over: { color: color['--os-danger'], fontWeight: 500 },
   used: { boxSizing: 'border-box', margin: 0, fontSize: type['--os-size-ui'] },
 })
 
-// Shades of the text colour: colour itself is for status.
+// Shades of the text colour and not of the accent, whose fourth shade would nearly vanish on the card.
 const shades = stylex.create({
   first: { backgroundColor: { default: shade(100), [forced]: 'CanvasText' } },
   second: { backgroundColor: { default: shade(70), [forced]: 'GrayText' } },

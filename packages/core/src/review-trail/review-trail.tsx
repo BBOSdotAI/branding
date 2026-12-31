@@ -29,7 +29,7 @@ const styles = stylex.create({
   revision: { boxSizing: 'border-box', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: size['--os-space-2'] },
   facts: { columnGap: size['--os-space-4'], rowGap: size['--os-space-1'], color: color['--os-muted'], fontSize: type['--os-size-ui'] },
   summary: { boxSizing: 'border-box', margin: 0 },
-  result: { boxSizing: 'border-box', color: color['--os-text'], fontWeight: 600 },
+  result: { boxSizing: 'border-box', color: color['--os-text'], fontWeight: 500 },
   // Between two cards: the reason leads from the version sent back to the one that answers it.
   reason: {
     boxSizing: 'border-box',

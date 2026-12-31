@@ -8,7 +8,7 @@ const stack = "style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', 
 
 export const MOTION_FILES = {
   'app/moves/page.tsx': `'use client'
-import { Button, KanbanBoard, KpiTile, LineChart, Tabs, TaskCard, TaskProgress } from '@88os/core'
+import { Button, KanbanBoard, KpiTile, LineChart, Tabs, TaskCard, TaskProgress, ToolCall, UsageMeter } from '@88os/core'
 import { useState } from 'react'
 export default function Page() {
   const [later, setLater] = useState(false)
@@ -18,6 +18,8 @@ export default function Page() {
       <KpiTile data-case="kpi" label="Open" value={later ? '1,264' : '1,248'} />
       <KpiTile data-case="node" label="Owner" value={<b>Lan</b>} />
       <TaskProgress title="Run" done={later ? 4 : 1} total={4} />
+      <UsageMeter title="Context" parts={[{ label: 'Files', tokens: later ? 60 : 10 }, { label: 'Messages', tokens: 20 }]} limit={100} />
+      <ToolCall call={{ id: 'c', tool: 'search', state: 'done', input: '{}', output: 'Found', durationMs: 1 }} />
       <LineChart data-case="seen" title="Orders" summary={later ? '90 orders' : '30 orders'} label="Orders" max={100} points={(later ? [90, 10, 90, 10, 90] : [10, 20, 30]).map((value, index) => ({ label: 'Day ' + (index + 1), value }))} />
       <KanbanBoard label="Tasks" columns={[{ status: 'todo', cards: [<TaskCard key="1" taskId="TASK-1" priority="p1" due="Today"><a href="#card">Card</a></TaskCard>] }]} />
       <div style={{ height: 1500 }} />

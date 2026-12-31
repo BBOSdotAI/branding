@@ -19,9 +19,10 @@ test('runs: a theme on a part of the page reaches them and, with "container", wh
   await pick('[data-case="run"] li p', { 'font-size': probe('size-body') })
   await pick('[data-case="run"] li div div', { color: probe('muted'), 'font-size': probe('size-ui') })
   await pick('[data-case="call"]', { 'background-color': probe('surface'), 'border-top-left-radius': probe('radius') })
-  await pick('[data-case="call"] pre', { 'background-color': probe('bg'), 'font-size': probe('size-small') })
+  await pick('[data-case="call"] pre', { 'background-color': probe('tile'), 'border-top-color': 'rgba(0, 0, 0, 0)', 'font-size': probe('size-small') })
   await pick('[data-case="trail"] blockquote', { 'border-left-color': probe('border-strong'), 'border-left-width': probe('stroke') })
   await pick('[data-case="meter"] dt', { color: probe('muted') })
+  await pick('[data-case="meter"] [role="meter"]', { 'background-color': probe('surface-raised'), 'border-top-left-radius': probe('radius-full') })
   await pick('[data-case="answer"] blockquote', { 'border-left-color': probe('border-strong') })
   await pick('[data-case="composer"] textarea', { 'border-top-color': probe('border-strong') })
 

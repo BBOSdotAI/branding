@@ -12,7 +12,7 @@ export const doc = {
   related: ['component/workflow', 'component/agent-card'],
   props: {
     name: { type: 'ReactNode', description: 'The agent or the step.' },
-    state: { type: "'idle' | 'queued' | 'running' | 'waiting' | 'approval' | 'done' | 'failed' | 'cancelled' | 'offline'", description: 'Adds the dot and says the state in words. Only running pulses and has a light border.' },
+    state: { type: "'idle' | 'queued' | 'running' | 'waiting' | 'approval' | 'done' | 'failed' | 'cancelled' | 'offline'", description: 'Adds the dot and says the state in words. Only running pulses and has a border in the accent colour.' },
     stateLabel: { type: 'string', description: 'Your own word for the state, when the project has its own language.' },
     detail: { type: 'ReactNode', description: 'On the second line, before the state, such as "Telegram".' },
     icon: { type: 'ReactNode', description: 'An svg with its own size, 20px as a rule.' },

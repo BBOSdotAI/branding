@@ -19,9 +19,9 @@ const styles = stylex.create({
     padding: size['--os-space-6'],
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
-    borderColor: color['--os-border'],
+    borderColor: 'transparent', // forced colours drop the fill and draw this
     borderRadius: size['--os-radius'],
-    backgroundColor: color['--os-bg'],
+    backgroundColor: color['--os-tile'],
     // A dot grid, a brand pattern and not a colour gradient.
     backgroundImage: `radial-gradient(${color['--os-border']} 1px, transparent 1px)`,
     backgroundSize: `${size['--os-space-6']} ${size['--os-space-6']}`,
@@ -69,7 +69,7 @@ const styles = stylex.create({
   path: { boxSizing: 'border-box', vectorEffect: 'non-scaling-stroke' },
   // Work on its way: dashes of no length with round ends are dots.
   running: {
-    stroke: { default: color['--os-text'], [forced]: 'CanvasText' },
+    stroke: { default: color['--os-accent'], [forced]: 'CanvasText' },
     strokeWidth: '3px',
     strokeLinecap: 'round',
     strokeDasharray: '0 12px',
