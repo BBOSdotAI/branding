@@ -62,4 +62,8 @@ export async function axeViolations(page) {
   return found.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(' ')).join(', ')}`)
 }
 
-export const scrollsSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
+/** Two frames after a resize: an open tooltip or menu is moved only in the first one. */
+export const scrollsSideways = (page) => page.evaluate(async () => {
+  for (let frame = 0; frame < 2; frame++) await new Promise((resolve) => requestAnimationFrame(resolve))
+  return document.documentElement.scrollWidth > document.documentElement.clientWidth
+})

@@ -32,9 +32,9 @@ test('switch: the thumb and the track of on, off and locked are not the same', a
     return [track['background-color'], thumb.transform]
   }))
   assert.deepEqual(looks, [
-    ['rgb(255, 255, 255)', 'matrix(1, 0, 0, 1, 16, 0)'],
-    ['rgb(8, 8, 8)', 'none'],
-    ['rgb(37, 37, 37)', 'matrix(1, 0, 0, 1, 16, 0)'],
+    ['rgb(245, 245, 246)', 'matrix(1, 0, 0, 1, 16, 0)'],
+    ['rgb(0, 0, 0)', 'none'],
+    ['rgb(40, 40, 44)', 'matrix(1, 0, 0, 1, 16, 0)'],
   ])
 })
 

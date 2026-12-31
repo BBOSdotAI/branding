@@ -5,7 +5,7 @@ import { isCurrent, light, STYLEX_FILE, toCss, tokens, toStylex } from './genera
 
 test('the committed StyleX file is current, and one changed value makes it stale', () => {
   assert.equal(isCurrent(readFileSync(STYLEX_FILE, 'utf8')), true)
-  assert.equal(isCurrent(toStylex().replace('#080808', '#000001')), false)
+  assert.equal(isCurrent(toStylex().replace('#0b0b0c', '#000001')), false)
 })
 
 test('the light theme changes only tokens that exist, and every colour but the black behind a dialog', () => {
@@ -16,6 +16,8 @@ test('the light theme changes only tokens that exist, and every colour but the b
 test('data-theme sets the light values, and the dark ones back inside a light page', () => {
   const block = (theme) => toCss().match(new RegExp(`\\[data-theme="${theme}"\\] \\{([^}]+)\\}`))[1]
   assert.match(block('light'), /color-scheme: light;\s+--os-bg: #ffffff;/)
-  assert.match(block('dark'), /color-scheme: dark;\s+--os-bg: #080808;/)
+  assert.match(block('dark'), /color-scheme: dark;\s+--os-bg: #000000;/)
   assert.equal(block('light').match(/--os-/g).length, block('dark').match(/--os-/g).length)
+  // var() is resolved where it is declared, so a part of the page needs the accent again to take its own text colour.
+  for (const theme of ['light', 'dark']) assert.match(block(theme), /--os-accent: var\(--os-text\);\s+--os-on-accent: var\(--os-bg\);/)
 })

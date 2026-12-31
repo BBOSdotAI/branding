@@ -10,9 +10,9 @@ const contrast = (a, b) => {
   return (high + 0.05) / (low + 0.05)
 }
 
-const SURFACES = ['bg', 'surface', 'surface-raised']
+const SURFACES = ['bg', 'surface', 'tile', 'surface-raised']
 const isText = (name) => /^(text|muted|danger|priority-)/.test(name)
-const isMark = (name) => /^(status-|border-strong)/.test(name)
+const isMark = (name) => /^(status-|border-strong|accent)/.test(name)
 
 for (const [theme, overrides] of Object.entries({ dark: {}, light: light.color })) {
   const colors = { ...tokens.color, ...overrides }
@@ -28,5 +28,12 @@ for (const [theme, overrides] of Object.entries({ dark: {}, light: light.color }
       return ratio < (isText(name) ? 4.5 : 3) ? [`${name} on ${surface}: ${ratio.toFixed(2)}`] : []
     }))
     assert.deepEqual(low, [])
+  })
+
+  test(`${theme}: the words on the accent and on a selected item have 4.5:1`, () => {
+    for (const [words, surface] of [['on-accent', 'accent'], ['text', 'selected']]) {
+      const ratio = contrast(hex(words), hex(surface))
+      assert.ok(ratio >= 4.5, `${words} on ${surface}: ${ratio.toFixed(2)}`)
+    }
   })
 }

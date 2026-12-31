@@ -4,12 +4,16 @@
   },
   "color": {
     "bg": { "$value": "#ffffff" },
-    "surface": { "$value": "#f5f5f5" },
-    "surface-raised": { "$value": "#e8e8e8" },
+    "surface": { "$value": "#ffffff" },
+    "tile": { "$value": "#f4f4f5" },
+    "surface-raised": { "$value": "#ededee" },
+    "selected": { "$value": "#ffffff" },
     "text": { "$value": "#0a0a0a" },
-    "muted": { "$value": "#595959" },
-    "border": { "$value": "#d4d4d4" },
-    "border-strong": { "$value": "#737373" },
+    "muted": { "$value": "#66666c" },
+    "border": { "$value": "#e6e6e8" },
+    "border-strong": { "$value": "#828288" },
+    "accent": { "$value": "var(--os-text)" },
+    "on-accent": { "$value": "var(--os-bg)" },
     "status-backlog": { "$value": "#737373" },
     "status-todo": { "$value": "#404040" },
     "status-progress": { "$value": "#2563eb" },
@@ -21,5 +25,9 @@
     "priority-p2": { "$value": "#525252" },
     "priority-p3": { "$value": "#666666" },
     "danger": { "$value": "var(--os-priority-p0)" }
+  },
+  "elevation": {
+    "shadow-overlay": { "$value": "0 0 0 1px rgb(10 10 10 / 6%), 0 24px 64px -16px rgb(10 10 10 / 28%)" },
+    "shadow-card": { "$value": "0 0 0 1px rgb(10 10 10 / 6%), 0 1px 2px rgb(10 10 10 / 6%), 0 8px 24px -12px rgb(10 10 10 / 14%)" }
   }
 }

@@ -4,12 +4,13 @@ import source from '../../../packages/tokens/tokens.json' with { type: 'json' }
 type Token = { $value: string, $extensions?: { media?: Record<string, string> } }
 
 const { $extensions: foundation, ...groups } = source
-const lightValues: Record<string, Token> = light.color
+const lightGroups: { [group: string]: unknown } = light
+const lightOf = (group: string) => lightGroups[group] as Record<string, Token> | undefined
 
 /** The values are not final: what shows them says so. */
 export const TEMPORARY = foundation.status === 'temporary'
 /** For the browser's own bars. */
-export const PAGE_COLORS = { dark: source.color.bg.$value, light: lightValues.bg.$value }
+export const PAGE_COLORS = { dark: source.color.bg.$value, light: light.color.bg.$value }
 /** What a look of this foundation may use, for the brand check. */
 export const STYLE_RULES = foundation.rules
 
@@ -19,7 +20,7 @@ export const TOKEN_GROUPS = (Object.entries(groups) as [keyof typeof groups, Rec
   tokens: Object.entries(tokens).map(([name, { $value, $extensions }]) => ({
     name: `--os-${name}`,
     value: $value,
-    light: id === 'color' ? lightValues[name]?.$value : undefined,
+    light: lightOf(id)?.[name]?.$value,
     media: Object.entries($extensions?.media ?? {}).map(([query, value]) => `@media ${query}: ${value}`),
   })),
 }))

@@ -2,6 +2,22 @@
 
 Cập nhật: 2026-12-31.
 
+## Diện mạo mới, đợt 2
+
+Làm lại phần nhìn trên khung của đợt 1: mặc định đen trắng, một màu nhấn do người dùng chọn, chuyển động cho component, Home ngắn chỉ nói về UI. Mockup Home đã duyệt. Làm trên branch `feat/revamp`, chưa lên site thật.
+
+| Bước | Nội dung | Trạng thái |
+|---|---|---|
+| 1 | Token: màu, bo góc, cỡ chữ, bóng, thời gian chuyển động, màu nhấn | ✅ Xong |
+| 2 | Giao diện và chuyển động cho 52 component | Chưa làm |
+| 3 | Hạt chuyển động: 12 hình, 4 trạng thái | Chưa làm |
+| 4 | Khung site, nút Theme, Home | Chưa làm |
+| 5 | Library và trang chi tiết | Chưa làm |
+| 6 | Docs, mục để copy, lời văn | Chưa làm |
+| 7 | Rà soát và bàn giao | Chưa làm |
+
+Giữa bước 1 và bước 4 site trông nửa cũ nửa mới.
+
 ## Nền tảng 88OS, đợt 1
 
 Site thành ba phần: Home, Library, Docs, trên một nền tảng thiết kế thay được. Làm trên branch `feat/revamp`, chưa lên site thật.
@@ -20,7 +36,7 @@ Library có 52 thành phần trong `@88os/core` và 11 mục để copy.
 
 ### Chờ chủ dự án
 
-- [ ] Chốt nền tảng thiết kế: màu, font, bo góc, khoảng cách, bóng, chuyển động. Mọi giá trị hiện tại là tạm, nằm trong `packages/tokens/`
+- [ ] Chốt nền tảng thiết kế khi xem site thật ở cuối đợt 2. Tới lúc đó giá trị trong `packages/tokens/` vẫn ghi là tạm
 - [ ] Danh sách dự án thật cho phần Projects trên Home
 - [ ] Duyệt merge vào `main` (site thật đổi theo) và publish npm. Docs mô tả bản sau `0.3.2`, nên publish trước hoặc cùng lúc
 - [ ] Đưa 11 mục mới từ `experimental` lên `stable`

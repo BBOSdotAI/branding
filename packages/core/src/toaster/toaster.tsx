@@ -22,6 +22,7 @@ const styles = stylex.create({
     flexDirection: 'column-reverse',
     gap: size['--os-space-2'],
     width: `min(360px, calc(100vw - ${size['--os-space-8']}))`,
+    color: color['--os-text'],
     fontFamily: type['--os-font-sans'],
     fontSize: type['--os-size-body'],
     fontVariantNumeric: 'tabular-nums',

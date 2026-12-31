@@ -4,14 +4,18 @@ import * as stylex from '@stylexjs/stylex'
 
 export const color = stylex.defineVars({
   '--os-black': '#000000',
-  '--os-bg': '#080808',
-  '--os-surface': '#151515',
-  '--os-surface-raised': '#252525',
-  '--os-text': '#ffffff',
-  '--os-muted': '#a3a3a3',
-  '--os-border': '#303030',
-  '--os-border-strong': '#737373',
-  '--os-status-backlog': '#8c8c8c',
+  '--os-bg': '#000000',
+  '--os-surface': '#0b0b0c',
+  '--os-tile': '#141416',
+  '--os-surface-raised': '#28282c',
+  '--os-selected': '#55555d',
+  '--os-text': '#f5f5f6',
+  '--os-muted': '#a0a0a6',
+  '--os-border': '#2c2c31',
+  '--os-border-strong': '#787880',
+  '--os-accent': 'var(--os-text)',
+  '--os-on-accent': 'var(--os-bg)',
+  '--os-status-backlog': '#929292',
   '--os-status-todo': '#e5e5e5',
   '--os-status-progress': '#3b82f6',
   '--os-status-review': '#a78bfa',
@@ -20,20 +24,21 @@ export const color = stylex.defineVars({
   '--os-priority-p0': '#ff5c5c',
   '--os-priority-p1': '#f59e0b',
   '--os-priority-p2': '#a3a3a3',
-  '--os-priority-p3': '#8c8c8c',
+  '--os-priority-p3': '#929292',
   '--os-danger': 'var(--os-priority-p0)',
 })
 
 export const type = stylex.defineVars({
   '--os-font-sans': 'var(--font-inter, "Inter"), system-ui, sans-serif',
-  '--os-font-display': 'var(--font-jakarta, "Plus Jakarta Sans"), var(--os-font-sans)',
+  '--os-font-display': 'var(--os-font-sans)',
   '--os-font-mono': 'var(--font-plex-mono, "IBM Plex Mono"), ui-monospace, monospace',
-  '--os-size-h1': { default: '48px', '@media (max-width: 640px)': '32px' },
+  '--os-size-display': { default: '80px', '@media (min-width: 640.02px) and (max-width: 1024px)': '60px', '@media (max-width: 640px)': '44px' },
+  '--os-size-h1': { default: '44px', '@media (max-width: 640px)': '32px' },
   '--os-size-h2': { default: '30px', '@media (max-width: 640px)': '24px' },
   '--os-size-body': '16px',
   '--os-size-ui': '14px',
   '--os-size-small': '12px',
-  '--os-tracking-h1': '-0.02em',
+  '--os-tracking-h1': '-0.04em',
 })
 
 export const size = stylex.defineVars({
@@ -44,15 +49,18 @@ export const size = stylex.defineVars({
   '--os-space-8': '32px',
   '--os-space-12': '48px',
   '--os-space-16': '64px',
-  '--os-radius-sm': '4px',
-  '--os-radius': '8px',
+  '--os-radius-sm': '8px',
+  '--os-radius': '14px',
+  '--os-radius-lg': '20px',
+  '--os-radius-full': '999px',
   '--os-stroke': '1px',
   '--os-touch': '44px',
   '--os-control': { default: '36px', '@media (pointer: coarse)': 'var(--os-touch)' },
 })
 
 export const elevation = stylex.defineVars({
-  '--os-shadow-overlay': 'none',
+  '--os-shadow-overlay': '0 0 0 1px rgb(255 255 255 / 10%), 0 24px 64px -16px rgb(0 0 0 / 90%)',
+  '--os-shadow-card': '0 0 0 1px rgb(255 255 255 / 7%), 0 8px 24px -12px rgb(0 0 0 / 80%)',
 })
 
 export const layer = stylex.defineVars({
@@ -61,12 +69,14 @@ export const layer = stylex.defineVars({
 })
 
 export const motion = stylex.defineVars({
-  '--os-duration-fast': { default: '120ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
-  '--os-duration-base': { default: '200ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
-  '--os-duration-slow': { default: '320ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
+  '--os-duration-fast': { default: '150ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
+  '--os-duration-base': { default: '250ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
+  '--os-duration-slow': { default: '380ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
   '--os-duration-spin': '800ms',
   '--os-duration-loop': '1600ms',
   '--os-duration-reveal': '800ms',
   '--os-ease': 'cubic-bezier(0.4, 0, 0.2, 1)',
+  '--os-ease-out': 'cubic-bezier(0.22, 1, 0.36, 1)',
+  '--os-ease-bounce': 'cubic-bezier(0.34, 1.36, 0.64, 1)',
   '--os-ease-reveal': 'cubic-bezier(0.215, 0.61, 0.355, 1)',
 })

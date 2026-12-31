@@ -13,7 +13,8 @@ test('DESIGN.md has a section for every component and names every export', async
   assert.ok(components.length >= 40)
   for (const { en } of components) assert.ok(design.includes(`\n### ${en.name}\n`), en.name)
   for (const name of Object.keys(await import('@88os/core'))) assert.ok(new RegExp(`\\b${name}\\b`).test(design), name)
-  assert.match(design, /\| `--os-bg` \| `#080808` \|/)
+  assert.match(design, /\| `--os-bg` \| `#000000` \| `#ffffff` \|/)
+  assert.match(design, /\| `--os-shadow-card` \| `[^`]+` \| `[^`]+` \|/)
 })
 
 test('a component says when to use it, and that it can still change', () => {

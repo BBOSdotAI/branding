@@ -18,7 +18,10 @@ const list = (items) => Object.values(items).map((item) => `- ${item}`).join('\n
 export const tokenSection = () => [
   '## Tokens',
   'Every value is a CSS variable. A theme sets them on `:root`. `data-theme="light"` on `<html>`, or on a part of the page, takes the light values.',
-  ...TOKEN_GROUPS.map(({ id, tokens }) => table(['Variable', 'Value', ...(id === 'color' ? ['Light'] : []), 'Changes with'], tokens.map(({ name, value, light, media }) => [`\`${name}\``, `\`${value}\``, ...(id === 'color' ? [light ? `\`${light}\`` : 'the same'] : []), media.map((line) => `\`${line}\``).join(', ')]))),
+  ...TOKEN_GROUPS.map(({ tokens }) => {
+    const themed = tokens.some(({ light }) => light)
+    return table(['Variable', 'Value', ...(themed ? ['Light'] : []), 'Changes with'], tokens.map(({ name, value, light, media }) => [`\`${name}\``, `\`${value}\``, ...(themed ? [light ? `\`${light}\`` : 'the same'] : []), media.map((line) => `\`${line}\``).join(', ')]))
+  }),
 ].join('\n\n')
 
 export async function componentSection({ en, names }) {

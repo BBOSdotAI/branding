@@ -89,7 +89,7 @@ window.Telegram = { WebApp: {
 } }`
 
 for (const [client, newest, calls] of [
-  ['a new client gets the colours of the page', true, ['ready', 'expand', 'header #080808', 'background #080808', 'bottom #080808']],
+  ['a new client gets the colours of the page', true, ['ready', 'expand', 'header #000', 'background #000', 'bottom #000']],
   ['an old client, which would throw on a colour, gets none', false, ['ready', 'expand']],
 ]) {
   test(`Mini App: ${client}`, async (t) => {

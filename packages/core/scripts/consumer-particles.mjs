@@ -114,7 +114,7 @@ test('particles: as the icon of an empty state they keep their size and the colo
   const page = await openPage(t, '/particles', still)
   const canvas = inCase(page, 'empty').locator('canvas')
   const { width, height } = await canvas.boundingBox()
-  assert.deepEqual([width, height, (await dots(canvas)).colour], [160, 160, [255, 255, 255]])
+  assert.deepEqual([width, height, (await dots(canvas)).colour], [160, 160, [245, 245, 246]])
 })
 
 test('particles: with forced colours, light, the dots are drawn in the colour of the text', async (t) => {

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
-import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import { IBM_Plex_Mono, Inter } from 'next/font/google'
 import { ThemeScript } from '@/components/shell/theme-script'
 import { pageLocale } from '@/i18n/page-locale'
 import { routing } from '@/i18n/routing'
@@ -12,7 +12,6 @@ import '@88os/core/styles.css'
 import '../fonts.css'
 
 const sans = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-inter' })
-const display = Plus_Jakarta_Sans({ subsets: ['latin', 'vietnamese'], variable: '--font-jakarta' })
 const mono = IBM_Plex_Mono({ subsets: ['latin', 'vietnamese'], weight: '400', variable: '--font-plex-mono' })
 
 export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }))
@@ -43,7 +42,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
   const locale = await pageLocale(params)
   return (
     // The script sets data-theme before React starts.
-    <html lang={locale} className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang={locale} className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <ThemeScript />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

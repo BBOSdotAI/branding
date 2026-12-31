@@ -29,5 +29,5 @@ test('a theme on a part of the page changes that part only, also the dialog adde
   // color-mix() of the probe black, rgb(1, 100, 200)
   assert.match(await page.locator('.probe [role="presentation"][data-open]').first().evaluate((element) => getComputedStyle(element).backgroundColor), /^color\(srgb 0\.0039/)
   await pick(dialog.getByRole('heading'), { 'font-family': font(probe('font-display')), 'font-size': probe('size-h2') })
-  await pick(page.locator('[data-case="outside"]'), { 'background-color': 'rgb(255, 255, 255)', 'border-top-left-radius': '8px', 'font-size': '14px' })
+  await pick(page.locator('[data-case="outside"]'), { 'background-color': 'rgb(245, 245, 246)', 'border-top-left-radius': '14px', 'font-size': '14px' })
 })

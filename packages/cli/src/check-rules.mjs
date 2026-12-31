@@ -5,9 +5,11 @@ const TOKENS = new Set(DATA.tokens.map(({ name }) => name))
 const COLORS = DATA.tokens.flatMap(({ value, light }) => [value, light]).filter((value) => /^#[\da-f]{6}$/i.test(value))
 // The look comes from the tokens, so that a new foundation brings its own limits.
 const values = (prefix) => DATA.tokens.filter(({ name }) => name.startsWith(prefix)).map(({ value }) => value)
-const RADII = values('--os-radius').map(parseFloat).sort((a, b) => a - b)
+const PILL = parseFloat(DATA.tokens.find(({ name }) => name === '--os-radius-full').value)
+const RADII = values('--os-radius').map(parseFloat).filter((px) => px < PILL).sort((a, b) => a - b)
 const GRID = Math.min(...values('--os-space-').map(parseFloat))
-const FONTS = values('--os-font-').map((value) => value.match(/"([^"]+)"/)[1].toLowerCase())
+// A token that only points at another one names no font.
+const FONTS = values('--os-font-').flatMap((value) => value.match(/"([^"]+)"/)?.[1].toLowerCase() ?? [])
 
 const isStylesheet = (path) => /\.(?:css|scss|less)$/.test(path)
 // "image/*" and "./app/**/*.tsx" are not comment openers.
@@ -51,7 +53,7 @@ const unknownToken = (line) => [...line.matchAll(/(?:var\(\s*|-\()(--os-[\w-]+)\
 const hasLargeRadius = (line) => [...line.matchAll(/border[\w-]*radius["']?\s*:\s*([^;},]+)|\brounded(?:-[a-z]{1,2})?-\[([^\]]+)\]/gi)]
   .some(([, css, utility]) => [...(css ?? utility).matchAll(/([\d.]+)(px|rem|%)?/g)].some(([, number, unit]) => {
     const px = unit === '%' ? 0 : Number(number) * (unit === 'rem' ? 16 : 1)
-    return px > RADII.at(-1) // 999px is a pill; a circle is 50%
+    return px > RADII.at(-1) && px < PILL
   }))
 
 const SHADOW = /\b(?:box|text)-?shadow["']?\s*[:=]\s*["'`{]*([^;"'`}]+)|\bshadow-\[([^\]]+)\]/gi
@@ -114,9 +116,9 @@ const LINE_RULES = [
   ['tailwind-palette', 'error', 'use an --os-* token', (line) => PALETTE.test(line)],
   !DATA.rules.gradient && ['gradient', 'warn', 'gradients are not part of the brand', (line) =>
     !/mask/.test(line) && /\b(?:linear|radial|conic)-gradient\(|\bbg-(?:gradient|linear|radial|conic)-/.test(line)],
-  ['radius', 'warn', `corners are ${RADII.map((px) => `${px}px`).join(' or ')}; a dot or avatar is 50%`, hasLargeRadius],
+  ['radius', 'warn', `corners are ${RADII.map((px) => `${px}px`).join(' or ')}; a pill is ${PILL}px, a dot or avatar 50%`, hasLargeRadius],
   ['font', 'warn', 'is not an 88OS font: use --os-font-sans, --os-font-display or --os-font-mono', foreignFont],
-  !DATA.rules.shadow && ['effect', 'warn', 'depth comes from surfaces and borders, not shadow or blur', (line) =>
+  !DATA.rules.shadow && ['effect', 'warn', 'depth comes from --os-shadow-card and --os-shadow-overlay, not from a shadow of your own or a blur', (line) =>
     /\bshadow-(?:xs|sm|md|lg|xl|2xl)\b|\bdrop-shadow(?:\(|-(?!none))|\bbackdrop-(?:blur|filter)/.test(line) || castsShadow(line)],
   ['off-grid-space', 'warn', `is off the ${GRID}px grid: use an --os-space-* token`, offGrid],
   ['off-scale-type', 'warn', 'is not an 88OS type size: use an --os-size-* token', offScale],

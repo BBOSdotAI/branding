@@ -4,11 +4,15 @@
   --os-black: #2b0a3d;
   --os-bg: #fff8e7;
   --os-surface: #ffe9c2;
+  --os-tile: #ffe2b0;
   --os-surface-raised: #ffdca0;
+  --os-selected: #fff3d6;
   --os-text: #1b1464;
   --os-muted: #4a3f35;
   --os-border: #c9a227;
   --os-border-strong: #7a4b00;
+  --os-accent: #0b5d1e;
+  --os-on-accent: #f4ffe9;
   --os-status-backlog: #6b5b4b;
   --os-status-todo: #5b2a86;
   --os-status-progress: #005f73;
@@ -23,6 +27,7 @@
   --os-font-sans: Georgia, serif;
   --os-font-display: "Courier New", monospace;
   --os-font-mono: Verdana, sans-serif;
+  --os-size-display: 52px;
   --os-size-body: 18px;
   --os-size-ui: 16px;
   --os-size-small: 14px;
@@ -35,7 +40,10 @@
   --os-space-16: 80px;
   --os-radius-sm: 0px;
   --os-radius: 20px;
+  --os-radius-lg: 2px;
+  --os-radius-full: 6px;
   --os-stroke: 2px;
   --os-control: 44px;
   --os-shadow-overlay: 0 16px 48px rgb(43 10 61 / 40%);
+  --os-shadow-card: 0 4px 12px rgb(43 10 61 / 30%);
 }

@@ -8,7 +8,6 @@ import { TEMPORARY, TOKEN_GROUPS } from '@/lib/tokens'
 
 const VIETNAMESE = 'Trí tuệ vận hành: ắ ằ ẳ ẵ ặ ế ề ể ễ ệ ố ồ ổ ỗ ộ ớ ờ ở ỡ ợ ứ ừ ử ữ ự ỳ ỷ ỹ ỵ đ 0123456789'
 const FONTS = [
-  { variable: '--os-font-display', family: 'Plus Jakarta Sans', weights: [500, 600, 700] },
   { variable: '--os-font-sans', family: 'Inter', weights: [400, 500, 600] },
   { variable: '--os-font-mono', family: 'IBM Plex Mono', weights: [400] },
 ]

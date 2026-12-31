@@ -27,7 +27,7 @@ import './consumer-workflow.mjs'
 test('the project wins with a class in "utilities", and its reset in "base" loses', async (t) => {
   const page = await openPage(t, '/')
   const styles = await readStyles(page.locator('[data-case="wide"]'))
-  assert.deepEqual([styles['padding-left'], styles['background-color'], styles['border-top-left-radius']], ['40px', 'rgb(8, 8, 8)', '8px'])
+  assert.deepEqual([styles['padding-left'], styles['background-color'], styles['border-top-left-radius']], ['40px', 'rgb(0, 0, 0)', '14px'])
 })
 
 test('built with Turbopack, and the button is in the HTML from the server', async () => {
@@ -63,8 +63,8 @@ test('dialog: covers a sticky bar, and a press outside does not close it', async
   await page.getByRole('dialog').waitFor({ state: 'detached' })
 })
 
-test('dialog: fades in over 320 ms, and not at all with reduced motion', async (t) => {
-  for (const [reducedMotion, expected] of [['no-preference', ['opacity 320', 'transform 320']], ['reduce', []]]) {
+test('dialog: fades in over 380 ms, and not at all with reduced motion', async (t) => {
+  for (const [reducedMotion, expected] of [['no-preference', ['opacity 380', 'transform 380']], ['reduce', []]]) {
     const page = await openPage(t, '/', { reducedMotion })
     await page.evaluate(() => {
       window.motion = []
@@ -116,7 +116,7 @@ test('base.css: a dark page with the brand font, and the ring on a link of the p
   await page.keyboard.press('Shift')
   await page.getByRole('link').focus()
   const pick = async (selector, names) => { const styles = await readStyles(page.locator(selector)); return names.map((name) => styles[name]) }
-  assert.deepEqual(await pick('a', ['outline-style', 'outline-width', 'outline-color', 'outline-offset']), ['solid', '2px', 'rgb(255, 255, 255)', '2px'])
-  assert.deepEqual(await pick('html', ['color-scheme', 'background-color', 'color']), ['dark', 'rgb(8, 8, 8)', 'rgb(255, 255, 255)'])
+  assert.deepEqual(await pick('a', ['outline-style', 'outline-width', 'outline-color', 'outline-offset']), ['solid', '2px', 'rgb(245, 245, 246)', '2px'])
+  assert.deepEqual(await pick('html', ['color-scheme', 'background-color', 'color']), ['dark', 'rgb(0, 0, 0)', 'rgb(245, 245, 246)'])
   assert.deepEqual(await pick('body', ['margin-top', 'font-size', 'font-variant-numeric']), ['0px', '16px', 'tabular-nums'])
 })

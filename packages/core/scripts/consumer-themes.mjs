@@ -11,14 +11,14 @@ const THEMES = {
   stress: (page) => page.addStyleTag({ path: stress }),
 }
 const token = (page, name) => page.evaluate((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim(), name)
-/** What a computed style calls a colour. */
-const computed = (page, value) => page.evaluate((value) => {
+/** What a computed style calls a value. */
+const computed = (page, value, property = 'color') => page.evaluate(([value, property]) => {
   const probe = document.body.appendChild(document.createElement('i'))
-  probe.style.color = value
-  const { color } = getComputedStyle(probe)
+  probe.style[property] = value
+  const result = getComputedStyle(probe)[property]
   probe.remove()
-  return color
-}, value)
+  return result
+}, [value, property])
 
 for (const [name, apply] of Object.entries(THEMES)) {
   test(`${name} theme: no WCAG A or AA violation, and every page fits 320px`, async (t) => {
@@ -43,7 +43,21 @@ for (const [name, apply] of Object.entries(THEMES)) {
     assert.equal(await style(page.locator('html'), 'backgroundColor'), await computed(page, await token(page, '--os-bg')))
     assert.equal(await style(dialog, 'backgroundColor'), await computed(page, await token(page, '--os-surface')))
     assert.equal(await style(dialog, 'borderTopLeftRadius'), await token(page, '--os-radius'))
-    assert.equal(await style(dialog, 'boxShadow') === 'none', name === 'light')
+    const shadow = await style(dialog, 'boxShadow')
+    assert.notEqual(shadow, 'none')
+    assert.equal(shadow, await computed(page, await token(page, '--os-shadow-overlay'), 'boxShadow'))
     assert.deepEqual(await axeViolations(page), [])
   })
 }
+
+test('the accent is the text colour of the theme, until a theme sets it', async (t) => {
+  const page = await openPage(t, '/', { reducedMotion: 'reduce' })
+  await page.evaluate(() => document.querySelector('main').insertAdjacentHTML('beforeend', '<p data-theme="light"></p>'))
+  const accent = (selector) => page.evaluate((selector) => ['--os-accent', '--os-on-accent'].map((name) => getComputedStyle(document.querySelector(selector)).getPropertyValue(name).trim()), selector)
+  assert.deepEqual(await accent(':root'), ['#f5f5f6', '#000'])
+  assert.deepEqual(await accent('p[data-theme]'), ['#0a0a0a', '#fff'])
+  await page.addStyleTag({ content: ':root { --os-text: #abcdef; --os-bg: #123456 }' })
+  assert.deepEqual(await accent(':root'), ['#abcdef', '#123456'])
+  await page.addStyleTag({ content: ':root { --os-accent: #fedcba }' })
+  assert.deepEqual(await accent(':root'), ['#fedcba', '#123456'])
+})
