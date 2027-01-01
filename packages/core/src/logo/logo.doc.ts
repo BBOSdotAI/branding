@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'Logo',
   kind: 'illustration',
-  group: 'logo',
+  group: 'brand',
   status: 'stable',
   delivery: 'package',
   description: 'The dot mark and the word 88OS. font-size sets its size and color its colour.',

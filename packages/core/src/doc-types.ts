@@ -6,7 +6,7 @@ export type ResourceDoc = {
   name: string
   kind: Kind
   /** The topic, across the kinds. */
-  group: 'logo' | 'patterns' | 'motion' | 'buttons' | 'forms' | 'badges' | 'cards' | 'data' | 'overlays' | 'navigation' | 'fabric' | 'agents' | 'states'
+  group: 'actions' | 'forms' | 'navigation' | 'overlays' | 'data' | 'feedback' | 'ai' | 'brand'
   status: 'stable' | 'experimental'
   /** package: imported from @88os/core. copy: "88os add" writes its files into the project. */
   delivery: 'package' | 'copy'

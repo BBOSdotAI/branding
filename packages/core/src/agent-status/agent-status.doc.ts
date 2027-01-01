@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'AgentStatus',
   kind: 'component',
-  group: 'badges',
+  group: 'ai',
   status: 'stable',
   delivery: 'package',
   description: 'What an agent or one of its runs is doing. It is not the status of a task.',

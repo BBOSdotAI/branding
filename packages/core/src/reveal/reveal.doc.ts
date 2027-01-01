@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'Reveal',
   kind: 'motion',
-  group: 'motion',
+  group: 'brand',
   status: 'stable',
   delivery: 'package',
   description: 'The children rise one after another: at once when in view, otherwise when scrolled into view. For marketing pages.',

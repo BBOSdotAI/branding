@@ -6,25 +6,34 @@ import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
 
 const LOCALES = ['en', 'vi', 'zh']
 // Not every li: a preview can have a list of its own.
-const CARD = 'main section li:has(> div > a[href*="/library/"])'
+const CARD = 'main li:has(> div > a[href*="/library/"])'
 
-for (const locale of LOCALES) {
-  test(`${locale}/library: every item is listed, and the search narrows the list`, async (t) => {
+const chips = (page) => page.locator('main [role=group]:not([inert] *) button[aria-pressed]')
+
+for (const [locale, all, data] of [['en', 'All items', 'Data'], ['vi', 'Tất cả', 'Dữ liệu'], ['zh', '全部', '数据']]) {
+  test(`${locale}/library: every item is listed, and a topic narrows the list`, async (t) => {
     const page = await openPage(t, `/${locale}/library`)
     const cards = page.locator(CARD)
+    const chip = (name) => page.getByRole('button', { name, exact: true })
     assert.equal(await cards.count(), ITEMS.length)
+    assert.equal(await chip(all).getAttribute('aria-pressed'), 'true')
     assert.deepEqual(await axeViolations(page), [])
-    const search = page.locator('main input[type=search]')
-    await search.fill('statusbadge')
-    assert.equal(await cards.count(), 1)
+    await chip(data).focus()
+    await page.keyboard.press('Enter')
+    const count = ITEMS.filter(({ doc }) => doc.group === 'data').length
+    await page.waitForFunction(([selector, count]) => document.querySelectorAll(selector).length === count, [CARD, count])
+    assert.deepEqual(await chips(page).evaluateAll((all) => all.filter((chip) => chip.ariaPressed === 'true').map((chip) => chip.textContent)), [data])
+    // The number of items is read out, not shown.
+    assert.match(await page.locator('main [role=status]').first().textContent(), new RegExp(`\\b${count}\\b`))
     await cards.locator('.preview *').first().waitFor()
-    await search.fill('zzzz')
-    assert.equal(await cards.count(), 0)
     assert.deepEqual(await axeViolations(page), [])
-    await page.locator('main h2 ~ div button').click()
+    await chip(all).click()
+    await cards.nth(ITEMS.length - 1).waitFor()
     assert.equal(await cards.count(), ITEMS.length)
-    await page.setViewportSize({ width: 320, height: 640 })
-    assert.equal(await scrollsSideways(page), false)
+    for (const width of [320, 360, 768, 1024]) {
+      await page.setViewportSize({ width, height: 640 })
+      assert.equal(await scrollsSideways(page), false, `${width}px`)
+    }
   })
 }
 
@@ -32,12 +41,26 @@ test('every kind has a list with its items, and the preview of a card takes no f
   const page = await openPage(t, '/en/library')
   for (const { kind, items } of byKind()) {
     await page.goto(`${url}/en/library/${kind}`, { waitUntil: 'networkidle' })
-    const links = await page.locator('main section li a[href^="/en/library/"]').evaluateAll((elements) => elements.map((element) => element.getAttribute('href')))
+    const links = await page.locator(`${CARD} > div > a[href^="/en/library/"]`).evaluateAll((elements) => elements.map((element) => element.getAttribute('href')))
     assert.deepEqual(links.sort(), items.map((item) => `/en${itemPath(item)}`).sort())
     assert.deepEqual(await axeViolations(page), [], kind)
-    await page.locator('main :is(input[type=search], select)').last().focus()
+    await page.locator('main :is([role=group][aria-label=Topic] button, nav[aria-label=Breadcrumbs] a)').last().focus()
     await page.keyboard.press('Tab')
-    assert.equal(await page.evaluate(() => document.activeElement.closest('[inert]') === null && document.activeElement.matches('main section li a')), true, kind)
+    assert.equal(await page.evaluate((selector) => document.activeElement.closest('[inert]') === null && document.activeElement.matches(`${selector} > div > a`), CARD), true, kind)
+  }
+})
+
+test('every card shows its item once it is near, inside a tile of one height', async (t) => {
+  const page = await openPage(t, '/en/library')
+  const cards = page.locator(CARD)
+  for (const card of await cards.all()) {
+    const name = await card.locator('> div > a').textContent()
+    await card.scrollIntoViewIfNeeded()
+    const shown = card.locator('[inert] :is(.preview > *, [lang] > *, iframe)').first()
+    await shown.waitFor()
+    const [tile, content] = [await card.locator('> [inert]').boundingBox(), await shown.boundingBox()]
+    assert.equal(tile.height, 248, name)
+    assert.ok(content.height > 10 && content.y >= tile.y && content.x >= tile.x, `${name}: ${JSON.stringify(content)}`)
   }
 })
 

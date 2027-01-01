@@ -7,7 +7,7 @@ const BACK = `{ id: 'r1', version: 1, at: '23 Dec 14:08', author: ${AGENT}, summ
 export const doc = {
   name: 'ReviewTrail',
   kind: 'component',
-  group: 'agents',
+  group: 'ai',
   status: 'experimental',
   delivery: 'package',
   description: 'The versions of one piece of work, who decided on each, and why one was sent back. The reason stands between the version it is about and the one that answers it.',

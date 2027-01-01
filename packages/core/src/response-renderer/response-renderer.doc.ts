@@ -5,7 +5,7 @@ const TEXT = "{ id: 'a', type: 'text', text: 'Three of the 14 open orders have n
 export const doc = {
   name: 'ResponseRenderer',
   kind: 'component',
-  group: 'agents',
+  group: 'ai',
   status: 'experimental',
   delivery: 'package',
   description: 'The answer of an agent, also while it still arrives. It takes blocks of text, code, quotes and artifacts, and never a string of HTML.',

@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'KpiTile',
   kind: 'primitive',
-  group: 'cards',
+  group: 'data',
   status: 'stable',
   delivery: 'package',
   description: 'One number that matters, and how it changed.',

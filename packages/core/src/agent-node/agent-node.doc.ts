@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'AgentNode',
   kind: 'component',
-  group: 'fabric',
+  group: 'ai',
   status: 'stable',
   delivery: 'package',
   description: 'An agent or a step as a box: a name, a second line and a dot for its state.',

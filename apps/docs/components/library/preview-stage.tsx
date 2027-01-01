@@ -11,26 +11,36 @@ import { TemplateFrame } from '@/components/template-frame'
 import { type Playground, playgroundCode, type Value } from '@/lib/playground-code'
 import type { Frame } from '@/lib/resources'
 import { usePageTheme } from '@/lib/use-theme'
+import { media } from '../../lib/breakpoints.stylex.ts'
 
 type Theme = 'dark' | 'light'
 type Width = '360' | '768' | 'full'
 
+const ROOMY = '@media (min-width: 1024px) and (pointer: fine)'
+
 const styles = stylex.create({
   panel: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--os-space-4)' },
-  toolbar: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--os-space-2)' },
+  toolbar: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 'var(--os-space-2)',
+    // Up, onto the line of the tabs.
+    marginTop: { default: null, [ROOMY]: 'calc(-1 * (var(--os-control) + var(--os-space-4)))' },
+    marginInlineStart: { default: null, [ROOMY]: 'auto' },
+    alignSelf: 'start',
+  },
   area: {
     marginInline: 'auto',
     width: '100%',
-    borderWidth: 'var(--os-stroke)',
-    borderStyle: 'solid',
-    borderColor: 'var(--os-border)',
-    borderRadius: 'var(--os-radius)',
-    backgroundColor: 'var(--os-bg)',
+    borderRadius: 'var(--os-radius-lg)',
+    backgroundColor: 'var(--os-tile)',
     color: 'var(--os-text)',
   },
-  live: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignContent: 'center', minHeight: '240px', padding: 'var(--os-space-6)' },
+  live: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignContent: 'center', minHeight: '360px', padding: { default: '20px', [media.tablet]: 'var(--os-space-12)' } },
+  framed: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'center', padding: { default: 0, [media.tablet]: '20px' } },
   centered: { justifyContent: 'center' },
-  360: { maxWidth: '360px' },
+  360: { maxWidth: '360px', padding: '20px' },
   768: { maxWidth: '768px' },
   full: { maxWidth: null },
 })
@@ -63,7 +73,7 @@ export function PreviewStage({ title, code, example, playground, Preview, src, f
         {src && <ButtonLink href={src} target="_blank">{t('open')}</ButtonLink>}
       </div>
       {src !== undefined
-        ? <TemplateFrame src={src} title={title} size={frame.size} theme={theme} maxWidth={width === 'full' ? undefined : Number(width)} />
+        ? <div {...stylex.props(styles.area, styles.framed)}><TemplateFrame src={src} title={title} size={frame.size} theme={theme} maxWidth={width === 'full' ? undefined : Number(width)} /></div>
         : (
           // A dialog or a toast of the example opens over the page, so it has the theme of the page.
           <div role="group" aria-label={title} lang={playground && 'en'} data-theme={own} data-preview={example} data-playground={playground ? '' : undefined} {...stylex.props(styles.area, styles.live, styles[width])}>

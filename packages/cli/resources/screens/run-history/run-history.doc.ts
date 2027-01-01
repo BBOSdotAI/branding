@@ -3,7 +3,7 @@ import type { ResourceDoc } from '../../../../core/src/doc-types.ts'
 export const doc = {
   name: 'Run history',
   kind: 'screen',
-  group: 'agents',
+  group: 'ai',
   status: 'stable',
   delivery: 'copy',
   description: 'Run history: the runs of your agents, filtered by status, with loading, error and empty states.',

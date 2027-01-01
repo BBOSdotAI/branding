@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'Button',
   kind: 'primitive',
-  group: 'buttons',
+  group: 'actions',
   status: 'stable',
   delivery: 'package',
   description: 'An action the person can take.',

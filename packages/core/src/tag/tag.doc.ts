@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'Tag',
   kind: 'primitive',
-  group: 'badges',
+  group: 'feedback',
   status: 'stable',
   delivery: 'package',
   description: 'A neutral label, such as a project, a team or a version. It also marks what is overdue.',

@@ -96,6 +96,7 @@
   },
   "docs": {
     "nav": "Các trang tài liệu",
+    "all": "Tất cả các trang",
     "groups": {
       "introduction": "Giới thiệu",
       "getting-started": "Bắt đầu",
@@ -265,16 +266,8 @@
     "nav": "Thư viện",
     "all": "Tất cả",
     "breadcrumbs": "Đường dẫn",
-    "search": "Tìm trong thư viện",
     "count": "{count} mục",
-    "none": "Không tìm thấy",
-    "noneText": "Không có mục nào khớp với “{query}”. Hãy thử từ khác.",
-    "noneFilters": "Không có mục nào khớp với bộ lọc này.",
-    "clear": "Xem tất cả",
-    "kind": "Loại",
-    "allKinds": "Mọi loại",
     "topic": "Chủ đề",
-    "allTopics": "Mọi chủ đề",
     "kinds": {
       "primitive": {
         "title": "Primitive",
@@ -313,58 +306,14 @@
       }
     },
     "groups": {
-      "logo": {
-        "title": "Logo",
-        "description": "Cầu chấm và chữ 88OS."
-      },
-      "patterns": {
-        "title": "Họa tiết",
-        "description": "Sáu họa tiết pixel cho ảnh bìa, slide và đầu mục."
-      },
-      "motion": {
-        "title": "Chuyển động",
-        "description": "Hiệu ứng hạt và chuyển động cho trang tiếp thị."
-      },
-      "buttons": {
-        "title": "Nút",
-        "description": "Những việc người dùng có thể làm."
-      },
-      "forms": {
-        "title": "Biểu mẫu",
-        "description": "Nhập và chọn dữ liệu."
-      },
-      "badges": {
-        "title": "Nhãn",
-        "description": "Trạng thái, mức ưu tiên, quá hạn và nhãn phân loại."
-      },
-      "cards": {
-        "title": "Thẻ",
-        "description": "Công việc, KPI và khối nội dung."
-      },
-      "data": {
-        "title": "Dữ liệu",
-        "description": "Bảng, danh sách, bảng kanban và biểu đồ."
-      },
-      "overlays": {
-        "title": "Lớp phủ",
-        "description": "Hộp thoại, thông báo nhanh và bảng lệnh."
-      },
-      "navigation": {
-        "title": "Điều hướng",
-        "description": "Thanh trên cùng, tab và thanh ứng dụng."
-      },
-      "fabric": {
-        "title": "Fabric",
-        "description": "Khối agent và sơ đồ quy trình, phần chỉ 88OS có."
-      },
-      "agents": {
-        "title": "Agent",
-        "description": "Agent, tiến độ, lượt chạy lỗi, yêu cầu duyệt, máy tính đám mây và file agent làm ra."
-      },
-      "states": {
-        "title": "Trạng thái",
-        "description": "Trống, đang tải, lỗi và trạng thái của agent."
-      }
+      "actions": "Thao tác",
+      "forms": "Biểu mẫu",
+      "navigation": "Điều hướng",
+      "overlays": "Lớp phủ",
+      "data": "Dữ liệu",
+      "feedback": "Phản hồi",
+      "ai": "AI",
+      "brand": "Thương hiệu"
     },
     "status": {
       "stable": "Ổn định",

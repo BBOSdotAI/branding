@@ -7,7 +7,7 @@ const PUBLISH = "{ kind: 'agent', name: 'Publish Agent' }"
 export const doc = {
   name: 'RunTimeline',
   kind: 'component',
-  group: 'agents',
+  group: 'ai',
   status: 'experimental',
   delivery: 'package',
   description: 'What the agents did in a run, step by step, and where it stands now. A step that waits for a person stands out more than one that runs.',

@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'Avatar',
   kind: 'primitive',
-  group: 'badges',
+  group: 'feedback',
   status: 'experimental',
   delivery: 'package',
   description: 'A person or an agent as a small picture, or as initials when there is none. A person is round, an agent is square.',

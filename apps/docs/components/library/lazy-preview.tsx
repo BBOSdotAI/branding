@@ -2,27 +2,27 @@
 
 import * as stylex from '@stylexjs/stylex'
 import { type ComponentType, useEffect, useRef, useState } from 'react'
+import { OPEN_POPUPS } from '@/components/library/open-popups'
 import { TemplateFrame } from '@/components/template-frame'
 import { PREVIEWS } from '@/generated/previews'
 
-/** What a card shows: an example of a component, or a page of its own at the size it is made for. */
-export type CardPreview = { slug: string, example: string } | { src: string, size: { width: number, height: number } }
+/** What a card shows: an example of a component, or a page of its own at the size it is made for. hug: as wide as it needs. bleed: wider than the card, which cuts it off. */
+export type CardPreview = { slug: string, example: string, fit?: 'hug' | 'bleed' } | { src: string, size: { width: number, height: number } }
 
 const styles = stylex.create({
   box: {
     display: 'grid',
     gridTemplateColumns: 'minmax(0, 1fr)',
-    alignContent: 'center',
-    height: '176px',
-    padding: 'var(--os-space-4)',
+    alignContent: 'safe center', // of a taller example the top shows
+    height: '248px',
+    padding: '20px',
     overflow: 'hidden',
-    borderBottomWidth: 'var(--os-stroke)',
-    borderBottomStyle: 'solid',
-    borderBottomColor: 'var(--os-border)',
-    backgroundColor: 'var(--os-bg)',
+    borderRadius: 'var(--os-radius-lg)',
+    backgroundColor: 'var(--os-tile)',
   },
-  // Its top shows, not its middle.
-  page: { alignContent: 'start', justifyItems: 'center', padding: 0 },
+  center: { justifyItems: 'center' },
+  example: { justifyContent: 'center' },
+  bleed: { width: '480px' },
 })
 
 /** The real thing, loaded when the card comes near the screen. A picture only: nothing in it takes the keyboard or the pointer. */
@@ -41,13 +41,13 @@ export function LazyPreview({ preview }: { preview: CardPreview }) {
   }, [])
 
   return (
-    <div ref={box} inert {...stylex.props(styles.box, 'src' in preview && styles.page)}>
-      {near && ('src' in preview ? <TemplateFrame src={preview.src} title="" size={preview.size} /> : <Example {...preview} />)}
+    <div ref={box} inert {...stylex.props(styles.box, ('src' in preview || preview.fit === 'hug') && styles.center)}>
+      {near && ('src' in preview ? <TemplateFrame src={preview.src} title="" size={preview.size} /> : OPEN_POPUPS[preview.slug] ? <div lang="en">{OPEN_POPUPS[preview.slug]}</div> : <Example {...preview} />)}
     </div>
   )
 }
 
-function Example({ slug, example }: { slug: string, example: string }) {
+function Example({ slug, example, fit }: Extract<CardPreview, { slug: string }>) {
   const [Shown, setShown] = useState<ComponentType>()
 
   useEffect(() => {
@@ -57,5 +57,5 @@ function Example({ slug, example }: { slug: string, example: string }) {
     return () => { current = false }
   }, [slug, example])
 
-  return <div className="preview">{Shown && <Shown />}</div>
+  return <div className={`preview ${stylex.props(styles.example, fit === 'bleed' && styles.bleed).className}`}>{Shown && <Shown />}</div>
 }

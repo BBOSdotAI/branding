@@ -6,7 +6,7 @@ import { Stack } from '@/components/stack'
 import { pageLocale } from '@/i18n/page-locale'
 import { pageAlternates } from '@/lib/alternates'
 import { libraryCards } from '@/lib/library-cards'
-import { byGroup, byKind, ITEMS, LIBRARY } from '@/lib/resources'
+import { byKind, groupsOf, ITEMS, LIBRARY } from '@/lib/resources'
 
 export const dynamicParams = false
 
@@ -20,17 +20,10 @@ export default async function LibraryPage({ params }: PageProps<'/[locale]/libra
   const locale = await pageLocale(params)
   const section = await getTranslations('sections.library')
   const t = await getTranslations('library')
-  const groups = await Promise.all(byKind().map(async ({ kind, items }) => ({
-    title: t(`kinds.${kind}.title`),
-    description: t(`kinds.${kind}.description`),
-    items: await libraryCards(items, locale),
-  })))
   return (
     <Stack>
       <PageHeader title={section('title')} description={section('description')} />
-      <LibraryBrowser groups={groups}
-        kinds={byKind().map(({ kind }) => ({ value: kind, label: t(`kinds.${kind}.title`) }))}
-        topics={byGroup(ITEMS).map(({ group }) => ({ value: group, label: t(`groups.${group}.title`) }))} />
+      <LibraryBrowser items={libraryCards(byKind().flatMap(({ items }) => items), locale)} topics={groupsOf(ITEMS).map((group) => ({ value: group, label: t(`groups.${group}`) }))} />
     </Stack>
   )
 }

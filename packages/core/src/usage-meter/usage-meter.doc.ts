@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'UsageMeter',
   kind: 'component',
-  group: 'agents',
+  group: 'ai',
   status: 'experimental',
   delivery: 'package',
   description: 'How much of the context of a model is used and by what, how much is left, and what it has cost.',

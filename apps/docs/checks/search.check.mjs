@@ -7,7 +7,7 @@ import { axeViolations, openPage, scrollsSideways, url } from './site.mjs'
 
 const LOCALES = ['en', 'vi', 'zh']
 // Not every li: a preview can have a list of its own.
-const CARD = 'main section li:has(> div > a[href*="/library/"])'
+const CARD = 'main li:has(> div > a[href*="/library/"])'
 const options = (page) => page.getByRole('dialog').getByRole('option')
 
 test('the index has every item and docs page, and each address answers 200', async () => {
@@ -81,39 +81,48 @@ test('the button of the search is there on a phone, and the header still fits', 
   }
 })
 
-test('the filters of the library are in the address, and a link to the library clears them', async (t) => {
-  const page = await openPage(t, '/en/library?kind=component&group=badges&utm=x')
+test('the topic is in the address, the Back button goes to the one before, and a link to the library clears it', async (t) => {
+  const page = await openPage(t, '/en/library/primitive?group=feedback&utm=x')
   const cards = page.locator(CARD)
   const names = async () => (await cards.locator('a[href^="/en/library/"]').allTextContents()).sort()
-  assert.deepEqual(await names(), ITEMS.filter(({ doc }) => doc.kind === 'component' && doc.group === 'badges').map(({ doc }) => doc.name).sort())
-  await page.getByLabel('Topic').selectOption('')
-  await page.getByLabel('Search the library').pressSequentially('approval', { delay: 5 })
-  assert.equal(await page.getByLabel('Search the library').inputValue(), 'approval')
-  assert.equal(new URL(page.url()).search, '?kind=component&utm=x&q=approval')
-  const found = await names()
-  assert.ok(found.includes('ApprovalCard'))
-  await cards.getByRole('link', { name: 'ApprovalCard' }).click()
-  await page.waitForURL('**/en/library/component/*')
+  const of = (group, kind) => ITEMS.filter(({ doc }) => doc.group === group && (!kind || doc.kind === kind)).map(({ doc }) => doc.name).sort()
+  const pressed = async (name) => assert.equal(await page.getByRole('button', { name, exact: true }).getAttribute('aria-pressed'), 'true', name)
+  const becomes = (count) => page.waitForFunction(([selector, count]) => document.querySelectorAll(selector).length === count, [CARD, count])
+  assert.deepEqual(await names(), of('feedback', 'primitive'))
+  await pressed('Feedback')
+  await page.getByRole('button', { name: 'Forms', exact: true }).click()
+  await becomes(of('forms', 'primitive').length)
+  assert.equal(new URL(page.url()).search, '?group=forms&utm=x')
+  assert.deepEqual(await names(), of('forms', 'primitive'))
+  await page.goBack()
+  await becomes(of('feedback', 'primitive').length)
+  await pressed('Feedback')
+  await cards.getByRole('link', { name: 'Skeleton' }).click()
+  await page.waitForURL('**/en/library/primitive/skeleton')
   await page.goBack()
   await cards.first().waitFor()
-  assert.deepEqual(await names(), found)
+  assert.deepEqual(await names(), of('feedback', 'primitive'))
+  await page.getByRole('button', { name: 'All items', exact: true }).click()
+  await becomes(ITEMS.filter(({ doc }) => doc.kind === 'primitive').length)
+  assert.equal(new URL(page.url()).search, '?utm=x')
+  await page.goto(`${url}/en/library?group=ai`, { waitUntil: 'networkidle' })
+  assert.deepEqual(await names(), of('ai'))
   await page.getByRole('link', { name: 'All items' }).click()
   await page.waitForURL('**/en/library')
-  await cards.nth(ITEMS.length - 1).waitFor()
-  assert.equal(await cards.count(), ITEMS.length)
-  assert.equal(await page.getByLabel('Kind').inputValue(), '')
+  await becomes(ITEMS.length)
+  await pressed('All items')
 })
 
-test('filters that fit nothing say so, and unknown ones are left out', async (t) => {
-  const page = await openPage(t, '/en/library?kind=screen&group=logo')
-  await page.getByText('No item fits these filters.').waitFor()
-  assert.deepEqual(await axeViolations(page), [])
-  await page.getByRole('button', { name: 'Show everything' }).click()
+test('unknown topics and the filters from before are left out', async (t) => {
+  const page = await openPage(t, '/en/library?kind=screen&q=zzzz&group=agents')
   const cards = page.locator(CARD)
   assert.equal(await cards.count(), ITEMS.length)
-  assert.equal(new URL(page.url()).search, '')
-  await page.goto(`${url}/en/library?kind=nope&group=nope`, { waitUntil: 'networkidle' })
-  assert.equal(await cards.count(), ITEMS.length)
+  assert.equal(await page.getByRole('button', { name: 'All items', exact: true }).getAttribute('aria-pressed'), 'true')
+  assert.deepEqual(await axeViolations(page), [])
+  // A topic of the library that this kind does not have.
+  await page.goto(`${url}/en/library/primitive?group=ai`, { waitUntil: 'networkidle' })
+  assert.equal(await cards.count(), ITEMS.filter(({ doc }) => doc.kind === 'primitive').length)
+  assert.equal(await page.getByRole('button', { name: 'All items', exact: true }).getAttribute('aria-pressed'), 'true')
 })
 
 test('without JavaScript the library is a whole list', async () => {

@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'TaskCard',
   kind: 'component',
-  group: 'cards',
+  group: 'data',
   status: 'stable',
   delivery: 'package',
   description: 'One task: ID, title, owner, priority, due date and status. The child is the title as a link, and it covers the card.',

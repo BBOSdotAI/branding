@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'CloudComputerCard',
   kind: 'component',
-  group: 'cards',
+  group: 'ai',
   status: 'stable',
   delivery: 'package',
   description: 'How much of one machine is in use: CPU, memory and storage.',

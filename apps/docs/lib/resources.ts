@@ -10,7 +10,7 @@ export type Item = { slug: string, doc: ResourceDoc, entry?: ComponentEntry }
 
 /** In the order of the lists and the side column. */
 const KINDS: Kind[] = ['primitive', 'component', 'block', 'screen', 'template', 'illustration', 'motion']
-const GROUPS: ResourceDoc['group'][] = ['logo', 'patterns', 'motion', 'buttons', 'forms', 'badges', 'cards', 'data', 'overlays', 'navigation', 'fabric', 'agents', 'states']
+const GROUPS: ResourceDoc['group'][] = ['actions', 'forms', 'navigation', 'overlays', 'data', 'feedback', 'ai', 'brand']
 
 export const ITEMS: Item[] = [
   ...COMPONENTS.map((entry) => ({ slug: entry.slug, doc: entry.en, entry })).sort((a, b) => a.doc.name.localeCompare(b.doc.name)),
@@ -32,8 +32,8 @@ export const byKind = () => KINDS.map((kind) => ({ kind, items: ITEMS.filter(({ 
 /** A longer list than this is easier to read by topic. */
 export const isLong = (items: Item[]) => items.length > 10
 
-/** The same items by topic. */
-export const byGroup = (items: Item[]) => GROUPS.map((group) => ({ group, items: items.filter(({ doc }) => doc.group === group) })).filter(({ items }) => items.length)
+/** The topics that have one of the items. */
+export const groupsOf = (items: Item[]) => GROUPS.filter((group) => items.some(({ doc }) => doc.group === group))
 
 /** Name and description in the language of the page, or else in English. */
 export function itemText({ slug, doc, entry }: Item, locale: Locale): { name: string, description: string, englishOnly: boolean } {

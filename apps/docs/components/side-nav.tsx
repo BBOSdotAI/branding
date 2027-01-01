@@ -9,8 +9,9 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { media } from '../lib/breakpoints.stylex.ts'
 
 type NavLink = { href: string, title: string }
-/** With an href the title is a link too. A list can have a title of its own. */
-export type NavGroup = { title: string, href?: string, lists: { title?: string, links: NavLink[] }[] }
+/** section: also current on the pages under its address. pages: they show while the reader is on one of them. */
+type NavRow = NavLink & { count?: number, section?: boolean, pages?: NavLink[] }
+export type NavGroup = { title: string, rows: NavRow[] }
 
 const styles = stylex.create({
   wrapper: { paddingTop: { default: 'var(--os-space-4)', [media.desktop]: 0 } },
@@ -34,15 +35,15 @@ const styles = stylex.create({
     overflowWrap: 'anywhere',
   },
   open: { display: 'grid' },
-  title: { paddingInline: 'var(--os-space-2)', paddingBottom: 'var(--os-space-2)' },
-  subtitle: { paddingInline: 'var(--os-space-2)', paddingTop: 'var(--os-space-4)', fontSize: 'var(--os-size-small)' },
-  strong: { fontWeight: 600, color: 'var(--os-text)' },
+  title: { paddingInline: '12px', paddingBottom: 'var(--os-space-2)', fontSize: 'var(--os-size-ui)', fontWeight: 500 },
   list: { margin: 0, padding: 0, listStyleType: 'none' },
   link: {
     display: 'flex',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 'var(--os-space-2)',
     minHeight: 'var(--os-control)',
-    paddingInline: 'var(--os-space-2)',
+    paddingInline: '12px',
     borderRadius: 'var(--os-radius-sm)',
     color: { default: 'var(--os-muted)', ':hover': 'var(--os-text)', '[aria-current]': 'var(--os-text)' },
     backgroundColor: { default: 'transparent', '[aria-current]': 'var(--os-surface-raised)' },
@@ -50,6 +51,8 @@ const styles = stylex.create({
     textDecoration: 'none',
     outlineOffset: { default: null, ':focus-visible': '-2px' },
   },
+  here: { color: 'var(--os-text)' },
+  pages: { paddingInlineStart: '12px' },
 })
 
 /** A column on a wide screen, and a list behind a button on a narrow one. */
@@ -57,10 +60,17 @@ export function SideNav({ label, groups }: { label: string, groups: NavGroup[] }
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const nav = useRef<HTMLElement>(null)
+  const isIn = (pages?: NavLink[]) => !!pages?.some(({ href }) => href === pathname)
 
-  const link = ({ href, title }: NavLink, strong = false) => (
-    <Link href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)} {...stylex.props(styles.link, strong && styles.strong)}>{title}</Link>
-  )
+  const link = ({ href, title, count, section, pages }: NavRow) => {
+    const here = pathname === href ? 'page' : !!section && pathname.startsWith(`${href}/`)
+    return (
+      <Link href={href} aria-current={(!pages && here) || undefined} onClick={() => setOpen(false)} {...stylex.props(styles.link, isIn(pages) && styles.here)}>
+        {title}
+        {count !== undefined && <span {...stylex.props(shared.muted)}>{count}</span>}
+      </Link>
+    )
+  }
 
   useEffect(() => {
     setOpen(false) // also for the browser's Back button
@@ -75,17 +85,17 @@ export function SideNav({ label, groups }: { label: string, groups: NavGroup[] }
         <ChevronDown size={16} aria-hidden {...stylex.props(styles.chevron, open && styles.turned)} />
       </Button>
       <nav ref={nav} id="side-nav" aria-label={label} {...stylex.props(styles.nav, open && styles.open)}>
-        {groups.map(({ title, href, lists }) => (
+        {groups.map(({ title, rows }) => (
           <div key={title}>
-            {href ? link({ href, title }, true) : <p {...stylex.props(shared.eyebrow, styles.title)}>{title}</p>}
-            {lists.map((list, index) => (
-              <div key={list.title ?? index}>
-                {list.title && <p {...stylex.props(shared.muted, styles.subtitle)}>{list.title}</p>}
-                <ul {...stylex.props(styles.list)}>
-                  {list.links.map((entry) => <li key={entry.href}>{link(entry)}</li>)}
-                </ul>
-              </div>
-            ))}
+            <p {...stylex.props(styles.title)}>{title}</p>
+            <ul {...stylex.props(styles.list)}>
+              {rows.map((row) => (
+                <li key={row.href}>
+                  {link(row)}
+                  {isIn(row.pages) && <ul {...stylex.props(styles.list, styles.pages)}>{row.pages!.map((page) => <li key={page.href}>{link(page)}</li>)}</ul>}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </nav>

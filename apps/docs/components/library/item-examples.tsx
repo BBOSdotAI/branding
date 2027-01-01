@@ -12,10 +12,8 @@ const styles = stylex.create({
   title: { margin: 0, fontSize: 'var(--os-size-body)', fontWeight: 600 },
   preview: {
     padding: { default: 'var(--os-space-4)', [media.tablet]: 'var(--os-space-8)' },
-    borderWidth: 'var(--os-stroke)',
-    borderStyle: 'solid',
-    borderColor: 'var(--os-border)',
-    borderRadius: 'var(--os-radius)',
+    borderRadius: 'var(--os-radius-lg)',
+    backgroundColor: 'var(--os-tile)',
   },
 })
 

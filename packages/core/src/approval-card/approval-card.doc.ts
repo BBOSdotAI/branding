@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'ApprovalCard',
   kind: 'component',
-  group: 'cards',
+  group: 'ai',
   status: 'stable',
   delivery: 'package',
   description: 'An agent asks a person before it acts. The card shows what will happen, who asks, the permission it needs and when it expires, and sends one decision.',

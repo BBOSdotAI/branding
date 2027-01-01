@@ -8,7 +8,7 @@ import { Stack } from '@/components/stack'
 import { pageLocale } from '@/i18n/page-locale'
 import { pageAlternates } from '@/lib/alternates'
 import { libraryCards } from '@/lib/library-cards'
-import { byGroup, byKind, isLong, kindPath, LIBRARY } from '@/lib/resources'
+import { byKind, groupsOf, isLong, kindPath, LIBRARY } from '@/lib/resources'
 
 export const dynamicParams = false
 
@@ -30,20 +30,13 @@ export default async function KindPage({ params }: PageProps<'/[locale]/library/
   const locale = await pageLocale(params)
   const { kind, items } = await findKind(params)
   const t = await getTranslations('library')
-  const groups = isLong(items)
-    ? await Promise.all(byGroup(items).map(async ({ group, items }) => ({
-      title: t(`groups.${group}.title`),
-      description: t(`groups.${group}.description`),
-      items: await libraryCards(items, locale),
-    })))
-    : [{ items: await libraryCards(items, locale) }]
   return (
     <Stack>
       <div>
         <Breadcrumbs links={[{ href: LIBRARY, title: t('nav') }]} />
         <PageHeader title={t(`kinds.${kind}.title`)} description={t(`kinds.${kind}.description`)} />
       </div>
-      <LibraryBrowser groups={groups} topics={isLong(items) ? byGroup(items).map(({ group }) => ({ value: group, label: t(`groups.${group}.title`) })) : undefined} />
+      <LibraryBrowser items={libraryCards(items, locale)} topics={isLong(items) ? groupsOf(items).map((group) => ({ value: group, label: t(`groups.${group}`) })) : undefined} />
     </Stack>
   )
 }

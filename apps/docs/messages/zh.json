@@ -96,6 +96,7 @@
   },
   "docs": {
     "nav": "文档页面",
+    "all": "全部页面",
     "groups": {
       "introduction": "介绍",
       "getting-started": "入门",
@@ -265,16 +266,8 @@
     "nav": "资源库",
     "all": "全部",
     "breadcrumbs": "当前位置",
-    "search": "搜索资源库",
     "count": "{count} 项",
-    "none": "没有找到",
-    "noneText": "没有与“{query}”匹配的内容。请换一个词试试。",
-    "noneFilters": "没有符合这些筛选条件的内容。",
-    "clear": "显示全部",
-    "kind": "类型",
-    "allKinds": "全部类型",
     "topic": "主题",
-    "allTopics": "全部主题",
     "kinds": {
       "primitive": {
         "title": "基础组件",
@@ -313,58 +306,14 @@
       }
     },
     "groups": {
-      "logo": {
-        "title": "Logo",
-        "description": "点阵球标志和 88OS 字样。"
-      },
-      "patterns": {
-        "title": "图案",
-        "description": "六种像素图案，用于封面、幻灯片和章节标题。"
-      },
-      "motion": {
-        "title": "动效",
-        "description": "用于营销页面的粒子和动效。"
-      },
-      "buttons": {
-        "title": "按钮",
-        "description": "用户可以执行的操作。"
-      },
-      "forms": {
-        "title": "表单",
-        "description": "输入和选择数据。"
-      },
-      "badges": {
-        "title": "徽章",
-        "description": "状态、优先级、逾期和中性标签。"
-      },
-      "cards": {
-        "title": "卡片",
-        "description": "任务、KPI 和内容块。"
-      },
-      "data": {
-        "title": "数据",
-        "description": "表格、列表、看板和图表。"
-      },
-      "overlays": {
-        "title": "浮层",
-        "description": "对话框、轻提示和命令面板。"
-      },
-      "navigation": {
-        "title": "导航",
-        "description": "顶部栏、标签页和底部导航栏。"
-      },
-      "fabric": {
-        "title": "Fabric",
-        "description": "Agent 节点和工作流图，88OS 独有的部分。"
-      },
-      "agents": {
-        "title": "Agent",
-        "description": "Agent、进度、失败的运行、审批请求、云电脑，以及 Agent 生成的文件。"
-      },
-      "states": {
-        "title": "状态",
-        "description": "空、加载中、错误和 Agent 状态。"
-      }
+      "actions": "操作",
+      "forms": "表单",
+      "navigation": "导航",
+      "overlays": "浮层",
+      "data": "数据",
+      "feedback": "反馈",
+      "ai": "AI",
+      "brand": "品牌"
     },
     "status": {
       "stable": "稳定",

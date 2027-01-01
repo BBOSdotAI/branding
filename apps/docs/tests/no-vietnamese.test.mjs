@@ -7,8 +7,7 @@ test('the docs site has no Vietnamese text outside the typeface sample and the t
   // Not the range À-ỹ: it holds the × of "1080 × 1350".
   const vietnamese = /[ăđĩũơưàáâãèéêìíòóôõùúý\u1ea0-\u1ef9]/i
   const app = new URL('../', import.meta.url)
-  // A typeface sample, and the accents that the search ignores.
-  const allowed = ['components/docs/token-list.tsx', 'lib/search.ts']
+  const allowed = ['components/docs/token-list.tsx']
   const files = ['app', 'components', 'lib'].flatMap((folder) => readdirSync(new URL(`${folder}/`, app), { recursive: true }).map((name) => `${folder}/${name}`.replaceAll('\\', '/')))
     .filter((name) => /\.(css|html|js|md|mjs|ts|tsx)$/.test(name) && !allowed.includes(name))
   files.push('messages/en.json')

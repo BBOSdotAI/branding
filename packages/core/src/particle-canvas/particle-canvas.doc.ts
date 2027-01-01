@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'ParticleCanvas',
   kind: 'motion',
-  group: 'motion',
+  group: 'brand',
   status: 'stable',
   delivery: 'package',
   description: 'The dot field of 88OS, for a hero, a loading state or an empty state. Full width and 200px high unless you set a size.',

@@ -1,6 +1,6 @@
 # Lộ trình 88OS
 
-Cập nhật: 2026-12-31.
+Cập nhật: 2027-01-01.
 
 ## Diện mạo mới, đợt 2
 
@@ -11,12 +11,12 @@ Làm lại phần nhìn trên khung của đợt 1: mặc định đen trắng, 
 | 1 | Token: màu, bo góc, cỡ chữ, bóng, thời gian chuyển động, màu nhấn | ✅ Xong |
 | 2 | Giao diện và chuyển động cho 52 component | ✅ Xong |
 | 3 | Hạt chuyển động: 12 hình, 4 trạng thái | ✅ Xong |
-| 4 | Khung site, nút Theme, Home | ✅ Xong, chờ chủ dự án xem Home |
-| 5 | Library và trang chi tiết | Chưa làm |
+| 4 | Khung site, nút Theme, Home | ✅ Xong |
+| 5 | Library và trang chi tiết: 8 chủ đề, cột bên chung với Docs, ô xem trước lớn | ✅ Xong |
 | 6 | Docs, mục để copy, lời văn | Chưa làm |
 | 7 | Rà soát và bàn giao | Chưa làm |
 
-Tới khi xong bước 6, trang chi tiết của Library và các trang Docs còn cách trình bày cũ.
+Tới khi xong bước 6, các trang Docs còn cách trình bày và lời văn cũ.
 
 ## Nền tảng 88OS, đợt 1
 
@@ -27,7 +27,7 @@ Site thành ba phần: Home, Library, Docs, trên một nền tảng thiết k�
 | 0 | CI cho pull request vào `main` | Đã viết, chưa chạy lần nào: cần một pull request |
 | 1 | Token có nghĩa, theme tối và sáng, theme thử nghiệm trong test | ✅ Xong |
 | 2 | Library: bảy loại mục, trang riêng, xem trước, bảng chỉnh, tìm kiếm Ctrl K, bộ lọc | ✅ Xong |
-| 3 | Khung site, Home, xóa Glass UI | ✅ Xong, chờ chủ dự án xem Home |
+| 3 | Khung site, Home, xóa Glass UI | ✅ Xong |
 | 4 | Docs: 30 trang, 3 ngôn ngữ, `DESIGN.md`, `llms.txt` | ✅ Xong |
 | 5 | 5 primitive và 6 component cho agent, đều là `experimental` | ✅ Xong |
 | 6 | Rà soát chất lượng | ✅ Xong |

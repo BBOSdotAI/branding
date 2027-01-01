@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'AgentCard',
   kind: 'component',
-  group: 'cards',
+  group: 'ai',
   status: 'stable',
   delivery: 'package',
   description: 'An agent in a list: its name, role and state. The number of sides of the shape is the role.',

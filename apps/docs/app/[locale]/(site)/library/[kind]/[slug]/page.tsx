@@ -34,7 +34,7 @@ export default async function ItemPage({ params }: PageProps<'/[locale]/library/
   const item = await readItem(params)
   const { doc, entry, slug } = item
   const t = await getTranslations('library.page')
-  const related = await libraryCards((doc.related ?? []).flatMap((id) => findItem(id) ?? []), locale, true)
+  const related = libraryCards((doc.related ?? []).flatMap((id) => findItem(id) ?? []), locale)
   const command = entry ? t('package') : t('add')
   return (
     <Stack>

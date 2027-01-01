@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'ArtifactRow',
   kind: 'component',
-  group: 'cards',
+  group: 'ai',
   status: 'stable',
   delivery: 'package',
   description: 'A file an agent made: name, author and version. The whole row is one link. Put rows in an ArtifactList.',

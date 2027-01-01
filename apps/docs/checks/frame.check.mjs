@@ -166,6 +166,16 @@ test('side column: always there on a wide screen, behind a button on a narrow on
   const nav = wide.getByRole('navigation', { name: 'Docs pages' })
   assert.equal(await nav.getByRole('link', { name: 'Colors' }).getAttribute('aria-current'), 'page')
   assert.equal(await wide.getByRole('button', { name: 'Docs pages' }).isVisible(), false)
+  // The same column in the library: the kind of an open item is marked, and the docs stay in reach.
+  await nav.getByRole('link', { name: /^Primitives/ }).click()
+  await wide.waitForURL(`${url}/en/library/primitive`)
+  const column = wide.locator('#side-nav')
+  assert.equal(await column.getByRole('link', { name: /^Primitives/ }).getAttribute('aria-current'), 'page')
+  assert.equal(await column.getByRole('link', { name: 'Colors' }).count(), 0)
+  await wide.goto(`${url}/en/library/primitive/button`, { waitUntil: 'networkidle' })
+  assert.deepEqual(await column.locator('[aria-current]').evaluateAll((links) => links.map((link) => [link.getAttribute('href'), link.getAttribute('aria-current')])), [['/en/library/primitive', 'true']])
+  await column.getByRole('link', { name: 'Foundations' }).click()
+  await wide.waitForURL(`${url}/en/docs/foundations/colors`)
 
   const page = await openPage(t, '/en/docs/foundations/colors', NARROW)
   const toggle = page.getByRole('button', { name: 'Docs pages' })

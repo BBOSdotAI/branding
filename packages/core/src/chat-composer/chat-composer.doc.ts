@@ -5,7 +5,7 @@ const PERMISSIONS = "permissions={[{ value: 'read', label: 'Read the shared fold
 export const doc = {
   name: 'ChatComposer',
   kind: 'component',
-  group: 'agents',
+  group: 'ai',
   status: 'experimental',
   delivery: 'package',
   description: 'Where a person gives an agent a task: the text, files, the model, and what the agent may do. Sends once, and stops an answer that runs.',

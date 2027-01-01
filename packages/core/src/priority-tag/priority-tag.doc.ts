@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'PriorityTag',
   kind: 'component',
-  group: 'badges',
+  group: 'feedback',
   status: 'stable',
   delivery: 'package',
   description: 'How much a task matters.',

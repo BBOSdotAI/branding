@@ -3,12 +3,7 @@
 import * as stylex from '@stylexjs/stylex'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-const frame = {
-  borderWidth: 'var(--os-stroke)',
-  borderStyle: 'solid',
-  borderColor: 'var(--os-border)',
-  borderRadius: 'var(--os-radius)',
-} as const
+const frame = { borderWidth: 0, borderRadius: 'var(--os-radius)', boxShadow: 'var(--os-shadow-card)' } as const
 
 const styles = stylex.create({
   screen: { ...frame, display: 'block', width: '100%', height: '720px' },

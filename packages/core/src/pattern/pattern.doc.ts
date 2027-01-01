@@ -3,7 +3,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 export const doc = {
   name: 'Pattern',
   kind: 'illustration',
-  group: 'patterns',
+  group: 'brand',
   status: 'stable',
   delivery: 'package',
   description: 'Six pixel patterns for a cover, a slide or a section divider. Each one has one meaning.',
