@@ -134,11 +134,11 @@
       },
       "foundations/colors": {
         "title": "Colors",
-        "description": "Black, white and grey. Colour is only for status, agent state and priority."
+        "description": "Black, white and grey, one accent that you choose, and the colours of status, agent state and priority."
       },
       "foundations/typography": {
         "title": "Typography",
-        "description": "Three typefaces, what each one is for, the text sizes and how to write numbers."
+        "description": "Two typefaces, what each one is for, the text sizes and how to write numbers."
       },
       "foundations/layout": {
         "title": "Layout",
@@ -146,15 +146,15 @@
       },
       "foundations/shapes": {
         "title": "Shapes",
-        "description": "Corners, borders, icons by meaning, the shapes of agent roles and how to use the logo."
+        "description": "Corners, pills, icons by meaning, the shapes of agent roles and how to use the logo."
       },
       "foundations/elevation": {
         "title": "Elevation",
-        "description": "Depth comes from three background levels and a 1px border, not from shadows."
+        "description": "Depth comes from fills and two light shadows, not from borders."
       },
       "foundations/motion": {
         "title": "Motion",
-        "description": "Motion explains a change and never decorates. You can try the five particle modes."
+        "description": "Times, curves and when to move at all. You can try every shape of the particles."
       },
       "foundations/icons": {
         "title": "Icons",
@@ -190,7 +190,7 @@
       },
       "customization/theming": {
         "title": "Theming",
-        "description": "Change the look with one CSS file: colours, fonts, corners, for a page or a part of it."
+        "description": "Change the look with one CSS file: accent, colours, fonts, corners, for a page or a part of it."
       },
       "customization/styling": {
         "title": "Styling",
@@ -198,7 +198,7 @@
       },
       "customization/extending": {
         "title": "Extending components",
-        "description": "Wrap a component instead of copying it, and what a new one must do."
+        "description": "Wrap a component instead of copying it, build a new one, and draw a shape for the particles."
       },
       "ai/cli": {
         "title": "Command line",
@@ -257,9 +257,8 @@
       "name": "Name"
     },
     "particles": {
-      "title": "Particle modes",
-      "text": "Press a button to change the mode. The table above says when to use which.",
-      "label": "Particle mode"
+      "title": "Try the particles",
+      "text": "Choose a shape and what the agent is doing. Move the pointer over the dots, or press them."
     }
   },
   "library": {

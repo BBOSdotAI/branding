@@ -9,7 +9,7 @@ export default function NotFound() {
   return (
     <Page>
       <PageHeader title={t('title')} description={t('text')} />
-      <ButtonLink render={<Link href="/" />}>{t('home')}</ButtonLink>
+      <ButtonLink variant="primary" render={<Link href="/" />}>{t('home')}</ButtonLink>
     </Page>
   )
 }

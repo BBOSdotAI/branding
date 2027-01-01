@@ -10,11 +10,9 @@ const styles = stylex.create({
     justifyItems: 'start',
     gap: 'var(--os-space-2)',
     marginTop: 'var(--os-space-12)',
-    padding: 'var(--os-space-4)',
-    borderWidth: 'var(--os-stroke)',
-    borderStyle: 'solid',
-    borderColor: 'var(--os-border)',
-    borderRadius: 'var(--os-radius)',
+    padding: 'var(--os-space-6)',
+    backgroundColor: 'var(--os-surface)',
+    boxShadow: 'var(--os-shadow-card)',
   },
   title: { margin: 0, fontSize: 'var(--os-size-body)', fontWeight: 600 },
   buttons: { display: 'flex', flexWrap: 'wrap', gap: 'var(--os-space-2)' },
@@ -24,7 +22,7 @@ const styles = stylex.create({
 export async function ForAi() {
   const t = await getTranslations('docs')
   return (
-    <aside aria-labelledby="for-ai" {...stylex.props(styles.box)}>
+    <aside aria-labelledby="for-ai" {...stylex.props(shared.tile, styles.box)}>
       <h2 id="for-ai" {...stylex.props(styles.title)}>{t('forAi')}</h2>
       <p {...stylex.props(shared.muted)}>{t('forAiText')}</p>
       <div {...stylex.props(styles.buttons)}>

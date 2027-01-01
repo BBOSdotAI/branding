@@ -7,6 +7,8 @@ export const vi: LandingHeroText = {
   title: 'Intelligence in Motion',
   intro: 'Người và AI agent làm việc trong cùng một luồng: yêu cầu, thực hiện, duyệt và báo cáo ở một nơi.',
   start: 'Bắt đầu',
+  pause: 'Dừng chuyển động',
+  play: 'Chạy tiếp',
   pathTitle: 'Một yêu cầu, một đường đi rõ ràng',
   pathText: 'Mọi công việc đi cùng một đường: một người giao việc, agent thực hiện, và quản trị viên duyệt trước khi hoàn thành.',
   workflow: 'Quy trình',

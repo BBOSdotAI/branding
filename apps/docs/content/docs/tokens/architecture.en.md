@@ -2,14 +2,14 @@ A token is a named decision: `--os-bg` is the background of the page, whatever i
 
 ## Names say what a value is for
 
-There is no `grey-500` to choose from. A colour is named after its place or its meaning: `surface`, `muted`, `border-strong`, `status-review`, `danger`. So a theme can turn the page light without a component knowing it.
+There is no `grey-500` to choose from. A colour is named after its place or its meaning: `tile`, `muted`, `border-strong`, `status-review`, `accent`. So a theme can turn the page light, or a project can take a colour, without a component knowing it.
 
 | Group | Names | Used for |
 |---|---|---|
-| Color | `bg`, `surface`, `text`, `border`, `status-…`, `priority-…` | Surfaces, text, lines and the few signals with colour |
+| Color | `bg`, `tile`, `surface`, `text`, `border`, `accent`, `status-…`, `priority-…` | Surfaces, text, lines, the one colour of a project and the few signals |
 | Type | `font-…`, `size-…`, `tracking-…` | Typefaces and text sizes |
-| Size | `space-…`, `radius`, `stroke`, `control`, `touch` | Spacing, corners, lines and the height of controls |
-| Elevation | `shadow-overlay` | The shadow under dialogs and toasts |
+| Size | `space-…`, `radius`, `radius-…`, `stroke`, `control`, `touch` | Spacing, corners, lines and the height of controls |
+| Elevation | `shadow-card`, `shadow-overlay` | The shadow around a card, and around what opens over the page |
 | Layer | `z-…` | What lies over what |
 | Motion | `duration-…`, `ease-…` | How long a change takes, and its curve |
 
@@ -27,7 +27,7 @@ Some tokens change with the device. A control is taller on a touch screen, headi
 
 ## Rules of a look
 
-The file also says what a look may use, such as gradients and shadows. `88os check` reads its limits from there, so a new foundation changes the check together with the values.
+The file also says what a look may use, such as gradients and shadows that are not tokens. `88os check` reads its limits from there, so a new foundation changes the check together with the values.
 
 ## Temporary for now
 

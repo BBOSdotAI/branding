@@ -1,16 +1,16 @@
-<!-- en: f4ec402f -->
+<!-- en: 0e1aac28 -->
 Token là một quyết định có tên: `--os-bg` là nền của trang, dù hôm nay nó màu gì. Thành phần và màn hình dùng tên, còn theme quyết định giá trị.
 
 ## Tên nói giá trị dùng để làm gì
 
-Không có `grey-500` để chọn. Màu được đặt tên theo vị trí hoặc ý nghĩa: `surface`, `muted`, `border-strong`, `status-review`, `danger`. Nhờ vậy theme có thể chuyển trang sang sáng mà không thành phần nào cần biết.
+Không có `grey-500` để chọn. Màu được đặt tên theo vị trí hoặc ý nghĩa: `tile`, `muted`, `border-strong`, `status-review`, `accent`. Nhờ vậy theme có thể chuyển trang sang sáng, hoặc dự án có thể thêm một màu, mà không thành phần nào cần biết.
 
 | Nhóm | Tên | Dùng cho |
 |---|---|---|
-| Màu | `bg`, `surface`, `text`, `border`, `status-…`, `priority-…` | Bề mặt, chữ, đường kẻ và vài tín hiệu có màu |
+| Màu | `bg`, `tile`, `surface`, `text`, `border`, `accent`, `status-…`, `priority-…` | Bề mặt, chữ, đường kẻ, màu riêng của dự án và vài tín hiệu |
 | Chữ | `font-…`, `size-…`, `tracking-…` | Phông chữ và cỡ chữ |
-| Kích thước | `space-…`, `radius`, `stroke`, `control`, `touch` | Khoảng cách, góc bo, đường kẻ và chiều cao của điều khiển |
-| Độ nổi | `shadow-overlay` | Bóng dưới hộp thoại và thông báo |
+| Kích thước | `space-…`, `radius`, `radius-…`, `stroke`, `control`, `touch` | Khoảng cách, góc bo, đường kẻ và chiều cao của điều khiển |
+| Độ nổi | `shadow-card`, `shadow-overlay` | Bóng quanh thẻ, và quanh thứ mở ra trên trang |
 | Lớp | `z-…` | Cái gì nằm trên cái gì |
 | Chuyển động | `duration-…`, `ease-…` | Một thay đổi kéo dài bao lâu, và đường cong của nó |
 
@@ -28,7 +28,7 @@ Một số token đổi theo thiết bị. Điều khiển cao hơn trên màn h
 
 ## Luật của một phong cách
 
-File đó cũng ghi phong cách được dùng gì, như gradient và bóng đổ. `88os check` đọc giới hạn từ đó, nên nền tảng mới đổi luôn cả phần kiểm tra cùng với giá trị.
+File đó cũng ghi phong cách được dùng gì, như gradient và bóng đổ không phải token. `88os check` đọc giới hạn từ đó, nên nền tảng mới đổi luôn cả phần kiểm tra cùng với giá trị.
 
 ## Hiện còn tạm thời
 

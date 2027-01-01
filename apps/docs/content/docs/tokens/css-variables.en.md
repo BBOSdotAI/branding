@@ -3,9 +3,8 @@ Use a variable wherever you would write a value:
 ```css
 .note {
   padding: var(--os-space-4);
-  border: var(--os-stroke) solid var(--os-border);
   border-radius: var(--os-radius);
-  background: var(--os-surface);
+  background: var(--os-tile);
   color: var(--os-muted);
 }
 ```

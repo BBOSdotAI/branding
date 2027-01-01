@@ -134,11 +134,11 @@
       },
       "foundations/colors": {
         "title": "Màu sắc",
-        "description": "Đen, trắng và xám. Màu chỉ dành cho trạng thái công việc, trạng thái agent và mức ưu tiên."
+        "description": "Đen, trắng và xám, một màu nhấn do bạn chọn, và màu của trạng thái công việc, trạng thái agent và mức ưu tiên."
       },
       "foundations/typography": {
         "title": "Kiểu chữ",
-        "description": "Ba bộ chữ, mỗi bộ dùng cho việc gì, cỡ chữ và cách viết số."
+        "description": "Hai bộ chữ, mỗi bộ dùng cho việc gì, cỡ chữ và cách viết số."
       },
       "foundations/layout": {
         "title": "Bố cục",
@@ -146,15 +146,15 @@
       },
       "foundations/shapes": {
         "title": "Hình dạng",
-        "description": "Góc bo, viền, biểu tượng theo nghĩa, hình của vai trò agent và cách dùng logo."
+        "description": "Góc bo, nút bo tròn, biểu tượng theo nghĩa, hình của vai trò agent và cách dùng logo."
       },
       "foundations/elevation": {
         "title": "Lớp và chiều sâu",
-        "description": "Chiều sâu đến từ ba mức nền và viền 1px, không có bóng đổ."
+        "description": "Chiều sâu đến từ màu nền và hai loại bóng nhẹ, không phải từ viền."
       },
       "foundations/motion": {
         "title": "Chuyển động",
-        "description": "Chuyển động giải thích một thay đổi, không để trang trí. Có thể bấm thử năm kiểu hạt."
+        "description": "Thời lượng, đường cong và khi nào mới nên chuyển động. Có thể bấm thử mọi hình của các hạt."
       },
       "foundations/icons": {
         "title": "Biểu tượng",
@@ -190,7 +190,7 @@
       },
       "customization/theming": {
         "title": "Tạo theme",
-        "description": "Đổi giao diện bằng một file CSS: màu, phông chữ, góc bo, cho cả trang hoặc một phần."
+        "description": "Đổi giao diện bằng một file CSS: màu nhấn, màu, phông chữ, góc bo, cho cả trang hoặc một phần."
       },
       "customization/styling": {
         "title": "Kiểu dáng",
@@ -198,7 +198,7 @@
       },
       "customization/extending": {
         "title": "Mở rộng thành phần",
-        "description": "Bọc một thành phần thay vì chép nó, và thành phần mới phải đạt những gì."
+        "description": "Bọc một thành phần thay vì chép nó, dựng thành phần mới, và vẽ một hình cho các hạt."
       },
       "ai/cli": {
         "title": "Dòng lệnh",
@@ -257,9 +257,8 @@
       "name": "Tên"
     },
     "particles": {
-      "title": "Các chế độ hạt",
-      "text": "Bấm một nút để đổi chế độ. Bảng phía trên cho biết khi nào dùng chế độ nào.",
-      "label": "Chế độ hạt"
+      "title": "Thử các hạt",
+      "text": "Chọn một hình và việc agent đang làm. Đưa con trỏ qua các chấm, hoặc nhấn vào chúng."
     }
   },
   "library": {

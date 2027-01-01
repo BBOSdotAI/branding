@@ -1,12 +1,11 @@
-<!-- en: 60f94b4d -->
+<!-- en: 741c2e5b -->
 凡是要写具体数值的地方，都使用变量：
 
 ```css
 .note {
   padding: var(--os-space-4);
-  border: var(--os-stroke) solid var(--os-border);
   border-radius: var(--os-radius);
-  background: var(--os-surface);
+  background: var(--os-tile);
   color: var(--os-muted);
 }
 ```

@@ -1,6 +1,6 @@
 # @88os/core
 
-The React components of the 88OS design system, for people and AI agents. Black, white and grey: colour is only for status, agent state and priority.
+The React components of the 88OS design system, for people and AI agents. Black, white and grey, with one accent that you choose.
 
 Every component with live examples: <https://branding.88os.ai>. All rules and components in one file for an AI: <https://branding.88os.ai/DESIGN.md>.
 
@@ -35,9 +35,9 @@ Each component also has a path of its own, such as `@88os/core/button`.
 
 ## Fonts and theme
 
-The type is Inter, Plus Jakarta Sans and IBM Plex Mono. Your project loads them, under those names or in the variables `--font-inter`, `--font-jakarta` and `--font-plex-mono`.
+The type is Inter and IBM Plex Mono. Your project loads them, under those names or in the variables `--font-inter` and `--font-plex-mono`.
 
-Every value is an `--os-*` CSS variable: set one on `:root` to change it. `@88os/core/tokens.css` holds the variables alone.
+Every value is an `--os-*` CSS variable: set one on `:root` to change it. `--os-accent` and `--os-on-accent` are the one colour of your project. `@88os/core/tokens.css` holds the variables alone.
 
 ## For an agent
 

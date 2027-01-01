@@ -25,7 +25,7 @@
 
 88OS is an operating system for work run by people and AI agents. This repository holds its design system: React components, design tokens, whole screens to start from, and the rules that keep them consistent. It is written for people and for AI agents.
 
-- **Black, white and grey.** Colour is only for status, agent state and priority.
+- **Black, white and grey, with one accent.** You choose it with one variable. Status, agent state and priority have colours of their own.
 - **Built for agent products.** Agent state, approval, run progress and artifacts are components of their own.
 - **One source.** The website, `DESIGN.md`, `llms.txt`, the command line and the MCP server are generated from the same files.
 - **Accessible.** Each component is tested for what a keyboard and a screen reader get.
@@ -61,7 +61,7 @@ export default function Page() {
 }
 ```
 
-The type is Inter, Plus Jakarta Sans and IBM Plex Mono. Your project loads them, under those names or in the variables `--font-inter`, `--font-jakarta` and `--font-plex-mono`. To change the theme, set `--os-*` variables on `:root`.
+The type is Inter and IBM Plex Mono. Your project loads them, under those names or in the variables `--font-inter` and `--font-plex-mono`. To change the look, set `--os-*` variables on `:root`: `--os-accent` is the colour of the buttons and of what is chosen. [Theming](https://branding.88os.ai/docs/customization/theming) has the rest.
 
 ## For AI agents
 
@@ -91,19 +91,16 @@ To add the MCP server to a client:
 
 ## Components
 
-| Group | Components |
+| Topic | Components |
 |---|---|
 | Actions | `Button`, `ButtonLink` |
 | Forms | `Checkbox`, `Field`, `Fieldset`, `Input`, `Radio`, `Select`, `Switch`, `Textarea` |
-| Badges | `AgentStatus`, `Avatar`, `PriorityTag`, `StatusBadge`, `Tag` |
-| Cards | `AgentCard`, `ApprovalCard`, `ArtifactRow`, `Card`, `CloudComputerCard`, `KpiTile`, `TaskCard`, `TaskProgress` |
-| Agents | `ChatComposer`, `ResponseRenderer`, `ReviewTrail`, `RunTimeline`, `ToolCall`, `UsageMeter` |
-| Data | `DenseList`, `KanbanBoard`, `LineChart`, `Table` |
 | Navigation | `AppDock`, `PageHeader`, `Tabs`, `TopBar` |
-| Overlays | `CommandPalette`, `Dialog`, `Menu`, `Popover`, `Toaster`, `Tooltip` |
-| States | `EmptyState`, `Skeleton` |
-| Fabric | `AgentNode`, `Workflow` |
-| Brand and motion | `Logo`, `ParticleCanvas`, `Pattern`, `Reveal`, `SectionTitle` |
+| Overlays | `CommandPalette`, `Dialog`, `Menu`, `Popover`, `Tooltip` |
+| Data | `Card`, `DenseList`, `KanbanBoard`, `KpiTile`, `LineChart`, `Table`, `TaskCard`, `TaskProgress` |
+| Feedback | `Avatar`, `EmptyState`, `PriorityTag`, `Skeleton`, `StatusBadge`, `Tag`, `Toaster` |
+| AI | `AgentCard`, `AgentNode`, `AgentStatus`, `ApprovalCard`, `ArtifactRow`, `ChatComposer`, `CloudComputerCard`, `ResponseRenderer`, `ReviewTrail`, `RunTimeline`, `ToolCall`, `UsageMeter`, `Workflow` |
+| Brand | `Logo`, `ParticleCanvas`, `Pattern`, `Reveal`, `SectionTitle` |
 
 ## Templates
 
@@ -119,7 +116,7 @@ Whole screens that you copy into your project and change.
 | `agent-approval` | Approve or reject what an agent wants to do, with the queue beside it |
 | `run-history` | The runs of your agents, filtered by status, with loading, error and empty states |
 | `telegram-mini-app` | Telegram Mini App: the tasks of one person |
-| `landing-hero` | Landing page: a hero with dots, the path of a request and three cards |
+| `landing-hero` | Landing page: a hero with particles, the path of a request and three cards |
 | `social-cover` | Cover for a social post, 1080 × 1350 |
 | `pitch-slide` | One slide, 1920 × 1080 |
 

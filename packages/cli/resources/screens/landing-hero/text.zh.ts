@@ -7,6 +7,8 @@ export const zh: LandingHeroText = {
   title: 'Intelligence in Motion',
   intro: '人和 AI Agent 共用一套工作流程：请求、执行、批准和报告都在一处。',
   start: '开始使用',
+  pause: '暂停动效',
+  play: '继续播放',
   pathTitle: '一个请求，一条清晰的路径',
   pathText: '每个任务都走同一条路径：由人分配，由 Agent 执行，管理员批准后才算完成。',
   workflow: '工作流',

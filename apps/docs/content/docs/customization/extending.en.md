@@ -44,13 +44,40 @@ Take the props of the component and pass them on, so that the wrapper can do wha
 
 When nothing fits, build it from the variables. It belongs to the system when:
 
-- every colour, corner, font and duration is a variable;
+- every colour, corner, shadow, font and duration is a variable;
 - it works with the keyboard, and the focus is visible;
 - it says its state in words;
 - it has its loading, empty and error states;
 - it fits at 320px wide, and in both themes.
 
 An agent should ask before it does this: [Agent instructions](/docs/ai/agent-instructions) tells it so.
+
+## Draw a shape for the particles
+
+`ParticleCanvas` takes a function in place of the name of a shape. It is called for each dot, and says where the dot is at that moment:
+
+```tsx components/ripple.tsx
+'use client'
+
+import { ParticleCanvas } from '@88os/core'
+
+const COLUMNS = 60
+
+function ripple(index: number, count: number, time: number) {
+  const x = ((index % COLUMNS) / (COLUMNS - 1)) * 2 - 1
+  const z = (Math.floor(index / COLUMNS) / (count / COLUMNS)) * 2 - 1
+  return { x, y: z * 0.4 + Math.sin(Math.hypot(x, z) * 8 - time * 2) * 0.1, z }
+}
+
+export function Ripple({ paused }: { paused: boolean }) {
+  return <ParticleCanvas shape={ripple} count={1800} paused={paused} />
+}
+```
+
+- `x` goes from -1 on the left to 1 on the right, `y` from -1 at the top to 1 at the bottom, and `z` from -1, far away, to 1, near. `time` is in seconds.
+- Put the dots in even rows, as here. At random places they clump.
+- Keep the function outside the component, so that it stays the same one.
+- The colour, the pointer and reduced motion are taken care of. The button that sets `paused` is yours.
 
 ## Give it back
 

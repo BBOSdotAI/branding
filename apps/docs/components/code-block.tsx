@@ -1,16 +1,12 @@
 import * as stylex from '@stylexjs/stylex'
 import { CopyButton } from '@/components/copy-button'
+import { shared } from '@/components/shared-styles'
 
 const styles = stylex.create({
   figure: {
     minWidth: 0,
     width: '100%',
     margin: 0,
-    borderWidth: 'var(--os-stroke)',
-    borderStyle: 'solid',
-    borderColor: 'transparent', // forced colours drop the fill and draw this
-    borderRadius: 'var(--os-radius)',
-    backgroundColor: 'var(--os-tile)',
   },
   caption: {
     display: 'flex',
@@ -41,7 +37,7 @@ const styles = stylex.create({
 /** lang: of the text. Code is English on every page. */
 export function CodeBlock({ text, label, name, lang = 'en' }: { text: string, label: string, name: string, lang?: string }) {
   return (
-    <figure {...stylex.props(styles.figure)}>
+    <figure {...stylex.props(shared.tile, styles.figure)}>
       <figcaption {...stylex.props(styles.caption)}>
         <span {...stylex.props(styles.label)}>{label}</span>
         <CopyButton text={text} name={name} />

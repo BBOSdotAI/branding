@@ -1,4 +1,7 @@
-import { ButtonLink, Card, Logo, ParticleCanvas, Reveal, TopBar, Workflow } from '@88os/core'
+'use client'
+
+import { Button, ButtonLink, Card, Logo, ParticleCanvas, Reveal, TopBar, Workflow } from '@88os/core'
+import { useState } from 'react'
 import './landing-hero.css'
 
 const english = {
@@ -8,6 +11,8 @@ const english = {
   title: 'Intelligence in Motion',
   intro: 'People and AI agents share one flow of work: requests, work, approval and reports in one place.',
   start: 'Get started',
+  pause: 'Pause motion',
+  play: 'Play motion',
   pathTitle: 'One request, one clear path',
   pathText: 'Every task takes the same path: a person assigns it, agents do the work, and an admin approves it before it is completed.',
   workflow: 'Workflow',
@@ -31,6 +36,7 @@ const english = {
 export type LandingHeroText = typeof english
 
 export default function LandingHero({ text = english }: { text?: LandingHeroText }) {
+  const [paused, setPaused] = useState(false)
   return (
     <>
       <TopBar className="landing-wide" brand={{ label: <Logo />, href: '#top' }}>
@@ -42,13 +48,14 @@ export default function LandingHero({ text = english }: { text?: LandingHeroText
       <main className="landing-wide">
         <div className="landing-hero">
           {/* First in the page, so that the words are painted over it. On a narrow screen it moves below them. */}
-          <ParticleCanvas className="landing-dots" mode="wave" />
+          <ParticleCanvas className="landing-dots" shape="sphere" paused={paused} />
           <Reveal className="landing-words">
             <p className="landing-eyebrow">{text.eyebrow}</p>
             <h1>{text.title}</h1>
             <p className="landing-muted">{text.intro}</p>
             <div><ButtonLink variant="primary" href="#start">{text.start}</ButtonLink></div>
           </Reveal>
+          <Button className="landing-pause" variant="ghost" onClick={() => setPaused(!paused)}>{paused ? text.play : text.pause}</Button>
         </div>
 
         <section className="landing-section" id="how">

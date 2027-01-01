@@ -10,14 +10,11 @@ const styles = stylex.create({
   link: {
     display: 'grid',
     padding: 'var(--os-space-4)',
-    borderWidth: 'var(--os-stroke)',
-    borderStyle: 'solid',
-    borderColor: { default: 'var(--os-border)', ':hover': 'var(--os-border-strong)' },
-    borderRadius: 'var(--os-radius)',
+    fontWeight: 500,
     textDecoration: 'none',
   },
   next: { gridColumn: { default: null, [media.tablet]: '2' }, textAlign: 'end' },
-  label: { fontSize: 'var(--os-size-small)' },
+  label: { fontSize: 'var(--os-size-small)', fontWeight: 400 },
 })
 
 /** The pages before and after this one, in the order of the sidebar. */
@@ -27,7 +24,7 @@ export function PageSteps({ path }: { path: DocPath }) {
   return (
     <nav aria-label={t('steps')} {...stylex.props(styles.nav)}>
       {([['previous', DOC_PAGES[index - 1]], ['next', DOC_PAGES[index + 1]]] as const).map(([step, page]) => page && (
-        <Link key={step} href={docHref(page.path)} {...stylex.props(styles.link, step === 'next' && styles.next)}>
+        <Link key={step} href={docHref(page.path)} {...stylex.props(shared.tile, shared.linkTile, styles.link, step === 'next' && styles.next)}>
           <span {...stylex.props(shared.muted, styles.label)}>{t(step)}</span>
           {t(`pages.${page.path}.title`)}
         </Link>

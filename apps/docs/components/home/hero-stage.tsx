@@ -1,17 +1,15 @@
 'use client'
 
-import { Button, ParticleCanvas, type ParticleShape, type ParticleState } from '@88os/core'
+import { Button, ParticleCanvas, type ParticleState } from '@88os/core'
 import * as stylex from '@stylexjs/stylex'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
 import { ChoiceButtons } from '@/components/library/choice-buttons'
+import { type Shape, SHAPES, STATES } from '@/lib/particle-looks'
 import { media } from '../../lib/breakpoints.stylex.ts'
 import { usePaused } from './motion-pause.tsx'
 import { useHomeMotion } from './use-home-motion.ts'
-
-const SHAPES = ['sphere', 'ring', 'wave', 'galaxy', 'helix', 'cube', 'matrix', 'field', 'dither', 'orbital', 'radial', 'cluster'] as const satisfies ParticleShape[]
-const STATES: ParticleState[] = ['idle', 'listening', 'thinking', 'speaking']
 
 const styles = stylex.create({
   stage: { paddingTop: 'var(--os-space-2)' },
@@ -27,7 +25,7 @@ const styles = stylex.create({
 /** The dots of the brand, to play with. */
 export function HeroStage() {
   const t = useTranslations('home.stage')
-  const [shape, setShape] = useState<(typeof SHAPES)[number]>('sphere')
+  const [shape, setShape] = useState<Shape>('sphere')
   const [state, setState] = useState<ParticleState>('idle')
   const [spread, setSpread] = useState(0)
   const [paused, setPaused] = usePaused()

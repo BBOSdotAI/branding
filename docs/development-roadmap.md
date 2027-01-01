@@ -13,10 +13,8 @@ Làm lại phần nhìn trên khung của đợt 1: mặc định đen trắng, 
 | 3 | Hạt chuyển động: 12 hình, 4 trạng thái | ✅ Xong |
 | 4 | Khung site, nút Theme, Home | ✅ Xong |
 | 5 | Library và trang chi tiết: 8 chủ đề, cột bên chung với Docs, ô xem trước lớn | ✅ Xong |
-| 6 | Docs, mục để copy, lời văn | Chưa làm |
+| 6 | Docs, 11 mục để copy, lời văn ba ngôn ngữ, README | ✅ Xong |
 | 7 | Rà soát và bàn giao | Chưa làm |
-
-Tới khi xong bước 6, các trang Docs còn cách trình bày và lời văn cũ.
 
 ## Nền tảng 88OS, đợt 1
 

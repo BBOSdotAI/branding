@@ -13,7 +13,7 @@ export type SocialCoverText = typeof english
 export default function SocialCover({ text = english }: { text?: SocialCoverText }) {
   return (
     <main className="social-cover">
-      <ParticleCanvas className="social-cover-dots" mode="attract" />
+      <ParticleCanvas className="social-cover-dots" shape="galaxy" />
       <Logo />
       <h1>{text.titleTop}<br />{text.titleBottom}</h1>
       <p>{text.subtitle}</p>

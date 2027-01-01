@@ -134,11 +134,11 @@
       },
       "foundations/colors": {
         "title": "颜色",
-        "description": "黑、白、灰。彩色只用于任务状态、Agent 状态和优先级。"
+        "description": "黑、白、灰，一种由你选择的强调色，以及任务状态、Agent 状态和优先级的颜色。"
       },
       "foundations/typography": {
         "title": "文字排版",
-        "description": "三种字体各自的用途、字号，以及数字的写法。"
+        "description": "两种字体各自的用途、字号，以及数字的写法。"
       },
       "foundations/layout": {
         "title": "布局",
@@ -146,15 +146,15 @@
       },
       "foundations/shapes": {
         "title": "形状",
-        "description": "圆角、边框、按含义选用的图标、Agent 角色的形状，以及 Logo 的用法。"
+        "description": "圆角、胶囊形、按含义选用的图标、Agent 角色的形状，以及 Logo 的用法。"
       },
       "foundations/elevation": {
         "title": "层次与深度",
-        "description": "深度来自三级背景和 1px 边框，不用阴影。"
+        "description": "深度来自底色和两种轻微的阴影，而不是边框。"
       },
       "foundations/motion": {
         "title": "动效",
-        "description": "动效用来解释变化，从不用作装饰。五种粒子模式都可以在这里试用。"
+        "description": "时长、曲线，以及什么时候才需要动效。粒子的每种形状都可以在这里试用。"
       },
       "foundations/icons": {
         "title": "图标",
@@ -190,7 +190,7 @@
       },
       "customization/theming": {
         "title": "主题定制",
-        "description": "用一个 CSS 文件改变外观：颜色、字体、圆角，用于整个页面或其中一部分。"
+        "description": "用一个 CSS 文件改变外观：强调色、颜色、字体、圆角，用于整个页面或其中一部分。"
       },
       "customization/styling": {
         "title": "样式",
@@ -198,7 +198,7 @@
       },
       "customization/extending": {
         "title": "扩展组件",
-        "description": "封装组件而不是复制它，以及新组件必须做到什么。"
+        "description": "封装组件而不是复制它，构建新组件，并为粒子绘制形状。"
       },
       "ai/cli": {
         "title": "命令行",
@@ -257,9 +257,8 @@
       "name": "名称"
     },
     "particles": {
-      "title": "粒子模式",
-      "text": "按按钮切换模式。上面的表格说明各模式的适用场景。",
-      "label": "粒子模式"
+      "title": "试用粒子",
+      "text": "选择一个形状和 Agent 正在做的事。把指针移到圆点上，或按下它们。"
     }
   },
   "library": {

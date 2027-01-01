@@ -10,6 +10,7 @@
 - `--os-font-display` is now the text font. A project that wants its own font for headings sets `--os-font-display`; `--font-jakarta` is no longer read.
 - `--os-shadow-overlay` is no longer `none`.
 - Dialog and CommandPalette take their corners from `--os-radius-lg`. A theme that sets `--os-radius` sets that one too.
+- The design text, the guides and the copied screens follow the new look. `landing-hero` has larger type, a sphere of particles and a button that stops it; `social-cover` has a galaxy.
 - `88os check` accepts a pill, `999px` or more, and the new corners up to 20px. It warns about "Plus Jakarta Sans".
 
 What people see in the components. No export, prop or subpath was removed or renamed, and nothing was added to `dependencies`. With reduced motion everything below is at its end at once.

@@ -1,8 +1,8 @@
 # 88OS
 
-## Tổng quan <!-- en: b184c834 -->
+## Tổng quan <!-- en: 9ffc2757 -->
 
-88OS là hệ điều hành cho công việc do người và AI agent cùng làm. Phong cách thông minh, chính xác, điềm tĩnh, có hệ thống và dễ mở rộng: đen và trắng, nét mảnh, nhiều khoảng trống, và một trường chấm làm tín hiệu thương hiệu.
+88OS là hệ điều hành cho công việc do người và AI agent cùng làm. Phong cách gọn, chính xác và điềm tĩnh: đen và trắng, các ô xám, nút bo tròn, nhiều khoảng trống, và một trường chấm làm tín hiệu thương hiệu.
 
 Các bước cho mỗi việc làm giao diện:
 
@@ -11,29 +11,29 @@ Các bước cho mỗi việc làm giao diện:
 3. Chỉ dùng thành phần của `@88os/core` và các biến `--os-*`. Không bao giờ tự đặt ra màu, góc bo, phông chữ hay hiệu ứng mới. Thiếu gì thì hỏi.
 4. Trước khi báo xong, kiểm tra trang chỉ bằng bàn phím và ở bề rộng 320px.
 
-`@88os/core` là thư viện cho React 19, cài bằng `npm install @88os/core`. Ứng dụng nạp style của gói một lần và nạp ba phông chữ; đây là layout gốc của Next.js:
+`@88os/core` là thư viện cho React 19, cài bằng `npm install @88os/core`. Ứng dụng nạp style của gói một lần và nạp hai phông chữ; đây là layout gốc của Next.js:
 
 ```tsx
 import '@88os/core/base.css' // optional: the background, text and focus of the page
 import '@88os/core/styles.css'
-import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import { IBM_Plex_Mono, Inter } from 'next/font/google'
 
 const sans = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-inter' })
-const display = Plus_Jakarta_Sans({ subsets: ['latin', 'vietnamese'], variable: '--font-jakarta' })
 const mono = IBM_Plex_Mono({ subsets: ['latin', 'vietnamese'], weight: '400', variable: '--font-plex-mono' })
-// <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+// <html lang="en" className={`${sans.variable} ${mono.variable}`}>
 ```
 
-Không dùng Next.js thì nạp Inter, Plus Jakarta Sans và IBM Plex Mono bằng liên kết Google Fonts. Theme là một file CSS đặt các biến `--os-*` trên `:root`.
+Không dùng Next.js thì nạp Inter và IBM Plex Mono bằng liên kết Google Fonts. Theme là một file CSS đặt các biến `--os-*` trên `:root`.
 
-## Màu sắc <!-- en: 55bb2621 -->
+## Màu sắc <!-- en: b781fa55 -->
 
 Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
-- 90–95% mỗi màn hình là đen, trắng và xám. Chỉ trạng thái công việc, trạng thái agent và mức ưu tiên có màu. Không có màu nhấn. Theme mặc định là tối; đặt `data-theme="light"` trên `<html>`, hoặc trên một phần của trang, để dùng theme sáng.
-- `bg` là nền trang, `surface` là thẻ, popover hoặc cột kanban, `surface-raised` là dòng được làm nổi hoặc chip. Thẻ công việc dùng `bg` với một đường viền.
-- `text` là chữ chính và nút chính. `muted` là chữ phụ.
-- `border` chia các vùng. `border-strong` là viền của ô nhập và nút phụ, vì viền này phải nhìn thấy được.
+- 90–95% mỗi màn hình là đen, trắng và xám. Trạng thái công việc, trạng thái agent và mức ưu tiên có màu riêng, và mỗi dự án được chọn một màu nhấn. Theme mặc định là tối; đặt `data-theme="light"` trên `<html>`, hoặc trên một phần của trang, để dùng theme sáng.
+- `bg` là nền trang. `tile` là khối lặng nằm trên nền đó, như cột kanban hoặc đoạn code. `surface` nằm trên cùng: thẻ, thẻ công việc, popover. `surface-raised` là nền của nút phụ, chip hoặc dòng được làm nổi. `selected` là miếng trượt nằm sau tab đang chọn.
+- `text` là chữ chính và `muted` là chữ phụ.
+- `accent` là màu duy nhất của dự án: nút chính, thứ đang được chọn hoặc đang chạy, tiêu điểm bàn phím, đường của biểu đồ, các hạt. `on-accent` là màu chữ nằm trên nó. Khi theme chưa đặt, nó là màu của chữ. Không bao giờ dùng nó cho trạng thái, và không thêm màu thứ hai.
+- `border` chia các dòng và các vùng. `border-strong` là viền của ô nhập và ô đánh dấu, vì chúng không có màu nền và phải nhìn thấy được.
 - Độ tương phản tối thiểu là 4.5:1 cho chữ và 3:1 cho chấm và viền của phần tử điều khiển.
 - Trạng thái luôn gồm một chấm màu và một nhãn chữ, không bao giờ chỉ có màu. Nhãn dùng `text` hoặc `muted`; màu trạng thái không phải màu chữ.
 
@@ -55,8 +55,8 @@ Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `
 
 - Mức ưu tiên không phải là trạng thái: P0 nói về mức ảnh hưởng, “Bị chặn” nghĩa là không thể làm tiếp, “Quá hạn” nghĩa là đã qua ngày hết hạn. “Quá hạn” là một tín hiệu chữ riêng, đặt cạnh ngày.
 - Tô màu cho nhãn ưu tiên, một đường viền mảnh hoặc một biểu tượng. Không bao giờ tô đỏ cả thẻ.
-- `danger` là màu của chữ báo lỗi và của hành động nguy hiểm như xóa hoặc hủy dữ liệu. Nó giống `priority-p0` cho tới khi một theme đổi nó. Ngoài ra không gì có màu, kể cả mức thay đổi của KPI.
-- Biểu đồ dùng trắng và các mức xám. Phân biệt các chuỗi dữ liệu bằng nhãn, kiểu nét hoặc độ đậm nhạt.
+- `danger` là màu của chữ báo lỗi và của hành động nguy hiểm như xóa hoặc hủy dữ liệu. Nó giống `priority-p0` cho tới khi một theme đổi nó. Mức thay đổi của KPI không có màu, dù tăng hay giảm.
+- Đường của biểu đồ dùng `accent`. Khi có nhiều chuỗi dữ liệu, phân biệt bằng nhãn, kiểu nét hoặc độ đậm nhạt, không thêm màu.
 
 Trạng thái agent là việc một agent hoặc một lượt chạy của nó đang làm. Nó không phải trạng thái công việc, và chỉ có chín trạng thái dưới đây. Viết `<AgentStatus state="running" />`, hoặc truyền `state` cho một `AgentNode` trong sơ đồ. Chấm dùng token trạng thái; chỉ “Đang chạy” có nhịp đập.
 
@@ -74,14 +74,14 @@ Trạng thái agent là việc một agent hoặc một lượt chạy của nó
 
 - Một lượt chạy hiện “Đang xếp hàng”, “Đang chạy”, “Đang chờ”, “Cần duyệt”, “Xong”, “Lỗi” hoặc “Đã hủy”; “Rảnh” và “Ngoại tuyến” chỉ dành cho agent, không bao giờ cho lượt chạy. Lượt chạy đã kết thúc là “Xong”, không bao giờ là “Hoàn thành”: công việc của nó chuyển sang “Đang duyệt”, và chỉ quản trị viên mới đặt “Hoàn thành”.
 
-## Kiểu chữ <!-- en: 1c9c86ad -->
+## Kiểu chữ <!-- en: 0477d79b -->
 
 Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
-- Plus Jakarta Sans chỉ dành cho H1 và H2, độ đậm 500–700. Inter dành cho mọi phần còn lại, độ đậm 400–600. IBM Plex Mono dành cho chữ kỹ thuật: mã công việc và các loại mã, dòng nhãn nhỏ viết hoa phía trên một khối, và thông tin phụ cỡ nhỏ như giờ của một tin nhắn chat hay số đếm cạnh tiêu đề cột. Ngày, giờ và số tiền trong bảng hoặc trong câu dùng Inter.
-- H1 là 48px (32px trên điện thoại), giãn chữ -2%. Trong màn hình sản phẩm, tên trang là `<h1>` nhưng có cỡ của H2: `font-size: var(--os-size-h2)`. H2 là 30px (24px trên điện thoại). Chữ nội dung là 14–16px, giãn dòng 1.5.
+- Inter dành cho mọi chữ, kể cả tiêu đề, độ đậm 400–600. Tiêu đề dùng 500. IBM Plex Mono dành cho chữ kỹ thuật: mã công việc và các loại mã, dòng nhãn nhỏ viết hoa phía trên một khối, và thông tin phụ cỡ nhỏ như giờ của một tin nhắn chat hay số đếm cạnh tiêu đề cột. Ngày, giờ và số tiền trong bảng hoặc trong câu dùng Inter.
+- H1 dùng `size-h1` và H2 dùng `size-h2`, cả hai thu hẹp khoảng cách chữ bằng `tracking-h1`. `size-display` dành cho tiêu đề lớn duy nhất của trang giới thiệu. Cả ba tự nhỏ lại trên điện thoại. Trong màn hình sản phẩm, tên trang là `<h1>` nhưng có cỡ của H2: `font-size: var(--os-size-h2)`. Chữ nội dung là 14–16px, giãn dòng 1.5.
 - Số dùng Inter với `font-variant-numeric: tabular-nums`, trừ phần chữ mono ở trên.
-- Cả ba phông chữ phải nạp bộ ký tự tiếng Việt. Không dùng nét mảnh trong bảng.
+- Cả hai phông chữ phải nạp bộ ký tự tiếng Việt. Không dùng nét mảnh trong bảng.
 
 ## Bố cục <!-- en: a1d93230 -->
 
@@ -111,17 +111,20 @@ Một trang là một cột nằm giữa. Các trang mẫu dùng những giá tr
 }
 ```
 
-## Lớp và chiều sâu <!-- en: 1544d167 -->
+## Lớp và chiều sâu <!-- en: f1b22c8c -->
 
 Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
-Chiều sâu đến từ các bậc `bg` → `surface` → `surface-raised` và đường viền 1px. Không đổ bóng, không phát sáng mạnh, không làm mờ kiểu kính. Theme nào cần bóng dưới hộp thoại và thông báo thì đặt `shadow-overlay`.
+- Chiều sâu đến từ màu nền: `tile` nằm trong trang, `surface` nằm trên nó.
+- Có hai loại bóng: `shadow-card` quanh thẻ, `shadow-overlay` quanh thứ mở ra trên trang. Mỗi bóng vẽ luôn một mép mảnh, nên phần đó không cần viền. Không bao giờ tự viết bóng.
+- Không chuyển màu, không phát sáng, không làm mờ kiểu kính.
+- Chế độ màu bắt buộc của hệ điều hành bỏ màu nền và bóng. Đặt `border: var(--os-stroke) solid transparent` cho khối của riêng bạn: bình thường không thấy, và lúc đó nó hiện ra.
 
-## Hình dạng <!-- en: 2d347500 -->
+## Hình dạng <!-- en: 547c094a -->
 
 Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
-- Góc bo là 8px, hoặc 4px cho phần nhỏ như chip. Nút bo 8px, không bo tròn hai đầu. Chỉ chấm và ảnh đại diện có hình tròn.
+- Nút, huy hiệu, tag và tab bo tròn hai đầu: `radius-full`. Thẻ, ô và popup dùng `radius`. Ô nhập và các phần nhỏ trong thẻ dùng `radius-sm`. Hộp thoại dùng `radius-lg`.
 - Đường viền dày 1px.
 - Biểu tượng là Lucide, nét 1.5–2px, lấy từ `lucide-react`. Không dùng emoji làm biểu tượng, trừ trong tin nhắn Telegram.
 - Ảnh chụp có màu trung tính, sạch và ít bão hòa.
@@ -184,26 +187,30 @@ Họa tiết pixel là hình tĩnh cho ảnh bìa, slide hoặc phần ngăn gi�
 - Hiệu ứng hạt hoặc họa tiết, không bao giờ có cả hai trên một màn hình. Phần mở đầu, trạng thái đang tải và trạng thái trống có thể dùng hiệu ứng hạt, không dùng họa tiết. Ảnh bìa, slide và phần ngăn giữa các mục dùng cái nào cũng được.
 - Mỗi màn hình có tối đa một họa tiết, đặt cạnh chữ và không bao giờ nằm sau chữ. Họa tiết không chuyển động, và không phải là logo, biểu tượng hay trạng thái.
 
-## Chuyển động và tương tác nhỏ <!-- en: 95befc5f -->
+## Chuyển động và tương tác nhỏ <!-- en: e7b8c476 -->
 
 Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
-- Chuyển động giải thích một thay đổi trạng thái, không bao giờ để trang trí. Giao diện sản phẩm dùng CSS transition với `--os-duration-*` và `--os-ease`. Ghi rõ tên thuộc tính; không bao giờ dùng `transition: all`.
-- `fast` cho rê chuột và nhấn, `base` cho menu và thông báo nhanh, `slow` cho hộp thoại và bảng bên.
-- Mọi chuyển động phải tôn trọng `prefers-reduced-motion`. Các token thời lượng tự về 0ms; chuyển động viết bằng script phải tự xử lý.
-- Hiệu ứng hạt là tín hiệu của hệ thống. Phần mở đầu, trạng thái đang tải hoặc trạng thái trống có thể dùng, mỗi màn hình một canvas; trạng thái trống không bắt buộc có hiệu ứng hạt hay biểu tượng. Mỗi lần đổi kiểu hạt mất 600–1600ms, với ease-in-out; khi người dùng giảm chuyển động, hiệu ứng hạt chỉ là một khung hình tĩnh. Không bao giờ đặt sau dữ liệu dày đặc, và không bao giờ thay cho ảnh sản phẩm hay dữ liệu thật.
+- Trong giao diện sản phẩm, chuyển động giải thích một thay đổi trạng thái, không bao giờ để trang trí. Dùng CSS transition với `--os-duration-*` và một đường cong của token. Ghi rõ tên thuộc tính; không bao giờ dùng `transition: all`.
+- `fast` cho rê chuột, nhấn và mọi thứ đóng lại. `base` cho thứ mở ra: menu và popover. `slow` cho hộp thoại, thông báo nhanh, và miếng trượt chạy sang chỗ khác.
+- `ease-out` cho thứ mở ra hoặc di chuyển, `ease-bounce` cho dấu nhỏ vừa xuất hiện, như dấu tích, và `ease` cho lúc đổi màu.
+- Mở chậm hơn đóng. Popup lớn lên từ nút đã mở nó. Thứ đang được chọn không bao giờ trông giống thứ đang được rê chuột.
+- Mọi chuyển động phải tôn trọng `prefers-reduced-motion`: kết quả hiện ra ngay, và mọi chức năng vẫn chạy. `fast`, `base` và `slow` tự về 0ms; vòng lặp và chuyển động viết bằng script phải tự xử lý.
+- Hiệu ứng hạt là tín hiệu của hệ thống. Phần mở đầu, trạng thái đang tải hoặc trạng thái trống có thể dùng, mỗi màn hình một canvas; một trang dài có thể có nhiều hơn, nếu không bao giờ thấy hai cái cùng lúc. Trạng thái trống không bắt buộc có hiệu ứng hạt hay biểu tượng. Không bao giờ đặt sau dữ liệu dày đặc, và không bao giờ thay cho ảnh sản phẩm hay dữ liệu thật.
+- Hạt chạy suốt thời gian chúng ở trên màn hình, nên hãy có một nút đặt `paused`. Khi người dùng giảm chuyển động, chúng chỉ là một khung hình tĩnh.
 - Trong sơ đồ `Workflow`, các chấm chạy dọc đường nối tới agent có trạng thái đang chạy. Chỉ hiện trạng thái mà agent thật sự đang ở.
-- Trang tiếp thị có thể cho các khối hiện dần khi cuộn bằng `<Reveal>`. Không có hiệu ứng cuộn nào khác, không ghim phần tử, không parallax.
+- Trang tiếp thị có thể cho các khối hiện dần khi cuộn bằng `<Reveal>`, và có thể gắn một hiệu ứng vào thao tác cuộn khi trang vẫn nói đủ mọi điều mà không cần nó. Màn hình sản phẩm không có hiệu ứng cuộn.
 
-Dùng `<ParticleCanvas mode="wave" />`; đổi `mode` thì hình biến dần sang dạng mới.
+Dùng `<ParticleCanvas shape="sphere" />`; đổi `shape` thì hình biến dần sang dạng mới. Khi có hình, `state` cho thấy trợ lý giọng nói đang làm gì: `idle`, `listening`, `thinking` hoặc `speaking`. Hãy viết cả điều đó bằng chữ bên cạnh canvas.
 
-| `mode` | Dùng cho |
+| `shape` | Dùng cho |
 |---|---|
-| `wave` | Phần mở đầu, kiểu mặc định |
-| `attract` | Tiếp nhận: công việc hoặc dữ liệu đang vào |
-| `disperse` | Tăng trưởng và mở rộng |
-| `orbit` | Xử lý liên tục |
-| `sphere` | Fabric Core, và lúc chờ agent |
+| `sphere` | Phần mở đầu, trợ lý giọng nói, và lúc chờ agent |
+| `ring`, `wave`, `galaxy`, `helix`, `cube` | Phần mở đầu hoặc ảnh bìa. Chúng không có nghĩa riêng: chọn theo vẻ ngoài |
+| `matrix`, `field`, `dither`, `orbital`, `radial`, `cluster` | Nghĩa của họa tiết cùng tên |
+| Một hàm | Hình do bạn tự vẽ |
+
+Khi không có `shape`, `mode` chọn một trong năm kiểu chuyển động trầm hơn từ trước: `wave` cho phần mở đầu, `attract` cho lúc tiếp nhận, `disperse` cho tăng trưởng, `orbit` cho xử lý, `sphere` cho lúc chờ.
 
 ## Giọng văn và chiến lược nội dung <!-- en: e289de1d -->
 
@@ -267,14 +274,15 @@ Mục tiêu là WCAG 2.2 AA; danh sách này là những điều cần kiểm tr
 - Thay đổi không làm chuyển focus phải được trình đọc màn hình đọc lên: `role="status"`, hoặc `role="alert"` cho lỗi.
 - Trang đăng nhập cho phép dán và dùng trình quản lý mật khẩu.
 
-## Nên và không nên <!-- en: 40ebc747 -->
+## Nên và không nên <!-- en: e97c4ee0 -->
 
 | Nên | Không nên |
 |---|---|
 | `color: var(--os-muted)` | Mã màu hex, tên màu và bảng màu khác |
 | Chấm kèm nhãn cho trạng thái | Chỉ có chấm màu, hoặc tô màu cả thẻ |
-| Nền phẳng và viền 1px | Chuyển màu, phát sáng, làm mờ và đổ bóng |
-| Góc bo 4px và 8px | Nút bo tròn hai đầu, thẻ bo 16px |
+| Màu nền, và hai token bóng | Chuyển màu, phát sáng, làm mờ và bóng tự viết |
+| Góc bo của các token `radius` | Nút vuông, và góc bo tự đặt |
+| Một màu nhấn, qua `--os-accent` | Màu nhấn dùng làm trạng thái, hoặc màu nhấn thứ hai |
 | Khoảng trống và một hành động rõ ràng | Nhiều nút chính nằm cạnh nhau |
 | Hiệu ứng hạt ở phần mở đầu hoặc trạng thái trống | Hiệu ứng hạt phía sau bảng hoặc bảng kanban |
 

@@ -12,7 +12,7 @@ npm install @88os/core
 
 ## Load the styles and the fonts
 
-Import the styles once, in the root of the application, and load the three typefaces. In Next.js this is the root layout:
+Import the styles once, in the root of the application, and load the two typefaces. In Next.js this is the root layout:
 
 <!-- include: layout -->
 
@@ -42,7 +42,7 @@ Then load the fonts in the `<head>` of the page:
 ```html index.html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400..600&family=Plus+Jakarta+Sans:wght@500..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400..600&display=swap">
 ```
 
 ## Check that it works

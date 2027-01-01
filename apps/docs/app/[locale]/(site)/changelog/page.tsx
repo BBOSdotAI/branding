@@ -8,6 +8,7 @@ import { pageLocale } from '@/i18n/page-locale'
 import { pageAlternates } from '@/lib/alternates'
 import { readReleases } from '@/lib/changelog'
 import { CHANGELOG } from '@/lib/site'
+import { media } from '../../../../lib/breakpoints.stylex.ts'
 
 export const dynamicParams = false
 
@@ -18,7 +19,17 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/changelo
 }
 
 const styles = stylex.create({
-  release: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--os-space-4)', paddingTop: 'var(--os-space-4)' },
+  // The version stands beside its changes when there is room.
+  release: {
+    display: 'grid',
+    gridTemplateColumns: { default: 'minmax(0, 1fr)', [media.desktop]: '208px minmax(0, 1fr)' },
+    gap: 'var(--os-space-4)',
+    width: '100%',
+    paddingTop: 'var(--os-space-8)',
+    borderTopWidth: 'var(--os-stroke)',
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--os-border)',
+  },
 })
 
 export default async function ChangelogPage({ params }: PageProps<'/[locale]/changelog'>) {

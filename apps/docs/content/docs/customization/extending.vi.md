@@ -1,4 +1,4 @@
-<!-- en: 11e43f2f -->
+<!-- en: 01704851 -->
 Hãy dựng thành phần của bạn quanh thành phần của gói. Đừng chép một thành phần ra để sửa: bản chép không nhận bản vá, không nhận cải thiện về khả năng tiếp cận, cũng không nhận theme mới.
 
 ## Bọc để thêm ý nghĩa
@@ -45,13 +45,40 @@ Nhận props của thành phần và truyền tiếp, để lớp bọc làm đ�
 
 Khi không có gì phù hợp, hãy dựng từ các biến. Nó thuộc về hệ thống khi:
 
-- mọi màu, góc bo, phông chữ và thời lượng là biến;
+- mọi màu, góc bo, bóng, phông chữ và thời lượng là biến;
 - dùng được bằng bàn phím, và focus nhìn thấy được;
 - nói trạng thái bằng chữ;
 - có trạng thái đang tải, trống và lỗi;
 - vừa ở bề rộng 320px, và ở cả hai theme.
 
 Agent nên hỏi trước khi làm việc này: [Chỉ dẫn cho agent](/docs/ai/agent-instructions) dặn nó như vậy.
+
+## Vẽ một hình cho các hạt
+
+`ParticleCanvas` nhận một hàm thay cho tên của hình. Hàm được gọi cho từng chấm, và cho biết chấm đó ở đâu vào lúc ấy:
+
+```tsx components/ripple.tsx
+'use client'
+
+import { ParticleCanvas } from '@88os/core'
+
+const COLUMNS = 60
+
+function ripple(index: number, count: number, time: number) {
+  const x = ((index % COLUMNS) / (COLUMNS - 1)) * 2 - 1
+  const z = (Math.floor(index / COLUMNS) / (count / COLUMNS)) * 2 - 1
+  return { x, y: z * 0.4 + Math.sin(Math.hypot(x, z) * 8 - time * 2) * 0.1, z }
+}
+
+export function Ripple({ paused }: { paused: boolean }) {
+  return <ParticleCanvas shape={ripple} count={1800} paused={paused} />
+}
+```
+
+- `x` đi từ -1 bên trái tới 1 bên phải, `y` từ -1 ở trên tới 1 ở dưới, và `z` từ -1, ở xa, tới 1, ở gần. `time` tính bằng giây.
+- Xếp các chấm thành hàng đều, như ở đây. Đặt ngẫu nhiên thì chúng vón lại.
+- Để hàm bên ngoài thành phần, để nó luôn là cùng một hàm.
+- Màu, con trỏ và chế độ giảm chuyển động đã được lo sẵn. Nút đặt `paused` là việc của bạn.
 
 ## Đóng góp lại
 

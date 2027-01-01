@@ -28,7 +28,8 @@
   margin: 0;
   font-family: var(--os-font-display);
   font-size: var(--os-size-h2);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: var(--os-tracking-h1);
   line-height: 1.2;
   text-wrap: balance;
 }

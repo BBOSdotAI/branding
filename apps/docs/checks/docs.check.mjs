@@ -76,14 +76,21 @@ test('DESIGN.md and llms.txt are served as text, and the button copies DESIGN.md
   assert.match(copied, /^# 88OS[\s\S]+### Workflow/)
 })
 
-test('particle modes change by keyboard', async (t) => {
-  const page = await openPage(t, '/en/docs/foundations/motion')
-  const modes = page.getByRole('group', { name: 'Particle mode' })
-  assert.equal(await modes.getByRole('button', { name: 'sphere' }).getAttribute('aria-pressed'), 'true')
-  await modes.getByRole('button', { name: 'orbit' }).focus()
+test('the particles: a shape is chosen by keyboard and ends "Thinking", which would hide it, and a button stops them', async (t) => {
+  const page = await openPage(t, '/en/docs/foundations/motion', { reducedMotion: 'no-preference' })
+  const button = (group, name) => page.getByRole('group', { name: group }).getByRole('button', { name, exact: true })
+  const pressed = (group, name) => button(group, name).getAttribute('aria-pressed')
+  assert.equal(await pressed('Shape', 'sphere'), 'true')
+  await button('State', 'Thinking').click()
+  await button('Shape', 'galaxy').focus()
   await page.keyboard.press('Enter')
-  assert.equal(await modes.getByRole('button', { name: 'orbit' }).getAttribute('aria-pressed'), 'true')
-  assert.equal(await modes.getByRole('button', { name: 'sphere' }).getAttribute('aria-pressed'), 'false')
+  assert.deepEqual([await pressed('Shape', 'galaxy'), await pressed('Shape', 'sphere'), await pressed('State', 'Idle')], ['true', 'false', 'true'])
+  await page.getByRole('button', { name: 'Pause' }).click()
+  const picture = () => page.locator('main canvas').evaluate((canvas) => canvas.toDataURL())
+  await page.waitForTimeout(300)
+  const still = await picture()
+  await page.waitForTimeout(300)
+  assert.equal(await picture(), still)
 })
 
 test('icons and tokens come from their sources', async (t) => {

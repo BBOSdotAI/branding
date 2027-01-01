@@ -12,6 +12,28 @@ export const shared = stylex.create({
     paddingInline: { default: 'var(--os-space-4)', [media.tablet]: 'var(--os-space-6)' },
   },
   muted: { color: 'var(--os-muted)' },
+  tile: {
+    borderWidth: 'var(--os-stroke)',
+    borderStyle: 'solid',
+    borderColor: 'transparent', // forced colours drop the fill and draw this
+    borderRadius: 'var(--os-radius)',
+    backgroundColor: 'var(--os-tile)',
+  },
+  // A tile with one link in it: the whole tile can be pressed.
+  linkTile: {
+    position: 'relative',
+    backgroundColor: { default: 'var(--os-tile)', ':hover': 'var(--os-surface-raised)' },
+    transitionProperty: 'background-color',
+    transitionDuration: 'var(--os-duration-fast)',
+    outline: { default: null, ':has(:focus-visible)': '2px solid var(--os-accent)' },
+    outlineOffset: { default: null, ':has(:focus-visible)': '2px' },
+  },
+  tileLink: {
+    fontWeight: 500,
+    textDecoration: 'none',
+    outline: { default: null, ':focus-visible': 'none' },
+    '::after': { content: '""', position: 'absolute', inset: 0 },
+  },
   // Read by screen readers only.
   hidden: { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' },
   // The word of a button that shows only its icon on a narrow screen. It stays the name of the button.

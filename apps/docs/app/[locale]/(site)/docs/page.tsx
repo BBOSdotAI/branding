@@ -18,10 +18,16 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const styles = stylex.create({
-  list: { display: 'grid', gap: 'var(--os-space-2)', margin: 0, padding: 0, listStyleType: 'none' },
-  item: { display: 'grid', alignContent: 'center', minHeight: 'var(--os-touch)' },
-  link: { justifySelf: 'start' },
-  text: { maxWidth: '65ch' },
+  list: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))',
+    gap: 'var(--os-space-2)',
+    margin: 0,
+    padding: 0,
+    listStyleType: 'none',
+  },
+  item: { display: 'grid', alignContent: 'start', gap: 'var(--os-space-1)', padding: 'var(--os-space-4)' },
+  text: { fontSize: 'var(--os-size-ui)' },
 })
 
 /** Every page of the docs, by group. */
@@ -35,8 +41,8 @@ export default async function DocsPage({ params }: Props) {
         <Section key={group} title={t(`docs.groups.${group}`)}>
           <ul {...stylex.props(styles.list)}>
             {paths.map((path) => (
-              <li key={path} {...stylex.props(styles.item)}>
-                <Link href={docHref(path)} {...stylex.props(styles.link)}>{t(`docs.pages.${path}.title`)}</Link>
+              <li key={path} {...stylex.props(shared.tile, shared.linkTile, styles.item)}>
+                <Link href={docHref(path)} {...stylex.props(shared.tileLink)}>{t(`docs.pages.${path}.title`)}</Link>
                 <span {...stylex.props(shared.muted, styles.text)}>{t(`docs.pages.${path}.description`)}</span>
               </li>
             ))}

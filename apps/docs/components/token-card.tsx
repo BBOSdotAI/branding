@@ -11,10 +11,6 @@ const styles = stylex.create({
     justifyItems: 'start',
     gap: 'var(--os-space-2)',
     padding: 'var(--os-space-4)',
-    borderWidth: 'var(--os-stroke)',
-    borderStyle: 'solid',
-    borderColor: 'var(--os-border)',
-    borderRadius: 'var(--os-radius)',
     overflow: 'hidden',
     overflowWrap: 'anywhere',
   },
@@ -45,7 +41,7 @@ function Sample({ name }: { name: string }) {
 
 export function TokenCard({ name, value, light, media }: { name: string, value: string, light?: string, media: string[] }) {
   return (
-    <li className="token" {...stylex.props(styles.card)}>
+    <li className="token" {...stylex.props(shared.tile, styles.card)}>
       <Sample name={name} />
       <code {...stylex.props(styles.name)}>{name}</code>
       {[value, ...(light ? [`data-theme="light": ${light}`] : []), ...media].map((line) => <span key={line} {...stylex.props(shared.muted, styles.value)}>{line}</span>)}

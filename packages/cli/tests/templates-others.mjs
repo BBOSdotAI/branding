@@ -116,6 +116,8 @@ test('landing: the dots are drawn, and what is below the screen rises once scrol
   assert.ok(await drawn(page.locator('canvas')))
   const card = page.getByRole('heading', { name: 'Report' }).locator('xpath=ancestor::article/..')
   assert.equal(await card.evaluate((element) => getComputedStyle(element).opacity), '0')
+  await press(page.getByRole('button', { name: 'Pause motion' }))
+  assert.ok(await page.getByRole('button', { name: 'Play motion' }).isVisible())
   await press(page.getByRole('link', { name: 'How it works' }))
   await card.scrollIntoViewIfNeeded()
   await page.waitForFunction((element) => getComputedStyle(element).opacity === '1', await card.elementHandle())

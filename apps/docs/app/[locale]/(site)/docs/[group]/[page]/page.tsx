@@ -6,7 +6,7 @@ import { PageSteps } from '@/components/docs/page-steps'
 import { TokenList, tokenHeadings } from '@/components/docs/token-list'
 import { Markdown } from '@/components/markdown'
 import { PageHeader } from '@/components/page-header'
-import { ParticleModes } from '@/components/particle-modes'
+import { ParticleShapes } from '@/components/particle-shapes'
 import { shared } from '@/components/shared-styles'
 import { pageLocale } from '@/i18n/page-locale'
 import { docsMetadata } from '@/lib/docs-metadata'
@@ -57,7 +57,7 @@ export default async function DocPage({ params }: Props) {
           <>
             <h2>{t('particles.title')}</h2>
             <p {...stylex.props(shared.muted)}>{t('particles.text')}</p>
-            <ParticleModes />
+            <ParticleShapes />
           </>
         )}
         <PageSteps path={path} />

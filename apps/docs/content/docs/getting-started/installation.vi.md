@@ -1,4 +1,4 @@
-<!-- en: e08bbda9 -->
+<!-- en: c4dcdce9 -->
 ## Cần có gì
 
 - React 19 trở lên.
@@ -13,7 +13,7 @@ npm install @88os/core
 
 ## Nạp kiểu dáng và phông chữ
 
-Import kiểu dáng một lần ở gốc của ứng dụng, và nạp ba bộ chữ. Trong Next.js, đó là layout gốc:
+Import kiểu dáng một lần ở gốc của ứng dụng, và nạp hai bộ chữ. Trong Next.js, đó là layout gốc:
 
 <!-- include: layout -->
 
@@ -43,7 +43,7 @@ Rồi nạp phông chữ trong `<head>` của trang:
 ```html index.html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400..600&family=Plus+Jakarta+Sans:wght@500..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400..600&display=swap">
 ```
 
 ## Kiểm tra đã chạy chưa

@@ -34,7 +34,7 @@
   margin-top: var(--os-space-12);
   font-family: var(--os-font-display);
   font-size: 44px; /* fixed, unlike --os-size-h1: the picture is the same on every screen */
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: var(--os-tracking-h1);
   line-height: 1.1;
 }

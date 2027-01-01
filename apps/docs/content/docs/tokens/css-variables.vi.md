@@ -1,12 +1,11 @@
-<!-- en: 60f94b4d -->
+<!-- en: 741c2e5b -->
 Chỗ nào định viết một giá trị thì dùng biến:
 
 ```css
 .note {
   padding: var(--os-space-4);
-  border: var(--os-stroke) solid var(--os-border);
   border-radius: var(--os-radius);
-  background: var(--os-surface);
+  background: var(--os-tile);
   color: var(--os-muted);
 }
 ```

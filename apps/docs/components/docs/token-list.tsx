@@ -22,14 +22,7 @@ const styles = stylex.create({
     padding: 0,
     listStyleType: 'none',
   },
-  font: {
-    padding: 'var(--os-space-4)',
-    borderWidth: 'var(--os-stroke)',
-    borderStyle: 'solid',
-    borderColor: 'var(--os-border)',
-    borderRadius: 'var(--os-radius)',
-    overflowWrap: 'anywhere',
-  },
+  font: { padding: 'var(--os-space-4)', overflowWrap: 'anywhere' },
 })
 
 export async function tokenHeadings(): Promise<Heading[]> {
@@ -55,7 +48,7 @@ export async function TokenList() {
       <section {...stylex.props(styles.section)}>
         <h2 id="typefaces">{t('typefaces')}</h2>
         {FONTS.flatMap(({ variable, family, weights }) => weights.map((weight) => (
-          <div key={family + weight} {...stylex.props(styles.font)}>
+          <div key={family + weight} {...stylex.props(shared.tile, styles.font)}>
             <p {...stylex.props(shared.eyebrow)}>{family} {weight}</p>
             <p lang="vi" style={{ fontFamily: `var(${variable})`, fontWeight: weight } as CSSProperties}>{VIETNAMESE}</p>
           </div>

@@ -23,7 +23,8 @@ html:has(.chat-page) {
 .chat-page h1 {
   font-family: var(--os-font-display);
   font-size: var(--os-size-h2);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: var(--os-tracking-h1);
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -72,7 +73,7 @@ html:has(.chat-page) {
   justify-self: end;
   max-width: 80%;
   padding: var(--os-space-2) var(--os-space-4);
-  border-radius: var(--os-radius);
+  border-radius: var(--os-radius-lg);
   background: var(--os-surface-raised);
   overflow-wrap: anywhere;
   white-space: pre-wrap;

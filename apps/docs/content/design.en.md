@@ -2,7 +2,7 @@
 
 ## Overview
 
-88OS is an operating system for work run by people and AI agents. The look is intelligent, precise, calm, systematic and scalable: black and white, thin lines, plenty of space, a field of dots as the brand signal.
+88OS is an operating system for work run by people and AI agents. The look is clean, precise and calm: black and white, grey tiles, round buttons, plenty of space, a field of dots as the brand signal.
 
 Workflow for every UI task:
 
@@ -11,29 +11,29 @@ Workflow for every UI task:
 3. Use only the components of `@88os/core` and the `--os-*` variables. Never invent a colour, radius, font or effect. Ask when something is missing.
 4. Before you report the work as done, check the page with the keyboard alone and at 320px wide.
 
-`@88os/core` is a React 19 library: `npm install @88os/core`. An application imports its styles once and loads the three fonts; this is the root layout of Next.js:
+`@88os/core` is a React 19 library: `npm install @88os/core`. An application imports its styles once and loads the two fonts; this is the root layout of Next.js:
 
 ```tsx
 import '@88os/core/base.css' // optional: the background, text and focus of the page
 import '@88os/core/styles.css'
-import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import { IBM_Plex_Mono, Inter } from 'next/font/google'
 
 const sans = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-inter' })
-const display = Plus_Jakarta_Sans({ subsets: ['latin', 'vietnamese'], variable: '--font-jakarta' })
 const mono = IBM_Plex_Mono({ subsets: ['latin', 'vietnamese'], weight: '400', variable: '--font-plex-mono' })
-// <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+// <html lang="en" className={`${sans.variable} ${mono.variable}`}>
 ```
 
-Without Next.js, load Inter, Plus Jakarta Sans and IBM Plex Mono with a Google Fonts link. A theme is a CSS file that sets `--os-*` variables on `:root`.
+Without Next.js, load Inter and IBM Plex Mono with a Google Fonts link. A theme is a CSS file that sets `--os-*` variables on `:root`.
 
 ## Colors
 
 This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
 
-- 90–95% of every screen is black, white and grey. Status, agent state and priority are the only colour. There is no accent colour. The default theme is dark; `data-theme="light"` on `<html>`, or on a part of the page, takes the light one.
-- `bg` is the page, `surface` is a card, popover or kanban column, `surface-raised` is a highlighted row or a chip. A task card is `bg` with a border.
-- `text` is primary text and the primary button. `muted` is supporting text.
-- `border` divides areas. `border-strong` outlines inputs and secondary buttons, because it must be visible.
+- 90–95% of every screen is black, white and grey. Status, agent state and priority have colours of their own, and a project may choose one accent. The default theme is dark; `data-theme="light"` on `<html>`, or on a part of the page, takes the light one.
+- `bg` is the page. `tile` is a quiet block on it, such as a kanban column or a piece of code. `surface` lies on top: a card, a task card, a popover. `surface-raised` is the fill of a secondary button, a chip or a highlighted row. `selected` is the thumb behind the chosen tab.
+- `text` is primary text and `muted` is supporting text.
+- `accent` is the one colour of a project: the primary button, what is chosen or in progress, the keyboard focus, the line of a chart, the particles. `on-accent` is the text on it. Until a theme sets it, it is the colour of the text. Never use it for a status, and never add a second one.
+- `border` divides rows and areas. `border-strong` outlines inputs and checkboxes, because they have no fill and must be visible.
 - Contrast is at least 4.5:1 for text and 3:1 for dots and control outlines.
 - Status is always a coloured dot plus a text label, never colour alone. The label is `text` or `muted`; status colours are not text colours.
 
@@ -55,8 +55,8 @@ This section is temporary: the look is not final. Use the `--os-*` variables, so
 
 - Priority is not status: P0 is about impact, Blocked means work cannot continue, Overdue means the due date has passed. Show Overdue as its own text signal next to the date.
 - Colour the priority label, a thin border or an icon. Never fill a whole card with red.
-- `danger` is the colour of error text and destructive actions. It is the same as `priority-p0` until a theme changes it. Nothing else gets a colour, not even KPI changes.
-- Charts use white and greys. Tell series apart with labels, line style or shade.
+- `danger` is the colour of error text and destructive actions. It is the same as `priority-p0` until a theme changes it. A KPI change has no colour, up or down.
+- The line of a chart takes `accent`. Tell several series apart with labels, line style or shade, not with more colours.
 
 Agent state is what an agent or one of its runs is doing. It is not task status, and these nine are the only ones. Write `<AgentStatus state="running" />`, or pass `state` to an `AgentNode` in a diagram. The dot uses a status token; only Running pulses.
 
@@ -78,10 +78,10 @@ Agent state is what an agent or one of its runs is doing. It is not task status,
 
 This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
 
-- Plus Jakarta Sans is for H1 and H2 only, weight 500–700. Inter is for everything else, weight 400–600. IBM Plex Mono is for technical text: task IDs and codes, the small uppercase labels above a block, and small meta such as the time of a chat message or the count beside a column heading. Dates, times and amounts in a table or a sentence are Inter.
-- H1 is 48px (32px on mobile) with -2% tracking. In product screens the page title is an `<h1>` at the H2 size: `font-size: var(--os-size-h2)`. H2 is 30px (24px on mobile). Body is 14–16px with line height 1.5.
+- Inter is for everything, headings included, weight 400–600. A heading is 500. IBM Plex Mono is for technical text: task IDs and codes, the small uppercase labels above a block, and small meta such as the time of a chat message or the count beside a column heading. Dates, times and amounts in a table or a sentence are Inter.
+- H1 takes `size-h1` and H2 takes `size-h2`, both set tight with `tracking-h1`. `size-display` is for the one headline of a landing page. The three are smaller on a phone by themselves. In product screens the page title is an `<h1>` at the H2 size: `font-size: var(--os-size-h2)`. Body is 14–16px with line height 1.5.
 - Numbers are Inter with `font-variant-numeric: tabular-nums`, except in the mono text above.
-- All three fonts must load their Vietnamese subset. No thin weights in tables.
+- Both fonts must load their Vietnamese subset. No thin weights in tables.
 
 ## Layout
 
@@ -115,13 +115,16 @@ A page is one centred column. The templates use these values:
 
 This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
 
-Depth comes from the step `bg` → `surface` → `surface-raised` and a 1px border. No drop shadows, no strong glow, no glass blur. A theme that wants a shadow under dialogs and toasts sets `shadow-overlay`.
+- Depth comes from fills: a `tile` lies in the page, a `surface` lies on it.
+- There are two shadows: `shadow-card` around a card, `shadow-overlay` around what opens over the page. Each draws a thin edge too, so such a part has no border. Never write a shadow of your own.
+- No gradient, no glow, no glass blur.
+- Forced colours drop fills and shadows. Give a block of your own `border: var(--os-stroke) solid transparent`: it is not seen before that, and shows then.
 
 ## Shapes
 
 This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
 
-- Corners are 8px, or 4px for small parts such as chips. Buttons are 8px, not pills. Only dots and avatars are round.
+- Buttons, badges, tags and tabs are pills: `radius-full`. Cards, tiles and popups take `radius`. Inputs, and small parts inside a card, take `radius-sm`. Dialogs take `radius-lg`.
 - Borders are 1px.
 - Icons are Lucide, line 1.5–2px, from `lucide-react`. No emoji as icons, except in Telegram messages.
 - Photos are neutral, clean and low in saturation.
@@ -188,22 +191,26 @@ Pixel patterns are static art for a cover, a slide or a section divider. Each on
 
 This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
 
-- Motion explains a change of state; it never decorates. Product UI uses CSS transitions with `--os-duration-*` and `--os-ease`. Name the properties; never `transition: all`.
-- `fast` is hover and press, `base` is menus and toasts, `slow` is dialogs and panels.
-- Everything must respect `prefers-reduced-motion`. The duration tokens become 0ms on their own; scripted motion must handle it.
-- Particles are the system signal. A hero, a loading state or an empty state may use them, one canvas per screen; an empty state needs neither particles nor an icon. Transitions take 600–1600ms, ease-in-out; with reduced motion they are one static frame. Never behind dense data, and never in place of a product image or real data.
+- In product UI motion explains a change of state; it never decorates. Use CSS transitions with `--os-duration-*` and a curve of the tokens. Name the properties; never `transition: all`.
+- `fast` is hover, press and what closes. `base` is what opens: menus and popovers. `slow` is dialogs, toasts, and a thumb that slides to another place.
+- `ease-out` is for what opens or moves, `ease-bounce` for a small mark that arrives, such as a check, and `ease` for a change of colour.
+- What opens is slower than what closes. A popup grows from the button that opened it. What is chosen never looks the same as what the pointer is on.
+- Everything must respect `prefers-reduced-motion`: the end is there at once, and everything still works. `fast`, `base` and `slow` become 0ms on their own; a loop and scripted motion must handle it.
+- Particles are the system signal. A hero, a loading state or an empty state may use them, one canvas per screen; a long page may have more, if no two are seen at once. An empty state needs neither particles nor an icon. Never behind dense data, and never in place of a product image or real data.
+- Particles move for as long as they are on screen, so give people a button that sets `paused`. With reduced motion they are one still frame.
 - In a `Workflow` diagram, dots run along the line to an agent whose state is running. Show only the states the agents are really in.
-- Marketing pages may reveal blocks on scroll with `<Reveal>`. No other scroll effects, no pinning, no parallax.
+- Marketing pages may reveal blocks on scroll with `<Reveal>`, and may tie an effect to the scrolling when the page says everything without it. Product screens have no scroll effects.
 
-Use `<ParticleCanvas mode="wave" />`; a new `mode` morphs.
+Use `<ParticleCanvas shape="sphere" />`; a new `shape` morphs. With a shape, `state` shows what a voice agent is doing: `idle`, `listening`, `thinking` or `speaking`. Say it in words beside the canvas too.
 
-| `mode` | Use it for |
+| `shape` | Use it for |
 |---|---|
-| `wave` | Hero, the default |
-| `attract` | Intake: tasks or data coming in |
-| `disperse` | Growth and scale |
-| `orbit` | Continuous processing |
-| `sphere` | The Fabric Core, and waiting for agents |
+| `sphere` | Hero, a voice agent, and waiting for agents |
+| `ring`, `wave`, `galaxy`, `helix`, `cube` | Hero or cover. They have no meaning of their own: choose by the look |
+| `matrix`, `field`, `dither`, `orbital`, `radial`, `cluster` | The meaning of the pattern with the same name |
+| A function | A figure of your own |
+
+Without a `shape`, `mode` chooses one of the five quieter movements from before: `wave` for a hero, `attract` for intake, `disperse` for growth, `orbit` for processing, `sphere` for waiting.
 
 ## Voice & Content Strategy
 
@@ -273,8 +280,9 @@ The target is WCAG 2.2 AA; this list is what to test, not a claim that a page co
 |---|---|
 | `color: var(--os-muted)` | Hex values, named colours and other palettes |
 | Dot plus label for status | A coloured dot alone, or a coloured card |
-| Flat surfaces and 1px borders | Gradients, glow, blur and drop shadows |
-| 4px and 8px corners | Pill buttons, 16px cards |
+| Fills, and the two shadow tokens | Gradients, glow, blur and shadows of your own |
+| The corners of the `radius` tokens | Square buttons, and corners of your own |
+| One accent, through `--os-accent` | An accent as a status, or a second accent |
 | Empty space and one clear action | Several primary buttons side by side |
 | Particles in a hero or empty state | Particles behind a table or a board |
 
