@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex'
 import { ArrowRight } from 'lucide-react'
 import { shared } from '@/components/shared-styles'
 import { Link } from '@/i18n/navigation'
-import type { CardItem } from '@/components/library/resource-card'
+import type { CardItem } from '@/lib/library-cards'
 import { media } from '../../lib/breakpoints.stylex.ts'
 
 const styles = stylex.create({

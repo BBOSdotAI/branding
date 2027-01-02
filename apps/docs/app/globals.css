@@ -44,6 +44,10 @@ html {
   }
 }
 
+html:has(#library-deck) {
+  scroll-padding-top: 144px; /* the bar of the library stands under the header */
+}
+
 /* A colour that is registered can fade, and everything that uses it fades along. */
 @property --os-accent {
   syntax: "<color>";
@@ -68,6 +72,30 @@ html {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* lib/use-cards-morph.ts: the cards that stay run to their new place, under the bars. */
+::view-transition-group(.library-item) {
+  animation-duration: var(--os-duration-morph);
+  animation-timing-function: var(--os-ease-open);
+}
+
+::view-transition-old(.library-item),
+::view-transition-new(.library-item) {
+  animation-duration: var(--os-duration-fast);
+}
+
+::view-transition-group(.library-bar) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-old(.library-bar) {
+  display: none;
+}
+
+::view-transition-new(.library-bar) {
+  animation: none;
 }
 
 /* The live examples: small parts stand in a row, a part that is a block takes the whole line. */

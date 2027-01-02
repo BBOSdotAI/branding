@@ -357,7 +357,8 @@
     },
     "status": {
       "stable": "Ổn định",
-      "experimental": "Thử nghiệm"
+      "experimental": "Thử nghiệm",
+      "new": "Mới"
     },
     "page": {
       "import": "Khai báo import",
@@ -393,6 +394,46 @@
       "notFor": "Không hợp với",
       "packageManager": "Trình quản lý gói",
       "source": "Mã nguồn trên GitHub"
+    },
+    "browse": {
+      "lead": "Thử ngay trên thẻ. Mở một thẻ để chỉnh, rồi lấy mã.",
+      "search": "Tìm trong thư viện",
+      "searchIn": "Tìm trong {count} mục",
+      "kind": "Loại",
+      "status": "Trạng thái",
+      "anyStatus": "Mọi trạng thái",
+      "sort": "Sắp xếp",
+      "byKind": "Theo loại",
+      "byMatch": "Khớp nhất",
+      "byName": "Tên, A đến Z",
+      "byNew": "Mới trước",
+      "view": "Cách xem",
+      "grid": "Lưới",
+      "list": "Danh sách",
+      "seeAll": "Xem tất cả {count}",
+      "nothing": "Không có mục nào khớp",
+      "nothingHint": "Thử từ khác, hoặc bỏ bớt bộ lọc.",
+      "clear": "Xóa bộ lọc",
+      "elsewhere": "Xem {count} mục ở mọi loại",
+      "everything": "Mọi mục của thư viện"
+    },
+    "card": {
+      "look": "Xem nhanh",
+      "copyImport": "Chép dòng import",
+      "copyCommand": "Chép lệnh",
+      "name": "Tên",
+      "description": "Dùng để làm gì",
+      "actions": "Thao tác"
+    },
+    "quick": {
+      "get": "Lấy về",
+      "use": "Dùng",
+      "full": "Mở trang đầy đủ",
+      "previous": "Mục trước",
+      "next": "Mục sau",
+      "close": "Đóng",
+      "place": "{now} trên {all}",
+      "failed": "Chưa tải được mã. Bạn xem ở trang đầy đủ."
     }
   },
   "copy": {

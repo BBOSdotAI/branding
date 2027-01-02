@@ -14,7 +14,7 @@ const styles = stylex.create({
     borderRadius: 'var(--os-radius-lg)',
     backgroundColor: 'var(--os-tile)',
   },
-  knob: { display: 'grid', justifyItems: 'start', gap: 'var(--os-space-2)', minWidth: 0 },
+  knob: { display: 'grid', alignContent: 'start', justifyItems: 'start', gap: 'var(--os-space-2)', minWidth: 0 },
   name: { color: 'var(--os-muted)', fontFamily: 'var(--os-font-mono)', fontSize: 'var(--os-size-small)' },
   chips: { display: 'flex', flexWrap: 'wrap', gap: 'var(--os-space-1)' },
   chip: {

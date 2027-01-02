@@ -357,7 +357,8 @@
     },
     "status": {
       "stable": "Stable",
-      "experimental": "Experimental"
+      "experimental": "Experimental",
+      "new": "New"
     },
     "page": {
       "import": "Import",
@@ -393,6 +394,46 @@
       "notFor": "Not for",
       "packageManager": "Package manager",
       "source": "Source on GitHub"
+    },
+    "browse": {
+      "lead": "Try things right on the cards. Open one to change it, then take the code.",
+      "search": "Search the library",
+      "searchIn": "Search {count} items",
+      "kind": "Kind",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "sort": "Sort",
+      "byKind": "By kind",
+      "byMatch": "Best match",
+      "byName": "Name, A to Z",
+      "byNew": "New first",
+      "view": "View",
+      "grid": "Grid",
+      "list": "List",
+      "seeAll": "See all {count}",
+      "nothing": "Nothing matches",
+      "nothingHint": "Try another word, or fewer filters.",
+      "clear": "Clear the filters",
+      "elsewhere": "See {count} in all kinds",
+      "everything": "Every item of the library"
+    },
+    "card": {
+      "look": "Quick look",
+      "copyImport": "Copy the import",
+      "copyCommand": "Copy the command",
+      "name": "Name",
+      "description": "What it is for",
+      "actions": "Actions"
+    },
+    "quick": {
+      "get": "Get it",
+      "use": "Use",
+      "full": "Open the full page",
+      "previous": "Previous item",
+      "next": "Next item",
+      "close": "Close",
+      "place": "{now} of {all}",
+      "failed": "The code did not load. It is on the full page."
     }
   },
   "copy": {

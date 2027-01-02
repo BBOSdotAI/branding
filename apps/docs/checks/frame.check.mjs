@@ -1,4 +1,4 @@
-// The frame of every page: header, menus, side column, 404, in three languages.
+// The frame of every page: header, menus, side column, the kinds of the library, 404, in three languages.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { axeViolations, openPage, scrollsSideways, settled, url } from './site.mjs'
@@ -211,14 +211,30 @@ test('docs on a narrow screen: the pages open from a bar, and a link, Escape and
   await links.waitFor({ state: 'hidden' })
 })
 
-test('library column: the kinds, the open one marked, and a way to the docs', async (t) => {
+test('library kinds: links with the open one marked, by keyboard, with the bar in view and the list at its top', async (t) => {
   const page = await openPage(t, '/en/library')
-  const column = page.locator('#side-nav')
-  await column.getByRole('link', { name: /^Primitives/ }).click()
+  const kinds = page.getByRole('navigation', { name: 'Kind' })
+  const marked = () => kinds.locator('[aria-current=page]').allTextContents()
+  assert.match((await marked()).join(), /^All items/)
+  await page.mouse.wheel(0, 1500)
+  await page.waitForFunction(() => scrollY > 1000)
+  assert.equal(await kinds.evaluate((nav) => nav.getBoundingClientRect().top < 120), true)
+  await kinds.getByRole('link', { name: /^Primitives/ }).focus()
+  await page.keyboard.press('Enter')
   await page.waitForURL(`${url}/en/library/primitive`)
-  assert.equal(await column.getByRole('link', { name: /^Primitives/ }).getAttribute('aria-current'), 'page')
-  await column.getByRole('link', { name: 'Foundation' }).click()
-  await page.waitForURL(`${url}/en/docs/foundations/colors`)
+  await page.getByRole('heading', { level: 1, name: 'Primitives' }).waitFor()
+  // Not settled(): a preview can have an animation that never ends.
+  await page.waitForFunction(() => !document.querySelector('[data-item][style*=view-transition]'))
+  assert.match((await marked()).join(), /^Primitives/)
+  assert.match(await current(page), /^Primitives/)
+  const [bar, card] = await page.evaluate(() => ['#library-deck', 'main [data-item]'].map((selector) => document.querySelector(selector).getBoundingClientRect()).map(({ top, bottom }) => ({ top, bottom })))
+  assert.ok(card.top >= bar.bottom, JSON.stringify([bar, card]))
+  // A link of the header starts at the top of the page.
+  await header(page).getByRole('button', { name: 'Library' }).click()
+  await panel(page, 'Library').waitFor()
+  await page.getByRole('link', { name: /^Screens/ }).and(page.locator('nav nav a, [data-side] a')).click()
+  await page.waitForURL(`${url}/en/library/screen`)
+  await page.waitForFunction(() => scrollY === 0)
 })
 
 test('a section is marked as current in the header', async (t) => {
