@@ -4,14 +4,14 @@ Cập nhật: 2027-01-02.
 
 ## Primitive, Docs và Library, đợt 3
 
-Làm theo mockup đã duyệt 2027-01-02. Màu giữ nguyên. Làm trên branch `feat/revamp`, chưa lên site thật.
+Làm theo mockup đã duyệt 2027-01-02. Màu giữ nguyên. Bước 1 đến 3 lên site thật 2027-01-02.
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
 | 1 | Ô nhập không viền lúc nghỉ, chuyển động co giãn, cỡ `sm` `md` `lg`, 8 primitive mới, 9 mục chuyển sang Component | ✅ Xong |
 | 2 | Docs: 8 nhóm gập được, đường dẫn, mục lục, Trước và Sau, menu trên điện thoại, 6 trang mới, trang component dùng chung với Library | ✅ Xong |
 | 3 | Library: tìm theo độ khớp, lọc và sắp xếp nằm trong địa chỉ, lưới và danh sách, thẻ tự diễn và dùng được ngay, xem nhanh | ✅ Xong |
-| 4 | Rà soát: hai giao diện, ba ngôn ngữ, điện thoại | Chưa làm |
+| 4 | Rà soát: hai giao diện, ba ngôn ngữ, điện thoại | Để sau, theo chủ dự án |
 
 Blocks để đợt sau.
 
@@ -50,7 +50,7 @@ Library có 60 thành phần trong `@88os/core` (52 trước đợt 3) và 11 m�
 - [ ] Chốt nền tảng thiết kế khi xem site thật ở cuối đợt 2. Tới lúc đó giá trị trong `packages/tokens/` vẫn ghi là tạm
 - [ ] Danh sách dự án thật cho phần Projects trên Home
 - [ ] Publish npm. Docs mô tả bản sau `0.3.2`
-- [ ] Duyệt merge đợt 3 vào `main` (site thật đổi theo)
+- [x] Merge đợt 3 vào `main`
 - [ ] Đưa 11 mục mới từ `experimental` lên `stable`
 
 ### Đợt sau
