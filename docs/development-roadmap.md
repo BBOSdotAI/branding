@@ -2,6 +2,19 @@
 
 Cập nhật: 2027-01-02.
 
+## Bản sắc primitive, đợt 4
+
+Ba style (Signal, Orbit, Precision) và bốn component làm mẫu trước khi lan ra phần còn lại. Mockup đã duyệt 2027-01-02. Đang nằm ở branch `feat/revamp`.
+
+| Bước | Nội dung | Trạng thái |
+|---|---|---|
+| 1 | Token của ba style, dấu trạng thái, nhấn nút, nhịp nhanh hơn, bảng Theme với 7 màu nhấn và màu tự chọn | ✅ Xong |
+| 2 | Button, ButtonGroup, Input, Select, Dialog | ✅ Xong, chờ chủ dự án duyệt bằng mắt |
+| 3 | Các component còn lại | Chưa làm |
+| 4 | Trang Playground | Chưa làm |
+| 5 | Library và trang chi tiết | Chưa làm |
+| 6 | Tài liệu và rà soát | Chưa làm |
+
 ## Primitive, Docs và Library, đợt 3
 
 Làm theo mockup đã duyệt 2027-01-02. Màu giữ nguyên. Bước 1 đến 3 lên site thật 2027-01-02.
