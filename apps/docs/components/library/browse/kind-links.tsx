@@ -45,7 +45,7 @@ const styles = stylex.create({
     opacity: 'var(--thumb-shown, 0)',
     pointerEvents: 'none',
     transitionProperty: 'left, right',
-    transitionDuration: { default: 'calc(var(--os-duration-morph) * var(--thumb-left-pace, 0)), calc(var(--os-duration-morph) * var(--thumb-right-pace, 0))', '@media (prefers-reduced-motion: reduce)': '0s' },
+    transitionDuration: { default: 'calc(var(--os-duration-slide) * var(--thumb-left-pace, 0)), calc(var(--os-duration-slide) * var(--thumb-right-pace, 0))', '@media (prefers-reduced-motion: reduce)': '0s' },
     transitionTimingFunction: 'var(--os-ease-morph)',
   },
   link: {

@@ -3,7 +3,8 @@
 import * as stylex from '@stylexjs/stylex'
 import { useEffect, useState } from 'react'
 import { TemplateFrame } from '@/components/template-frame'
-import { useAccent, usePageTheme } from '@/lib/use-theme'
+import { withLook } from '@/lib/page-look'
+import { usePageTheme } from '@/lib/use-theme'
 
 const styles = stylex.create({
   picture: {
@@ -57,19 +58,12 @@ async function load(src: string) {
   pages.set(src, response ? (await response.text()).replace(SCRIPTS, '') : '')
 }
 
-/** In the look of now from its first frame on. */
-function inLook(html: string) {
-  const { theme = 'dark', accent = 'mono' } = document.documentElement.dataset
-  return html.replace('<html ', `<html data-theme="${theme}" data-accent="${accent}" `)
-}
-
-/** A whole page as a picture, in the theme and the accent of the site. */
+/** A whole page as a picture, in the look of the site. */
 export function PagePicture({ src, size }: { src: string, size: { width: number, height: number } }) {
   const [known] = useState(() => pages.has(src))
-  const [html, setHtml] = useState(() => known ? inLook(pages.get(src)!) : undefined)
+  const [html, setHtml] = useState(() => known ? withLook(pages.get(src)!) : undefined)
   const [ready, setReady] = useState(false)
   const theme = usePageTheme()
-  const accent = useAccent()
 
   useEffect(() => {
     if (html !== undefined) return
@@ -77,7 +71,7 @@ export function PagePicture({ src, size }: { src: string, size: { width: number,
     inTurn(async () => {
       if (!current) return
       if (!pages.has(src)) await load(src)
-      if (current) setHtml(inLook(pages.get(src)!))
+      if (current) setHtml(withLook(pages.get(src)!))
     }, DRAWN.test(src) ? LONG_PAUSE : PAUSE)
     return () => { current = false }
   }, [src, html])
@@ -85,7 +79,7 @@ export function PagePicture({ src, size }: { src: string, size: { width: number,
   if (html === undefined) return null
   return (
     <div {...stylex.props(styles.picture, (ready || known) && styles.ready)}>
-      <TemplateFrame {...(html ? { html } : { src })} title="" size={size} theme={theme} accent={html ? accent : undefined} onReady={() => setReady(true)} />
+      <TemplateFrame {...(html ? { html } : { src })} title="" size={size} theme={theme} follow={Boolean(html)} onReady={() => setReady(true)} />
     </div>
   )
 }

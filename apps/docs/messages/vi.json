@@ -33,13 +33,39 @@
     "light": "Sáng",
     "dark": "Tối",
     "system": "Hệ thống",
+    "style": "Kiểu",
+    "styles": {
+      "signal": {
+        "name": "Signal",
+        "text": "Hai nét biến hình"
+      },
+      "orbit": {
+        "name": "Orbit",
+        "text": "Tròn và mềm"
+      },
+      "precision": {
+        "name": "Precision",
+        "text": "Góc nhỏ, gọn hơn"
+      }
+    },
     "accent": "Màu nhấn",
     "accents": {
       "mono": "Đen trắng",
       "blue": "Xanh dương",
-      "violet": "Tím",
+      "cyan": "Xanh lơ",
       "teal": "Xanh ngọc",
-      "orange": "Cam"
+      "lime": "Vàng chanh",
+      "orange": "Cam",
+      "rose": "Hồng",
+      "violet": "Tím",
+      "own": "Màu của bạn"
+    },
+    "lighter": "{name}, sáng hơn một chút ở đây để dễ đọc",
+    "darker": "{name}, tối hơn một chút ở đây để dễ đọc",
+    "statusColours": "Màu trạng thái",
+    "statusSets": {
+      "standard": "Chuẩn",
+      "brand": "Thương hiệu"
     },
     "copy": "Chép theme"
   },
@@ -269,7 +295,8 @@
         "size": "Khoảng cách, hình dạng và kích thước",
         "elevation": "Độ nổi",
         "layer": "Lớp",
-        "motion": "Chuyển động"
+        "motion": "Chuyển động",
+        "style": "Kiểu"
       },
       "temporary": "Các giá trị này là tạm thời: nền tảng thị giác của 88OS chưa chốt. Hãy dùng biến, đừng chép giá trị, thì khi nền tảng đổi bạn không phải sửa code.",
       "motionText": "Rê chuột vào một thẻ, hoặc đưa tiêu điểm vào nút của thẻ, để thấy chấm chạy đúng thời lượng đó.",

@@ -51,9 +51,12 @@ test('the dots move, stop with the button, and with reduced motion nothing moves
   assert.equal(await still(page), false)
   await page.getByRole('button', { name: 'Pause' }).click()
   await page.mouse.move(5, 5)
-  await page.getByRole('button', { name: 'Play' }).waitFor()
+  const play = page.getByRole('button', { name: 'Play' })
+  await play.waitFor()
+  // The edge of the button is in the picture, and it is still on its way back from the press.
+  await page.waitForFunction((button) => !button.hasAttribute('data-pressed') && !button.getAnimations().length, await play.elementHandle())
   assert.equal(await still(page), true)
-  await page.getByRole('button', { name: 'Play' }).click()
+  await play.click()
   assert.equal(await still(page), false)
 
   const calm = await openPage(t, '/en', { reducedMotion: 'reduce' })

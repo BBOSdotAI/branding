@@ -2,7 +2,7 @@
 
 import * as stylex from '@stylexjs/stylex'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Accent } from '@/lib/accents'
+import { copyLook, LOOK } from '@/lib/page-look'
 
 const frame = { borderWidth: 0, borderRadius: 'var(--os-radius)', boxShadow: 'var(--os-shadow-card)' } as const
 
@@ -24,13 +24,13 @@ type TemplateFrameProps = {
   /** As high as the box around it. */
   fill?: boolean
   theme?: 'dark' | 'light'
-  /** Only for a page without its scripts: the others read it themselves. */
-  accent?: Accent
+  /** Takes the style and the colours of the page around it. Only for a page without its scripts: the others read them themselves. */
+  follow?: boolean
   onReady?: () => void
 } & ({ src: string, html?: undefined } | { /** The page itself, in place of its address. */ html: string, src?: undefined })
 
 /** A preview page in a frame of its own: its media queries and styles see only itself. */
-export function TemplateFrame({ src, html, title, size, maxWidth, fill, theme, accent, onReady }: TemplateFrameProps) {
+export function TemplateFrame({ src, html, title, size, maxWidth, fill, theme, follow, onReady }: TemplateFrameProps) {
   const box = useRef<HTMLDivElement>(null)
   const page = useRef<HTMLIFrameElement>(null)
   const [scale, setScale] = useState(0)
@@ -46,9 +46,15 @@ export function TemplateFrame({ src, html, title, size, maxWidth, fill, theme, a
   const setLook = useCallback(() => {
     const root = page.current?.contentDocument?.documentElement
     if (root && theme) root.dataset.theme = theme
-    if (root && accent) root.dataset.accent = accent
-  }, [theme, accent])
-  useEffect(setLook, [setLook])
+    if (root && follow) copyLook(root)
+  }, [theme, follow])
+  useEffect(() => {
+    setLook()
+    if (!follow) return
+    const observer = new MutationObserver(setLook)
+    observer.observe(document.documentElement, { attributeFilter: LOOK })
+    return () => observer.disconnect()
+  }, [setLook, follow])
 
   const ready = () => {
     setLook()

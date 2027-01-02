@@ -33,13 +33,39 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System",
+    "style": "Style",
+    "styles": {
+      "signal": {
+        "name": "Signal",
+        "text": "Two strokes that morph"
+      },
+      "orbit": {
+        "name": "Orbit",
+        "text": "Round and soft"
+      },
+      "precision": {
+        "name": "Precision",
+        "text": "Small corners, denser"
+      }
+    },
     "accent": "Colour",
     "accents": {
       "mono": "Mono",
       "blue": "Blue",
-      "violet": "Violet",
+      "cyan": "Cyan",
       "teal": "Teal",
-      "orange": "Orange"
+      "lime": "Lime",
+      "orange": "Orange",
+      "rose": "Rose",
+      "violet": "Violet",
+      "own": "Your own colour"
+    },
+    "lighter": "{name}, a little lighter here, so that it can be read",
+    "darker": "{name}, a little darker here, so that it can be read",
+    "statusColours": "Status colours",
+    "statusSets": {
+      "standard": "Standard",
+      "brand": "Brand"
     },
     "copy": "Copy theme"
   },
@@ -269,7 +295,8 @@
         "size": "Spacing, shape and size",
         "elevation": "Elevation",
         "layer": "Layers",
-        "motion": "Motion"
+        "motion": "Motion",
+        "style": "Style"
       },
       "temporary": "These values are temporary: the visual foundation of 88OS is not final. Use the variables, never the values, and a new foundation needs no change in your code.",
       "motionText": "Hover over a card, or focus its button, to see the dot move for that duration.",

@@ -33,13 +33,39 @@
     "light": "浅色",
     "dark": "深色",
     "system": "跟随系统",
+    "style": "样式",
+    "styles": {
+      "signal": {
+        "name": "Signal",
+        "text": "两笔变形"
+      },
+      "orbit": {
+        "name": "Orbit",
+        "text": "圆润柔和"
+      },
+      "precision": {
+        "name": "Precision",
+        "text": "小圆角，更紧凑"
+      }
+    },
     "accent": "强调色",
     "accents": {
       "mono": "黑白",
       "blue": "蓝色",
-      "violet": "紫色",
+      "cyan": "天蓝色",
       "teal": "青色",
-      "orange": "橙色"
+      "lime": "黄绿色",
+      "orange": "橙色",
+      "rose": "玫红色",
+      "violet": "紫色",
+      "own": "自选颜色"
+    },
+    "lighter": "{name}，在此略微调亮以便阅读",
+    "darker": "{name}，在此略微调暗以便阅读",
+    "statusColours": "状态颜色",
+    "statusSets": {
+      "standard": "标准",
+      "brand": "品牌"
     },
     "copy": "复制主题"
   },
@@ -269,7 +295,8 @@
         "size": "间距、形状和尺寸",
         "elevation": "层级阴影",
         "layer": "图层",
-        "motion": "动效"
+        "motion": "动效",
+        "style": "样式"
       },
       "temporary": "这些值是暂定的：88OS 的视觉基础尚未最终确定。请使用变量，不要复制数值，这样基础更新时无需修改代码。",
       "motionText": "将鼠标悬停在卡片上，或让焦点落到卡片的按钮上，即可看到圆点按该时长移动。",

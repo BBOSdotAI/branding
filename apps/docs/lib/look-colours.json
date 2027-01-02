@@ -1,0 +1,11 @@
+{
+  "surfaces": {
+    "dark": ["#000000", "#0b0b0c", "#141416", "#28282c"],
+    "light": ["#ffffff", "#f4f4f5", "#ededee"]
+  },
+  "brandStatus": {
+    "dark": { "status-progress": "#3bd3fd", "status-review": "#ff7614", "status-done": "#cbd810", "priority-p1": "#ff7614" },
+    "light": { "status-progress": "#3859f9", "status-review": "#a84200", "status-done": "#667000", "priority-p1": "#a84200" }
+  },
+  "firstOwn": "#8b5cf6"
+}

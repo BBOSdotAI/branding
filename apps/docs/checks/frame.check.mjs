@@ -232,7 +232,10 @@ test('library kinds: links with the open one marked, by keyboard, with the bar i
   // A link of the header starts at the top of the page.
   await header(page).getByRole('button', { name: 'Library' }).click()
   await panel(page, 'Library').waitFor()
-  await page.getByRole('link', { name: /^Screens/ }).and(page.locator('nav nav a, [data-side] a')).click()
+  const screens = page.getByRole('link', { name: /^Screens/ }).and(page.locator('nav nav a, [data-side] a'))
+  // While the panel opens, click() scrolls the page to reach the link.
+  await page.waitForFunction((link) => !document.getAnimations().some(({ effect }) => effect.target.contains(link)), await screens.elementHandle())
+  await screens.click()
   await page.waitForURL(`${url}/en/library/screen`)
   await page.waitForFunction(() => scrollY === 0)
 })

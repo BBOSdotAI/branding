@@ -1,8 +1,8 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { type Accent, ACCENTS } from '@/lib/accents'
-import { ACCENT_KEY, THEME_KEY, type ThemeChoice, THEMES } from '@/lib/theme'
+import { type Accent, ownAccent } from '@/lib/accents'
+import { ACCENT_KEY, OWN_KEY, STATUS_KEY, type StatusColours, STYLE_KEY, type StyleChoice, THEME_KEY, type ThemeChoice, THEMES } from '@/lib/theme'
 import { type Press, wipe } from '@/lib/theme-transition'
 
 function onChoice(changed: () => void) {
@@ -10,11 +10,11 @@ function onChoice(changed: () => void) {
   return () => window.removeEventListener('storage', changed)
 }
 
-function read<Choice extends string>(key: string, choices: readonly Choice[], standard: Choice) {
+function read(key: string) {
   try {
-    return choices.find((choice) => choice === localStorage.getItem(key)) ?? standard
+    return localStorage.getItem(key)
   } catch {
-    return standard // storage is blocked
+    return null // storage is blocked
   }
 }
 
@@ -25,11 +25,12 @@ function save(key: string, choice: string, standard: string) {
   } catch {}
 }
 
-/** The script in the page listens. The browser itself tells only the other pages. Without a key: both choices. */
+/** The script in the page listens. The browser itself tells only the other pages. Without a key: every choice. */
 export const applyTheme = (key?: string) => { window.dispatchEvent(new StorageEvent('storage', { key })) }
 
-export const useThemeChoice = () => useSyncExternalStore(onChoice, () => read(THEME_KEY, THEMES, 'system'), () => 'system' as const)
-export const useAccent = () => useSyncExternalStore(onChoice, () => read(ACCENT_KEY, ACCENTS, 'mono'), () => 'mono' as const)
+export const useThemeChoice = () => useSyncExternalStore(onChoice, () => THEMES.find((choice) => choice === read(THEME_KEY)) ?? 'system', () => 'system' as const)
+/** The picked colour, also while another accent is chosen. */
+export const useOwnColour = () => useSyncExternalStore(onChoice, () => read(OWN_KEY)?.match(/^#[\da-f]{6}/)?.[0], () => undefined)
 
 export function chooseTheme(choice: ThemeChoice, press: Press) {
   save(THEME_KEY, choice, 'system')
@@ -39,16 +40,30 @@ export function chooseTheme(choice: ThemeChoice, press: Press) {
   else wipe(press, apply)
 }
 
-export function chooseAccent(choice: Accent) {
-  save(ACCENT_KEY, choice, 'mono')
-  applyTheme(ACCENT_KEY)
+function choose(key: string, choice: string, standard: string) {
+  save(key, choice, standard)
+  applyTheme(key)
 }
 
-function onTheme(changed: () => void) {
+export const chooseAccent = (choice: Accent) => choose(ACCENT_KEY, choice, 'mono')
+export const chooseStyle = (choice: StyleChoice) => choose(STYLE_KEY, choice, 'signal')
+export const chooseStatusColours = (choice: StatusColours) => choose(STATUS_KEY, choice, 'standard')
+
+export function chooseOwnColour(hex: string) {
+  save(OWN_KEY, ownAccent(hex), '')
+  chooseAccent('own')
+}
+
+function onLook(changed: () => void) {
   const observer = new MutationObserver(changed)
-  observer.observe(document.documentElement, { attributeFilter: ['data-theme'] })
+  observer.observe(document.documentElement, { attributeFilter: ['data-theme', 'data-accent', 'data-style', 'data-status-colours'] })
   return () => observer.disconnect()
 }
 
-/** The theme that the page has now. */
-export const usePageTheme = () => useSyncExternalStore(onTheme, () => (document.documentElement.dataset.theme === 'light' ? 'light' as const : 'dark' as const), () => 'dark' as const)
+/** What the page has now: the script in it has left out a choice that does not exist. */
+const useLook = <Choice extends string>(name: string, standard: Choice) => useSyncExternalStore(onLook, () => (document.documentElement.dataset[name] ?? standard) as Choice, () => standard)
+
+export const useAccent = () => useLook<Accent>('accent', 'mono')
+export const useStyle = () => useLook<StyleChoice>('style', 'signal')
+export const useStatusColours = () => useLook<StatusColours>('statusColours', 'standard')
+export const usePageTheme = () => useLook<'dark' | 'light'>('theme', 'dark')

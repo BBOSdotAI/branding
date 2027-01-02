@@ -1,9 +1,9 @@
 {
-  "accents": {
-    "blue": { "light": "#0b57d0", "dark": "#6aa5ff" },
-    "violet": { "light": "#6d28d9", "dark": "#a78bfa" },
-    "teal": { "light": "#0f766e", "dark": "#2dd4bf" },
-    "orange": { "light": "#c2410c", "dark": "#fb923c" }
-  },
-  "onAccent": { "light": "#ffffff", "dark": "#000000" }
+  "blue": "#3859f9",
+  "cyan": "#3bd3fd",
+  "teal": "#2dd4bf",
+  "lime": "#cbd810",
+  "orange": "#ff7614",
+  "rose": "#fb5b8a",
+  "violet": "#a78bfa"
 }

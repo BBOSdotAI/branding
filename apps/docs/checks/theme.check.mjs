@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { ACCENT_COLORS, accentCode } from '../lib/accents.ts'
+import { tune } from '../lib/tune-colour.ts'
 import { axeViolations, openPage, scrollsSideways, settled, url } from './site.mjs'
 
 const themeOf = (page) => page.evaluate(() => document.documentElement.dataset.theme)
@@ -70,12 +71,12 @@ test('a chosen accent is there before the first paint, in other tabs and in the 
   await page.getByRole('tabpanel').getByRole('button', { name: 'Light' }).click()
   await choose(page, 'Violet')
   await settled(page)
-  assert.equal(await accentOf(root), rgb(ACCENT_COLORS.violet.dark))
+  assert.equal(await accentOf(root), rgb(ACCENT_COLORS.violet.dark.accent))
   await other.waitForFunction(() => document.documentElement.dataset.accent === 'violet')
   // The preview keeps the theme that it was given, in the accent of that theme.
   await page.waitForFunction(() => document.querySelector('[role=tabpanel] iframe').contentDocument.documentElement.dataset.accent === 'violet')
   assert.equal(await frame.getAttribute('data-theme'), 'light')
-  assert.equal(await accentOf(frame), ACCENT_COLORS.violet.light)
+  assert.equal(await accentOf(frame), ACCENT_COLORS.violet.light.accent)
 
   await page.addInitScript(() => {
     new MutationObserver((_, observer) => {
@@ -102,6 +103,45 @@ test('an unknown accent in the storage is mono, and the accent stays after a cha
   await page.locator('footer').getByRole('link', { name: '中文' }).click()
   await page.getByRole('heading', { level: 1, name: '文档' }).waitFor()
   assert.equal(await page.locator('html').getAttribute('data-accent'), 'teal')
+})
+
+const styleOf = (target) => target.evaluate((element) => [element.dataset.style, element.dataset.statusColours, parseFloat(getComputedStyle(element).getPropertyValue('--os-press'))])
+
+test('a style, an own colour and the status colours are there before the first paint, in other tabs and in the previews', async (t) => {
+  const page = await openPage(t, '/en/library/screen/login')
+  const other = await page.context().newPage()
+  await other.goto(`${url}/en/library/screen`, { waitUntil: 'networkidle' })
+  const root = page.locator('html')
+  await choose(page, /^Precision/)
+  await choose(page, 'Brand')
+  await page.getByLabel('Your own colour').fill('#123456')
+  const { accent, on } = tune('#123456', 'dark')
+  await settled(page)
+  const whole = async (target) => [...await styleOf(target), await accentOf(target)]
+  for (const target of [root, page.frameLocator('[role=tabpanel] iframe').locator('html'), other.locator('html')]) {
+    await target.evaluate((element) => new Promise((resolve) => { const look = () => element.dataset.accent === 'own' ? resolve() : setTimeout(look, 50); look() }))
+    assert.deepEqual((await whole(target)).slice(0, 3), ['precision', 'brand', 0.04])
+    assert.ok([accent, rgb(accent)].includes(await accentOf(target)))
+  }
+  // A picture of a page has no script of its own.
+  await other.waitForFunction(() => document.querySelector('iframe[srcdoc]')?.contentDocument.documentElement.style.getPropertyValue('--own-dark-accent'))
+  assert.equal(await other.evaluate(() => document.querySelector('iframe[srcdoc]').contentDocument.documentElement.dataset.style), 'precision')
+  assert.equal(await page.locator('#theme-menu').getByText('Your own colour, a little lighter here, so that it can be read').count(), 1)
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      if (!document.body) return
+      const { dataset, style } = document.documentElement
+      window.lookAtBody = [dataset.style, dataset.statusColours, dataset.accent, style.getPropertyValue('--own-dark-on')]
+      observer.disconnect()
+    }).observe(document, { childList: true, subtree: true })
+  })
+  await page.reload({ waitUntil: 'networkidle' })
+  assert.deepEqual(await page.evaluate(() => window.lookAtBody), ['precision', 'brand', 'own', on])
+  await choose(page, /^Signal/)
+  await choose(page, 'Standard')
+  await choose(page, 'Mono')
+  assert.deepEqual(await styleOf(root), [undefined, undefined, 0.05])
+  assert.equal(await root.getAttribute('style') || null, null)
 })
 
 test('Copy theme gives the CSS of the accent that is chosen', async (t) => {
@@ -131,7 +171,7 @@ test('a new theme opens as a circle, and at once with reduced motion or when not
   }
 })
 
-test('every kind of page passes in light and in each accent', async (t) => {
+test('every kind of page passes in light, in each accent and in each style', async (t) => {
   const paths = ['/en', '/vi/library', '/zh/docs/foundations/colors', '/en/docs/theming/css-variables', '/en/library/component/approval-card', '/en/library/screen/task-dashboard', '/en/changelog']
   await Promise.all(paths.map(async (path) => {
     const page = await openPage(t, path, { colorScheme: 'light' })
@@ -142,6 +182,13 @@ test('every kind of page passes in light and in each accent', async (t) => {
         await settled(page)
         assert.deepEqual(await axeViolations(page), [], `${path} ${theme} ${accent}`)
       }
+      for (const style of ['orbit', 'precision']) {
+        await page.evaluate((style) => Object.assign(document.documentElement.dataset, { style, accent: 'mono', statusColours: 'brand' }), style)
+        await settled(page)
+        assert.deepEqual(await axeViolations(page), [], `${path} ${theme} ${style}`)
+        assert.equal(await scrollsSideways(page), false, `${path} ${style}`)
+      }
+      await page.evaluate(() => { delete document.documentElement.dataset.style; delete document.documentElement.dataset.statusColours })
     }
   }))
 })
