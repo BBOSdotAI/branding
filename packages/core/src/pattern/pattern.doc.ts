@@ -7,7 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'Six pixel patterns for a cover, a slide or a section divider. Each one has one meaning.',
-  related: ['primitive/section-title', 'illustration/logo'],
+  related: ['component/section-title', 'illustration/logo'],
   props: {
     name: { type: "'matrix' | 'field' | 'dither' | 'orbital' | 'radial' | 'cluster'", description: 'matrix is structure, field intelligence, dither computation, orbital orchestration, radial distribution, cluster collaboration.' },
   },

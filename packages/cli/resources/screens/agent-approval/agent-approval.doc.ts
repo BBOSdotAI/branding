@@ -7,5 +7,5 @@ export const doc = {
   status: 'stable',
   delivery: 'copy',
   description: 'Approve or reject what an agent wants to do, with the queue beside it.',
-  related: ['component/approval-card', 'primitive/dense-list'],
+  related: ['component/approval-card', 'component/dense-list'],
 } satisfies ResourceDoc

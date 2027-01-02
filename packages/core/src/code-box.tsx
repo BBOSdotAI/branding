@@ -19,7 +19,7 @@ const styles = stylex.create({
     lineHeight: 1.5,
     overflow: 'auto',
     tabSize: 2,
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
   },
   wrap: { overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' },

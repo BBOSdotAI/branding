@@ -10,7 +10,7 @@ export const doc = {
   keywords: 'dropdown, actions',
   whenToUse: ['Three or more actions on one thing, when the most used one already has its own button.'],
   whenNotToUse: ['To choose a value in a form: use a Select.', 'For fields or longer text: use a Popover.', 'For one or two actions: show the buttons.'],
-  related: ['primitive/button', 'primitive/popover', 'primitive/command-palette'],
+  related: ['primitive/button', 'primitive/popover', 'component/command-palette'],
   props: {
     trigger: { type: 'ReactElement', description: 'The button that opens the menu, names it and gets the focus back.' },
     groups: { type: '{ label?, items: { id, label, icon?, danger?, disabled?, href?, render? }[] }[]', description: 'The actions, with a line between the groups. Each id is used once. An item with href is a link, and render takes the link of a router.' },

@@ -20,7 +20,7 @@ const styles = stylex.create({
     fontSize: type['--os-size-body'],
     fontVariantNumeric: 'tabular-nums',
     lineHeight: 1.5,
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
   },
   column: {

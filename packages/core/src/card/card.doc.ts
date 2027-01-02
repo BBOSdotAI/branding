@@ -7,7 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'A block of content on its own surface: heading, description, content and actions.',
-  related: ['primitive/kpi-tile', 'component/task-card', 'component/agent-card'],
+  related: ['component/kpi-tile', 'component/task-card', 'component/agent-card'],
   props: {
     title: { type: 'ReactNode', description: 'The heading of the card.' },
     titleAs: { type: "'h2' | 'h3'", default: "'h3'", description: 'The level of the heading. The look stays the same.' },

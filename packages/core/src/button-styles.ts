@@ -2,6 +2,13 @@
 import * as stylex from '@stylexjs/stylex'
 import { color, motion, size, type } from './theme/tokens.stylex.ts'
 
+const COARSE = '@media (pointer: coarse)'
+const TOUCH = `max(${size['--os-control']}, ${size['--os-touch']})`
+const SMALL = `calc(${size['--os-control']} - 8px)`
+const LARGE = `calc(${size['--os-control']} + 8px)`
+
+export type ButtonSize = 'sm' | 'md' | 'lg'
+
 export const buttonStyles = stylex.create({
   base: {
     boxSizing: 'border-box',
@@ -28,7 +35,7 @@ export const buttonStyles = stylex.create({
     textAlign: 'center',
     textDecoration: 'none',
     cursor: { default: 'pointer', ':disabled': 'not-allowed' },
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
     scale: { default: 'none', ':not(:disabled):active': { default: '0.96', '@media (prefers-reduced-motion: reduce)': 'none' } },
     transitionProperty: 'background-color, color, scale',
@@ -42,6 +49,15 @@ export const buttonStyles = stylex.create({
   iconOnly: {
     width: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
     paddingInline: 0,
+  },
+  outline: {
+    borderColor: { default: color['--os-border'], ':disabled': 'transparent' },
+    backgroundColor: {
+      default: 'transparent',
+      ':not(:disabled):hover': `color-mix(in srgb, ${color['--os-text']} 6%, transparent)`,
+      ':disabled': color['--os-surface-raised'],
+    },
+    color: { default: color['--os-text'], ':disabled': color['--os-border-strong'] },
   },
   // Not :hover alone: in StyleX it beats :disabled.
   secondary: {
@@ -78,4 +94,17 @@ export const buttonStyles = stylex.create({
     cursor: 'not-allowed',
     scale: 'none',
   },
+})
+
+export const buttonSizes = stylex.create({
+  sm: { minHeight: { default: SMALL, [COARSE]: TOUCH }, gap: '6px', paddingInline: `calc(${size['--os-space-1']} * 3)`, fontSize: `calc(${type['--os-size-ui']} - 1px)` },
+  md: {},
+  lg: { minHeight: { default: LARGE, [COARSE]: `max(${LARGE}, ${TOUCH})` }, paddingInline: `calc(${size['--os-space-1']} * 5.5)`, fontSize: `calc(${type['--os-size-ui']} + 1px)` },
+})
+
+/** The width of a button with only an icon. */
+export const iconSizes = stylex.create({
+  sm: { width: { default: SMALL, [COARSE]: TOUCH }, paddingInline: 0 },
+  md: {},
+  lg: { width: { default: LARGE, [COARSE]: `max(${LARGE}, ${TOUCH})` }, paddingInline: 0 },
 })

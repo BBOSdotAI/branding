@@ -21,6 +21,7 @@ import './consumer-palette.mjs'
 import './consumer-particles.mjs'
 import './consumer-shapes.mjs'
 import './consumer-popups.mjs'
+import './consumer-primitives.mjs'
 import './consumer-reveal.mjs'
 import './consumer-runs-theme.mjs'
 import './consumer-runs.mjs'
@@ -67,18 +68,33 @@ test('dialog: covers a sticky bar, and a press outside does not close it', async
   await page.getByRole('dialog').waitFor({ state: 'detached' })
 })
 
-test('dialog: fades in over 380 ms, and not at all with reduced motion', async (t) => {
-  for (const [reducedMotion, expected] of [['no-preference', ['opacity 380', 'transform 380']], ['reduce', []]]) {
+test('dialog: opens over 460 ms, and not at all with reduced motion', async (t) => {
+  for (const [reducedMotion, expected] of [['no-preference', ['::after opacity 250', 'clip-path 460', 'opacity 460', 'translate 460']], ['reduce', []]]) {
     const page = await openPage(t, '/', { reducedMotion })
     await page.evaluate(() => {
       window.motion = []
-      document.addEventListener('transitionrun', (event) => { if (event.target.matches('[role="dialog"]')) window.motion.push(`${event.propertyName} ${parseFloat(getComputedStyle(event.target).transitionDuration) * 1000}`) })
+      document.addEventListener('transitionrun', (event) => { if (event.target.matches('[role="dialog"]')) window.motion.push(`${event.pseudoElement} ${event.propertyName} ${parseFloat(getComputedStyle(event.target, event.pseudoElement || null).transitionDuration) * 1000}`.trim()) })
     })
     await page.getByRole('button', { name: 'Reject' }).click()
     await page.getByRole('dialog').waitFor()
     await page.waitForTimeout(100)
     assert.deepEqual(await page.evaluate(() => window.motion.sort()), expected)
   }
+})
+
+test('dialog: starts with the place and the size of its button', async (t) => {
+  const page = await openPage(t, '/')
+  await page.addStyleTag({ content: ':root { --os-duration-morph: 60s }' })
+  const button = page.getByRole('button', { name: 'Reject' })
+  const from = await button.boundingBox()
+  await button.click()
+  await page.getByRole('dialog').waitFor()
+  const { middle, cut } = await page.getByRole('dialog').evaluate((dialog) => {
+    const { x, y, width, height } = dialog.getBoundingClientRect()
+    return { middle: [x + width / 2, y + height / 2], cut: dialog.style.getPropertyValue('--grow-clip') }
+  })
+  assert.ok(Math.hypot(middle[0] - from.x - from.width / 2, middle[1] - from.y - from.height / 2) < 20, `${middle} is not at the button`)
+  assert.ok(cut.startsWith(`inset(calc(50% - ${from.height / 2}px)`), cut)
 })
 
 test('dialog: fits a 360px screen', async (t) => {
@@ -111,7 +127,7 @@ test('the hidden attribute hides a component, as a prop and set on the element',
     element.hidden = hidden
     return `${element.tagName} ${getComputedStyle(element).display !== 'none'}`
   })))
-  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE', 'SPAN', 'DIV', 'DIV', 'HEADER', 'DIV', 'DIV', 'CANVAS', 'DIV', 'LABEL', 'SPAN', 'DIV', 'DIV', 'DIV', 'ARTICLE', 'DIV', 'FORM'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
+  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE', 'SPAN', 'DIV', 'DIV', 'HEADER', 'DIV', 'DIV', 'CANVAS', 'DIV', 'LABEL', 'SPAN', 'DIV', 'DIV', 'DIV', 'ARTICLE', 'DIV', 'FORM', 'DIV', 'SPAN', 'NAV', 'DIV', 'NAV', 'DIV', 'DIV', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
 })
 
 test('base.css: a dark page with the brand font, and the ring on a link of the project', async (t) => {
@@ -120,7 +136,7 @@ test('base.css: a dark page with the brand font, and the ring on a link of the p
   await page.keyboard.press('Shift')
   await page.getByRole('link').focus()
   const pick = async (selector, names) => { const styles = await readStyles(page.locator(selector)); return names.map((name) => styles[name]) }
-  assert.deepEqual(await pick('a', ['outline-style', 'outline-width', 'outline-color', 'outline-offset']), ['solid', '2px', 'rgb(245, 245, 246)', '2px'])
+  assert.deepEqual(await pick('a', ['outline-style', 'outline-width', 'outline-color', 'outline-offset']), ['solid', '2px', 'color(srgb 0.960784 0.960784 0.964706 / 0.75)', '2px'])
   assert.deepEqual(await pick('html', ['color-scheme', 'background-color', 'color']), ['dark', 'rgb(0, 0, 0)', 'rgb(245, 245, 246)'])
   assert.deepEqual(await pick('body', ['margin-top', 'font-size', 'font-variant-numeric']), ['0px', '16px', 'tabular-nums'])
 })

@@ -5,6 +5,7 @@ export const doc = {
   description: 'Liên kết có hình thức của nút, dùng để chuyển sang trang khác.',
   props: {
     variant: 'Mức nổi bật của liên kết.',
+    size: 'Cao 28, 36 hoặc 44px. Trên màn hình cảm ứng, cỡ nào cũng cao ít nhất 44px.',
     href: 'Nơi liên kết dẫn tới. Bắt buộc nếu không truyền render.',
     render: 'Liên kết của router, ví dụ <Link href="/tasks" />. Nó nhận hình thức, chữ và các prop còn lại. className của nó được giữ; prop nào cả hai cùng có thì lấy của ButtonLink.',
   },

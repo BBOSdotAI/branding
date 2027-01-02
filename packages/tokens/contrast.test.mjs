@@ -36,4 +36,14 @@ for (const [theme, overrides] of Object.entries({ dark: {}, light: light.color }
       assert.ok(ratio >= 4.5, `${words} on ${surface}: ${ratio.toFixed(2)}`)
     }
   })
+
+  test(`${theme}: the ring of the focus has 3:1 on every surface`, () => {
+    const share = Number(colors.ring.$value.match(/^color-mix\(in srgb, var\(--os-accent\) (\d+)%, transparent\)$/)[1]) / 100
+    const part = (name, at) => parseInt(hex(name).slice(at, at + 2), 16)
+    for (const surface of SURFACES) {
+      const ring = `#${[1, 3, 5].map((at) => Math.round(part('accent', at) * share + part(surface, at) * (1 - share)).toString(16).padStart(2, '0')).join('')}`
+      const ratio = contrast(ring, hex(surface))
+      assert.ok(ratio >= 3, `ring on ${surface}: ${ratio.toFixed(2)}`)
+    }
+  })
 }

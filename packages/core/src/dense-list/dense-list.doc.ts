@@ -2,7 +2,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'DenseList',
-  kind: 'primitive',
+  kind: 'component',
   group: 'data',
   status: 'stable',
   delivery: 'package',

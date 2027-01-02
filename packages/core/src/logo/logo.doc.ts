@@ -7,7 +7,7 @@ export const doc = {
   status: 'stable',
   delivery: 'package',
   description: 'The dot mark and the word 88OS. font-size sets its size and color its colour.',
-  related: ['illustration/pattern', 'primitive/top-bar'],
+  related: ['illustration/pattern', 'component/top-bar'],
   props: {
     markOnly: { type: 'boolean', description: 'Only the dot mark, for a narrow place or a square. A screen reader still gets the word.' },
   },

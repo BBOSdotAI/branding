@@ -40,7 +40,7 @@ const styles = stylex.create({
   source: { boxSizing: 'border-box', paddingInlineStart: size['--os-space-4'], color: color['--os-muted'], fontSize: type['--os-size-ui'] },
   link: {
     color: color['--os-text'],
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
   },
   caret: {

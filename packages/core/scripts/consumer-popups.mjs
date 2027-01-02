@@ -5,9 +5,9 @@ import { axeViolations, openPage, readStyles } from './consumer-browser.mjs'
 
 /** The highlight and the row it is for, as [top, height, shown], after it has stopped. */
 const places = async (page, list) => {
-  const { transform, height, opacity } = await readStyles(page.locator(list), '::before')
+  const { top, height, opacity } = await readStyles(page.locator(list), '::before')
   const row = await page.locator(`${list} [data-highlighted]`).evaluate((element) => [element.offsetTop, element.offsetHeight])
-  return [[Number(transform.match(/, (-?[\d.]+)\)$/)?.[1] ?? 0), parseFloat(height), opacity], [...row, '1']]
+  return [[parseFloat(top), parseFloat(height), opacity], [...row, '1']]
 }
 const check = async (page, list) => { const [light, row] = await places(page, list); assert.deepEqual(light, row); return light }
 /** Collects the place of the highlight and how far the list can scroll, frame by frame. */
@@ -15,7 +15,7 @@ const watch = (page, list) => page.evaluate((list) => {
   window.seen = []
   const look = () => {
     const element = document.querySelector(list)
-    if (element) window.seen.push([new DOMMatrix(getComputedStyle(element, '::before').transform).f, element.scrollHeight - element.clientHeight])
+    if (element) window.seen.push([parseFloat(getComputedStyle(element, '::before').top), element.scrollHeight - element.clientHeight])
     requestAnimationFrame(look)
   }
   look()
@@ -77,14 +77,14 @@ test('palette: while it closes, Enter runs nothing', async (t) => {
   assert.equal(await page.locator('output').textContent(), '')
 })
 
-for (const [reducedMotion, times] of [['no-preference', { menu: [250, 150], dialog: [250, 150], palette: [380, 150] }], ['reduce', { menu: [], dialog: [], palette: [] }]]) {
+for (const [reducedMotion, times] of [['no-preference', { menu: [460, 150], dialog: [460, 150], palette: [460, 250] }], ['reduce', { menu: [], dialog: [], palette: [] }]]) {
   test(`popups: they grow from their trigger and close faster than they open (motion: ${reducedMotion})`, async (t) => {
     for (const [path, button, role, name] of [['/controls', 'Actions', 'menu', 'menu'], ['/controls', 'Filter', 'dialog', 'dialog'], ['/palette', 'Search', 'dialog', 'palette']]) {
       const page = await openPage(t, path, { reducedMotion })
       await page.evaluate((role) => {
         window.moves = []
         document.addEventListener('transitionrun', ({ target, propertyName, pseudoElement }) => {
-          if (target.matches(`[role="${role}"]`) && !pseudoElement && propertyName === 'transform') window.moves.push(parseFloat(getComputedStyle(target).transitionDuration) * 1000)
+          if (target.matches(`[role="${role}"]`) && !pseudoElement && propertyName === 'clip-path') window.moves.push(parseFloat(getComputedStyle(target).transitionDuration) * 1000)
         }, true)
         document.addEventListener('animationstart', ({ target }) => { if (target.closest(`[role="${role}"]`)) window.rows = (window.rows ?? 0) + 1 }, true)
       }, role)

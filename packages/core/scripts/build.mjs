@@ -29,7 +29,7 @@ const css = stylexPlugin.processStylexRules(rules, {
   useLayers: { before: ['properties', 'theme', 'base', 'components.os.base'], after: ['utilities'], prefix: 'components.os' },
 })
 const layerOrder = css.match(/^@layer [^;{]+;/m)[0]
-await writeFile(join(dist, 'styles.css'), `${css.replace(layerOrder, () => `${layerOrder}\n${toCss()}`)}\n`)
+await writeFile(join(dist, 'styles.css'), `${css.replace(layerOrder, () => `${layerOrder}\n${toCss()}`)}\n${await readFile(join(root, 'src/theme/select-list.css'), 'utf8')}`)
 // The same order line in base.css, so that it can be imported before styles.css.
 await writeFile(join(dist, 'base.css'), `${layerOrder}\n${await readFile(join(root, 'src/theme/base.css'), 'utf8')}`)
 await writeFile(join(dist, 'tokens.css'), toCss())

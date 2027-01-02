@@ -1,0 +1,88 @@
+/* The list of Select, in a browser that lets a page style it. Others show their own list. StyleX cannot reach the option elements. */
+@layer components.os.base {
+  @supports (appearance: base-select) {
+    [data-os-select],
+    [data-os-select]::picker(select) {
+      appearance: base-select;
+    }
+
+    [data-os-select] {
+      align-items: center;
+    }
+
+    [data-os-select]::picker-icon {
+      width: 16px;
+      height: 16px;
+      background: var(--os-muted);
+      content: '';
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain;
+      transition: scale var(--os-duration-morph) var(--os-ease-morph);
+    }
+
+    [data-os-select]:open::picker-icon {
+      scale: 1 -1;
+    }
+
+    /* It starts with the height of the field, then its lower edge moves down. */
+    [data-os-select]::picker(select) {
+      margin-block: 6px;
+      padding: var(--os-space-1);
+      border: var(--os-stroke) solid transparent;
+      border-radius: var(--os-radius);
+      background: var(--os-surface);
+      box-shadow: var(--os-shadow-overlay);
+      color: var(--os-text);
+      clip-path: inset(0 0 calc(100% - var(--os-control)) round var(--os-radius-sm));
+      opacity: 0;
+      transition: clip-path var(--os-duration-fast) var(--os-ease-out), opacity var(--os-duration-fast), display var(--os-duration-fast) allow-discrete, overlay var(--os-duration-fast) allow-discrete;
+    }
+
+    [data-os-select]:open::picker(select) {
+      clip-path: inset(-80px round 94px);
+      opacity: 1;
+      transition-duration: var(--os-duration-morph), calc(var(--os-duration-fast) / 2), var(--os-duration-morph), var(--os-duration-morph);
+      transition-timing-function: var(--os-ease-open);
+    }
+
+    @starting-style {
+      [data-os-select]:open::picker(select) {
+        clip-path: inset(0 0 calc(100% - var(--os-control)) round var(--os-radius-sm));
+        opacity: 0;
+      }
+    }
+
+    [data-os-select] option {
+      min-height: var(--os-control);
+      padding: 0 var(--os-space-2);
+      border-radius: var(--os-radius-sm);
+      outline-offset: -2px;
+      cursor: pointer;
+    }
+
+    [data-os-select] option:is(:hover, :focus-visible):not(:disabled) {
+      background: var(--os-surface-raised);
+    }
+
+    [data-os-select] option:disabled {
+      color: var(--os-border-strong);
+      cursor: not-allowed;
+    }
+
+    [data-os-select] option::checkmark {
+      order: 1;
+      width: 16px;
+      height: 16px;
+      margin-inline-start: auto;
+      background: currentColor;
+      content: '';
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain;
+    }
+
+    @media (forced-colors: active) {
+      [data-os-select]::picker-icon,
+      [data-os-select] option::checkmark {
+        background: CanvasText;
+      }
+    }
+  }
+}

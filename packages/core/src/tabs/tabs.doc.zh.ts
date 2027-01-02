@@ -9,6 +9,7 @@ export const doc = {
     value: '当前打开的标签页，当由项目保存该值时使用。',
     defaultValue: '首次渲染时打开的标签页。',
     onValueChange: '用户选择标签页时调用。',
+    look: '在打开的标签页后面显示滑块，或在下方显示一条线，适合页面顶部的标签页。',
   },
   guidelines: {
     do: { same: '标签页用于同一数据的不同视图：看板、列表、时间线。' },

@@ -8,11 +8,12 @@ export const doc = {
   delivery: 'package',
   description: 'One choice from a list, with the select of the browser. Put option elements inside. className, style and hidden go to the outer element, ref and every other prop to the select.',
   keywords: 'dropdown, picker',
-  related: ['primitive/radio', 'primitive/input', 'primitive/command-palette'],
+  related: ['primitive/radio', 'primitive/input', 'component/command-palette'],
   props: {
     label: { type: 'ReactNode', description: 'The name of the field, always visible.' },
     hint: { type: 'ReactNode', description: 'Help under the field.' },
     error: { type: 'ReactNode', description: 'What is wrong and how to fix it. It makes the field invalid.' },
+    size: { type: "'sm' | 'md' | 'lg' | number", default: "'md'", description: '28, 36 or 44px high. On a touch screen each is at least 44px. A number is the size attribute of the browser, in rows.' },
   },
   guidelines: {
     do: {

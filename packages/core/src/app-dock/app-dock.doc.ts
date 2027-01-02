@@ -2,13 +2,13 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'AppDock',
-  kind: 'primitive',
+  kind: 'component',
   group: 'navigation',
   status: 'stable',
   delivery: 'package',
   description: 'Links to the 3 to 5 main areas, each an icon and a word. The project places it, usually fixed to the bottom of the screen.',
   keywords: 'bottom navigation, tab bar',
-  related: ['primitive/top-bar', 'primitive/tabs'],
+  related: ['component/top-bar', 'primitive/tabs'],
   props: {
     items: { type: '{ label, href, icon, current?, render? }[]', description: 'The places. icon is an svg with its own size, 20px as a rule, hidden from screen readers. current marks the page you are on. render takes the link of a router.' },
     label: { type: 'string', default: "'Apps'", description: 'Your own word that names the navigation.' },

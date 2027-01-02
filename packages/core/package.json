@@ -17,6 +17,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./accordion": {
+      "types": "./dist/accordion/index.d.ts",
+      "default": "./dist/accordion/index.js"
+    },
     "./agent-card": {
       "types": "./dist/agent-card/index.d.ts",
       "default": "./dist/agent-card/index.js"
@@ -49,6 +53,10 @@
       "types": "./dist/badge/index.d.ts",
       "default": "./dist/badge/index.js"
     },
+    "./breadcrumb": {
+      "types": "./dist/breadcrumb/index.d.ts",
+      "default": "./dist/breadcrumb/index.js"
+    },
     "./button": {
       "types": "./dist/button/index.d.ts",
       "default": "./dist/button/index.js"
@@ -72,6 +80,10 @@
     "./cloud-computer-card": {
       "types": "./dist/cloud-computer-card/index.d.ts",
       "default": "./dist/cloud-computer-card/index.js"
+    },
+    "./combobox": {
+      "types": "./dist/combobox/index.d.ts",
+      "default": "./dist/combobox/index.js"
     },
     "./command-palette": {
       "types": "./dist/command-palette/index.d.ts",
@@ -117,6 +129,10 @@
       "types": "./dist/menu/index.d.ts",
       "default": "./dist/menu/index.js"
     },
+    "./pagination": {
+      "types": "./dist/pagination/index.d.ts",
+      "default": "./dist/pagination/index.js"
+    },
     "./particle-canvas": {
       "types": "./dist/particle-canvas/index.d.ts",
       "default": "./dist/particle-canvas/index.js"
@@ -129,9 +145,17 @@
       "types": "./dist/page-header/index.d.ts",
       "default": "./dist/page-header/index.js"
     },
+    "./plain-badge": {
+      "types": "./dist/plain-badge/index.d.ts",
+      "default": "./dist/plain-badge/index.js"
+    },
     "./popover": {
       "types": "./dist/popover/index.d.ts",
       "default": "./dist/popover/index.js"
+    },
+    "./progress": {
+      "types": "./dist/progress/index.d.ts",
+      "default": "./dist/progress/index.js"
     },
     "./response-renderer": {
       "types": "./dist/response-renderer/index.d.ts",
@@ -165,6 +189,10 @@
       "types": "./dist/reveal/index.d.ts",
       "default": "./dist/reveal/index.js"
     },
+    "./segmented-control": {
+      "types": "./dist/segmented-control/index.d.ts",
+      "default": "./dist/segmented-control/index.js"
+    },
     "./select": {
       "types": "./dist/select/index.d.ts",
       "default": "./dist/select/index.js"
@@ -172,6 +200,10 @@
     "./skeleton": {
       "types": "./dist/skeleton/index.d.ts",
       "default": "./dist/skeleton/index.js"
+    },
+    "./slider": {
+      "types": "./dist/slider/index.d.ts",
+      "default": "./dist/slider/index.js"
     },
     "./switch": {
       "types": "./dist/switch/index.d.ts",

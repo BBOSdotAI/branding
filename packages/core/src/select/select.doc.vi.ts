@@ -7,6 +7,7 @@ export const doc = {
     label: 'Tên của ô, luôn hiển thị.',
     hint: 'Lời giúp đỡ bên dưới ô.',
     error: 'Điều gì sai và cách sửa. Có lỗi thì ô bị đánh dấu không hợp lệ.',
+    size: 'Cao 28, 36 hoặc 44px. Trên màn hình cảm ứng, cỡ nào cũng cao ít nhất 44px. Nếu là số thì đó là thuộc tính size của trình duyệt, tính theo dòng.',
   },
   guidelines: {
     do: {

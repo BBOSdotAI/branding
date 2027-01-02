@@ -82,5 +82,5 @@ test('approvals: a theme on a part of the page reaches the card and, with "conta
   await pick('[data-case="approval"] dt', { color: probe('muted') })
   await pick('[data-case="approval"] h4', { color: probe('muted'), 'font-size': probe('size-small') })
   await inCase(page, 'approval').getByRole('button', { name: 'Reject' }).click()
-  await pick('[role="dialog"] textarea', { 'border-top-color': probe('border-strong'), 'border-top-width': probe('stroke') })
+  await pick('[role="dialog"] textarea', { 'background-color': probe('field'), 'border-top-width': probe('stroke') })
 })

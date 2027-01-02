@@ -10,7 +10,7 @@ export const cardLinkStyles = stylex.create({
     boxShadow: { default: elevation['--os-shadow-card'], ':hover': elevation['--os-shadow-overlay'] },
     translate: { default: 'none', ':hover': { default: '0 -3px', '@media (prefers-reduced-motion: reduce)': 'none' } },
     // 2px off the inside of the border, as the ring of the link itself would be.
-    outline: { default: null, ':has(:focus-visible)': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':has(:focus-visible)': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':has(:focus-visible)': `calc(2px - ${size['--os-stroke']})` },
     transitionProperty: 'translate, box-shadow',
     transitionDuration: { default: motion['--os-duration-base'], '@media (prefers-reduced-motion: reduce)': '0s' },

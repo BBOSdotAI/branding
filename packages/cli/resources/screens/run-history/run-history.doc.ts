@@ -7,5 +7,5 @@ export const doc = {
   status: 'stable',
   delivery: 'copy',
   description: 'Run history: the runs of your agents, filtered by status, with loading, error and empty states.',
-  related: ['primitive/table', 'component/agent-status', 'primitive/empty-state'],
+  related: ['primitive/table', 'component/agent-status', 'component/empty-state'],
 } satisfies ResourceDoc

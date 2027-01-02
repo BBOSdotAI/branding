@@ -51,21 +51,23 @@ test('checkbox and radio: ticked, half ticked and locked look different, and the
   const page = await openPage(t, '/press')
   const look = async (selector) => {
     const [box, mark] = await Promise.all([readStyles(page.locator(selector)), readStyles(page.locator(selector), '::before')])
-    return [box['background-color'], mark['background-size'], mark['clip-path'].length]
+    return [box['box-shadow'], mark.scale, mark.rotate, box['background-color']]
   }
   const [all, one, two, three] = await Promise.all(['all', 'one', 'two', 'three'].map((name) => look(`[name="${name}"]`)))
-  assert.deepEqual([all[0], one[0], two[0], three[0]], ['rgb(245, 245, 246)', 'rgb(0, 0, 0)', 'rgb(245, 245, 246)', 'rgb(40, 40, 44)'])
-  assert.deepEqual([all[1], one[1], two[1], three[1]], ['100% 100%', '0% 100%', '100% 100%', '100% 100%'])
-  assert.notEqual(all[2], two[2])
+  const fill = (depth) => `rgb(245, 245, 246) 0px 0px 0px ${depth} inset`
+  assert.deepEqual([all[0], one[0], two[0], three[0]], [fill('10px'), fill('0px'), fill('10px'), fill('0px')])
+  assert.deepEqual([all[1], one[1], two[1], three[1]], ['1', '0 1', '1', '1'])
+  assert.deepEqual([all[2], two[2]], ['0deg', '45deg'])
+  assert.notEqual(one[3], three[3])
   await watch(page)
   await page.getByText('One', { exact: true }).click()
-  assert.ok((await moves(page)).includes('one::before background-size'))
+  assert.ok((await moves(page)).includes('one::before scale'))
   await page.getByText('One', { exact: true }).click()
-  assert.ok(!(await moves(page)).includes('one::before background-size'), 'the mark goes at once')
-  const dot = (value) => readStyles(page.locator(`[value="${value}"]`), '::before').then(({ transform }) => transform)
-  assert.deepEqual([await dot('low'), await dot('high')], ['matrix(0, 0, 0, 0, 0, 0)', 'matrix(0, 0, 0, 0, 0, 0)'])
+  assert.deepEqual((await look('[name="one"]')).slice(0, 2), [fill('0px'), '0 1'], 'the mark goes')
+  const dot = (value) => readStyles(page.locator(`[value="${value}"]`)).then((styles) => styles['box-shadow'])
+  assert.deepEqual([await dot('low'), await dot('high')], [fill('0px'), fill('0px')])
   await page.getByText('High').click()
-  assert.deepEqual([await dot('low'), await dot('high')], ['matrix(0, 0, 0, 0, 0, 0)', 'none'])
+  assert.deepEqual([await dot('low'), await dot('high')], [fill('0px'), fill('5.5px')])
   await page.mouse.move(900, 650)
   assert.deepEqual(await axeViolations(page), [])
 })
@@ -83,6 +85,19 @@ test('press: with reduced motion nothing moves, and all of it still works', asyn
   await page.getByText('High').click()
   assert.deepEqual([await page.locator('[name="one"]').isChecked(), await page.locator('[value="high"]').isChecked()], [true, true])
   assert.deepEqual(await moves(page), [])
+})
+
+test('fields: no line at rest, one when the person asks for more contrast, and a ring that closes in on focus', async (t) => {
+  const [page, more] = await Promise.all([openPage(t, '/press'), openPage(t, '/press', { contrast: 'more' })])
+  const edge = async (target) => (await readStyles(target.locator('[name="address"]')))['border-top-color']
+  assert.deepEqual([await edge(page), await edge(more)], ['rgba(0, 0, 0, 0)', 'rgb(120, 120, 128)'])
+  assert.equal((await readStyles(more.locator('[name="one"]')))['background-color'], 'rgb(120, 120, 128)')
+  const ring = async () => { const styles = await readStyles(page.locator('[name="address"]')); return [styles['outline-style'], styles['outline-width'], styles['outline-offset']] }
+  assert.equal((await ring())[0], 'none')
+  await watch(page)
+  await page.locator('[name="address"]').focus()
+  assert.deepEqual(await ring(), ['solid', '2px', '0px'])
+  assert.ok((await moves(page)).includes('address outline-offset'))
 })
 
 test('press: with forced colours the boxes of the system come back, and every control has an edge', async (t) => {

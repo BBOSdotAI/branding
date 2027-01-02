@@ -33,3 +33,17 @@ test('a label is required by the type', () => {
   // @ts-expect-error a label that may be undefined is not a label
   void <Input label={undefined as string | undefined} />
 })
+
+test('with a unit the text, the name and the messages stay those of the input', async () => {
+  const { container } = render(<Input label="Budget" hint="A month." size="lg" start="$" end="USD" name="budget" />)
+  const input = screen.getByRole<HTMLInputElement>('textbox', { name: 'Budget', description: 'A month.' })
+  await userEvent.click(screen.getByText('USD'))
+  await userEvent.keyboard('35')
+  expect([input.value, input.name, input.hasAttribute('size'), container.textContent]).toEqual(['35', 'budget', false, 'Budget$USDA month.'])
+})
+
+test('a size in words is ours, a number is the one of the browser', () => {
+  render(<><Input label="a" /><Input label="b" size="sm" /><Input label="c" size={12} /></>)
+  const [plain, small, short] = screen.getAllByRole<HTMLInputElement>('textbox')
+  expect([small!.className === plain!.className, small!.hasAttribute('size'), short!.className === plain!.className, short!.size]).toEqual([false, false, true, 12])
+})

@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react'
 import { classNames } from '../class-names.ts'
 import { color, motion, size } from '../theme/tokens.stylex.ts'
 
-const pulse = stylex.keyframes({ '50%': { opacity: 0.4 } })
+const sweep = stylex.keyframes({ from: { backgroundPosition: '100% 0' }, to: { backgroundPosition: '-50% 0' } })
 
 const styles = stylex.create({
   box: {
@@ -20,9 +20,15 @@ const styles = stylex.create({
     height: '1em',
     borderRadius: size['--os-radius-sm'],
     backgroundColor: { default: color['--os-surface-raised'], '@media (forced-colors: active)': 'GrayText' },
-    animationName: { default: pulse, '@media (prefers-reduced-motion: reduce)': 'none' },
+    backgroundImage: {
+      default: `linear-gradient(100deg, transparent 40%, color-mix(in srgb, ${color['--os-text']} 12%, transparent) 50%, transparent 60%)`,
+      '@media (forced-colors: active)': 'none',
+    },
+    backgroundSize: '300% 100%',
+    backgroundPosition: '100% 0', // the light is outside until it runs
+    animationName: { default: sweep, '@media (prefers-reduced-motion: reduce)': 'none' },
     animationDuration: motion['--os-duration-loop'],
-    animationTimingFunction: 'ease-in-out',
+    animationTimingFunction: 'linear',
     animationIterationCount: 'infinite',
   },
 })

@@ -36,7 +36,7 @@ const CASES = {
   'no export in package.json': [({ edit }) => edit('package.json', '"./button"', '"./other"'), /no export for \.\/button/],
   'an export without a component folder': [({ edit }) => edit('src/index.ts', "export * from './button", "export const Extra = 1\nexport * from './button"), /not an export of a component folder: export const Extra/],
   'a prop that is not documented': [({ edit }) => edit('src/button/button.tsx', '  loading?: boolean', '  loading?: boolean\n  extra?: boolean'), /prop "extra" is not documented/],
-  'a documented prop that does not exist': [({ edit }) => edit('src/button/button.doc.ts', "  props: {", "  props: {\n    size: { type: 'string', description: 'x' },"), /documents "size", which Button does not have/],
+  'a documented prop that does not exist': [({ edit }) => edit('src/button/button.doc.ts', "  props: {", "  props: {\n    weight: { type: 'string', description: 'x' },"), /documents "weight", which Button does not have/],
   'a translation without a key': [({ edit }) => edit('src/button/button.doc.zh.ts', "    icon: '仅图标',\n", ''), /button\.doc\.zh\.ts: .*icon/],
   'a preview that does not compile': [({ edit }) => edit('src/badge/badge.doc.vi.ts', 'status="backlog"', 'status="loud"'), /preview--badge--vi--all\.tsx: .*loud/],
   'a preview with other elements': [({ edit }) => edit('src/badge/badge.doc.zh.ts', "all: '<>", "all: '<><hr />"), /badge\.doc\.zh\.ts: preview "all" does not have the elements of the English example/],

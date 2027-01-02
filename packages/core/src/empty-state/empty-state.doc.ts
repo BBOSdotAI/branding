@@ -2,7 +2,7 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'EmptyState',
-  kind: 'primitive',
+  kind: 'component',
   group: 'feedback',
   status: 'stable',
   delivery: 'package',

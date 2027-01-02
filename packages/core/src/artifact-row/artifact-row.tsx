@@ -30,7 +30,7 @@ const styles = stylex.create({
     fontSize: type['--os-size-ui'],
     textDecoration: 'none',
     backgroundColor: { default: 'transparent', ':hover': `color-mix(in srgb, ${color['--os-text']} 6%, transparent)` },
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
     transitionProperty: 'background-color',
     transitionDuration: { default: motion['--os-duration-fast'], '@media (prefers-reduced-motion: reduce)': '0s' },

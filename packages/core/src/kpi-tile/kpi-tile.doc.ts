@@ -2,13 +2,13 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'KpiTile',
-  kind: 'primitive',
+  kind: 'component',
   group: 'data',
   status: 'stable',
   delivery: 'package',
   description: 'One number that matters, and how it changed.',
   keywords: 'metric, stat, number',
-  related: ['primitive/line-chart', 'primitive/card', 'screen/task-dashboard'],
+  related: ['component/line-chart', 'primitive/card', 'screen/task-dashboard'],
   props: {
     label: { type: 'ReactNode', description: 'What is counted.' },
     value: { type: 'ReactNode', description: 'The number, formatted by the project.' },

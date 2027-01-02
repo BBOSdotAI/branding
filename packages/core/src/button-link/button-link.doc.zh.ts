@@ -5,6 +5,7 @@ export const doc = {
   description: '外观像按钮的链接，用于跳转到其他页面。',
   props: {
     variant: '链接的突出程度。',
+    size: '高 28、36 或 44px。在触摸屏上每种尺寸至少 44px。',
     href: '链接指向的地址。未传入 render 时必须提供。',
     render: '路由库的链接，例如 <Link href="/tasks" />。它获得外观、文字和其他属性。它自己的 className 会保留；两者都给出的其他属性以 ButtonLink 为准。',
   },

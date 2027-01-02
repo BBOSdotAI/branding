@@ -7,16 +7,20 @@ import { color, motion, size, type } from './theme/tokens.stylex.ts'
 
 const forced = '@media (forced-colors: active)'
 const reduced = '@media (prefers-reduced-motion: reduce)'
+const more = '@media (prefers-contrast: more)'
 // A radio is :indeterminate while no radio of its name is chosen, so only the checkbox asks for that.
 const ticked = ':is(:checked, :indeterminate)'
 const tickedNow = ':not(:disabled):is(:checked, :indeterminate)'
-const unticked = ':not(:disabled, :checked, :indeterminate):hover'
 const FAST = motion['--os-duration-fast']
+const BASE = motion['--os-duration-base']
+const MORPH = motion['--os-duration-morph']
 const EASE = motion['--os-ease']
-const BOUNCE = motion['--os-ease-bounce']
-// The outlines of two round strokes, 2px wide in a box of 14px.
-const TICK = 'path("M3.71 6.69 5.67 8.66 10.27 3.72A1 1 0 0 1 11.73 5.08L6.43 10.78A1 1 0 0 1 4.99 10.81L2.29 8.11A1 1 0 0 1 3.71 6.69Z")'
-const DASH = 'path("M4 6H10A1 1 0 0 1 10 8H4A1 1 0 0 1 4 6Z")'
+const OUT = motion['--os-ease-out']
+const LOCKED = color['--os-border-strong']
+const HOVER = `color-mix(in srgb, ${color['--os-mark']}, ${color['--os-text']} 14%)`
+// The accent closes in from the edge.
+const EMPTY = `inset 0 0 0 0px ${color['--os-accent']}`
+const INSET = `max(0px, 3px - ${size['--os-stroke']})`
 
 const styles = stylex.create({
   label: {
@@ -37,12 +41,11 @@ const styles = stylex.create({
   input: {
     appearance: 'none',
     boxSizing: 'border-box',
-    display: 'inline-flex',
-    alignItems: 'center',
+    position: 'relative',
     flex: 'none', // or a long text squeezes the box
     margin: 0,
-    borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
+    borderColor: 'transparent',
     color: 'inherit',
     fontFamily: 'inherit',
     fontSize: 'inherit',
@@ -50,84 +53,122 @@ const styles = stylex.create({
     fontWeight: 'inherit',
     lineHeight: 'inherit',
     cursor: { default: null, ':disabled': 'not-allowed' },
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
     printColorAdjust: 'exact', // paper drops the fills, and here a fill is the state
-    '::before': { boxSizing: 'border-box', flex: 'none' },
+    '::before': { boxSizing: 'border-box', position: 'absolute' },
+    '::after': { boxSizing: 'border-box', position: 'absolute' },
   },
-  // Checkbox and Radio. Forced colours drop the fills too, so there the box of the system comes back.
+  // Checkbox and Radio. Forced colours drop the fills, so there the box of the system comes back.
   box: {
     appearance: { default: 'none', [forced]: 'auto' },
-    justifyContent: 'center',
-    width: '16px',
-    height: '16px',
-    scale: { default: 'none', ':not(:disabled):active': { default: '0.84', [reduced]: 'none' } },
-    transitionProperty: 'background-color, border-color, scale',
-    transitionDuration: { default: `${FAST}, ${FAST}, ${motion['--os-duration-slow']}`, [reduced]: '0s' },
-    transitionTimingFunction: `${EASE}, ${EASE}, ${BOUNCE}`,
-    '::before': { content: { default: '""', [forced]: 'none' } },
+    width: '18px',
+    height: '18px',
+    borderWidth: 0,
+    // Not :checked or :hover alone, here and below: in StyleX they beat :disabled.
+    backgroundColor: { default: color['--os-mark'], ':not(:disabled, :checked):hover': HOVER, ':disabled': color['--os-field'], [more]: { default: LOCKED, ':disabled': color['--os-field'] } },
+    scale: { default: 'none', ':not(:disabled):active': { default: '0.88', [reduced]: 'none' } },
+    transitionProperty: 'background-color, box-shadow, scale',
+    transitionDuration: { default: `${FAST}, ${BASE}, ${BASE}`, [reduced]: '0s' },
+    transitionTimingFunction: `${EASE}, ${OUT}, ${OUT}`,
   },
-  // Not :checked or :hover alone, here and below: in StyleX they beat :disabled.
+  // The mark is two strokes: a tick, which turns flat when only a part is chosen.
   checkbox: {
-    borderColor: { default: color['--os-border-strong'], [unticked]: color['--os-text'], [tickedNow]: color['--os-accent'], ':disabled': color['--os-border'] },
-    borderRadius: '5px',
-    backgroundColor: { default: color['--os-bg'], [tickedNow]: color['--os-accent'], ':disabled': color['--os-surface-raised'] },
+    borderRadius: '6px',
+    boxShadow: { default: EMPTY, [tickedNow]: `inset 0 0 0 10px ${color['--os-accent']}` },
     '::before': {
-      width: '14px',
-      height: '14px',
-      color: { default: color['--os-on-accent'], ':disabled': color['--os-border-strong'] },
-      clipPath: { default: TICK, ':indeterminate': DASH },
-      // One colour as an image, for its size: drawn from the left when ticked, gone at once when not.
-      backgroundImage: 'linear-gradient(currentColor, currentColor)',
-      backgroundRepeat: 'no-repeat',
-      backgroundSize: { default: '0% 100%', [ticked]: '100% 100%' },
-      transitionProperty: 'background-size',
-      transitionDuration: { default: '0s', [ticked]: { default: motion['--os-duration-base'], [reduced]: '0s' } },
-      transitionTimingFunction: motion['--os-ease-out'],
+      content: { default: '""', [forced]: 'none' },
+      left: 0,
+      top: '-1px',
+      width: '5.4px',
+      height: '2px',
+      borderRadius: '2px',
+      backgroundColor: { default: color['--os-on-accent'], ':disabled': LOCKED },
+      transformOrigin: '0 50%',
+      translate: { default: '4.5px 9.3px', ':indeterminate': '4.5px 9px' },
+      rotate: { default: '45deg', ':indeterminate': '0deg' },
+      scale: { default: '0 1', [ticked]: '1 1' },
+      transitionProperty: 'translate, rotate, scale',
+      transitionDuration: { default: `${BASE}, ${BASE}, ${FAST}`, [reduced]: '0s' },
+      transitionTimingFunction: OUT,
+    },
+    '::after': {
+      content: { default: '""', [forced]: 'none' },
+      left: 0,
+      top: '-1px',
+      width: '10px',
+      height: '2px',
+      borderRadius: '2px',
+      backgroundColor: { default: color['--os-on-accent'], ':disabled': LOCKED },
+      transformOrigin: '0 50%',
+      translate: { default: '7.6px 12.7px', ':indeterminate': '5px 9px' },
+      rotate: { default: '-49deg', ':indeterminate': '0deg' },
+      scale: { default: '0 1', ':checked': '1 1', ':indeterminate': '0.86 1' },
+      transitionProperty: 'translate, rotate, scale',
+      transitionDuration: { default: `${BASE}, ${BASE}, ${FAST}`, [ticked]: BASE, [reduced]: '0s' },
+      transitionDelay: { default: '0s', [ticked]: { default: `0s, 0s, calc(${FAST} * 0.6)`, [reduced]: '0s' } },
+      transitionTimingFunction: OUT,
     },
   },
+  // The dot is what the accent leaves open.
   radio: {
-    borderColor: { default: color['--os-border-strong'], ':not(:disabled, :checked):hover': color['--os-text'], ':not(:disabled):checked': color['--os-accent'], ':disabled': color['--os-border'] },
     borderRadius: '50%',
-    backgroundColor: { default: color['--os-bg'], ':not(:disabled):checked': color['--os-accent'], ':disabled': color['--os-surface-raised'] },
-    '::before': {
-      width: '6px',
-      height: '6px',
-      borderRadius: '50%',
-      backgroundColor: { default: color['--os-on-accent'], ':disabled': color['--os-border-strong'] },
-      transform: { default: 'scale(0)', ':checked': 'none' },
-      transitionProperty: 'transform',
-      transitionDuration: { default: '0s', ':checked': { default: motion['--os-duration-slow'], [reduced]: '0s' } },
-      transitionTimingFunction: BOUNCE,
+    boxShadow: {
+      default: EMPTY,
+      ':not(:disabled):checked': `inset 0 0 0 5.5px ${color['--os-accent']}`,
+      ':disabled:checked': `inset 0 0 0 5.5px ${color['--os-surface-raised']}`,
+    },
+    backgroundColor: {
+      default: color['--os-mark'],
+      ':not(:disabled, :checked):hover': HOVER,
+      ':not(:disabled):checked': color['--os-on-accent'],
+      ':disabled': color['--os-field'],
+      ':disabled:checked': LOCKED,
+      [more]: { default: LOCKED, ':not(:disabled):checked': color['--os-on-accent'] },
     },
   },
+  // Two discs on one track: a quick one in front and a slow one behind, which read as one drop that stretches.
   switch: {
     width: '40px',
     height: '24px',
-    padding: `max(0px, 3px - ${size['--os-stroke']})`,
-    borderColor: 'transparent', // forced colours drop the fill and draw this
+    borderWidth: size['--os-stroke'], // forced colours drop the fill and draw this
     borderRadius: size['--os-radius-full'],
-    backgroundColor: { default: color['--os-border-strong'], ':not(:disabled):checked': color['--os-accent'], ':disabled': color['--os-surface-raised'] },
+    backgroundColor: {
+      default: color['--os-track'],
+      ':not(:disabled):checked': color['--os-accent'],
+      ':disabled': color['--os-surface-raised'],
+      [more]: { default: LOCKED, ':not(:disabled):checked': color['--os-accent'], ':disabled': color['--os-surface-raised'] },
+    },
     transitionProperty: 'background-color',
-    transitionDuration: { default: FAST, [reduced]: '0s' },
+    transitionDuration: { default: BASE, [reduced]: '0s' },
     transitionTimingFunction: EASE,
     '::before': {
       content: '""',
-      // Held down, the thumb gets longer towards the side it will go to.
-      width: { default: '18px', ':not(:disabled):active': '23px' },
+      left: INSET,
+      top: INSET,
+      width: '18px',
       height: '18px',
-      borderRadius: '9px',
+      borderRadius: '50%',
       // Forced colours drop the fill of the track, so the thumb and its place show the state.
-      backgroundColor: {
-        default: `light-dark(${color['--os-bg']}, ${color['--os-text']})`, // white in both themes
-        ':not(:disabled):checked': { default: color['--os-on-accent'], [forced]: 'CanvasText' },
-        ':disabled': color['--os-border-strong'],
-        [forced]: 'CanvasText',
-      },
-      transform: { default: 'none', ':checked': 'translateX(16px)', ':not(:disabled):checked:active': 'translateX(11px)' },
-      transitionProperty: 'transform, width, background-color',
-      transitionDuration: { default: `${motion['--os-duration-slow']}, ${FAST}, ${FAST}`, [reduced]: '0s' },
-      transitionTimingFunction: `${BOUNCE}, ${motion['--os-ease-out']}, ${EASE}`,
+      backgroundColor: { default: color['--os-on-accent'], ':disabled': LOCKED, [forced]: 'CanvasText' },
+      translate: { default: '0px', ':checked': '16px' },
+      transitionProperty: 'translate',
+      transitionDuration: { default: MORPH, [reduced]: '0s' },
+      transitionTimingFunction: motion['--os-ease-morph'],
+    },
+    '::after': {
+      content: '""',
+      left: INSET,
+      top: INSET,
+      width: '18px',
+      height: '18px',
+      borderRadius: '50%',
+      backgroundColor: { default: color['--os-on-accent'], ':disabled': LOCKED, [forced]: 'CanvasText' },
+      // Held down, it leans towards the side it will go to.
+      translate: { default: '0px', ':checked': '16px', ':not(:disabled, :checked):active': '4px', ':not(:disabled):checked:active': '12px' },
+      transitionProperty: 'translate',
+      transitionDuration: { default: `calc(${MORPH} * 0.7)`, [reduced]: '0s' },
+      transitionTimingFunction: motion['--os-ease-morph'],
     },
   },
 })

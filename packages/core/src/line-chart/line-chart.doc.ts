@@ -2,13 +2,13 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'LineChart',
-  kind: 'primitive',
+  kind: 'component',
   group: 'data',
   status: 'stable',
   delivery: 'package',
   description: 'One number over time, as a line, with the numbers in a table below it.',
   keywords: 'graph, trend, analytics',
-  related: ['primitive/kpi-tile', 'primitive/table', 'screen/task-dashboard'],
+  related: ['component/kpi-tile', 'primitive/table', 'screen/task-dashboard'],
   props: {
     title: { type: 'ReactNode', description: 'What is counted.' },
     summary: { type: 'ReactNode', description: 'The number to read first.' },

@@ -1,11 +1,13 @@
 import * as stylex from '@stylexjs/stylex'
 import type { ComponentProps, ReactElement } from 'react'
-import { buttonStyles } from '../button-styles.ts'
+import { buttonSizes, buttonStyles, type ButtonSize } from '../button-styles.ts'
 import { classNames } from '../class-names.ts'
 import { renderLink } from '../render-link.ts'
 
 export type ButtonLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
+  /** 28, 36 or 44px high. On a touch screen each is at least 44px. */
+  size?: ButtonSize
 } & (
   | {
     /** Where the link goes. */
@@ -20,8 +22,8 @@ export type ButtonLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
 )
 
 /** A link with the look of a button, for going to another page. */
-export function ButtonLink({ variant = 'secondary', render, className, children, ...props }: ButtonLinkProps) {
-  const look = stylex.props(buttonStyles.base, buttonStyles[variant]).className
+export function ButtonLink({ variant = 'secondary', size = 'md', render, className, children, ...props }: ButtonLinkProps) {
+  const look = stylex.props(buttonStyles.base, buttonSizes[size], buttonStyles[variant]).className
   if (render) return renderLink(render, look, className, children, props)
   return <a {...props} className={classNames(look, className)}>{children}</a>
 }

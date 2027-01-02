@@ -10,6 +10,7 @@ export function useGlide() {
   return useCallback((list: HTMLElement | null) => {
     if (!list) return
     let shown = false
+    let top = 0
     let left = -Infinity
     const place = (jump: boolean) => {
       const row = list.querySelector<HTMLElement>('[data-highlighted]')
@@ -19,8 +20,11 @@ export function useGlide() {
       shown = Boolean(row)
       list.style.setProperty('--glide-shown', row ? '1' : '0')
       if (!row) return
-      if (slide) list.style.removeProperty('--glide-time')
-      else list.style.setProperty('--glide-time', '0s')
+      // The edge in front is quick, the edge behind is slow. 0: no slide.
+      const down = row.offsetTop >= top
+      top = row.offsetTop
+      list.style.setProperty('--glide-top-pace', slide ? (down ? '1' : '0.6') : '0')
+      list.style.setProperty('--glide-bottom-pace', slide ? (down ? '0.6' : '1') : '0')
       list.style.setProperty('--glide-top', `${row.offsetTop}px`)
       list.style.setProperty('--glide-height', `${row.offsetHeight}px`)
     }

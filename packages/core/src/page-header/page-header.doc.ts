@@ -2,12 +2,12 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'PageHeader',
-  kind: 'primitive',
+  kind: 'component',
   group: 'navigation',
   status: 'stable',
   delivery: 'package',
   description: 'Opens the content of a page: its title, a small note or the actions, and a row of filters.',
-  related: ['primitive/top-bar', 'primitive/section-title'],
+  related: ['component/top-bar', 'component/section-title'],
   props: {
     title: { type: 'ReactNode', description: 'The h1 of the page.' },
     titleAs: { type: "'h1' | 'h2'", default: "'h1'", description: 'h2 where the page already has its h1, as around a sample. The look stays the same.' },

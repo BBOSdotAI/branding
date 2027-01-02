@@ -7,6 +7,9 @@ export const doc = {
     label: 'Tên của ô, luôn hiển thị.',
     hint: 'Lời giúp đỡ bên dưới ô.',
     error: 'Điều gì sai và cách sửa. Có lỗi thì ô bị đánh dấu không hợp lệ.',
+    size: 'Cao 28, 36 hoặc 44px. Trên màn hình cảm ứng, cỡ nào cũng cao ít nhất 44px. Nếu là số thì đó là thuộc tính size của trình duyệt, tính theo ký tự.',
+    start: 'Biểu tượng hoặc đơn vị đứng trước chữ.',
+    end: 'Đơn vị, phím tắt hoặc nút nhỏ đứng sau chữ.',
   },
   guidelines: {
     do: {
@@ -26,9 +29,13 @@ export const doc = {
   examples: {
     hint: 'Ô nhập chữ',
     error: 'Ô nhập có lỗi',
+    unit: 'Có đơn vị',
+    sizes: 'Các cỡ',
   },
   previews: {
     hint: '<Input label="Tên công việc" name="title" placeholder="MCP Sync Server" hint="Viết ngắn gọn." />',
     error: '<Input label="Hạn hoàn thành" name="due" defaultValue="31/02/2026" error="Ngày này không tồn tại. Nhập theo ngày/tháng/năm, ví dụ 28/02/2026." />',
+    unit: '<Input label="Thuế" name="tax" inputMode="decimal" defaultValue="10" end="%" />',
+    sizes: '<><Input size="sm" label="Nhỏ" /><Input label="Vừa" /><Input size="lg" label="Lớn" /></>',
   },
 } satisfies Translation<typeof english>

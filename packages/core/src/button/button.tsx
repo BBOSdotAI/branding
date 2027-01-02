@@ -2,7 +2,7 @@
 
 import * as stylex from '@stylexjs/stylex'
 import type { ComponentProps, MouseEvent } from 'react'
-import { buttonStyles } from '../button-styles.ts'
+import { buttonSizes, buttonStyles, iconSizes, type ButtonSize } from '../button-styles.ts'
 import { classNames } from '../class-names.ts'
 import { motion } from '../theme/tokens.stylex.ts'
 
@@ -30,12 +30,14 @@ const styles = stylex.create({
 
 export type ButtonProps = ComponentProps<'button'> & {
   /** One primary button per screen area. */
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
+  /** 28, 36 or 44px high. On a touch screen each is at least 44px. */
+  size?: ButtonSize
   /** Shows a spinner and ignores clicks. The button keeps the focus, which `disabled` would lose. */
   loading?: boolean
 } & ({ iconOnly?: false } | { iconOnly: true; 'aria-label': string })
 
-export function Button({ variant = 'secondary', loading = false, iconOnly = false, type: buttonType = 'button', className, onClick, ...props }: ButtonProps) {
+export function Button({ variant = 'secondary', size = 'md', loading = false, iconOnly = false, type: buttonType = 'button', className, onClick, ...props }: ButtonProps) {
   const ariaDisabled = loading || props['aria-disabled']
   const inactive = ariaDisabled === true || ariaDisabled === 'true'
   // Enter in a text field also clicks the submit button, so this stops a second submit too.
@@ -50,7 +52,7 @@ export function Button({ variant = 'secondary', loading = false, iconOnly = fals
       aria-busy={loading || props['aria-busy']}
       aria-disabled={ariaDisabled}
       className={classNames(
-        stylex.props(buttonStyles.base, iconOnly && buttonStyles.iconOnly, buttonStyles[variant], inactive && buttonStyles.inactive, loading && styles.spinner).className,
+        stylex.props(buttonStyles.base, buttonSizes[size], iconOnly && buttonStyles.iconOnly, iconOnly && iconSizes[size], buttonStyles[variant], inactive && buttonStyles.inactive, loading && styles.spinner).className,
         className,
       )}
       onClick={loading ? ignoreClick : onClick}

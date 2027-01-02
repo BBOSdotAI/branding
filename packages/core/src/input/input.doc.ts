@@ -13,6 +13,9 @@ export const doc = {
     label: { type: 'ReactNode', description: 'The name of the field, always visible.' },
     hint: { type: 'ReactNode', description: 'Help under the field.' },
     error: { type: 'ReactNode', description: 'What is wrong and how to fix it. It makes the field invalid.' },
+    size: { type: "'sm' | 'md' | 'lg' | number", default: "'md'", description: '28, 36 or 44px high. On a touch screen each is at least 44px. A number is the size attribute of the browser, in characters.' },
+    start: { type: 'ReactNode', description: 'An icon or a unit before the text.' },
+    end: { type: 'ReactNode', description: 'A unit, a key or a small button after the text.' },
   },
   guidelines: {
     do: {
@@ -32,5 +35,7 @@ export const doc = {
   examples: {
     hint: { title: 'Text input', code: '<Input label="Task title" name="title" placeholder="MCP Sync Server" hint="Keep it short." />' },
     error: { title: 'Input with error', code: '<Input label="Due date" name="due" defaultValue="31/02/2026" error="This date does not exist. Use day/month/year, for example 28/02/2026." />' },
+    unit: { title: 'With a unit', code: '<Input label="Tax" name="tax" inputMode="decimal" defaultValue="10" end="%" />' },
+    sizes: { title: 'Sizes', code: '<><Input size="sm" label="Small" /><Input label="Medium" /><Input size="lg" label="Large" /></>' },
   },
 } satisfies ComponentDoc

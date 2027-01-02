@@ -24,3 +24,9 @@ test('an error makes it invalid and is its description', () => {
   expect(select.getAttribute('aria-invalid')).toBe('true')
   expect(document.getElementById(select.getAttribute('aria-describedby')!)?.textContent).toBe('Choose one.')
 })
+
+test('a size in words is ours, a number is the one of the browser', () => {
+  render(<><Select label="a" /><Select label="b" size="lg" /><Select label="c" size={4} /></>)
+  const [plain, large, rows] = ['a', 'b', 'c'].map((name) => screen.getByLabelText<HTMLSelectElement>(name))
+  expect([large!.className === plain!.className, large!.hasAttribute('size'), rows!.className === plain!.className, rows!.size]).toEqual([false, false, true, 4])
+})

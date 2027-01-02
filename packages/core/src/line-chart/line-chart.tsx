@@ -20,7 +20,7 @@ const styles = stylex.create({
     cursor: 'pointer',
     fontSize: type['--os-size-ui'],
     lineHeight: size['--os-control'],
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
   },
 })

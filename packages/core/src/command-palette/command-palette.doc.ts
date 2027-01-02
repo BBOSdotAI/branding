@@ -2,13 +2,13 @@ import type { ComponentDoc } from '../doc-types.ts'
 
 export const doc = {
   name: 'CommandPalette',
-  kind: 'primitive',
+  kind: 'component',
   group: 'overlays',
   status: 'stable',
   delivery: 'package',
   description: 'Search and run a command from the keyboard, opened with Ctrl K or ⌘K.',
   keywords: 'search, spotlight, cmdk, combobox',
-  related: ['primitive/dialog', 'primitive/top-bar'],
+  related: ['primitive/dialog', 'component/top-bar'],
   props: {
     groups: { type: '{ label, items: { id, label, detail?, keywords?, shortcut? }[] }[]', description: 'The commands, under headings. Each id is used once. Keywords find a command and are not shown. A shortcut is shown only: the palette does not bind it.' },
     onSelect: { type: '(id: string) => void', description: 'Runs a command. The palette is already closed, so what the command opens keeps the focus.' },

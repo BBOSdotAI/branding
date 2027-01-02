@@ -5,6 +5,7 @@ export const doc = {
   description: 'Một hành động người dùng có thể làm.',
   props: {
     variant: 'Mức nổi bật của hành động. Danger dành cho việc không hoàn tác được.',
+    size: 'Cao 28, 36 hoặc 44px. Trên màn hình cảm ứng, cỡ nào cũng cao ít nhất 44px.',
     loading: 'Hiện vòng quay và bỏ qua cú bấm. Nút vẫn giữ tiêu điểm.',
     iconOnly: 'Nút tròn chỉ có biểu tượng. Phải có aria-label.',
     'aria-label': 'Tên của nút khi nút không có chữ.',
@@ -25,11 +26,13 @@ export const doc = {
   },
   examples: {
     variants: 'Các kiểu nút',
+    sizes: 'Các cỡ',
     loading: 'Trong lúc xử lý',
     icon: 'Chỉ có biểu tượng',
   },
   previews: {
-    variants: '<><Button variant="primary">Tạo công việc</Button><Button>Xem chi tiết</Button><Button variant="ghost">Hủy</Button><Button variant="danger">Xóa</Button></>',
+    variants: '<><Button variant="primary">Tạo công việc</Button><Button>Xem chi tiết</Button><Button variant="outline">Chia sẻ</Button><Button variant="ghost">Hủy</Button><Button variant="danger">Xóa</Button></>',
+    sizes: '<><Button size="sm">Nhỏ</Button><Button>Vừa</Button><Button size="lg">Lớn</Button></>',
     loading: '<Button variant="primary" loading>Đang lưu</Button>',
     icon: '<Button iconOnly aria-label="Đóng">×</Button>',
   },

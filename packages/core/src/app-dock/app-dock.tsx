@@ -39,7 +39,7 @@ const styles = stylex.create({
     color: { default: color['--os-muted'], ':hover': color['--os-text'] },
     fontSize: type['--os-size-small'],
     textDecorationLine: 'none',
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     // Inside: the dock hides what overflows it.
     outlineOffset: { default: null, ':focus-visible': '-2px' },
     transitionProperty: 'background-color, color',

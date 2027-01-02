@@ -29,12 +29,12 @@ test('switch: the thumb and the track of on, off and locked are not the same', a
   const looks = await Promise.all(['notify', 'pause', 'log'].map(async (name) => {
     const input = page.locator(`[name="${name}"]`)
     const [track, thumb] = await Promise.all([readStyles(input), readStyles(input, '::before')])
-    return [track['background-color'], thumb.transform]
+    return [track['background-color'], thumb.translate]
   }))
   assert.deepEqual(looks, [
-    ['rgb(245, 245, 246)', 'matrix(1, 0, 0, 1, 16, 0)'],
-    ['rgb(120, 120, 128)', 'none'],
-    ['rgb(40, 40, 44)', 'matrix(1, 0, 0, 1, 16, 0)'],
+    ['rgb(245, 245, 246)', '16px'],
+    ['rgb(85, 85, 93)', '0px'],
+    ['rgb(40, 40, 44)', '16px'],
   ])
 })
 

@@ -9,8 +9,6 @@ import { renderLink } from '../render-link.ts'
 import { color, motion, size, type } from '../theme/tokens.stylex.ts'
 import { useGlide } from '../use-glide.ts'
 
-const HIGH_CONTRAST = '@media (forced-colors: active)'
-
 // Not farther than the padding of the popup, or it would scroll for a moment.
 const rise = stylex.keyframes({ from: { opacity: 0, transform: `translateY(${size['--os-space-1']})`, filter: 'blur(2px)' } })
 
@@ -49,21 +47,6 @@ const styles = stylex.create({
     fontSize: type['--os-size-small'],
     textTransform: 'uppercase',
   },
-  item: {
-    boxSizing: 'border-box',
-    display: 'flex',
-    alignItems: 'center',
-    gap: size['--os-space-2'],
-    minHeight: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
-    paddingInline: size['--os-space-2'],
-    borderRadius: size['--os-radius-sm'],
-    color: { default: color['--os-text'], '[data-disabled]': color['--os-border-strong'] },
-    textDecoration: 'none',
-    cursor: { default: 'pointer', '[data-disabled]': 'not-allowed' },
-    // Forced colours drop the background of the highlight, which would hide the row that Enter runs.
-    outline: { default: 'none', '[data-highlighted]': { default: 'none', [HIGH_CONTRAST]: '2px solid Highlight' } },
-    outlineOffset: { default: null, '[data-highlighted]': { default: null, [HIGH_CONTRAST]: '-2px' } },
-  },
   danger: { color: { default: color['--os-danger'], '[data-disabled]': color['--os-border-strong'] } },
 })
 
@@ -93,7 +76,7 @@ function dropRepeats(event: KeyboardEvent) {
 }
 
 function Row({ action, index, onSelect }: { action: MenuAction; index: number; onSelect: MenuProps['onSelect'] }) {
-  const look = { ...stylex.props(styles.item, action.danger && styles.danger, styles.rise, styles.delay(Math.min(index, 8) * 28)), 'data-danger': action.danger || undefined }
+  const look = { ...stylex.props(popupStyles.row, action.danger && styles.danger, styles.rise, styles.delay(Math.min(index, 8) * 28)), 'data-danger': action.danger || undefined }
   const content = <>{action.icon}{action.label}</>
   if (action.href === undefined || action.disabled) {
     return <Base.Item label={action.label} disabled={action.disabled} onClick={() => onSelect?.(action.id)} {...look}>{content}</Base.Item>

@@ -4,7 +4,7 @@ import { color, elevation, layer, size, type } from './theme/tokens.stylex.ts'
 
 const HIGH_CONTRAST = '@media (forced-colors: active)'
 const TOUCH = '@media (pointer: coarse)'
-const RING = `2px solid ${color['--os-accent']}`
+const RING = `2px solid ${color['--os-ring']}`
 const TOP = 'min(15dvh, 120px)'
 
 export const paletteStyles = stylex.create({

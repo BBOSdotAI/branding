@@ -18,7 +18,7 @@ export const CARD_SHADOW = PROBE['--os-shadow-card'].replace(/^0 0 (\S+) (.+)$/,
 export const PROBE_FILES = {
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { AgentCard, AgentNode, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Avatar, Button, ButtonLink, Card, ChatComposer, Checkbox, CloudComputerCard, CommandPalette, DenseList, Dialog, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, Menu, ParticleCanvas, Popover, ResponseRenderer, ReviewTrail, RunTimeline, SectionTitle, Skeleton, Switch, Table, Tabs, Tag, TaskCard, TaskProgress, Textarea, toast, Toaster, ToolCall, Tooltip, TopBar, UsageMeter, Workflow } from '@88os/core'
+import { AgentCard, AgentNode, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Avatar, Button, ButtonLink, Card, ChatComposer, Checkbox, CloudComputerCard, CommandPalette, DenseList, Dialog, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, Menu, ParticleCanvas, Popover, ResponseRenderer, ReviewTrail, RunTimeline, SectionTitle, Skeleton, Switch, Table, Tabs, Tag, TaskCard, TaskProgress, Textarea, toast, Toaster, ToolCall, Tooltip, TopBar, UsageMeter, Workflow, Accordion, Badge, Breadcrumb, Combobox, Pagination, Progress, SegmentedControl, Slider } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
 const actor = { kind: 'agent', name: 'Probe' } as const
@@ -62,6 +62,14 @@ export default function Page() {
       <UsageMeter data-case="meter" title="Probe use" parts={[{ label: 'Files', tokens: 1 }]} limit={2} />
       <ResponseRenderer data-case="answer" blocks={[{ id: 'q', type: 'quote', text: 'Quote', source: 'Book' }]} />
       <ChatComposer data-case="composer" container={part} permissions={[{ value: 'a', label: 'Read' }]} onSend={async () => {}} />
+      <SegmentedControl data-case="segments" label="Probe view" options={[{ value: 'a', label: 'Board' }, { value: 'b', label: 'List' }]} />
+      <Slider data-case="slider" label="Probe size" defaultValue={50} />
+      <Progress data-case="upload" label="Probe upload" value={50} />
+      <Badge data-case="badge" tone="success">Live</Badge>
+      <Breadcrumb data-case="crumbs" items={[{ label: 'Projects', href: '#top' }, { label: 'Task OS' }]} />
+      <Pagination data-case="pages" page={1} count={3} onPageChange={() => {}} />
+      <Accordion data-case="rows" defaultOpen={['a']} items={[{ id: 'a', title: 'Who', content: 'The admin.' }]} />
+      <Combobox container={part} label="Probe owner" defaultValue="a" options={[{ value: 'a', label: 'Lan' }]} />
       <Popover container={part} title="Probe popover" trigger={<Button>Probe filter</Button>} />
       <Menu container={part} trigger={<Button>Probe menu</Button>} groups={[{ items: [{ id: 'a', label: 'Open' }] }]} />
       <Tooltip container={part} text="Probe words" trigger={<Button>Probe hint</Button>} />

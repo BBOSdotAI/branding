@@ -4,6 +4,7 @@ import { Dialog as Base } from '@base-ui/react/dialog'
 import * as stylex from '@stylexjs/stylex'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { classNames } from '../class-names.ts'
+import { useGrowFrom } from '../grow-from.ts'
 import { popupStyles } from '../popup-styles.ts'
 import { color, elevation, layer, size, type } from '../theme/tokens.stylex.ts'
 
@@ -65,12 +66,13 @@ export type DialogProps = {
 
 /** A press outside does not close it: that would lose what the person typed. */
 export function Dialog({ title, description, trigger, actions, children, className, open, defaultOpen, onOpenChange, container, ...props }: DialogProps) {
+  const grow = useGrowFrom()
   return (
     <Base.Root disablePointerDismissal open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-      {trigger && <Base.Trigger render={trigger} />}
+      {trigger && <Base.Trigger ref={grow.trigger} render={trigger} />}
       <Base.Portal container={container ?? undefined}>
         <Base.Backdrop {...stylex.props(styles.layer, popupStyles.backdrop)} />
-        <Base.Popup {...props} className={classNames(stylex.props(styles.layer, popupStyles.modal, styles.popup).className, className)}>
+        <Base.Popup {...props} render={<div ref={grow.popup} />} className={classNames(stylex.props(styles.layer, popupStyles.modal, styles.popup).className, className)}>
           <Base.Title {...stylex.props(styles.title)}>{title}</Base.Title>
           {description && <Base.Description {...stylex.props(styles.description)}>{description}</Base.Description>}
           {children}

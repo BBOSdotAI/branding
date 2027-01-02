@@ -39,7 +39,7 @@ const styles = stylex.create({
   },
   brandLink: {
     minHeight: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
     borderRadius: size['--os-radius-sm'],
   },
@@ -76,7 +76,7 @@ const styles = stylex.create({
     lineHeight: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
     textDecoration: 'none',
     textOverflow: 'ellipsis',
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
     borderRadius: size['--os-radius-sm'],
   },

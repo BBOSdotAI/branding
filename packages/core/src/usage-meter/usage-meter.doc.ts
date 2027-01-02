@@ -10,7 +10,7 @@ export const doc = {
   keywords: 'token usage, context window, cost, budget, quota',
   whenToUse: ['Beside a chat or a run, where the person can still do something about it: take out a file, start again.'],
   whenNotToUse: ['For the processor, memory and storage of a machine: use a CloudComputerCard.', 'For steps that are done: use TaskProgress.', 'For use over time: use a LineChart.'],
-  related: ['component/cloud-computer-card', 'component/chat-composer', 'primitive/kpi-tile'],
+  related: ['component/cloud-computer-card', 'component/chat-composer', 'component/kpi-tile'],
   props: {
     title: { type: 'string', description: 'What is used up: "Context of this chat".' },
     parts: { type: '{ label: string, tokens: number | null }[]', description: 'What used it, each label once. null when not known, never 0. The shape can still change while this component is experimental.' },

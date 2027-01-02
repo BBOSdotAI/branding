@@ -57,16 +57,16 @@ test('forms: a theme on a part of the page reaches every form control in it', as
   }
   await pick('input[name="plain"]', {
     'min-height': probe('control'), 'padding-top': probe('space-1'), 'padding-left': probe('space-4'), 'border-top-width': probe('stroke'),
-    'border-top-color': probe('border-strong'), 'border-top-left-radius': probe('radius-sm'), 'background-color': probe('bg'), color: probe('text'),
-    'font-family': font(probe('font-sans')), 'font-size': probe('size-ui'), 'transition-duration': probe('duration-fast'), 'transition-timing-function': probe('ease'),
+    'border-top-color': 'rgba(0, 0, 0, 0)', 'border-top-left-radius': probe('radius-sm'), 'background-color': probe('field'), color: probe('text'),
+    'font-family': font(probe('font-sans')), 'font-size': probe('size-ui'), 'transition-duration': ['duration-fast', 'duration-base'].map(probe).join(', '), 'transition-timing-function': ['ease', 'ease-out'].map(probe).join(', '),
   })
-  await pick('input[name="wrong"]', { 'border-top-color': probe('danger') })
+  await pick('input[name="wrong"]', { 'outline-color': probe('danger') })
   await pick('textarea', { 'padding-top': probe('space-2') })
   await pick('label[for]', { 'font-size': probe('size-ui') })
   await pick('[id$="-hint"]', { color: probe('muted'), 'font-size': probe('size-ui') })
   await pick('[id$="-error"]', { color: probe('danger') })
   await pick('input[name="wrong"] ~ [id$="-hint"]', { color: probe('muted') })
-  await pick('input[type="checkbox"]', { 'border-top-color': probe('border-strong'), 'border-top-width': probe('stroke'), 'background-color': probe('bg') })
+  await pick('input[type="checkbox"]', { 'background-color': probe('mark') })
   await pick('fieldset', { 'column-gap': probe('space-4'), color: probe('text') })
   await pick('legend', { 'font-size': probe('size-ui'), 'font-family': font(probe('font-sans')) })
   await pick('fieldset label', { 'min-height': probe('control'), 'column-gap': probe('space-2'), 'font-size': probe('size-ui'), 'font-family': font(probe('font-sans')), color: probe('text') })

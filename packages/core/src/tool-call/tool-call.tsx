@@ -41,7 +41,7 @@ const styles = stylex.create({
     borderRadius: size['--os-radius'],
     cursor: 'pointer',
     minHeight: { default: null, '@media (pointer: coarse)': size['--os-touch'] },
-    outline: { default: null, ':focus-visible': `2px solid ${color['--os-accent']}` },
+    outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
   },
   line: {

@@ -9,7 +9,9 @@ import { color, elevation, layer, motion, size, type } from '../theme/tokens.sty
 const manager = Toast.createToastManager()
 
 const REDUCED = '@media (prefers-reduced-motion: reduce)'
-const RING = `2px solid ${color['--os-accent']}`
+const FAST = motion['--os-duration-fast']
+const DROP = 'inset(0 calc(100% - 48px) calc(100% - 48px) 0 round 24px)'
+const RING = `2px solid ${color['--os-ring']}`
 
 const styles = stylex.create({
   // Above the Dialog, so that it can be dismissed while one is open.
@@ -34,8 +36,8 @@ const styles = stylex.create({
   toast: {
     boxSizing: 'border-box',
     display: { default: 'grid', '[data-limited]': 'none' },
-    gridTemplateColumns: 'minmax(0, 1fr)',
-    gap: size['--os-space-4'],
+    gridTemplateColumns: 'minmax(0, 1fr) auto',
+    columnGap: size['--os-space-2'],
     padding: size['--os-space-4'],
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
@@ -48,17 +50,21 @@ const styles = stylex.create({
     outline: { default: null, ':focus-visible': RING },
     outlineOffset: { default: null, ':focus-visible': '2px' },
     opacity: { default: 1, '[data-starting-style]': 0, '[data-ending-style]': 0 },
-    transform: {
-      default: 'none',
-      '[data-starting-style]': `translateY(${size['--os-space-6']}) scale(0.9)`,
-      '[data-ending-style]': `translateY(${size['--os-space-4']}) scale(0.94)`,
+    // It comes up as a drop, which then opens to the right and down.
+    translate: { default: 'none', '[data-starting-style]': `0 ${size['--os-space-12']}` },
+    clipPath: { default: 'inset(-80px round 94px)', '[data-starting-style]': DROP, '[data-ending-style]': DROP },
+    transitionProperty: 'opacity, translate, clip-path',
+    transitionDuration: {
+      default: `${FAST}, ${motion['--os-duration-slow']}, ${motion['--os-duration-morph']}`,
+      [REDUCED]: '0s',
+      '[data-ending-style]': { default: motion['--os-duration-base'], [REDUCED]: '0s' },
     },
-    transitionProperty: 'opacity, transform',
-    transitionDuration: { default: motion['--os-duration-slow'], [REDUCED]: '0s', '[data-ending-style]': { default: motion['--os-duration-fast'], [REDUCED]: '0s' } },
-    transitionTimingFunction: motion['--os-ease-out'],
+    transitionDelay: { default: `0s, 0s, ${FAST}`, '[data-ending-style]': '0s', [REDUCED]: '0s' },
+    transitionTimingFunction: { default: `${motion['--os-ease-out']}, ${motion['--os-ease-out']}, ${motion['--os-ease-open']}`, '[data-ending-style]': motion['--os-ease-out'] },
   },
-  title: { margin: 0, fontSize: type['--os-size-body'], fontWeight: 500, lineHeight: 1.5 },
-  description: { margin: 0, color: color['--os-muted'], fontSize: type['--os-size-ui'] },
+  dismiss: { gridColumn: 2, gridRow: '1 / span 2', alignSelf: 'center' },
+  title: { gridColumn: 1, margin: 0, fontSize: type['--os-size-body'], fontWeight: 500, lineHeight: 1.5 },
+  description: { gridColumn: 1, margin: 0, color: color['--os-muted'], fontSize: type['--os-size-ui'] },
 })
 
 /**
@@ -85,7 +91,7 @@ function Toasts({ dismissLabel }: { dismissLabel: string }) {
       <Toast.Title render={<div />} {...stylex.props(styles.title)} />
       <Toast.Description render={<div />} {...stylex.props(styles.description)} />
       {/* Base UI hides the button from screen readers until the toasts have the pointer or the focus. */}
-      <Toast.Close aria-hidden={undefined} render={<Button variant="ghost" />}>{dismissLabel}</Toast.Close>
+      <Toast.Close aria-hidden={undefined} {...stylex.props(styles.dismiss)} render={<Button variant="ghost" />}>{dismissLabel}</Toast.Close>
     </Toast.Root>
   ))
 }

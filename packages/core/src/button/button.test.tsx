@@ -49,3 +49,8 @@ test('an icon button needs a name', () => {
   // @ts-expect-error aria-label is missing
   void <Button iconOnly><svg /></Button>
 })
+
+test('each size and the outline look have their own class, and a small icon button stays round', () => {
+  render(<><Button>a</Button><Button size="sm">b</Button><Button size="lg">c</Button><Button variant="outline">d</Button><Button size="sm" iconOnly aria-label="e">×</Button></>)
+  expect(new Set(screen.getAllByRole('button').map((button) => button.className)).size).toBe(5)
+})

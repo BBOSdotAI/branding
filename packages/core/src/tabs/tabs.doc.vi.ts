@@ -9,6 +9,7 @@ export const doc = {
     value: 'Thẻ đang mở, khi dự án tự giữ giá trị này.',
     defaultValue: 'Thẻ mở ở lần hiển thị đầu.',
     onValueChange: 'Được gọi khi người dùng chọn một thẻ.',
+    look: 'Một nền trượt phía sau thẻ đang mở, hoặc một vạch bên dưới cho hàng thẻ ở đầu trang.',
   },
   guidelines: {
     do: { same: 'Dùng thẻ cho các cách xem cùng một dữ liệu: Bảng, Danh sách, Dòng thời gian.' },
