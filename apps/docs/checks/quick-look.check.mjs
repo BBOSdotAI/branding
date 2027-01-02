@@ -31,7 +31,7 @@ test('a press on a card opens it, a changed prop changes the item and its code, 
   assert.deepEqual(await axeViolations(page), [])
   const shown = stage(page).getByRole('button', { name: 'Create task' })
   const before = await shown.evaluate((button) => getComputedStyle(button).backgroundColor)
-  await dialog.getByRole('button', { name: 'outline', exact: true }).click()
+  await dialog.getByLabel('variant').selectOption('outline')
   await dialog.getByText('<Button variant="outline">Create task</Button>').waitFor()
   await page.waitForFunction(([button, before]) => getComputedStyle(button).backgroundColor !== before, [await shown.elementHandle(), before])
   await page.mouse.click(4, 400)

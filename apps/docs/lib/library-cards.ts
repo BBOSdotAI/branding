@@ -42,6 +42,7 @@ const SMALLER: Record<string, { width: number, height: number }> = {
 const LOOKS: Record<string, { example?: string, fit?: 'hug' | 'bleed' | 'wide' }> = {
   avatar: { fit: 'hug' },
   breadcrumb: { fit: 'hug' },
+  'button-group': { fit: 'hug' },
   'chat-composer': { example: 'simple' },
   checkbox: { fit: 'hug' },
   field: { fit: 'hug' },
@@ -57,8 +58,8 @@ const LOOKS: Record<string, { example?: string, fit?: 'hug' | 'bleed' | 'wide' }
   'top-bar': { fit: 'bleed' },
 }
 
-/** The items of .changeset/quiet-fields-and-eight-primitives.md. Empty this list with the next release. */
-const FRESH = ['accordion', 'breadcrumb', 'combobox', 'pagination', 'plain-badge', 'progress', 'segmented-control', 'slider']
+/** The new items of .changeset/. Empty this list with the next release. */
+const FRESH = ['accordion', 'breadcrumb', 'button-group', 'combobox', 'pagination', 'plain-badge', 'progress', 'segmented-control', 'slider']
 
 /** The rest of a description is about its use in code, which is on the page of the item. */
 const firstSentence = (text: string) => text.match(/^.+?(?:\.(?= )|。|$)/)![0]

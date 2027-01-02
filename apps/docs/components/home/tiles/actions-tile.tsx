@@ -37,8 +37,8 @@ export function ActionsTile() {
           trigger={<Button variant="danger">Delete board</Button>}
           actions={
             <>
-              <DialogClose render={<Button />}>Keep it</DialogClose>
-              <Button variant="danger" onClick={() => { setAsked(false); toast({ title: 'Board deleted' }) }}>Delete board</Button>
+              <DialogClose render={<Button variant="ghost" />}>Keep it</DialogClose>
+              <Button variant="danger-solid" onClick={() => { setAsked(false); toast({ title: 'Board deleted' }) }}>Delete board</Button>
             </>
           }
         />

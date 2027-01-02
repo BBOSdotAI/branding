@@ -9,7 +9,7 @@ const components = await readComponents()
 const kinds = Object.fromEntries(components.map(({ slug, en }) => [slug, en.kind]))
 const LOCALES = ['en', 'vi', 'zh']
 // Names, ids and terms that stay English in every language.
-const ENGLISH = [/^P1 Cao$/, /* Vietnamese, from the English example of a translated label */ /^(Research|Lookup|Review|Content|Publish|Sales|Cleanup) Agent$/, /^(88OS|AgentOS|Task OS|Gateway|MCP Sync Server|CPU|Telegram|ID|UX|Esc)$/, /^Cloud Computer 0\d$/, /^TASK-0\d+$/, /^@\w+/]
+const ENGLISH = [/^P1 Cao$/, /* Vietnamese, from the English example of a translated label */ /^(Research|Lookup|Review|Content|Publish|Sales|Cleanup) Agent$/, /^(88OS|AgentOS|Task OS|Gateway|MCP Sync Server|CPU|Telegram|ID|UX|Esc)$/, /^Cloud Computer 0\d$/, /^TASK-0\d+$/, /^@\w+/, /^88os\.ai\/$/]
 
 for (const { slug, en, vi, zh, names } of components) {
   test(`${slug}: three languages, live examples, no English left of a translated one`, async (t) => {

@@ -54,7 +54,7 @@ test('reset puts the props, the theme and the width of a preview back', async (t
   const page = await openPage(t, '/en/library/primitive/button')
   const stage = page.locator('[data-playground]')
   const before = await stage.innerHTML()
-  await page.getByRole('group', { name: 'variant' }).getByRole('button', { name: 'danger' }).click()
+  await page.getByLabel('variant').selectOption('danger')
   await page.getByRole('button', { name: '360px' }).click()
   await page.getByRole('button', { name: 'Light', exact: true }).click()
   assert.notEqual(await stage.innerHTML(), before)
