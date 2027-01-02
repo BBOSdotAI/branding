@@ -38,6 +38,12 @@ html {
   scroll-padding-top: 80px; /* keeps a focused element and a jump target below the sticky header */
 }
 
+@media (max-width: 1023.98px) {
+  html:has(#docs-bar) {
+    scroll-padding-top: 128px; /* the bar of the docs stands under the header */
+  }
+}
+
 /* A colour that is registered can fade, and everything that uses it fades along. */
 @property --os-accent {
   syntax: "<color>";
@@ -69,7 +75,7 @@ html {
   .preview {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: center;
     gap: var(--os-space-2);
   }
 

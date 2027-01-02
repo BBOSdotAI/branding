@@ -11,6 +11,7 @@ export function Stack({ children }: { children: ReactNode }) {
   return <div {...stylex.props(styles.stack)}>{children}</div>
 }
 
-export function Section({ title, children }: { title: string, children: ReactNode }) {
-  return <section {...stylex.props(styles.section)}><h2>{title}</h2>{children}</section>
+/** id: of the heading, for a link to it. */
+export function Section({ id, title, children }: { id?: string, title: string, children: ReactNode }) {
+  return <section {...stylex.props(styles.section)}><h2 id={id}>{title}</h2>{children}</section>
 }

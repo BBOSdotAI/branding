@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { CodeBlock } from '@/components/code-block'
+import { PackageInstall } from '@/components/docs/package-install'
 import { Link } from '@/i18n/navigation'
 import type { Heading } from '@/lib/docs-text'
 
@@ -43,6 +44,8 @@ const styles = stylex.create({
 function Block({ text, language, name }: { text: string, language?: string, name?: string | null }) {
   const t = useTranslations('docs')
   const locale = useLocale()
+  const install = language === 'sh' && !name && text.match(/^npm install ((?!.*-g\b).+)$/)
+  if (install) return <PackageInstall what={install[1]} />
   const label = name ?? language ?? t('plainText')
   return <CodeBlock text={text} label={label} name={label} lang={language === 'text' ? locale : 'en'} />
 }

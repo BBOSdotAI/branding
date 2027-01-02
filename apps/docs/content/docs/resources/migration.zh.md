@@ -1,4 +1,4 @@
-<!-- en: 95957c07 -->
+<!-- en: 79edc080 -->
 这些包处于 0.x 版本。次版本更新（例如 0.3 到 0.4）可能改变你正在使用的内容。补丁版本则不会。
 
 ## 升级到新版本
@@ -24,7 +24,7 @@ npm install -D @88os/cli@latest
 - **灰色块。** `--os-surface` 现在是卡片的底色，几乎与页面相同。你自己的灰色块请使用 `--os-tile`。
 - **圆角。** 按钮、徽标和标签是胶囊形，来自 `--os-radius-full`。对话框使用 `--os-radius-lg`：设置了 `--os-radius` 的主题也要设置它。
 - **阴影。** 卡片和弹出层用轻微的阴影代替边框。扁平主题可把 `--os-shadow-card` 和 `--os-shadow-overlay` 设为 `0 0 0 1px var(--os-border)`。
-- **强调色。** 主按钮和已选中的内容使用 `--os-accent`，它在 `:root` 上跟随 `--os-text`。更改 `--os-text` 的页面局部也要设置 `--os-accent`。[主题定制](/docs/customization/theming#choose-an-accent)说明如何选择颜色。
+- **强调色。** 主按钮和已选中的内容使用 `--os-accent`，它在 `:root` 上跟随 `--os-text`。更改 `--os-text` 的页面局部也要设置 `--os-accent`。[自定义主题](/docs/theming/custom-themes#choose-an-accent)说明如何选择颜色。
 - **粒子。** `mode` 的五个值与以前一样，颜色为强调色。`shape` 是新增的。
 - **检查。** `88os check` 接受胶囊形和更大的圆角，并会对 Plus Jakarta Sans 发出警告。
 - **主题。** `data-theme="light"` 现在会把页面变成浅色。如果你的项目已将该属性用于其他用途，并且没有设置任何 `--os-*` 颜色，请给你的属性改名。

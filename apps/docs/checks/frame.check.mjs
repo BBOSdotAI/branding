@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { axeViolations, openPage, scrollsSideways, settled, url } from './site.mjs'
 
 const NARROW = { viewport: { width: 320, height: 640 }, hasTouch: true }
-const PATHS = ['', '/docs', '/docs/foundations/colors', '/library', '/library/screen']
+const PATHS = ['', '/docs', '/docs/foundations/colors', '/docs/patterns/forms', '/library', '/library/screen', '/library/primitive/button']
 const LANGUAGES = { en: 'Docs', vi: 'Tài liệu', zh: '文档' }
 const current = (page) => page.evaluate(() => document.activeElement.textContent || document.activeElement.getAttribute('aria-label'))
 
@@ -161,32 +161,64 @@ test('without a script the pages, the languages and the look of the header are s
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
 })
 
-test('side column: always there on a wide screen, behind a button on a narrow one', async (t) => {
-  const wide = await openPage(t, '/en/docs/foundations/colors')
-  const nav = wide.getByRole('navigation', { name: 'Docs pages' })
+test('docs column: the group of the page is open, the others open by hand and stay so after a reload', async (t) => {
+  const page = await openPage(t, '/en/docs/foundations/colors')
+  const nav = page.getByRole('navigation', { name: 'Docs pages' })
+  const group = (name) => nav.getByRole('button', { name })
   assert.equal(await nav.getByRole('link', { name: 'Colors' }).getAttribute('aria-current'), 'page')
-  assert.equal(await wide.getByRole('button', { name: 'Docs pages' }).isVisible(), false)
-  // The same column in the library: the kind of an open item is marked, and the docs stay in reach.
-  await nav.getByRole('link', { name: /^Primitives/ }).click()
-  await wide.waitForURL(`${url}/en/library/primitive`)
-  const column = wide.locator('#side-nav')
-  assert.equal(await column.getByRole('link', { name: /^Primitives/ }).getAttribute('aria-current'), 'page')
-  assert.equal(await column.getByRole('link', { name: 'Colors' }).count(), 0)
-  await wide.goto(`${url}/en/library/primitive/button`, { waitUntil: 'networkidle' })
-  assert.deepEqual(await column.locator('[aria-current]').evaluateAll((links) => links.map((link) => [link.getAttribute('href'), link.getAttribute('aria-current')])), [['/en/library/primitive', 'true']])
-  await column.getByRole('link', { name: 'Foundations' }).click()
-  await wide.waitForURL(`${url}/en/docs/foundations/colors`)
+  assert.equal(await page.getByRole('button', { name: 'Docs pages' }).isVisible(), false)
+  assert.deepEqual([await group('Foundation').getAttribute('aria-expanded'), await group('Guidelines').getAttribute('aria-expanded')], ['true', 'false'])
+  assert.equal(await nav.getByRole('link', { name: 'Best practices' }).isVisible(), false)
+  await group('Guidelines').focus()
+  await page.keyboard.press('Enter')
+  await nav.getByRole('link', { name: 'Best practices' }).waitFor()
+  await group('Foundation').click()
+  await page.reload({ waitUntil: 'networkidle' })
+  assert.equal(await group('Guidelines').getAttribute('aria-expanded'), 'true')
+  assert.equal(await group('Foundation').getAttribute('aria-expanded'), 'true') // the reader is in it
+  await nav.getByRole('link', { name: 'Best practices' }).click()
+  await page.waitForURL(`${url}/en/docs/guidelines/best-practices`)
+  // The page of an item is in the same column. The page itself stays at its top.
+  await page.goto(`${url}/en/library/primitive/tooltip`, { waitUntil: 'networkidle' })
+  assert.deepEqual(await nav.locator('[aria-current]').evaluateAll((links) => links.map((link) => [link.getAttribute('href'), link.getAttribute('aria-current')])), [['/en/library/primitive/tooltip', 'page']])
+  assert.equal(await nav.getByRole('link', { name: 'Tooltip' }).evaluate((link) => link.getBoundingClientRect().bottom <= innerHeight), true)
+  assert.equal(await page.evaluate(() => scrollY), 0)
+})
 
+test('docs on a narrow screen: the pages open from a bar, and a link, Escape and Back close them', async (t) => {
   const page = await openPage(t, '/en/docs/foundations/colors', NARROW)
   const toggle = page.getByRole('button', { name: 'Docs pages' })
   const links = page.locator('#side-nav')
+  assert.match(await page.locator('#docs-bar').innerText(), /Foundation \/ Colors/)
   assert.equal(await links.isVisible(), false)
   await toggle.click()
   assert.equal(await toggle.getAttribute('aria-expanded'), 'true')
+  await settled(page)
+  assert.deepEqual(await axeViolations(page), [])
+  assert.equal(await scrollsSideways(page), false)
+  await page.keyboard.press('Escape')
+  await links.waitFor({ state: 'hidden' })
+  assert.match(await current(page), /^Docs pages/)
+  await toggle.click()
   await links.getByRole('link', { name: 'Typography' }).click()
   await page.waitForURL(`${url}/en/docs/foundations/typography`)
   await page.getByRole('heading', { level: 1, name: 'Typography' }).waitFor()
-  assert.equal(await links.isVisible(), false)
+  await links.waitFor({ state: 'hidden' })
+  await toggle.click()
+  await links.getByRole('link', { name: 'Typography' }).waitFor()
+  await page.goBack()
+  await page.getByRole('heading', { level: 1, name: 'Colors' }).waitFor()
+  await links.waitFor({ state: 'hidden' })
+})
+
+test('library column: the kinds, the open one marked, and a way to the docs', async (t) => {
+  const page = await openPage(t, '/en/library')
+  const column = page.locator('#side-nav')
+  await column.getByRole('link', { name: /^Primitives/ }).click()
+  await page.waitForURL(`${url}/en/library/primitive`)
+  assert.equal(await column.getByRole('link', { name: /^Primitives/ }).getAttribute('aria-current'), 'page')
+  await column.getByRole('link', { name: 'Foundation' }).click()
+  await page.waitForURL(`${url}/en/docs/foundations/colors`)
 })
 
 test('a section is marked as current in the header', async (t) => {

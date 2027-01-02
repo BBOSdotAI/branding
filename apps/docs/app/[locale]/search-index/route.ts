@@ -3,7 +3,7 @@ import { hasLocale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
-import { DOC_PAGES, docHref } from '@/lib/docs-pages'
+import { DOC_GROUPS, designOf, docHref } from '@/lib/docs-pages'
 import { byKind, itemPath, itemText } from '@/lib/resources'
 
 export const dynamic = 'force-static'
@@ -26,10 +26,10 @@ export async function GET(_request: Request, { params }: RouteContext<'/[locale]
         return { id: itemPath(item), label: name, keywords: `${description} ${item.slug} ${item.doc.keywords ?? ''} ${t(`library.groups.${item.doc.group}`)}` }
       }),
     })),
-    {
-      label: t('sections.docs.title'),
-      items: DOC_PAGES.map(({ path }) => ({ id: docHref(path), label: t(`docs.pages.${path}.title`), keywords: `${t(`docs.pages.${path}.description`)} ${path}` })),
-    },
+    ...DOC_GROUPS.map(({ group, paths }) => ({
+      label: `${t('sections.docs.title')} · ${t(`docs.groups.${group}`)}`,
+      items: paths.map((path) => ({ id: docHref(path), label: t(`docs.pages.${path}.title`), keywords: `${t(`docs.pages.${path}.description`)} ${path} ${designOf(path)}` })),
+    })),
   ]
   return Response.json(index)
 }

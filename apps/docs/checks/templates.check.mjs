@@ -18,19 +18,19 @@ for (const item of ITEMS.filter(({ doc }) => doc.delivery === 'copy')) {
     const page = await openPage(t, `/en/library/${id}`)
     assert.equal(await page.locator('main pre code').first().textContent(), `npx @88os/cli add ${name}`)
     await page.getByRole('tab', { name: 'Code' }).click()
-    const codes = await page.getByRole('tabpanel').locator('pre code').allTextContents()
+    const codes = await page.locator('#preview pre code').allTextContents()
     for (const [index, file] of [`${name}.tsx`, `${name}.css`].entries()) {
       assert.equal(codes[index], readFileSync(new URL(`../../../packages/cli/resources/${doc.kind}s/${name}/${file}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n').trimEnd())
     }
     await page.getByRole('tab', { name: 'Preview' }).click()
-    assert.equal(await page.locator('[role=tabpanel] iframe').getAttribute('src'), `/en/preview/${id}`)
-    await page.frameLocator('[role=tabpanel] iframe').locator('main').first().waitFor()
+    assert.equal(await page.locator('#preview iframe').getAttribute('src'), `/en/preview/${id}`)
+    await page.frameLocator('#preview iframe').locator('main').first().waitFor()
     if (!size) return
     // The whole picture, scaled into its box.
     for (const width of [1280, 320]) {
       await page.setViewportSize({ width, height: 800 })
       await page.waitForTimeout(200)
-      const [box, frame] = [await page.locator('[role=tabpanel] iframe').locator('..').boundingBox(), await page.locator('[role=tabpanel] iframe').boundingBox()]
+      const [box, frame] = [await page.locator('#preview iframe').locator('..').boundingBox(), await page.locator('#preview iframe').boundingBox()]
       // The border of the box is in its size.
       assert.ok(Math.abs(frame.width - box.width) <= 3 && Math.abs(frame.height - box.height) <= 3, `${width}: ${frame.width}x${frame.height} in ${box.width}x${box.height}`)
       assert.ok(Math.abs(frame.width / frame.height - size.width / size.height) < 0.01)

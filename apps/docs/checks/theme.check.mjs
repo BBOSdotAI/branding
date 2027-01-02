@@ -89,7 +89,7 @@ test('a chosen accent is there before the first paint, in other tabs and in the 
   assert.equal(await page.locator('#theme-menu').getByRole('button', { name: 'Violet', includeHidden: true }).getAttribute('aria-pressed'), 'true')
   await choose(page, 'Mono')
   assert.equal(await root.getAttribute('data-accent'), null)
-  assert.equal(await page.evaluate(() => localStorage.length), 0)
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['docs-nav']) // the column of the docs, and no accent
 })
 
 test('an unknown accent in the storage is mono, and the accent stays after a change of language', async (t) => {
@@ -132,7 +132,7 @@ test('a new theme opens as a circle, and at once with reduced motion or when not
 })
 
 test('every kind of page passes in light and in each accent', async (t) => {
-  const paths = ['/en', '/vi/library', '/zh/docs/foundations/colors', '/en/docs/tokens/css-variables', '/en/library/component/approval-card', '/en/library/screen/task-dashboard', '/en/changelog']
+  const paths = ['/en', '/vi/library', '/zh/docs/foundations/colors', '/en/docs/theming/css-variables', '/en/library/component/approval-card', '/en/library/screen/task-dashboard', '/en/changelog']
   await Promise.all(paths.map(async (path) => {
     const page = await openPage(t, path, { colorScheme: 'light' })
     assert.deepEqual(await axeViolations(page), [], path)

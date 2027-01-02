@@ -1,4 +1,4 @@
-<!-- en: 633c1427 -->
+<!-- en: 3cab2650 -->
 以下步骤让项目始终符合系统，即使有新人或 Agent 参与也一样。
 
 ## 安装命令行工具
@@ -50,4 +50,4 @@ npx @88os/cli init
 ```
 
 - `lang` 是文案的语言。组件自带的文字是英文：请通过 `labels`，或组件页面上写明的 prop，传入你自己的文字。
-- `data-theme` 为 `light` 或 `dark`。不设置时主题为深色。[主题](/docs/tokens/themes)说明了如何跟随读者的系统设置。
+- `data-theme` 为 `light` 或 `dark`。不设置时主题为深色。[深色与浅色](/docs/theming/dark-and-light)说明了如何跟随读者的系统设置。

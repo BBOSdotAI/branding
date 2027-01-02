@@ -8,9 +8,7 @@ import { shared } from '@/components/shared-styles'
 import { Link, usePathname } from '@/i18n/navigation'
 import { media } from '../lib/breakpoints.stylex.ts'
 
-type NavLink = { href: string, title: string }
-/** section: also current on the pages under its address. pages: they show while the reader is on one of them. */
-type NavRow = NavLink & { count?: number, section?: boolean, pages?: NavLink[] }
+type NavRow = { href: string, title: string, count?: number }
 export type NavGroup = { title: string, rows: NavRow[] }
 
 const styles = stylex.create({
@@ -51,8 +49,6 @@ const styles = stylex.create({
     textDecoration: 'none',
     outlineOffset: { default: null, ':focus-visible': '-2px' },
   },
-  here: { color: 'var(--os-text)' },
-  pages: { paddingInlineStart: '12px' },
 })
 
 /** A column on a wide screen, and a list behind a button on a narrow one. */
@@ -60,17 +56,6 @@ export function SideNav({ label, groups }: { label: string, groups: NavGroup[] }
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const nav = useRef<HTMLElement>(null)
-  const isIn = (pages?: NavLink[]) => !!pages?.some(({ href }) => href === pathname)
-
-  const link = ({ href, title, count, section, pages }: NavRow) => {
-    const here = pathname === href ? 'page' : !!section && pathname.startsWith(`${href}/`)
-    return (
-      <Link href={href} aria-current={(!pages && here) || undefined} onClick={() => setOpen(false)} {...stylex.props(styles.link, isIn(pages) && styles.here)}>
-        {title}
-        {count !== undefined && <span {...stylex.props(shared.muted)}>{count}</span>}
-      </Link>
-    )
-  }
 
   useEffect(() => {
     setOpen(false) // also for the browser's Back button
@@ -89,10 +74,12 @@ export function SideNav({ label, groups }: { label: string, groups: NavGroup[] }
           <div key={title}>
             <p {...stylex.props(styles.title)}>{title}</p>
             <ul {...stylex.props(styles.list)}>
-              {rows.map((row) => (
-                <li key={row.href}>
-                  {link(row)}
-                  {isIn(row.pages) && <ul {...stylex.props(styles.list, styles.pages)}>{row.pages!.map((page) => <li key={page.href}>{link(page)}</li>)}</ul>}
+              {rows.map(({ href, title, count }) => (
+                <li key={href}>
+                  <Link href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)} {...stylex.props(styles.link)}>
+                    {title}
+                    {count !== undefined && <span {...stylex.props(shared.muted)}>{count}</span>}
+                  </Link>
                 </li>
               ))}
             </ul>

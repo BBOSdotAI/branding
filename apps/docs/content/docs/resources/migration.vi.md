@@ -1,4 +1,4 @@
-<!-- en: 95957c07 -->
+<!-- en: 79edc080 -->
 Các gói đang ở phiên bản 0.x. Một bản minor, như từ 0.3 lên 0.4, có thể đổi thứ bạn đang dùng. Bản patch thì không.
 
 ## Chuyển sang phiên bản mới
@@ -24,7 +24,7 @@ Phiên bản sau 0.3.2 có giao diện mới, theme sáng và Thư viện xếp 
 - **Khối xám.** `--os-surface` giờ là nền của thẻ, gần như cùng màu với trang. Khối xám của riêng bạn dùng `--os-tile`.
 - **Góc bo.** Nút, huy hiệu và tag bo tròn hai đầu, lấy từ `--os-radius-full`. Hộp thoại dùng `--os-radius-lg`: theme nào đặt `--os-radius` thì đặt cả biến đó.
 - **Bóng.** Thẻ và popup có bóng nhẹ thay cho viền. Theme phẳng đặt `--os-shadow-card` và `--os-shadow-overlay` thành `0 0 0 1px var(--os-border)`.
-- **Màu nhấn.** Nút chính và thứ đang được chọn dùng `--os-accent`, biến này theo `--os-text` trên `:root`. Phần nào của trang đổi `--os-text` thì đặt cả `--os-accent`. [Tạo theme](/docs/customization/theming#choose-an-accent) chỉ cách chọn màu.
+- **Màu nhấn.** Nút chính và thứ đang được chọn dùng `--os-accent`, biến này theo `--os-text` trên `:root`. Phần nào của trang đổi `--os-text` thì đặt cả `--os-accent`. [Tạo theme](/docs/theming/custom-themes#choose-an-accent) chỉ cách chọn màu.
 - **Hạt.** Năm giá trị của `mode` chạy như trước, với màu nhấn. `shape` là mới.
 - **Kiểm tra.** `88os check` chấp nhận góc bo tròn hai đầu và góc bo lớn hơn, và cảnh báo về Plus Jakarta Sans.
 - **Theme.** `data-theme="light"` giờ chuyển trang sang sáng. Nếu dự án của bạn đã dùng thuộc tính này cho việc khác và không đặt màu `--os-*` nào, hãy đổi tên thuộc tính của bạn.

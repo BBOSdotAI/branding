@@ -23,7 +23,7 @@ The version after 0.3.2 has a new look, a light theme and a Library that is sort
 - **Grey blocks.** `--os-surface` is now the fill of a card, almost the same as the page. A grey block of your own takes `--os-tile`.
 - **Corners.** Buttons, badges and tags are pills, from `--os-radius-full`. A dialog takes `--os-radius-lg`: a theme that sets `--os-radius` sets that one too.
 - **Shadows.** Cards and popups have a light shadow in place of a border. A flat theme sets `--os-shadow-card` and `--os-shadow-overlay` to `0 0 0 1px var(--os-border)`.
-- **Accent.** The primary button and what is chosen take `--os-accent`, which follows `--os-text` on `:root`. A part of the page that changes `--os-text` sets `--os-accent` too. [Theming](/docs/customization/theming#choose-an-accent) shows how to choose a colour.
+- **Accent.** The primary button and what is chosen take `--os-accent`, which follows `--os-text` on `:root`. A part of the page that changes `--os-text` sets `--os-accent` too. [Custom themes](/docs/theming/custom-themes#choose-an-accent) shows how to choose a colour.
 - **Particles.** The five values of `mode` work as before, in the colour of the accent. `shape` is new.
 - **Check.** `88os check` accepts pills and larger corners, and warns about Plus Jakarta Sans.
 - **Theme.** `data-theme="light"` now turns the page light. If your project already uses that attribute for something else and sets no `--os-*` colours, rename yours.

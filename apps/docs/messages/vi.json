@@ -98,27 +98,19 @@
     "nav": "Các trang tài liệu",
     "all": "Tất cả các trang",
     "groups": {
-      "introduction": "Giới thiệu",
       "getting-started": "Bắt đầu",
       "foundations": "Nền tảng",
-      "tokens": "Token thiết kế",
-      "library": "Dùng Thư viện",
-      "customization": "Tùy chỉnh",
+      "theming": "Theme",
+      "components": "Component",
+      "patterns": "Mẫu dùng",
+      "guidelines": "Hướng dẫn",
       "ai": "Làm việc với AI",
       "resources": "Tham khảo"
     },
     "pages": {
-      "introduction/overview": {
-        "title": "Tổng quan",
+      "getting-started/introduction": {
+        "title": "Giới thiệu",
         "description": "88OS là gì, trang này có những gì, và bắt đầu từ đâu."
-      },
-      "introduction/philosophy": {
-        "title": "Triết lý",
-        "description": "Những ý quyết định thứ gì được vào hệ thống, dù giao diện trông thế nào."
-      },
-      "introduction/architecture": {
-        "title": "Kiến trúc",
-        "description": "Bốn tầng, các gói, và cách một nguồn tạo ra trang web, các file và dòng lệnh."
       },
       "getting-started/installation": {
         "title": "Cài đặt",
@@ -140,16 +132,16 @@
         "title": "Kiểu chữ",
         "description": "Hai bộ chữ, mỗi bộ dùng cho việc gì, cỡ chữ và cách viết số."
       },
-      "foundations/layout": {
-        "title": "Bố cục",
-        "description": "Lưới 8px, vùng chạm 44px và bố cục chạy tốt từ 360px trở lên."
+      "foundations/spacing": {
+        "title": "Khoảng cách",
+        "description": "Lưới 8px, vùng chạm 44px, bề rộng của trang và bố cục chạy tốt từ 360px trở lên."
       },
-      "foundations/shapes": {
-        "title": "Hình dạng",
-        "description": "Góc bo, nút bo tròn, biểu tượng theo nghĩa, hình của vai trò agent và cách dùng logo."
+      "foundations/radius": {
+        "title": "Góc bo",
+        "description": "Chỗ nào dùng góc nào, đường kẻ 1px và hình của vai trò agent."
       },
-      "foundations/elevation": {
-        "title": "Lớp và chiều sâu",
+      "foundations/shadows": {
+        "title": "Bóng",
         "description": "Chiều sâu đến từ màu nền và hai loại bóng nhẹ, không phải từ viền."
       },
       "foundations/motion": {
@@ -160,45 +152,77 @@
         "title": "Biểu tượng",
         "description": "Mỗi nghĩa một biểu tượng Lucide. Tên biểu tượng là tên của nó trong lucide-react."
       },
-      "foundations/voice": {
-        "title": "Giọng văn và nội dung",
-        "description": "Mỗi màn hình một ngôn ngữ, cách viết nút và báo lỗi, và tin nhắn của bot Telegram."
+      "foundations/logo-and-patterns": {
+        "title": "Logo và họa tiết",
+        "description": "Cách dùng logo, ý nghĩa của từng họa tiết và ảnh chụp nên trông thế nào."
       },
-      "tokens/architecture": {
-        "title": "Kiến trúc token",
+      "theming/tokens": {
+        "title": "Token của theme",
         "description": "Token là gì, đặt tên thế nào, và file duy nhất chứa tất cả."
       },
-      "tokens/css-variables": {
+      "theming/css-variables": {
         "title": "Biến CSS",
         "description": "Mọi giá trị là một biến --os-*. Bấm Sao chép để lấy tên biến."
       },
-      "tokens/themes": {
-        "title": "Theme",
+      "theming/dark-and-light": {
+        "title": "Tối và sáng",
         "description": "Tối và sáng, cho cả trang hoặc một phần, và cách theo cài đặt của người đọc."
       },
-      "library/primitives": {
-        "title": "Phần tử cơ bản",
-        "description": "Điểm chung của mọi điều khiển đơn giản: props gốc, ô nhập, liên kết và câu chữ."
-      },
-      "library/components": {
-        "title": "Thành phần",
-        "description": "Trạng thái, quyết định và giá trị chưa biết trong các phần làm cho agent, và luật chung cho mọi thành phần."
-      },
-      "library/blocks-and-screens": {
-        "title": "Khối và màn hình",
-        "description": "Chép cả một trang vào dự án, biến nó thành của bạn, và giữ nó luôn mới."
-      },
-      "customization/theming": {
+      "theming/custom-themes": {
         "title": "Tạo theme",
         "description": "Đổi giao diện bằng một file CSS: màu nhấn, màu, phông chữ, góc bo, cho cả trang hoặc một phần."
       },
-      "customization/styling": {
+      "theming/styling": {
         "title": "Kiểu dáng",
         "description": "Bố cục, class, Tailwind, StyleX và CSS cũ quanh các thành phần."
       },
-      "customization/extending": {
+      "theming/extending": {
         "title": "Mở rộng thành phần",
         "description": "Bọc một thành phần thay vì chép nó, dựng thành phần mới, và vẽ một hình cho các hạt."
+      },
+      "components/primitives": {
+        "title": "Dùng primitive",
+        "description": "Điểm chung của mọi điều khiển đơn giản: props gốc, ô nhập, liên kết và câu chữ."
+      },
+      "components/components": {
+        "title": "Dùng component",
+        "description": "Trạng thái, quyết định và giá trị chưa biết trong các phần làm cho agent, và luật chung cho mọi thành phần."
+      },
+      "components/screens": {
+        "title": "Dùng màn hình",
+        "description": "Chép cả một trang vào dự án, biến nó thành của bạn, và giữ nó luôn mới."
+      },
+      "patterns/forms": {
+        "title": "Biểu mẫu",
+        "description": "Nhãn, gợi ý và lỗi, điều xảy ra khi bấm Lưu, và điều khiển nào hợp với câu hỏi nào."
+      },
+      "patterns/agent-approval": {
+        "title": "Duyệt việc của agent",
+        "description": "Cách một người quyết định agent được làm gì: bốn thông tin, hai nút và câu trả lời đến muộn."
+      },
+      "patterns/empty-loading-and-error": {
+        "title": "Trống, đang tải và lỗi",
+        "description": "Màn hình nói gì khi dữ liệu chưa tới, khi chưa có gì, và khi không tải được."
+      },
+      "patterns/lists-and-tables": {
+        "title": "Danh sách và bảng",
+        "description": "Bộ lọc, sắp xếp, con số, mở một dòng, và bảng rộng trên điện thoại."
+      },
+      "guidelines/accessibility": {
+        "title": "Khả năng tiếp cận",
+        "description": "Thành phần lo những gì, bạn còn phải kiểm tra gì, và trang này được kiểm tra thế nào."
+      },
+      "guidelines/responsive-design": {
+        "title": "Bố cục co giãn",
+        "description": "Từ 320px tới màn hình rộng: cột, nội dung rộng, cảm ứng và những điều cần kiểm tra."
+      },
+      "guidelines/best-practices": {
+        "title": "Nên và không nên",
+        "description": "Những điều nên và không nên làm, để đối chiếu nhanh trước khi báo xong."
+      },
+      "guidelines/voice": {
+        "title": "Giọng văn và nội dung",
+        "description": "Mỗi màn hình một ngôn ngữ, cách viết nút và báo lỗi, và tin nhắn của bot Telegram."
       },
       "ai/cli": {
         "title": "Dòng lệnh",
@@ -216,13 +240,13 @@
         "title": "DESIGN.md và llms.txt",
         "description": "Hai file làm riêng cho AI: mỗi file chứa gì và khi nào dùng."
       },
-      "resources/accessibility": {
-        "title": "Khả năng tiếp cận",
-        "description": "Thành phần lo những gì, bạn còn phải kiểm tra gì, và trang này được kiểm tra thế nào."
+      "resources/philosophy": {
+        "title": "Triết lý",
+        "description": "Những ý quyết định thứ gì được vào hệ thống, dù giao diện trông thế nào."
       },
-      "resources/dos-and-donts": {
-        "title": "Nên và không nên",
-        "description": "Những điều nên và không nên làm, để đối chiếu nhanh trước khi báo xong."
+      "resources/architecture": {
+        "title": "Kiến trúc",
+        "description": "Bốn tầng, các gói, và cách một nguồn tạo ra trang web, các file và dòng lệnh."
       },
       "resources/migration": {
         "title": "Chuyển phiên bản",
@@ -249,7 +273,8 @@
       },
       "temporary": "Các giá trị này là tạm thời: nền tảng thị giác của 88OS chưa chốt. Hãy dùng biến, đừng chép giá trị, thì khi nền tảng đổi bạn không phải sửa code.",
       "motionText": "Rê chuột vào một thẻ, hoặc đưa tiêu điểm vào nút của thẻ, để thấy chấm chạy đúng thời lượng đó.",
-      "typefaces": "Phông chữ"
+      "typefaces": "Phông chữ",
+      "here": "Các biến"
     },
     "icons": {
       "icon": "Biểu tượng",
@@ -259,6 +284,22 @@
     "particles": {
       "title": "Thử các hạt",
       "text": "Chọn một hình và việc agent đang làm. Đưa con trỏ qua các chấm, hoặc nhấn vào chúng."
+    },
+    "pathLabel": "Bạn đang ở",
+    "copyPage": "Chép trang cho AI",
+    "samples": {
+      "spacing": {
+        "title": "Thang khoảng cách",
+        "text": "Từng bậc, ở kích thước thật."
+      },
+      "radius": {
+        "title": "Các góc bo",
+        "text": "Từng góc, trên ô vuông cùng cỡ."
+      },
+      "shadows": {
+        "title": "Hai loại bóng",
+        "text": "Mỗi loại trên đúng nền dành cho nó."
+      }
     }
   },
   "library": {
@@ -335,7 +376,6 @@
       "englishOnly": "Chỉ có tiếng Anh",
       "open": "Mở trong thẻ mới",
       "install": "Cài đặt",
-      "add": "Thêm vào dự án",
       "related": "Liên quan",
       "whenToUse": "Khi nào nên dùng",
       "whenNotToUse": "Khi nào không nên dùng",
@@ -347,7 +387,12 @@
       "full": "Hết khung",
       "controls": "Thử các thuộc tính",
       "notSet": "Không đặt",
-      "package": "Gói"
+      "reset": "Đặt lại",
+      "usage": "Cách dùng",
+      "goodFor": "Hợp với",
+      "notFor": "Không hợp với",
+      "packageManager": "Trình quản lý gói",
+      "source": "Mã nguồn trên GitHub"
     }
   },
   "copy": {

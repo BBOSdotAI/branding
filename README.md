@@ -61,7 +61,7 @@ export default function Page() {
 }
 ```
 
-The type is Inter and IBM Plex Mono. Your project loads them, under those names or in the variables `--font-inter` and `--font-plex-mono`. To change the look, set `--os-*` variables on `:root`: `--os-accent` is the colour of the buttons and of what is chosen. [Theming](https://branding.88os.ai/docs/customization/theming) has the rest.
+The type is Inter and IBM Plex Mono. Your project loads them, under those names or in the variables `--font-inter` and `--font-plex-mono`. To change the look, set `--os-*` variables on `:root`: `--os-accent` is the colour of the buttons and of what is chosen. [Theming](https://branding.88os.ai/docs/theming/custom-themes) has the rest.
 
 ## For AI agents
 

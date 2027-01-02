@@ -1,4 +1,4 @@
-<!-- en: 633c1427 -->
+<!-- en: 3cab2650 -->
 Các bước dưới đây giữ cho dự án theo đúng hệ thống, kể cả khi người mới hoặc agent làm việc trên đó.
 
 ## Cài dòng lệnh
@@ -50,4 +50,4 @@ Cả hai nằm trên `<html>`:
 ```
 
 - `lang` là ngôn ngữ của nội dung. Những chữ mà thành phần tự viết là tiếng Anh: hãy truyền chữ của bạn qua `labels`, hoặc qua prop mà trang của nó nêu tên.
-- `data-theme` là `light` hoặc `dark`. Không có thuộc tính này thì theme là tối. [Theme](/docs/tokens/themes) chỉ cách làm theo cài đặt của người đọc.
+- `data-theme` là `light` hoặc `dark`. Không có thuộc tính này thì theme là tối. [Tối và sáng](/docs/theming/dark-and-light) chỉ cách làm theo cài đặt của người đọc.

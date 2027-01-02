@@ -121,14 +121,28 @@ Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `
 - Không chuyển màu, không phát sáng, không làm mờ kiểu kính.
 - Chế độ màu bắt buộc của hệ điều hành bỏ màu nền và bóng. Đặt `border: var(--os-stroke) solid transparent` cho khối của riêng bạn: bình thường không thấy, và lúc đó nó hiện ra.
 
-## Hình dạng <!-- en: 547c094a -->
+## Hình dạng <!-- en: d1cd8f00 -->
 
 Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
 - Nút, huy hiệu, tag và tab bo tròn hai đầu: `radius-full`. Thẻ, ô và popup dùng `radius`. Ô nhập và các phần nhỏ trong thẻ dùng `radius-sm`. Hộp thoại dùng `radius-lg`.
 - Đường viền dày 1px.
+
+Vai trò agent là một hình đa giác trên thẻ agent, luôn đi cùng tên vai trò bằng chữ. Số cạnh không bao giờ đổi theo trạng thái.
+
+| Vai trò agent | `agentRole` | Số cạnh | Ý nghĩa |
+|---|---|---|---|
+| Đơn lẻ | `atomic` | 3 | Làm một thao tác |
+| Công việc | `task` | 4 | Làm xong một công việc |
+| Chuyên môn | `specialist` | 5 | Làm trong một lĩnh vực |
+| Quy trình | `workflow` | 6 | Chạy một chuỗi bước cố định |
+| Điều phối | `orchestrator` | 8 | Giao việc cho các agent khác |
+
+## Biểu tượng <!-- en: 1d10a68e -->
+
+Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
+
 - Biểu tượng là Lucide, nét 1.5–2px, lấy từ `lucide-react`. Không dùng emoji làm biểu tượng, trừ trong tin nhắn Telegram.
-- Ảnh chụp có màu trung tính, sạch và ít bão hòa.
 
 Biểu tượng: mỗi nghĩa một tên. Đây là tên trong `lucide-react`. Nghĩa nào không có ở đây thì chọn một biểu tượng Lucide bất kỳ. Chỉ dùng biểu tượng Radix khi Lucide không có.
 
@@ -156,15 +170,11 @@ Biểu tượng: mỗi nghĩa một tên. Đây là tên trong `lucide-react`. N
 | Công việc | `ListChecks` |
 | Nhóm, thành viên | `Users` |
 
-Vai trò agent là một hình đa giác trên thẻ agent, luôn đi cùng tên vai trò bằng chữ. Số cạnh không bao giờ đổi theo trạng thái.
+## Logo và họa tiết <!-- en: 0e0f758c -->
 
-| Vai trò agent | `agentRole` | Số cạnh | Ý nghĩa |
-|---|---|---|---|
-| Đơn lẻ | `atomic` | 3 | Làm một thao tác |
-| Công việc | `task` | 4 | Làm xong một công việc |
-| Chuyên môn | `specialist` | 5 | Làm trong một lĩnh vực |
-| Quy trình | `workflow` | 6 | Chạy một chuỗi bước cố định |
-| Điều phối | `orchestrator` | 8 | Giao việc cho các agent khác |
+Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
+
+- Ảnh chụp có màu trung tính, sạch và ít bão hòa.
 
 Logo:
 

@@ -127,8 +127,22 @@ This section is temporary: the look is not final. Use the `--os-*` variables, so
 
 - Buttons, badges, tags and tabs are pills: `radius-full`. Cards, tiles and popups take `radius`. Inputs, and small parts inside a card, take `radius-sm`. Dialogs take `radius-lg`.
 - Borders are 1px.
+
+Agent role is a polygon on the agent card, always next to the role in words. The sides never change with the state.
+
+| Agent role | `agentRole` | Sides | Meaning |
+|---|---|---|---|
+| Atomic | `atomic` | 3 | Does one action |
+| Task | `task` | 4 | Finishes one task |
+| Specialist | `specialist` | 5 | Works in one field |
+| Workflow | `workflow` | 6 | Runs a fixed series of steps |
+| Orchestrator | `orchestrator` | 8 | Gives work to other agents |
+
+## Icons
+
+This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
+
 - Icons are Lucide, line 1.5–2px, from `lucide-react`. No emoji as icons, except in Telegram messages.
-- Photos are neutral, clean and low in saturation.
 
 Icons: one name for each meaning. These are `lucide-react` names. For a meaning that is not here, any Lucide icon will do. Use a Radix icon only when Lucide has none.
 
@@ -156,15 +170,11 @@ Icons: one name for each meaning. These are `lucide-react` names. For a meaning 
 | Tasks | `ListChecks` |
 | Team, people | `Users` |
 
-Agent role is a polygon on the agent card, always next to the role in words. The sides never change with the state.
+## Logo & Patterns
 
-| Agent role | `agentRole` | Sides | Meaning |
-|---|---|---|---|
-| Atomic | `atomic` | 3 | Does one action |
-| Task | `task` | 4 | Finishes one task |
-| Specialist | `specialist` | 5 | Works in one field |
-| Workflow | `workflow` | 6 | Runs a fixed series of steps |
-| Orchestrator | `orchestrator` | 8 | Gives work to other agents |
+This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
+
+- Photos are neutral, clean and low in saturation.
 
 Logo:
 

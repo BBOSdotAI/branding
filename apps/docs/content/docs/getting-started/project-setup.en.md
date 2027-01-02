@@ -49,4 +49,4 @@ Both go on `<html>`:
 ```
 
 - `lang` is the language of your copy. The words that a component writes by itself are English: pass your own as `labels`, or as the prop that its page names.
-- `data-theme` is `light` or `dark`. Without it the theme is dark. [Themes](/docs/tokens/themes) shows how to follow the setting of the reader.
+- `data-theme` is `light` or `dark`. Without it the theme is dark. [Dark and light mode](/docs/theming/dark-and-light) shows how to follow the setting of the reader.

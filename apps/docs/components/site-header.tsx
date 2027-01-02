@@ -18,8 +18,8 @@ const KIND_ICONS: Record<ReturnType<typeof byKind>[number]['kind'], LucideIcon> 
 const DOC_LINKS = [
   { key: 'start', href: GET_STARTED, Icon: Play },
   { key: 'foundations', href: docHref('foundations/colors'), Icon: Layers },
-  { key: 'tokens', href: docHref('tokens/css-variables'), Icon: Braces },
-  { key: 'customize', href: docHref('customization/theming'), Icon: SlidersHorizontal },
+  { key: 'tokens', href: docHref('theming/css-variables'), Icon: Braces },
+  { key: 'customize', href: docHref('theming/custom-themes'), Icon: SlidersHorizontal },
 ] as const
 
 // Where the page is at its top there is no line under the header.

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { DocsShell } from '@/components/docs-nav/docs-shell'
 import { ForAi } from '@/components/for-ai'
-import { SidebarLayout } from '@/components/sidebar-layout'
 import { pageLocale } from '@/i18n/page-locale'
 import { SITE_NAME } from '@/lib/site'
 
@@ -12,11 +12,10 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]/docs'>
 
 export default async function DocsLayout({ children, params }: LayoutProps<'/[locale]/docs'>) {
   await pageLocale(params)
-  const t = await getTranslations('docs')
   return (
-    <SidebarLayout label={t('nav')}>
+    <DocsShell>
       {children}
       <ForAi />
-    </SidebarLayout>
+    </DocsShell>
   )
 }

@@ -5,7 +5,6 @@ import { shared } from '@/components/shared-styles'
 import { SideNav, type NavGroup } from '@/components/side-nav'
 import { DOC_GROUPS, DOCS, docHref } from '@/lib/docs-pages'
 import { byKind, ITEMS, kindPath, LIBRARY } from '@/lib/resources'
-import { CHANGELOG } from '@/lib/site'
 import { media } from '../lib/breakpoints.stylex.ts'
 
 const styles = stylex.create({
@@ -21,7 +20,7 @@ const styles = stylex.create({
   },
 })
 
-/** The library and the docs have the same column, so that nothing moves between them. */
+/** The column of the library: its kinds, and the way to the docs. */
 export function SidebarLayout({ label, children }: { label: string, children: ReactNode }) {
   const t = useTranslations()
   const groups: NavGroup[] = [
@@ -29,18 +28,14 @@ export function SidebarLayout({ label, children }: { label: string, children: Re
       title: t('sections.library.title'),
       rows: [
         { href: LIBRARY, title: t('library.all'), count: ITEMS.length },
-        ...byKind().map(({ kind, items }) => ({ href: kindPath(kind), title: t(`library.kinds.${kind}.title`), count: items.length, section: true })),
+        ...byKind().map(({ kind, items }) => ({ href: kindPath(kind), title: t(`library.kinds.${kind}.title`), count: items.length })),
       ],
     },
     {
       title: t('sections.docs.title'),
       rows: [
         { href: DOCS, title: t('docs.all') },
-        ...DOC_GROUPS.map(({ group, paths }) => ({
-          href: docHref(paths[0]),
-          title: t(`docs.groups.${group}`),
-          pages: [...paths.map((path) => ({ href: docHref(path), title: t(`docs.pages.${path}.title`) })), ...(group === 'resources' ? [{ href: CHANGELOG, title: t('changelog.title') }] : [])],
-        })),
+        ...DOC_GROUPS.map(({ group, paths }) => ({ href: docHref(paths[0]), title: t(`docs.groups.${group}`) })),
       ],
     },
   ]

@@ -1,35 +1,24 @@
 'use client'
 
-import { ButtonLink, Tabs } from '@88os/core'
+import { Tabs } from '@88os/core'
 import * as stylex from '@stylexjs/stylex'
 import { useTranslations } from 'next-intl'
 import { type ComponentType, type ReactNode, useState } from 'react'
-import { ChoiceButtons } from '@/components/library/choice-buttons'
 import { PlaygroundControls } from '@/components/library/playground-controls'
+import { StageTools, type Theme, type Width } from '@/components/library/stage-tools'
 import { CodeBlock } from '@/components/code-block'
+import { shared } from '@/components/shared-styles'
 import { TemplateFrame } from '@/components/template-frame'
 import { type Playground, playgroundCode, type Value } from '@/lib/playground-code'
 import type { Frame } from '@/lib/resources'
 import { usePageTheme } from '@/lib/use-theme'
 import { media } from '../../lib/breakpoints.stylex.ts'
 
-type Theme = 'dark' | 'light'
-type Width = '360' | '768' | 'full'
-
-const ROOMY = '@media (min-width: 1024px) and (pointer: fine)'
-
 const styles = stylex.create({
-  panel: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--os-space-4)' },
-  toolbar: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: 'var(--os-space-2)',
-    // Up, onto the line of the tabs.
-    marginTop: { default: null, [ROOMY]: 'calc(-1 * (var(--os-control) + var(--os-space-4)))' },
-    marginInlineStart: { default: null, [ROOMY]: 'auto' },
-    alignSelf: 'start',
-  },
+  frame: { position: 'relative' },
+  panel: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '6px' },
+  // At 768px the stage needs the whole width, so the props are under it.
+  beside: { gridTemplateColumns: { default: 'minmax(0, 1fr)', [media.desktop]: 'minmax(0, 1fr) 248px' } },
   area: {
     marginInline: 'auto',
     width: '100%',
@@ -37,7 +26,7 @@ const styles = stylex.create({
     backgroundColor: 'var(--os-tile)',
     color: 'var(--os-text)',
   },
-  live: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignContent: 'center', minHeight: '360px', padding: { default: '20px', [media.tablet]: 'var(--os-space-12)' } },
+  live: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignContent: 'center', minHeight: '320px', padding: { default: '20px', [media.tablet]: 'var(--os-space-8)' } },
   framed: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'center', padding: { default: 0, [media.tablet]: '20px' } },
   centered: { justifyContent: 'center' },
   360: { maxWidth: '360px', padding: '20px' },
@@ -62,34 +51,44 @@ export function PreviewStage({ title, code, example, playground, Preview, src, f
   const [chosen, setChosen] = useState<{ on: Theme, theme: Theme }>()
   const own = chosen?.on === pageTheme ? chosen.theme : undefined
   const theme = own ?? pageTheme
-  const [width, setWidth] = useState<Width>(frame?.phone ? '360' : 'full')
-  const [values, setValues] = useState<Record<string, Value>>(() => Object.fromEntries(playground?.controls.map(({ name, initial }) => [name, initial]) ?? []))
+  const firstWidth = frame?.phone ? '360' : 'full'
+  const firstValues = () => Object.fromEntries(playground?.controls.map(({ name, initial }) => [name, initial]) ?? [])
+  const [width, setWidth] = useState<Width>(firstWidth)
+  const [values, setValues] = useState<Record<string, Value>>(firstValues)
+  const [round, setRound] = useState(0)
+
+  function reset() {
+    setChosen(undefined)
+    setWidth(firstWidth)
+    setValues(firstValues())
+    setRound(round + 1) // a new element, so that what was typed or opened in it is gone too
+  }
 
   const preview = (
-    <div {...stylex.props(styles.panel)}>
-      <div {...stylex.props(styles.toolbar)}>
-        <ChoiceButtons label={t('theme')} value={theme} onChange={(theme) => setChosen({ on: pageTheme, theme })} options={[{ value: 'dark', label: t('dark') }, { value: 'light', label: t('light') }]} />
-        {!frame?.size && <ChoiceButtons label={t('width')} value={width} onChange={setWidth} options={[{ value: '360', label: '360' }, { value: '768', label: '768' }, { value: 'full', label: t('full') }]} />}
-        {src && <ButtonLink href={src} target="_blank">{t('open')}</ButtonLink>}
-      </div>
+    <div {...stylex.props(styles.panel, playground && width !== '768' && styles.beside)}>
+      <StageTools theme={theme} onTheme={(theme) => setChosen({ on: pageTheme, theme })} width={frame?.size ? undefined : width} onWidth={setWidth} onReset={reset} src={src} />
       {src !== undefined
-        ? <div {...stylex.props(styles.area, styles.framed)}><TemplateFrame src={src} title={title} size={frame.size} theme={theme} maxWidth={width === 'full' ? undefined : Number(width)} /></div>
+        ? <div {...stylex.props(styles.area, styles.framed)}><TemplateFrame key={round} src={src} title={title} size={frame.size} theme={theme} maxWidth={width === 'full' ? undefined : Number(width)} /></div>
         : (
           // A dialog or a toast of the example opens over the page, so it has the theme of the page.
           <div role="group" aria-label={title} lang={playground && 'en'} data-theme={own} data-preview={example} data-playground={playground ? '' : undefined} {...stylex.props(styles.area, styles.live, styles[width])}>
-            <div className={`preview ${stylex.props(styles.centered).className}`}><Preview {...values} /></div>
+            <div key={round} className={`preview ${stylex.props(styles.centered).className}`}><Preview {...values} /></div>
           </div>
         )}
       {playground && <PlaygroundControls controls={playground.controls} values={values} onChange={(name, value) => setValues({ ...values, [name]: value })} />}
     </div>
   )
   return (
-    <Tabs
-      label={title}
-      tabs={[
-        { value: 'preview', label: t('preview'), content: preview },
-        { value: 'code', label: t('code'), content: playground ? <CodeBlock text={playgroundCode(playground, values)} label={t('code')} name={title} /> : code },
-      ]}
-    />
+    <div id="preview" {...stylex.props(styles.frame)}>
+      <h2 {...stylex.props(shared.hidden)}>{t('preview')}</h2>
+      <Tabs
+        look="line"
+        label={title}
+        tabs={[
+          { value: 'preview', label: t('preview'), content: preview },
+          { value: 'code', label: t('code'), content: playground ? <CodeBlock text={playgroundCode(playground, values)} name={title} /> : code },
+        ]}
+      />
+    </div>
   )
 }

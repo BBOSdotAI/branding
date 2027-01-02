@@ -3,35 +3,41 @@
  * and the text: content/docs/<path>.<locale>.md, or the section of content/design.*.md that "design" names.
  */
 export const DOC_PAGES = [
-  { path: 'introduction/overview' },
-  { path: 'introduction/philosophy' },
-  { path: 'introduction/architecture' },
+  { path: 'getting-started/introduction' },
   { path: 'getting-started/installation' },
   { path: 'getting-started/quick-start' },
   { path: 'getting-started/project-setup' },
   { path: 'foundations/colors', design: 'colors' },
   { path: 'foundations/typography', design: 'typography' },
-  { path: 'foundations/layout', design: 'layout' },
-  { path: 'foundations/shapes', design: 'shapes' },
-  { path: 'foundations/elevation', design: 'elevation-depth' },
+  { path: 'foundations/spacing', design: 'layout' },
+  { path: 'foundations/radius', design: 'shapes' },
+  { path: 'foundations/shadows', design: 'elevation-depth' },
   { path: 'foundations/motion', design: 'motion-micro-interaction' },
   { path: 'foundations/icons' },
-  { path: 'foundations/voice', design: 'voice-content-strategy' },
-  { path: 'tokens/architecture' },
-  { path: 'tokens/css-variables' },
-  { path: 'tokens/themes' },
-  { path: 'library/primitives' },
-  { path: 'library/components' },
-  { path: 'library/blocks-and-screens' },
-  { path: 'customization/theming' },
-  { path: 'customization/styling' },
-  { path: 'customization/extending' },
+  { path: 'foundations/logo-and-patterns', design: 'logo-patterns' },
+  { path: 'theming/tokens' },
+  { path: 'theming/css-variables' },
+  { path: 'theming/dark-and-light' },
+  { path: 'theming/custom-themes' },
+  { path: 'theming/styling' },
+  { path: 'theming/extending' },
+  { path: 'components/primitives' },
+  { path: 'components/components' },
+  { path: 'components/screens' },
+  { path: 'patterns/forms' },
+  { path: 'patterns/agent-approval' },
+  { path: 'patterns/empty-loading-and-error' },
+  { path: 'patterns/lists-and-tables' },
+  { path: 'guidelines/accessibility' },
+  { path: 'guidelines/responsive-design' },
+  { path: 'guidelines/best-practices', design: 'dos-and-donts' },
+  { path: 'guidelines/voice', design: 'voice-content-strategy' },
   { path: 'ai/cli' },
   { path: 'ai/mcp' },
   { path: 'ai/agent-instructions' },
   { path: 'ai/design-md-and-llms-txt' },
-  { path: 'resources/accessibility' },
-  { path: 'resources/dos-and-donts', design: 'dos-and-donts' },
+  { path: 'resources/philosophy' },
+  { path: 'resources/architecture' },
   { path: 'resources/migration' },
 ] as const satisfies { path: string, design?: string }[]
 
@@ -41,7 +47,13 @@ export type DocGroup = DocPath extends `${infer Group}/${string}` ? Group : neve
 export const DOCS = '/docs'
 export const docHref = (path: DocPath) => `${DOCS}/${path}`
 
-const groupOf = (path: DocPath) => path.split('/')[0] as DocGroup
+export const groupOf = (path: DocPath) => path.split('/')[0] as DocGroup
 
 export const DOC_GROUPS = [...new Set(DOC_PAGES.map(({ path }) => groupOf(path)))]
   .map((group) => ({ group, paths: DOC_PAGES.map(({ path }) => path).filter((path) => groupOf(path) === group) }))
+
+/** The section of content/design.*.md that a page shows, or "". */
+export const designOf = (path: DocPath) => {
+  const page = DOC_PAGES.find((page) => page.path === path)!
+  return 'design' in page ? page.design : ''
+}

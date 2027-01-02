@@ -16,4 +16,6 @@ import { Plus, X } from 'lucide-react'
 
 - An icon beside a word is decoration: hide it from screen readers with `aria-hidden`.
 - A button with an icon alone needs a name: `iconOnly` makes `aria-label` required.
-- For a meaning that is not in the table, any Lucide icon will do. Use one icon for one meaning in the whole product.
+- Use one icon for one meaning in the whole product.
+
+<!-- include: design icons -->

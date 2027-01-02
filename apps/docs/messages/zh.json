@@ -98,27 +98,19 @@
     "nav": "文档页面",
     "all": "全部页面",
     "groups": {
-      "introduction": "介绍",
       "getting-started": "入门",
       "foundations": "基础",
-      "tokens": "设计 Token",
-      "library": "使用资源库",
-      "customization": "定制",
+      "theming": "主题",
+      "components": "组件",
+      "patterns": "常见模式",
+      "guidelines": "准则",
       "ai": "与 AI 协作",
       "resources": "参考"
     },
     "pages": {
-      "introduction/overview": {
-        "title": "概览",
+      "getting-started/introduction": {
+        "title": "介绍",
         "description": "88OS 是什么、本站包含什么，以及从哪里开始。"
-      },
-      "introduction/philosophy": {
-        "title": "理念",
-        "description": "无论外观如何，决定什么能进入系统的那些理念。"
-      },
-      "introduction/architecture": {
-        "title": "架构",
-        "description": "四个层次、各个包，以及单一来源如何生成网站、文件和命令行。"
       },
       "getting-started/installation": {
         "title": "安装",
@@ -140,16 +132,16 @@
         "title": "文字排版",
         "description": "两种字体各自的用途、字号，以及数字的写法。"
       },
-      "foundations/layout": {
-        "title": "布局",
-        "description": "8px 网格、44px 触控区域，以及从 360px 起都能正常显示的布局。"
+      "foundations/spacing": {
+        "title": "间距",
+        "description": "8px 网格、44px 触控区域、页面宽度，以及从 360px 起都能正常显示的布局。"
       },
-      "foundations/shapes": {
-        "title": "形状",
-        "description": "圆角、胶囊形、按含义选用的图标、Agent 角色的形状，以及 Logo 的用法。"
+      "foundations/radius": {
+        "title": "圆角",
+        "description": "每种圆角用在哪里、1px 线条，以及 Agent 角色的形状。"
       },
-      "foundations/elevation": {
-        "title": "层次与深度",
+      "foundations/shadows": {
+        "title": "阴影",
         "description": "深度来自底色和两种轻微的阴影，而不是边框。"
       },
       "foundations/motion": {
@@ -160,45 +152,77 @@
         "title": "图标",
         "description": "每个含义对应一个 Lucide 图标。图标名就是它在 lucide-react 中的名称。"
       },
-      "foundations/voice": {
-        "title": "语气与内容",
-        "description": "一个屏幕只用一种语言、按钮和错误信息的写法，以及 Telegram 机器人的消息。"
+      "foundations/logo-and-patterns": {
+        "title": "Logo 与图案",
+        "description": "Logo 的用法、每种图案的含义，以及照片应有的样子。"
       },
-      "tokens/architecture": {
-        "title": "Token 架构",
+      "theming/tokens": {
+        "title": "主题 Token",
         "description": "什么是 token、如何命名，以及包含全部 token 的唯一文件。"
       },
-      "tokens/css-variables": {
+      "theming/css-variables": {
         "title": "CSS 变量",
         "description": "每个值都是一个 --os-* 变量。点击“复制”即可得到它。"
       },
-      "tokens/themes": {
-        "title": "主题",
+      "theming/dark-and-light": {
+        "title": "深色与浅色",
         "description": "深色与浅色，用于整个页面或其中一部分，以及如何跟随读者的设置。"
       },
-      "library/primitives": {
-        "title": "基础元件",
-        "description": "所有基本控件的共同点：原生 props、字段、链接和文字。"
-      },
-      "library/components": {
-        "title": "组件",
-        "description": "面向 Agent 的部件如何处理状态、决定和未知值，以及适用于所有组件的规则。"
-      },
-      "library/blocks-and-screens": {
-        "title": "区块与页面",
-        "description": "把完整页面复制到项目中，改成你自己的，并保持更新。"
-      },
-      "customization/theming": {
-        "title": "主题定制",
+      "theming/custom-themes": {
+        "title": "自定义主题",
         "description": "用一个 CSS 文件改变外观：强调色、颜色、字体、圆角，用于整个页面或其中一部分。"
       },
-      "customization/styling": {
+      "theming/styling": {
         "title": "样式",
         "description": "组件周围的布局、class、Tailwind、StyleX 和旧 CSS。"
       },
-      "customization/extending": {
+      "theming/extending": {
         "title": "扩展组件",
         "description": "封装组件而不是复制它，构建新组件，并为粒子绘制形状。"
+      },
+      "components/primitives": {
+        "title": "使用基础组件",
+        "description": "所有基本控件的共同点：原生 props、字段、链接和文字。"
+      },
+      "components/components": {
+        "title": "使用组件",
+        "description": "面向 Agent 的部件如何处理状态、决定和未知值，以及适用于所有组件的规则。"
+      },
+      "components/screens": {
+        "title": "使用页面",
+        "description": "把完整页面复制到项目中，改成你自己的，并保持更新。"
+      },
+      "patterns/forms": {
+        "title": "表单",
+        "description": "标签、帮助和错误，点击“保存”后发生什么，以及哪种控件适合哪种问题。"
+      },
+      "patterns/agent-approval": {
+        "title": "Agent 审批",
+        "description": "由人来决定 Agent 可以做什么：四项信息、两个按钮，以及迟到的答复。"
+      },
+      "patterns/empty-loading-and-error": {
+        "title": "空、加载与错误",
+        "description": "数据到来之前、没有数据时，以及加载失败时，页面该说什么。"
+      },
+      "patterns/lists-and-tables": {
+        "title": "列表与表格",
+        "description": "筛选、排序、数字、打开一行，以及宽表格在手机上的表现。"
+      },
+      "guidelines/accessibility": {
+        "title": "无障碍",
+        "description": "组件带来什么、还需要你测试什么，以及本站如何测试。"
+      },
+      "guidelines/responsive-design": {
+        "title": "响应式设计",
+        "description": "从 320px 到宽屏：列、宽内容、触控，以及需要检查的内容。"
+      },
+      "guidelines/best-practices": {
+        "title": "最佳实践",
+        "description": "哪些该做、哪些不该做，供完成前快速核对。"
+      },
+      "guidelines/voice": {
+        "title": "语气与内容",
+        "description": "一个屏幕只用一种语言、按钮和错误信息的写法，以及 Telegram 机器人的消息。"
       },
       "ai/cli": {
         "title": "命令行",
@@ -216,13 +240,13 @@
         "title": "DESIGN.md 与 llms.txt",
         "description": "专为 AI 准备的两个文件：各自包含什么、何时使用。"
       },
-      "resources/accessibility": {
-        "title": "无障碍",
-        "description": "组件带来什么、还需要你测试什么，以及本站如何测试。"
+      "resources/philosophy": {
+        "title": "理念",
+        "description": "无论外观如何，决定什么能进入系统的那些理念。"
       },
-      "resources/dos-and-donts": {
-        "title": "该做与不该做",
-        "description": "哪些该做、哪些不该做，供完成前快速核对。"
+      "resources/architecture": {
+        "title": "架构",
+        "description": "四个层次、各个包，以及单一来源如何生成网站、文件和命令行。"
       },
       "resources/migration": {
         "title": "版本迁移",
@@ -249,7 +273,8 @@
       },
       "temporary": "这些值是暂定的：88OS 的视觉基础尚未最终确定。请使用变量，不要复制数值，这样基础更新时无需修改代码。",
       "motionText": "将鼠标悬停在卡片上，或让焦点落到卡片的按钮上，即可看到圆点按该时长移动。",
-      "typefaces": "字体"
+      "typefaces": "字体",
+      "here": "相关变量"
     },
     "icons": {
       "icon": "图标",
@@ -259,6 +284,22 @@
     "particles": {
       "title": "试用粒子",
       "text": "选择一个形状和 Agent 正在做的事。把指针移到圆点上，或按下它们。"
+    },
+    "pathLabel": "当前位置",
+    "copyPage": "复制本页给 AI",
+    "samples": {
+      "spacing": {
+        "title": "间距刻度",
+        "text": "每一级都按实际大小显示。"
+      },
+      "radius": {
+        "title": "各种圆角",
+        "text": "每种圆角都用在同样大小的方块上。"
+      },
+      "shadows": {
+        "title": "两种阴影",
+        "text": "各自显示在对应的表面上。"
+      }
     }
   },
   "library": {
@@ -335,7 +376,6 @@
       "englishOnly": "仅英文",
       "open": "在新标签页中打开",
       "install": "安装",
-      "add": "添加到项目",
       "related": "相关内容",
       "whenToUse": "适用场景",
       "whenNotToUse": "不适用场景",
@@ -347,7 +387,12 @@
       "full": "占满",
       "controls": "试试各个属性",
       "notSet": "未设置",
-      "package": "软件包"
+      "reset": "重置",
+      "usage": "用法",
+      "goodFor": "适合",
+      "notFor": "不适合",
+      "packageManager": "包管理器",
+      "source": "GitHub 源代码"
     }
   },
   "copy": {

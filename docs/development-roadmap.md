@@ -9,7 +9,7 @@ Làm theo mockup đã duyệt 2027-01-02. Màu giữ nguyên. Làm trên branch 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
 | 1 | Ô nhập không viền lúc nghỉ, chuyển động co giãn, cỡ `sm` `md` `lg`, 8 primitive mới, 9 mục chuyển sang Component | ✅ Xong |
-| 2 | Docs: cột bên, đường dẫn, mục lục, Trước và Sau, menu trên điện thoại | Chưa làm |
+| 2 | Docs: 8 nhóm gập được, đường dẫn, mục lục, Trước và Sau, menu trên điện thoại, 6 trang mới, trang component dùng chung với Library | ✅ Xong |
 | 3 | Library: lưới và danh sách, lọc, sắp xếp, xem nhanh, trang chi tiết | Chưa làm |
 | 4 | Rà soát: hai giao diện, ba ngôn ngữ, điện thoại | Chưa làm |
 

@@ -24,7 +24,7 @@ export async function ItemStage({ item, locale }: { item: Item, locale: Locale }
       title={`${t('preview')}: ${first.title}`}
       Preview={first.Preview}
       example={first.key}
-      code={<CodeBlock text={first.code} label={t('code')} name={first.title} />}
+      code={<CodeBlock text={first.code} name={first.title} />}
     />
   )
 }

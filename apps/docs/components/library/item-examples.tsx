@@ -1,15 +1,14 @@
 import * as stylex from '@stylexjs/stylex'
-import type { Locale } from 'next-intl'
-import { getTranslations } from 'next-intl/server'
+import { useTranslations } from 'next-intl'
 import { CodeBlock } from '@/components/code-block'
 import { Section } from '@/components/stack'
-import type { ComponentEntry } from '@/lib/component-entry'
-import { readExamples } from '@/lib/examples'
+import type { Example } from '@/lib/examples'
 import { media } from '../../lib/breakpoints.stylex.ts'
 
 const styles = stylex.create({
-  example: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--os-space-2)' },
-  title: { margin: 0, fontSize: 'var(--os-size-body)', fontWeight: 600 },
+  example: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '6px' },
+  title: { margin: 0, paddingBlock: 'var(--os-space-1)', fontSize: 'var(--os-size-body)', fontWeight: 600 },
+  centered: { justifyContent: 'center' },
   preview: {
     padding: { default: 'var(--os-space-4)', [media.tablet]: 'var(--os-space-8)' },
     borderRadius: 'var(--os-radius-lg)',
@@ -18,20 +17,17 @@ const styles = stylex.create({
 })
 
 /** Every example that the stage above does not already show. */
-export async function ItemExamples({ entry, locale }: { entry: ComponentEntry, locale: Locale }) {
-  const t = await getTranslations('library.page')
-  const { examples } = await readExamples(entry, locale)
-  const shown = entry.playground ? examples : examples.slice(1)
-  if (!shown.length) return null
+export function ItemExamples({ examples }: { examples: Example[] }) {
+  const t = useTranslations('library.page')
   return (
-    <Section title={t('examples')}>
-      {shown.map(({ key, title, lang, code, Preview }) => (
+    <Section id="examples" title={t('examples')}>
+      {examples.map(({ key, title, lang, code, Preview }) => (
         <div key={key} {...stylex.props(styles.example)}>
           <h3 lang={lang} {...stylex.props(styles.title)}>{title}</h3>
           <div role="group" aria-label={`${t('preview')}: ${title}`} data-preview={key} {...stylex.props(styles.preview)}>
-            <div className="preview"><Preview /></div>
+            <div className={`preview ${stylex.props(styles.centered).className}`}><Preview /></div>
           </div>
-          <CodeBlock text={code} label={t('code')} name={title} />
+          <CodeBlock text={code} name={title} />
         </div>
       ))}
     </Section>

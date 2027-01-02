@@ -18,6 +18,9 @@ const styles = stylex.create({
     paddingInlineEnd: 'var(--os-space-1)',
   },
   label: { color: 'var(--os-muted)', fontFamily: 'var(--os-font-mono)', fontSize: 'var(--os-size-small)' },
+  // One or two lines with nothing to say about them: only the button, in the corner.
+  bare: { position: 'relative' },
+  corner: { position: 'absolute', top: 'var(--os-space-2)', insetInlineEnd: 'var(--os-space-2)' },
   code: {
     maxHeight: '400px',
     margin: 0,
@@ -30,19 +33,23 @@ const styles = stylex.create({
     overflowWrap: 'anywhere',
     outlineOffset: { default: null, ':focus-visible': '-2px' },
   },
+  bareCode: { paddingTop: 'var(--os-space-4)', paddingInlineEnd: '56px' },
   // The browser gives <code> a font of its own.
   text: { fontFamily: 'inherit', fontSize: 'inherit' },
 })
 
-/** lang: of the text. Code is English on every page. */
-export function CodeBlock({ text, label, name, lang = 'en' }: { text: string, label: string, name: string, lang?: string }) {
+/** Without a label there is no line above the code. lang: of the text. Code is English on every page. */
+export function CodeBlock({ text, label, name, lang = 'en' }: { text: string, label?: string, name: string, lang?: string }) {
   return (
-    <figure {...stylex.props(shared.tile, styles.figure)}>
-      <figcaption {...stylex.props(styles.caption)}>
-        <span {...stylex.props(styles.label)}>{label}</span>
-        <CopyButton text={text} name={name} />
-      </figcaption>
-      <pre tabIndex={0} {...stylex.props(styles.code)}><code lang={lang} {...stylex.props(styles.text)}>{text}</code></pre>
+    <figure aria-label={label ? undefined : name} {...stylex.props(shared.tile, styles.figure, !label && styles.bare)}>
+      {label && (
+        <figcaption {...stylex.props(styles.caption)}>
+          <span {...stylex.props(styles.label)}>{label}</span>
+          <CopyButton text={text} name={name} look="icon" />
+        </figcaption>
+      )}
+      <pre tabIndex={0} {...stylex.props(styles.code, !label && styles.bareCode)}><code lang={lang} {...stylex.props(styles.text)}>{text}</code></pre>
+      {!label && <div {...stylex.props(styles.corner)}><CopyButton text={text} name={name} look="icon" /></div>}
     </figure>
   )
 }

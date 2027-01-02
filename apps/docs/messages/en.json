@@ -98,27 +98,19 @@
     "nav": "Docs pages",
     "all": "All pages",
     "groups": {
-      "introduction": "Introduction",
       "getting-started": "Getting started",
-      "foundations": "Foundations",
-      "tokens": "Design tokens",
-      "library": "Using the Library",
-      "customization": "Customization",
+      "foundations": "Foundation",
+      "theming": "Theming",
+      "components": "Components",
+      "patterns": "Patterns",
+      "guidelines": "Guidelines",
       "ai": "Working with AI",
-      "resources": "Resources"
+      "resources": "Reference"
     },
     "pages": {
-      "introduction/overview": {
-        "title": "Overview",
+      "getting-started/introduction": {
+        "title": "Introduction",
         "description": "What 88OS is, what this site holds, and where to start."
-      },
-      "introduction/philosophy": {
-        "title": "Philosophy",
-        "description": "The ideas that decide what goes into the system, whatever it looks like."
-      },
-      "introduction/architecture": {
-        "title": "Architecture",
-        "description": "The four layers, the packages, and how one source gives the site, the files and the command line."
       },
       "getting-started/installation": {
         "title": "Installation",
@@ -140,16 +132,16 @@
         "title": "Typography",
         "description": "Two typefaces, what each one is for, the text sizes and how to write numbers."
       },
-      "foundations/layout": {
-        "title": "Layout",
-        "description": "An 8px grid, 44px touch targets, and layouts that work from 360px up."
+      "foundations/spacing": {
+        "title": "Spacing",
+        "description": "An 8px grid, 44px touch targets, the width of a page, and layouts that work from 360px up."
       },
-      "foundations/shapes": {
-        "title": "Shapes",
-        "description": "Corners, pills, icons by meaning, the shapes of agent roles and how to use the logo."
+      "foundations/radius": {
+        "title": "Radius",
+        "description": "Which corner goes where, lines of 1px, and the shapes of agent roles."
       },
-      "foundations/elevation": {
-        "title": "Elevation",
+      "foundations/shadows": {
+        "title": "Shadows",
         "description": "Depth comes from fills and two light shadows, not from borders."
       },
       "foundations/motion": {
@@ -160,45 +152,77 @@
         "title": "Icons",
         "description": "One Lucide icon for each meaning. The name of the icon is its name in lucide-react."
       },
-      "foundations/voice": {
-        "title": "Voice and content",
-        "description": "One language on a screen, how to write buttons and errors, and the messages of the Telegram bot."
+      "foundations/logo-and-patterns": {
+        "title": "Logo and patterns",
+        "description": "How to use the logo, what each pattern stands for, and how photos look."
       },
-      "tokens/architecture": {
-        "title": "Token architecture",
+      "theming/tokens": {
+        "title": "Theme tokens",
         "description": "What a token is, how it is named, and the one file that holds all of them."
       },
-      "tokens/css-variables": {
+      "theming/css-variables": {
         "title": "CSS variables",
         "description": "Every value is an --os-* variable. Press Copy to get it."
       },
-      "tokens/themes": {
-        "title": "Themes",
+      "theming/dark-and-light": {
+        "title": "Dark and light mode",
         "description": "Dark and light, for the whole page or a part of it, and how to follow the setting of the reader."
       },
-      "library/primitives": {
-        "title": "Primitives",
-        "description": "What all basic controls share: native props, fields, links and words."
-      },
-      "library/components": {
-        "title": "Components",
-        "description": "State, decisions and unknown values in the parts made for agents, and the rules for all components."
-      },
-      "library/blocks-and-screens": {
-        "title": "Blocks and screens",
-        "description": "Copy a whole page into a project, make it yours, and keep it up to date."
-      },
-      "customization/theming": {
-        "title": "Theming",
+      "theming/custom-themes": {
+        "title": "Custom themes",
         "description": "Change the look with one CSS file: accent, colours, fonts, corners, for a page or a part of it."
       },
-      "customization/styling": {
+      "theming/styling": {
         "title": "Styling",
         "description": "Layout, classes, Tailwind, StyleX and old CSS around the components."
       },
-      "customization/extending": {
+      "theming/extending": {
         "title": "Extending components",
         "description": "Wrap a component instead of copying it, build a new one, and draw a shape for the particles."
+      },
+      "components/primitives": {
+        "title": "Using primitives",
+        "description": "What all basic controls share: native props, fields, links and words."
+      },
+      "components/components": {
+        "title": "Using components",
+        "description": "State, decisions and unknown values in the parts made for agents, and the rules for all components."
+      },
+      "components/screens": {
+        "title": "Using screens",
+        "description": "Copy a whole page into a project, make it yours, and keep it up to date."
+      },
+      "patterns/forms": {
+        "title": "Forms",
+        "description": "Labels, help and errors, what happens on Save, and which control fits which question."
+      },
+      "patterns/agent-approval": {
+        "title": "Agent approval",
+        "description": "How a person decides what an agent may do: the four facts, the buttons and a late answer."
+      },
+      "patterns/empty-loading-and-error": {
+        "title": "Empty, loading and error",
+        "description": "What a screen says before its data is there, when there is none, and when it did not arrive."
+      },
+      "patterns/lists-and-tables": {
+        "title": "Lists and tables",
+        "description": "Filters, sorting, numbers, a row to open, and what a wide table does on a phone."
+      },
+      "guidelines/accessibility": {
+        "title": "Accessibility",
+        "description": "What the components bring, what is left for you to test, and how this site is tested."
+      },
+      "guidelines/responsive-design": {
+        "title": "Responsive design",
+        "description": "From 320px to a wide screen: columns, wide content, touch, and what to check."
+      },
+      "guidelines/best-practices": {
+        "title": "Best practices",
+        "description": "What to do and what not to do, for a quick check before you finish."
+      },
+      "guidelines/voice": {
+        "title": "Voice and content",
+        "description": "One language on a screen, how to write buttons and errors, and the messages of the Telegram bot."
       },
       "ai/cli": {
         "title": "Command line",
@@ -216,13 +240,13 @@
         "title": "DESIGN.md and llms.txt",
         "description": "The two files made for an AI: what each one holds and when to use it."
       },
-      "resources/accessibility": {
-        "title": "Accessibility",
-        "description": "What the components bring, what is left for you to test, and how this site is tested."
+      "resources/philosophy": {
+        "title": "Philosophy",
+        "description": "The ideas that decide what goes into the system, whatever it looks like."
       },
-      "resources/dos-and-donts": {
-        "title": "Do's and Don'ts",
-        "description": "What to do and what not to do, for a quick check before you finish."
+      "resources/architecture": {
+        "title": "Architecture",
+        "description": "The four layers, the packages, and how one source gives the site, the files and the command line."
       },
       "resources/migration": {
         "title": "Migration",
@@ -249,7 +273,8 @@
       },
       "temporary": "These values are temporary: the visual foundation of 88OS is not final. Use the variables, never the values, and a new foundation needs no change in your code.",
       "motionText": "Hover over a card, or focus its button, to see the dot move for that duration.",
-      "typefaces": "Typefaces"
+      "typefaces": "Typefaces",
+      "here": "The variables"
     },
     "icons": {
       "icon": "Icon",
@@ -259,6 +284,22 @@
     "particles": {
       "title": "Try the particles",
       "text": "Choose a shape and what the agent is doing. Move the pointer over the dots, or press them."
+    },
+    "pathLabel": "You are here",
+    "copyPage": "Copy page for AI",
+    "samples": {
+      "spacing": {
+        "title": "The scale",
+        "text": "Every step, at its real size."
+      },
+      "radius": {
+        "title": "The corners",
+        "text": "Every corner, on a square of the same size."
+      },
+      "shadows": {
+        "title": "The two shadows",
+        "text": "Each one on the surface it is made for."
+      }
     }
   },
   "library": {
@@ -335,7 +376,6 @@
       "englishOnly": "English only",
       "open": "Open in a new tab",
       "install": "Install",
-      "add": "Add it to a project",
       "related": "Related",
       "whenToUse": "When to use it",
       "whenNotToUse": "When not to use it",
@@ -347,7 +387,12 @@
       "full": "Full",
       "controls": "Try the props",
       "notSet": "Not set",
-      "package": "Package"
+      "reset": "Reset",
+      "usage": "Usage",
+      "goodFor": "Good for",
+      "notFor": "Not for",
+      "packageManager": "Package manager",
+      "source": "Source on GitHub"
     }
   },
   "copy": {

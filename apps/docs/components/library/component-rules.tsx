@@ -3,6 +3,7 @@ import * as stylex from '@stylexjs/stylex'
 import type { Locale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { shared } from '@/components/shared-styles'
+import { Advice, type Texts } from '@/components/library/item-advice'
 import { Section } from '@/components/stack'
 import type { ComponentEntry } from '@/lib/component-entry'
 
@@ -10,13 +11,16 @@ const styles = stylex.create({
   list: { display: 'grid', gap: 'var(--os-space-2)', margin: 0, paddingInlineStart: 'var(--os-space-6)', overflowWrap: 'anywhere' },
 })
 
-export function List({ items, lang }: { items: Record<string, string> | string[], lang?: 'en' }) {
+export function List({ items, lang }: { items: Texts, lang?: 'en' }) {
   return (
     <ul lang={lang} {...stylex.props(styles.list)}>
       {Object.entries(items).map(([key, text]) => <li key={key}>{text}</li>)}
     </ul>
   )
 }
+
+/** The ids and titles of its parts, for the contents of the page. */
+export const RULES = [['props', 'props'], ['usage', 'usage'], ['accessibility', 'a11y']] as const
 
 /** The props, what to do and not to do, and accessibility. */
 export async function ComponentRules({ entry, locale }: { entry: ComponentEntry, locale: Locale }) {
@@ -27,7 +31,7 @@ export async function ComponentRules({ entry, locale }: { entry: ComponentEntry,
   const props = Object.entries(entry.en.props)
   return (
     <>
-      <Section title={t('props')}>
+      <Section id="props" title={t('props')}>
         {!props.length && <p {...stylex.props(shared.muted)}>{t('noProps')}</p>}
         {props.length > 0 && (
           <Table
@@ -45,13 +49,10 @@ export async function ComponentRules({ entry, locale }: { entry: ComponentEntry,
           />
         )}
       </Section>
-      <Section title={t('do')}>
-        <List items={guidelines.do} lang={lang} />
+      <Section id="usage" title={t('usage')}>
+        <Advice yes={{ title: t('do'), texts: guidelines.do }} no={{ title: t('dont'), texts: guidelines.dont }} lang={lang} />
       </Section>
-      <Section title={t('dont')}>
-        <List items={guidelines.dont} lang={lang} />
-      </Section>
-      <Section title={t('a11y')}>
+      <Section id="accessibility" title={t('a11y')}>
         <List items={a11y} lang={lang} />
       </Section>
     </>

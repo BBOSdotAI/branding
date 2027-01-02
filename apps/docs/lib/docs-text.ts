@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { designSection, slugify } from './design.ts'
-import { DOC_PAGES, type DocPath } from './docs-pages.ts'
+import { designOf, type DocPath } from './docs-pages.ts'
 
 export type Heading = { id: string, title: string }
 
@@ -13,13 +13,15 @@ const INCLUDES: Record<string, (locale: string) => Promise<string>> = {
   layout: async () => fence('tsx app/layout.tsx', (await designSection('en', 'overview')).markdown.match(/^```tsx\n([\s\S]*?)\n```$/m)![1]),
   'agent-rules': async () => fence('md AGENTS.md', await read('agents-snippet.md')),
   'design overview': async (locale) => (await designSection(locale, 'overview')).markdown.trim(),
+  // The page shows the table with its icons, and has its own first line.
+  'design icons': async (locale) => (await designSection(locale, 'icons')).markdown.replace(/^\|.*\n?/gm, '').trim().replace(/^.+\n\n/, ''),
   'design components': async (locale) => (await designSection(locale, 'components')).markdown.trim(),
   'design accessibility': async (locale) => (await designSection(locale, 'accessibility')).markdown.trim(),
 }
 
 export async function docMarkdown(path: DocPath, locale: string) {
-  const page = DOC_PAGES.find((page) => page.path === path)!
-  if ('design' in page) return (await designSection(locale, page.design)).markdown
+  const design = designOf(path)
+  if (design) return (await designSection(locale, design)).markdown
   // A translation starts with the mark of its English text.
   let text = (await read(`docs/${path}.${locale}.md`)).replace(/^<!-- en: \w+ -->\n/, '')
   for (const [mark, name] of text.matchAll(/^<!-- include: (.+) -->$/gm)) {

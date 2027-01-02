@@ -35,27 +35,38 @@ test('every link inside the site answers 200, and every link to a part of a page
   assert.ok(pages.size > docs.length)
 })
 
-test('the addresses from before the groups lead to the new pages', async () => {
+test('every address the docs ever had leads to its page', async () => {
   const old = {
-    overview: 'introduction/overview', colors: 'foundations/colors', typography: 'foundations/typography', layout: 'foundations/layout',
-    'elevation-depth': 'foundations/elevation', shapes: 'foundations/shapes', icons: 'foundations/icons', tokens: 'tokens/css-variables',
-    'motion-micro-interaction': 'foundations/motion', 'voice-content-strategy': 'foundations/voice', components: 'library/components', 'dos-and-donts': 'resources/dos-and-donts',
+    overview: 'getting-started/introduction', colors: 'foundations/colors', typography: 'foundations/typography', layout: 'foundations/spacing',
+    'elevation-depth': 'foundations/shadows', shapes: 'foundations/radius', icons: 'foundations/icons', tokens: 'theming/css-variables',
+    'motion-micro-interaction': 'foundations/motion', 'voice-content-strategy': 'guidelines/voice', components: 'components/components', 'dos-and-donts': 'guidelines/best-practices',
+    'introduction/overview': 'getting-started/introduction', 'introduction/philosophy': 'resources/philosophy', 'introduction/architecture': 'resources/architecture',
+    'foundations/layout': 'foundations/spacing', 'foundations/shapes': 'foundations/radius', 'foundations/elevation': 'foundations/shadows', 'foundations/voice': 'guidelines/voice',
+    'tokens/architecture': 'theming/tokens', 'tokens/css-variables': 'theming/css-variables', 'tokens/themes': 'theming/dark-and-light',
+    'library/primitives': 'components/primitives', 'library/components': 'components/components', 'library/blocks-and-screens': 'components/screens',
+    'customization/theming': 'theming/custom-themes', 'customization/styling': 'theming/styling', 'customization/extending': 'theming/extending',
+    'resources/accessibility': 'guidelines/accessibility', 'resources/dos-and-donts': 'guidelines/best-practices',
   }
-  for (const [slug, path] of Object.entries(old)) {
-    const response = await fetch(`${url}/zh/docs/${slug}`, { redirect: 'manual' })
-    assert.deepEqual([response.status, new URL(response.headers.get('location'), url).pathname], [308, `/zh/docs/${path}`])
+  for (const [from, path] of Object.entries(old)) {
+    const response = await fetch(`${url}/zh/docs/${from}`, { redirect: 'manual' })
+    assert.deepEqual([response.status, new URL(response.headers.get('location'), url).pathname], [308, `/zh/docs/${path}`], from)
+    assert.equal((await fetch(`${url}/zh/docs/${path}`)).status, 200, path)
+  }
+  // These did not move.
+  for (const path of ['getting-started/installation', 'getting-started/quick-start', 'getting-started/project-setup', 'foundations/colors', 'foundations/typography', 'foundations/motion', 'foundations/icons', 'ai/cli', 'ai/mcp', 'ai/agent-instructions', 'ai/design-md-and-llms-txt', 'resources/migration']) {
+    assert.equal((await fetch(`${url}/zh/docs/${path}`, { redirect: 'manual' })).status, 200, path)
   }
 })
 
 test('the contents of a page lead to its parts, and the last link to the next page', async (t) => {
-  const page = await openPage(t, '/vi/docs/customization/theming')
+  const page = await openPage(t, '/vi/docs/theming/custom-themes')
   await page.getByRole('navigation', { name: 'Trong trang này' }).getByRole('link', { name: 'Đổi phông chữ' }).click()
   assert.equal(new URL(page.url()).hash, '#change-the-fonts')
   const { y } = await page.getByRole('heading', { name: 'Đổi phông chữ' }).boundingBox()
   assert.ok(y >= 57 && y < 200, `${y}: under the header, in view`)
   await page.getByRole('navigation', { name: 'Trang trước và trang sau' }).getByRole('link', { name: /Kiểu dáng/ }).click()
   await page.getByRole('heading', { level: 1, name: 'Kiểu dáng' }).waitFor()
-  assert.equal(new URL(page.url()).pathname, '/vi/docs/customization/styling')
+  assert.equal(new URL(page.url()).pathname, '/vi/docs/theming/styling')
   const [first, last] = [DOC_PAGES[0], DOC_PAGES.at(-1)]
   for (const { path } of [first, last]) assert.equal(await (await openPage(t, `/en${docHref(path)}`)).getByRole('navigation', { name: 'Previous and next page' }).getByRole('link').count(), 1)
 })
@@ -97,7 +108,7 @@ test('icons and tokens come from their sources', async (t) => {
   const icons = await openPage(t, '/zh/docs/foundations/icons')
   assert.equal(await icons.locator('tbody tr svg').count(), await icons.locator('tbody tr').count())
   assert.ok(await icons.locator('tbody tr').count() >= 20)
-  const tokens = await openPage(t, '/en/docs/tokens/css-variables', { permissions: ['clipboard-read', 'clipboard-write'] })
+  const tokens = await openPage(t, '/en/docs/theming/css-variables', { permissions: ['clipboard-read', 'clipboard-write'] })
   await tokens.getByRole('button', { name: 'Copy: --os-bg', exact: true }).click()
   await tokens.getByRole('button', { name: 'Copied: --os-bg' }).waitFor()
   assert.equal(await tokens.evaluate(() => navigator.clipboard.readText()), 'var(--os-bg)')
