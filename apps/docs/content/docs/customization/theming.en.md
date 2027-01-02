@@ -49,7 +49,7 @@ A colour differs between the dark and the light theme, so set it for both:
 }
 ```
 
-Check the contrast after that: 4.5:1 for text on its surface, 3:1 for dots and the outlines of controls. The defaults keep to it, and a change of one colour can break several pairs.
+Check the contrast after that: 4.5:1 for text on its surface, 3:1 for dots and the focus ring. The defaults keep to it, and a change of one colour can break several pairs.
 
 ## Change the fonts
 
@@ -70,6 +70,7 @@ Set the variables on any element, and what is inside follows. Five things to kno
 - A dialog opens in `<body>`, so it does not get them. Pass `container` with a ref to an element inside the part. A transform or a z-index on that element, or above it, traps the dialog there.
 - A part that changes `--os-font-sans` sets `--os-font-display` too, because headings read it from `:root`.
 - A part that changes `--os-text` sets `--os-accent` too, unless you have chosen an accent.
+- A part that changes `--os-accent` sets `--os-ring` too, the colour of the keyboard focus: `color-mix(in srgb, var(--os-accent) 75%, transparent)`.
 - A part that changes `--os-priority-p0` sets `--os-danger` too.
 - A part needs its own `background` and `color`.
 

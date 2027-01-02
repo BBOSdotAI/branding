@@ -108,6 +108,8 @@ test('every address from before the library goes to the page of the same item', 
     ...ITEMS.flatMap((item) => item.doc.delivery === 'package'
       ? [[`/components/${item.slug}`, itemPath(item)]]
       : [[`/templates/${item.slug}`, itemPath(item)], [`/preview/${item.slug}`, itemPath(item).replace('/library', '/preview')]])]
+  // They were primitives for a while.
+  for (const slug of ['app-dock', 'command-palette', 'dense-list', 'empty-state', 'kpi-tile', 'line-chart', 'page-header', 'section-title', 'top-bar']) old.push([`/library/primitive/${slug}`, `/library/component/${slug}`])
   for (const locale of LOCALES) {
     await Promise.all(old.map(async ([from, to]) => {
       const response = await fetch(`${url}/${locale}${from}`, { redirect: 'manual' })

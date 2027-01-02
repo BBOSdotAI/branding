@@ -1,4 +1,4 @@
-[Components](/library/component) are made for work with agents and tasks: an approval, the state of a run, a task on a board. They are what makes a screen look like 88OS, and they come with rules about data, not only about looks.
+[Components](/library/component) are put together from primitives for one job. Some are parts of any product: the top bar, an empty state, a chart. Most are for work with agents and tasks: an approval, the state of a run, a task on a board. They are what makes a screen look like 88OS, and they come with rules about data, not only about looks.
 
 ## State comes from the server
 
@@ -27,7 +27,7 @@ The buttons are locked until the answer is there. Who may decide, whether the re
 
 ## Unknown is not zero
 
-Pass `null` for a value that is not known, such as the storage of a [CloudComputerCard](/library/component/cloud-computer-card) or a day of a [LineChart](/library/primitive/line-chart). The first says that it does not know, the second leaves a gap. In a [UsageMeter](/library/component/usage-meter), one unknown part makes the sum unknown too. A 0 would be read as a fact.
+Pass `null` for a value that is not known, such as the storage of a [CloudComputerCard](/library/component/cloud-computer-card) or a day of a [LineChart](/library/component/line-chart). The first says that it does not know, the second leaves a gap. In a [UsageMeter](/library/component/usage-meter), one unknown part makes the sum unknown too. A 0 would be read as a fact.
 
 ## Words and dates
 

@@ -1,4 +1,4 @@
-<!-- en: 80b81808 -->
+<!-- en: dd862a80 -->
 Theme là một file CSS đặt các biến `--os-*`. Nó không cần bước build, cũng không cần sửa thành phần nào.
 
 ```css app/theme.css
@@ -50,7 +50,7 @@ Màu của theme tối và theme sáng khác nhau, nên hãy đặt cho cả hai
 }
 ```
 
-Sau đó kiểm tra độ tương phản: 4.5:1 cho chữ trên bề mặt của nó, 3:1 cho chấm và viền của điều khiển. Giá trị mặc định đạt mức này, và đổi một màu có thể làm hỏng nhiều cặp.
+Sau đó kiểm tra độ tương phản: 4.5:1 cho chữ trên bề mặt của nó, 3:1 cho chấm và vòng focus. Giá trị mặc định đạt mức này, và đổi một màu có thể làm hỏng nhiều cặp.
 
 ## Đổi phông chữ
 
@@ -71,6 +71,7 @@ Tiêu đề sẽ theo. Muốn tiêu đề có phông riêng, hãy đặt cả `-
 - Hộp thoại mở ra trong `<body>`, nên không nhận các biến đó. Truyền `container` là ref của một phần tử bên trong phần ấy. Nếu phần tử đó, hoặc phần tử bao nó, có transform hay z-index thì hộp thoại bị nhốt ở đó.
 - Phần nào đổi `--os-font-sans` thì đặt cả `--os-font-display`, vì tiêu đề đọc biến này từ `:root`.
 - Phần nào đổi `--os-text` thì đặt cả `--os-accent`, trừ khi bạn đã chọn màu nhấn.
+- Phần nào đổi `--os-accent` thì đặt cả `--os-ring`, màu của vòng tiêu điểm bàn phím: `color-mix(in srgb, var(--os-accent) 75%, transparent)`.
 - Phần nào đổi `--os-priority-p0` thì đặt cả `--os-danger`.
 - Mỗi phần cần `background` và `color` riêng.
 

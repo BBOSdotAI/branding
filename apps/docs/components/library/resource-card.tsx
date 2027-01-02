@@ -29,7 +29,7 @@ const styles = stylex.create({
     gridTemplateColumns: 'minmax(0, 1fr)',
     alignContent: 'start',
     borderRadius: 'var(--os-radius-lg)',
-    outline: { default: null, ':has(:focus-visible)': '2px solid var(--os-accent)' },
+    outline: { default: null, ':has(:focus-visible)': '2px solid var(--os-ring)' },
     outlineOffset: { default: null, ':has(:focus-visible)': '4px' },
   },
   text: { paddingTop: '12px', paddingInline: 'var(--os-space-1)', fontSize: 'var(--os-size-ui)' },

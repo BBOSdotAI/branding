@@ -40,6 +40,6 @@ Everything that opens over the page, such as a `Dialog`, a `Menu` or a `Toaster`
 
 ## Check both
 
-Contrast is tested for both themes: 4.5:1 for text, 3:1 for dots and the outlines of controls. Colours of your own need the same check. In the Library, every preview has a switch for the theme.
+Contrast is tested for both themes: 4.5:1 for text, 3:1 for dots and the focus ring. Colours of your own need the same check. In the Library, every preview has a switch for the theme.
 
 To make a theme of your own, see [Theming](/docs/customization/theming).

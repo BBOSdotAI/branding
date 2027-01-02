@@ -1,4 +1,4 @@
-<!-- en: 21701678 -->
+<!-- en: f9fc14e0 -->
 Có hai theme, tối và sáng. Tối là mặc định. Cả hai đều tạm thời, cho đến khi nền tảng được chốt.
 
 ## Chọn theme
@@ -41,6 +41,6 @@ Mọi thứ mở ra bên trên trang, như `Dialog`, `Menu` hay `Toaster`, đề
 
 ## Kiểm tra cả hai
 
-Độ tương phản được kiểm tra cho cả hai theme: 4.5:1 cho chữ, 3:1 cho chấm và viền của điều khiển. Màu do bạn thêm cũng cần kiểm tra như vậy. Trong Thư viện, mọi bản xem trước đều có nút đổi theme.
+Độ tương phản được kiểm tra cho cả hai theme: 4.5:1 cho chữ, 3:1 cho chấm và vòng focus. Màu do bạn thêm cũng cần kiểm tra như vậy. Trong Thư viện, mọi bản xem trước đều có nút đổi theme.
 
 Để tự làm một theme, xem [Tạo theme](/docs/customization/theming).

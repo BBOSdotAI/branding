@@ -1,5 +1,5 @@
-<!-- en: d0406e40 -->
-[组件](/library/component)是为 Agent 和任务相关工作而做的：一次审批、一次运行的状态、看板上的一个任务。它们让界面具有 88OS 的特点，并且附带关于数据的规则，而不仅仅是外观。
+<!-- en: 1834aa2f -->
+[组件](/library/component)由基础控件组合而成，各做一件事。有些属于任何产品：顶栏、空状态、图表。大多数是为 Agent 和任务相关工作而做的：一次审批、一次运行的状态、看板上的一个任务。它们让界面具有 88OS 的特点，并且附带关于数据的规则，而不仅仅是外观。
 
 ## 状态来自服务器
 
@@ -28,7 +28,7 @@ async function approve(id: string | number, revision: string | number) {
 
 ## 未知不等于零
 
-未知的值传入 `null`，例如 [CloudComputerCard](/library/component/cloud-computer-card) 的存储用量，或 [LineChart](/library/primitive/line-chart) 中的某一天。前者会说明该值未知，后者会留出空隙。在 [UsageMeter](/library/component/usage-meter) 中，只要有一部分未知，总数也就未知。写成 0 会被当作事实。
+未知的值传入 `null`，例如 [CloudComputerCard](/library/component/cloud-computer-card) 的存储用量，或 [LineChart](/library/component/line-chart) 中的某一天。前者会说明该值未知，后者会留出空隙。在 [UsageMeter](/library/component/usage-meter) 中，只要有一部分未知，总数也就未知。写成 0 会被当作事实。
 
 ## 文字与日期
 

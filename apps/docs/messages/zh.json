@@ -275,7 +275,7 @@
       },
       "component": {
         "title": "组件",
-        "description": "专为 Agent 和任务设计的组件。",
+        "description": "各做一件事的组件，大多数用于 Agent 和任务。",
         "brief": "看板、图表、时间线、聊天"
       },
       "block": {

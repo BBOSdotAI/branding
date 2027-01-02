@@ -275,7 +275,7 @@
       },
       "component": {
         "title": "Components",
-        "description": "Parts made for work with agents and tasks.",
+        "description": "Parts with one job, most for work with agents and tasks.",
         "brief": "Boards, charts, timelines, chat"
       },
       "block": {

@@ -33,8 +33,9 @@ This section is temporary: the look is not final. Use the `--os-*` variables, so
 - `bg` is the page. `tile` is a quiet block on it, such as a kanban column or a piece of code. `surface` lies on top: a card, a task card, a popover. `surface-raised` is the fill of a secondary button, a chip or a highlighted row. `selected` is the thumb behind the chosen tab.
 - `text` is primary text and `muted` is supporting text.
 - `accent` is the one colour of a project: the primary button, what is chosen or in progress, the keyboard focus, the line of a chart, the particles. `on-accent` is the text on it. Until a theme sets it, it is the colour of the text. Never use it for a status, and never add a second one.
-- `border` divides rows and areas. `border-strong` outlines inputs and checkboxes, because they have no fill and must be visible.
-- Contrast is at least 4.5:1 for text and 3:1 for dots and control outlines.
+- `border` divides rows and areas. `border-strong` is a quote's line and the text of what is locked.
+- An input is a patch of `field` without an outline, and a checkbox one of `mark`. A line around it comes only with the keyboard focus, in `ring`, or when the person asks for more contrast. So an input always has a visible label.
+- Contrast is at least 4.5:1 for text and 3:1 for dots and the focus ring.
 - Status is always a coloured dot plus a text label, never colour alone. The label is `text` or `muted`; status colours are not text colours.
 
 | Status | Token | `status` | Meaning |
@@ -192,10 +193,10 @@ Pixel patterns are static art for a cover, a slide or a section divider. Each on
 This section is temporary: the look is not final. Use the `--os-*` variables, so that a new foundation needs no change in your code.
 
 - In product UI motion explains a change of state; it never decorates. Use CSS transitions with `--os-duration-*` and a curve of the tokens. Name the properties; never `transition: all`.
-- `fast` is hover, press and what closes. `base` is what opens: menus and popovers. `slow` is dialogs, toasts, and a thumb that slides to another place.
-- `ease-out` is for what opens or moves, `ease-bounce` for a small mark that arrives, such as a check, and `ease` for a change of colour.
-- What opens is slower than what closes. A popup grows from the button that opened it. What is chosen never looks the same as what the pointer is on.
-- Everything must respect `prefers-reduced-motion`: the end is there at once, and everything still works. `fast`, `base` and `slow` become 0ms on their own; a loop and scripted motion must handle it.
+- `fast` is hover, press and what closes. `base` is what opens: menus and popovers. `slow` is a bar that grows and a part that comes in. `morph` is a shape that turns into another: a popup, a dialog, a toast, a switch, a thumb that slides to another place.
+- `ease-open` is for what opens, `ease-morph` for a thumb or a switch, `ease-out` for what else moves, `ease-bounce` for a small mark that arrives, such as a check, and `ease` for a change of colour.
+- What opens is slower than what closes. A popup starts with the place and the size of the button that opened it. When a shape moves, the edge in front is quick and the edge behind is slow. What is chosen never looks the same as what the pointer is on.
+- Everything must respect `prefers-reduced-motion`: the end is there at once, and everything still works. `fast`, `base`, `slow` and `morph` become 0ms on their own; a loop and scripted motion must handle it.
 - Particles are the system signal. A hero, a loading state or an empty state may use them, one canvas per screen; a long page may have more, if no two are seen at once. An empty state needs neither particles nor an icon. Never behind dense data, and never in place of a product image or real data.
 - Particles move for as long as they are on screen, so give people a button that sets `paused`. With reduced motion they are one still frame.
 - In a `Workflow` diagram, dots run along the line to an agent whose state is running. Show only the states the agents are really in.

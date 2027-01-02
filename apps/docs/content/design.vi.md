@@ -25,7 +25,7 @@ const mono = IBM_Plex_Mono({ subsets: ['latin', 'vietnamese'], weight: '400', va
 
 Không dùng Next.js thì nạp Inter và IBM Plex Mono bằng liên kết Google Fonts. Theme là một file CSS đặt các biến `--os-*` trên `:root`.
 
-## Màu sắc <!-- en: b781fa55 -->
+## Màu sắc <!-- en: 1a1b0548 -->
 
 Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
@@ -33,8 +33,9 @@ Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `
 - `bg` là nền trang. `tile` là khối lặng nằm trên nền đó, như cột kanban hoặc đoạn code. `surface` nằm trên cùng: thẻ, thẻ công việc, popover. `surface-raised` là nền của nút phụ, chip hoặc dòng được làm nổi. `selected` là miếng trượt nằm sau tab đang chọn.
 - `text` là chữ chính và `muted` là chữ phụ.
 - `accent` là màu duy nhất của dự án: nút chính, thứ đang được chọn hoặc đang chạy, tiêu điểm bàn phím, đường của biểu đồ, các hạt. `on-accent` là màu chữ nằm trên nó. Khi theme chưa đặt, nó là màu của chữ. Không bao giờ dùng nó cho trạng thái, và không thêm màu thứ hai.
-- `border` chia các dòng và các vùng. `border-strong` là viền của ô nhập và ô đánh dấu, vì chúng không có màu nền và phải nhìn thấy được.
-- Độ tương phản tối thiểu là 4.5:1 cho chữ và 3:1 cho chấm và viền của phần tử điều khiển.
+- `border` chia các dòng và các vùng. `border-strong` là vạch của đoạn trích và màu chữ của thứ đang khóa.
+- Ô nhập là một mảng `field` không viền, ô đánh dấu là một mảng `mark`. Đường bao chỉ hiện khi có tiêu điểm bàn phím, màu `ring`, hoặc khi người dùng yêu cầu tăng tương phản. Vì vậy ô nhập luôn có nhãn nhìn thấy được.
+- Độ tương phản tối thiểu là 4.5:1 cho chữ và 3:1 cho chấm và vòng tiêu điểm.
 - Trạng thái luôn gồm một chấm màu và một nhãn chữ, không bao giờ chỉ có màu. Nhãn dùng `text` hoặc `muted`; màu trạng thái không phải màu chữ.
 
 | Trạng thái | Token | `status` | Ý nghĩa |
@@ -187,15 +188,15 @@ Họa tiết pixel là hình tĩnh cho ảnh bìa, slide hoặc phần ngăn gi�
 - Hiệu ứng hạt hoặc họa tiết, không bao giờ có cả hai trên một màn hình. Phần mở đầu, trạng thái đang tải và trạng thái trống có thể dùng hiệu ứng hạt, không dùng họa tiết. Ảnh bìa, slide và phần ngăn giữa các mục dùng cái nào cũng được.
 - Mỗi màn hình có tối đa một họa tiết, đặt cạnh chữ và không bao giờ nằm sau chữ. Họa tiết không chuyển động, và không phải là logo, biểu tượng hay trạng thái.
 
-## Chuyển động và tương tác nhỏ <!-- en: e7b8c476 -->
+## Chuyển động và tương tác nhỏ <!-- en: 30ac5f01 -->
 
 Phần này là tạm thời: phong cách chưa chốt. Hãy dùng các biến `--os-*`, để khi nền tảng thị giác đổi bạn không phải sửa code.
 
 - Trong giao diện sản phẩm, chuyển động giải thích một thay đổi trạng thái, không bao giờ để trang trí. Dùng CSS transition với `--os-duration-*` và một đường cong của token. Ghi rõ tên thuộc tính; không bao giờ dùng `transition: all`.
-- `fast` cho rê chuột, nhấn và mọi thứ đóng lại. `base` cho thứ mở ra: menu và popover. `slow` cho hộp thoại, thông báo nhanh, và miếng trượt chạy sang chỗ khác.
-- `ease-out` cho thứ mở ra hoặc di chuyển, `ease-bounce` cho dấu nhỏ vừa xuất hiện, như dấu tích, và `ease` cho lúc đổi màu.
-- Mở chậm hơn đóng. Popup lớn lên từ nút đã mở nó. Thứ đang được chọn không bao giờ trông giống thứ đang được rê chuột.
-- Mọi chuyển động phải tôn trọng `prefers-reduced-motion`: kết quả hiện ra ngay, và mọi chức năng vẫn chạy. `fast`, `base` và `slow` tự về 0ms; vòng lặp và chuyển động viết bằng script phải tự xử lý.
+- `fast` cho rê chuột, nhấn và mọi thứ đóng lại. `base` cho thứ mở ra: menu và popover. `slow` cho thanh đang dài ra và phần đang hiện vào. `morph` cho hình này biến thành hình khác: popup, hộp thoại, thông báo nhanh, công tắc, miếng trượt chạy sang chỗ khác.
+- `ease-open` cho thứ mở ra, `ease-morph` cho miếng trượt và công tắc, `ease-out` cho thứ khác di chuyển, `ease-bounce` cho dấu nhỏ vừa xuất hiện, như dấu tích, và `ease` cho lúc đổi màu.
+- Mở chậm hơn đóng. Popup bắt đầu từ đúng chỗ và cỡ của nút đã mở nó. Khi một hình di chuyển, mép trước chạy nhanh và mép sau chạy chậm. Thứ đang được chọn không bao giờ trông giống thứ đang được rê chuột.
+- Mọi chuyển động phải tôn trọng `prefers-reduced-motion`: kết quả hiện ra ngay, và mọi chức năng vẫn chạy. `fast`, `base`, `slow` và `morph` tự về 0ms; vòng lặp và chuyển động viết bằng script phải tự xử lý.
 - Hiệu ứng hạt là tín hiệu của hệ thống. Phần mở đầu, trạng thái đang tải hoặc trạng thái trống có thể dùng, mỗi màn hình một canvas; một trang dài có thể có nhiều hơn, nếu không bao giờ thấy hai cái cùng lúc. Trạng thái trống không bắt buộc có hiệu ứng hạt hay biểu tượng. Không bao giờ đặt sau dữ liệu dày đặc, và không bao giờ thay cho ảnh sản phẩm hay dữ liệu thật.
 - Hạt chạy suốt thời gian chúng ở trên màn hình, nên hãy có một nút đặt `paused`. Khi người dùng giảm chuyển động, chúng chỉ là một khung hình tĩnh.
 - Trong sơ đồ `Workflow`, các chấm chạy dọc đường nối tới agent có trạng thái đang chạy. Chỉ hiện trạng thái mà agent thật sự đang ở.

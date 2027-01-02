@@ -1,5 +1,5 @@
-<!-- en: d0406e40 -->
-[Thành phần](/library/component) được làm cho việc với agent và công việc: một lần duyệt, trạng thái của một lần chạy, một công việc trên bảng. Chúng làm nên nét riêng của màn hình 88OS, và có luật về dữ liệu, không chỉ về hình thức.
+<!-- en: 1834aa2f -->
+[Thành phần](/library/component) được ghép từ primitive để làm một việc. Vài mục là phần của mọi sản phẩm: thanh trên cùng, trạng thái trống, biểu đồ. Phần lớn là cho việc với agent và công việc: một lần duyệt, trạng thái của một lần chạy, một công việc trên bảng. Chúng làm nên nét riêng của màn hình 88OS, và có luật về dữ liệu, không chỉ về hình thức.
 
 ## Trạng thái đến từ máy chủ
 
@@ -28,7 +28,7 @@ Các nút bị khóa cho đến khi có câu trả lời. Ai được quyết đ
 
 ## Chưa biết khác với không có
 
-Truyền `null` cho giá trị chưa biết, như dung lượng lưu trữ của [CloudComputerCard](/library/component/cloud-computer-card) hoặc một ngày của [LineChart](/library/primitive/line-chart). Thẻ thứ nhất nói là chưa biết, biểu đồ thì để trống một khoảng. Trong [UsageMeter](/library/component/usage-meter), một phần chưa biết thì tổng cũng chưa biết. Số 0 sẽ bị đọc như một sự thật.
+Truyền `null` cho giá trị chưa biết, như dung lượng lưu trữ của [CloudComputerCard](/library/component/cloud-computer-card) hoặc một ngày của [LineChart](/library/component/line-chart). Thẻ thứ nhất nói là chưa biết, biểu đồ thì để trống một khoảng. Trong [UsageMeter](/library/component/usage-meter), một phần chưa biết thì tổng cũng chưa biết. Số 0 sẽ bị đọc như một sự thật.
 
 ## Chữ và ngày tháng
 

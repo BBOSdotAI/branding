@@ -17,7 +17,7 @@ import { TasksTile } from './tiles/tasks-tile.tsx'
 import { TilesMotion } from './tiles-motion.tsx'
 
 const TILES: { Tile: ComponentType, items: string[], width?: 'seven' | 'five' | 'eight' }[] = [
-  { Tile: ChartTile, items: ['primitive/line-chart'], width: 'seven' },
+  { Tile: ChartTile, items: ['component/line-chart'], width: 'seven' },
   { Tile: TasksTile, items: ['primitive/checkbox', 'component/task-progress'], width: 'five' },
   { Tile: ActionsTile, items: ['primitive/button', 'component/badge', 'primitive/dialog'] },
   { Tile: FormTile, items: ['primitive/input', 'primitive/toaster'] },

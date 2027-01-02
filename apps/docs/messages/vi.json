@@ -275,7 +275,7 @@
       },
       "component": {
         "title": "Component",
-        "description": "Thành phần làm riêng cho việc của agent và công việc.",
+        "description": "Thành phần làm một việc, phần lớn cho agent và công việc.",
         "brief": "Bảng việc, biểu đồ, dòng thời gian, chat"
       },
       "block": {

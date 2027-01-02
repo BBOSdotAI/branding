@@ -1,10 +1,23 @@
 # Lộ trình 88OS
 
-Cập nhật: 2027-01-01.
+Cập nhật: 2027-01-02.
+
+## Primitive, Docs và Library, đợt 3
+
+Làm theo mockup đã duyệt 2027-01-02. Màu giữ nguyên. Làm trên branch `feat/revamp`, chưa lên site thật.
+
+| Bước | Nội dung | Trạng thái |
+|---|---|---|
+| 1 | Ô nhập không viền lúc nghỉ, chuyển động co giãn, cỡ `sm` `md` `lg`, 8 primitive mới, 9 mục chuyển sang Component | ✅ Xong |
+| 2 | Docs: cột bên, đường dẫn, mục lục, Trước và Sau, menu trên điện thoại | Chưa làm |
+| 3 | Library: lưới và danh sách, lọc, sắp xếp, xem nhanh, trang chi tiết | Chưa làm |
+| 4 | Rà soát: hai giao diện, ba ngôn ngữ, điện thoại | Chưa làm |
+
+Blocks để đợt sau.
 
 ## Diện mạo mới, đợt 2
 
-Làm lại phần nhìn trên khung của đợt 1: mặc định đen trắng, một màu nhấn do người dùng chọn, chuyển động cho component, Home ngắn chỉ nói về UI. Mockup Home đã duyệt. Làm trên branch `feat/revamp`, chưa lên site thật.
+Làm lại phần nhìn trên khung của đợt 1: mặc định đen trắng, một màu nhấn do người dùng chọn, chuyển động cho component, Home ngắn chỉ nói về UI. Mockup Home đã duyệt. Lên site thật 2027-01-01; `main` trước đó giữ ở branch `pre-ver`.
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
@@ -14,11 +27,11 @@ Làm lại phần nhìn trên khung của đợt 1: mặc định đen trắng, 
 | 4 | Khung site, nút Theme, Home | ✅ Xong |
 | 5 | Library và trang chi tiết: 8 chủ đề, cột bên chung với Docs, ô xem trước lớn | ✅ Xong |
 | 6 | Docs, 11 mục để copy, lời văn ba ngôn ngữ, README | ✅ Xong |
-| 7 | Rà soát và bàn giao | Chưa làm |
+| 7 | Rà soát và bàn giao | Chủ dự án tự xem trên site thật |
 
 ## Nền tảng 88OS, đợt 1
 
-Site thành ba phần: Home, Library, Docs, trên một nền tảng thiết kế thay được. Làm trên branch `feat/revamp`, chưa lên site thật.
+Site thành ba phần: Home, Library, Docs, trên một nền tảng thiết kế thay được. Lên site thật cùng đợt 2.
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
@@ -30,13 +43,14 @@ Site thành ba phần: Home, Library, Docs, trên một nền tảng thiết k�
 | 5 | 5 primitive và 6 component cho agent, đều là `experimental` | ✅ Xong |
 | 6 | Rà soát chất lượng | ✅ Xong |
 
-Library có 52 thành phần trong `@88os/core` và 11 mục để copy.
+Library có 60 thành phần trong `@88os/core` (52 trước đợt 3) và 11 mục để copy.
 
 ### Chờ chủ dự án
 
 - [ ] Chốt nền tảng thiết kế khi xem site thật ở cuối đợt 2. Tới lúc đó giá trị trong `packages/tokens/` vẫn ghi là tạm
 - [ ] Danh sách dự án thật cho phần Projects trên Home
-- [ ] Duyệt merge vào `main` (site thật đổi theo) và publish npm. Docs mô tả bản sau `0.3.2`, nên publish trước hoặc cùng lúc
+- [ ] Publish npm. Docs mô tả bản sau `0.3.2`
+- [ ] Duyệt merge đợt 3 vào `main` (site thật đổi theo)
 - [ ] Đưa 11 mục mới từ `experimental` lên `stable`
 
 ### Đợt sau
