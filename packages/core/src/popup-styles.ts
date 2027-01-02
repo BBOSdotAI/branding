@@ -16,8 +16,8 @@ const REST_X = 'max(0px, 100% - var(--anchor-width))'
 const REST_Y = 'max(0px, 100% - var(--anchor-height))'
 const SIDEWAYS = ':is([data-side="left"], [data-side="right"])'
 const UPRIGHT = ':is([data-side="top"], [data-side="bottom"])'
-const MODAL_SHUT = `var(--grow-clip, inset(6% round ${size['--os-radius-lg']}))`
-const MODAL_AWAY = `var(--grow-away, 0 ${size['--os-space-2']})`
+const MODAL_SHUT = `var(--grow-clip, var(--modal-clip, inset(6% round ${size['--os-radius-lg']})))`
+const MODAL_AWAY = `var(--grow-away, var(--modal-away, 0 ${size['--os-space-2']}))`
 const SHUT = 'inset(var(--cut-top) var(--cut-right) var(--cut-bottom) var(--cut-left) round min(18px, var(--anchor-height) / 2))'
 
 export const popupStyles = stylex.create({
@@ -56,7 +56,7 @@ export const popupStyles = stylex.create({
   },
   modal: {
     opacity: { default: 1, '[data-starting-style]': 0, [CLOSING]: 0 },
-    // growFrom() says what it starts from. Without that, from a little smaller and lower.
+    // growFrom() says what it starts from. Without that, from a little smaller and lower, or from where --modal-* says.
     clipPath: { default: 'inset(-80px round 100px)', '[data-starting-style]': MODAL_SHUT, [CLOSING]: MODAL_SHUT },
     translate: { default: 'none', '[data-starting-style]': MODAL_AWAY, [CLOSING]: MODAL_AWAY },
     transitionProperty: 'clip-path, translate, opacity',
@@ -74,7 +74,7 @@ export const popupStyles = stylex.create({
       zIndex: 1,
       inset: 0,
       pointerEvents: 'none',
-      backgroundColor: `var(--grow-color, ${color['--os-surface']})`,
+      backgroundColor: `var(--grow-color, var(--modal-cover, ${color['--os-surface']}))`,
       opacity: { default: 0, '[data-starting-style]': 1, [CLOSING]: 1 },
       transitionProperty: 'opacity',
       transitionDuration: { default: motion['--os-duration-base'], [REDUCED]: '0s', [CLOSING]: { default: FAST, [REDUCED]: '0s' } },

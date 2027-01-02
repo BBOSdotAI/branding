@@ -9,7 +9,7 @@ export const doc = {
   description: 'A link with the look of a button, for going to another page.',
   related: ['primitive/button'],
   props: {
-    variant: { type: "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'", default: "'secondary'", description: 'How much the link stands out.' },
+    variant: { type: "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'danger-solid'", default: "'secondary'", description: 'How much the link stands out.' },
     size: { type: "'sm' | 'md' | 'lg'", default: "'md'", description: '28, 36 or 44px high. On a touch screen each is at least 44px.' },
     href: { type: 'string', description: 'Where the link goes. Needed unless render is given.' },
     render: { type: 'ReactElement', description: 'The link of a router, such as <Link href="/tasks" />. It gets the look, the text and the other props. Its own className is kept; any other prop given to both comes from ButtonLink.' },

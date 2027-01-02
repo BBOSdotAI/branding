@@ -7,6 +7,7 @@ import { color, size } from './theme/tokens.stylex.ts'
 
 const styles = stylex.create({
   box: {
+    position: 'relative',
     display: 'flex',
     alignItems: 'center',
     gap: size['--os-space-2'],
@@ -19,16 +20,19 @@ const styles = stylex.create({
     cursor: { default: 'text', ':has(input:disabled)': 'not-allowed' },
     outline: { default: null, ':has(input:focus-visible)': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: '6px', ':has(input:focus-visible)': '0px' },
+    // For ClearButton.
+    '--clear-shown': { default: 1, ':has(input:is(:placeholder-shown, :disabled, :read-only))': 0 },
+    '--clear-seen': { default: 'visible', ':has(input:is(:placeholder-shown, :disabled, :read-only))': 'hidden' },
   },
   // Chips go nearly to the edge.
-  wrap: { flexWrap: 'wrap', gap: '6px', paddingInlineStart: { default: size['--os-space-4'], ':has([data-chip])': '6px' } },
+  wrap: { flexWrap: 'wrap', gap: '6px', paddingInlineStart: { default: `calc(${size['--os-space-1']} * 3)`, ':has([data-chip])': '6px' } },
   slot: {
     display: 'inline-flex',
     alignItems: 'center',
     flex: 'none',
     color: color['--os-muted'],
     // A button goes nearly to the edge.
-    marginInlineEnd: { default: null, ':last-child:has(> button)': `calc(${size['--os-space-1']} - ${size['--os-space-4']})` },
+    marginInlineEnd: { default: null, ':last-child:has(> button)': `calc(${size['--os-space-1']} * -2)` },
   },
   inner: {
     boxSizing: 'border-box',
@@ -57,9 +61,11 @@ type ControlBoxProps = ComponentProps<'div'> & {
   wrap?: boolean
   start?: ReactNode
   end?: ReactNode
+  /** After everything else. */
+  mark?: ReactNode
 }
 
-export function ControlBox({ invalid, size: height, wrap = false, start, end, children, ...props }: ControlBoxProps) {
+export function ControlBox({ invalid, size: height, wrap = false, start, end, mark, children, ...props }: ControlBoxProps) {
   // A press beside the text goes to the text, as in a plain field.
   const focusText = (event: MouseEvent<HTMLDivElement>) => {
     if ((event.target as Element).closest('input, button, a')) return
@@ -76,6 +82,7 @@ export function ControlBox({ invalid, size: height, wrap = false, start, end, ch
       {hasContent(start) && <span {...stylex.props(styles.slot)}>{start}</span>}
       {children}
       {hasContent(end) && <span {...stylex.props(styles.slot)}>{end}</span>}
+      {mark}
     </div>
   )
 }

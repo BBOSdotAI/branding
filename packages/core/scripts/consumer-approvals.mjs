@@ -58,6 +58,7 @@ test('approvals: a Server Action that refuses is shown, and a rejection by keybo
   assert.deepEqual(await axeViolations(page), [])
   await page.waitForFunction(() => document.activeElement.tagName === 'TEXTAREA')
   await page.keyboard.type('  Not now  ')
+  await page.keyboard.press('Tab') // Cancel
   await page.keyboard.press('Tab')
   await page.keyboard.press('Enter')
   await page.getByRole('dialog').waitFor({ state: 'detached' })

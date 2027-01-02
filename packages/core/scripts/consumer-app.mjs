@@ -10,6 +10,7 @@ import { AGENTS_PAGE } from './consumer-agents-page.mjs'
 import { APPROVAL_FILES } from './consumer-approvals-page.mjs'
 import { BRAND_FILES } from './consumer-brand-page.mjs'
 import { CARDS_PAGE, PASSED_FILES } from './consumer-cards-page.mjs'
+import { BENCHMARK_FILES } from './consumer-benchmarks-page.mjs'
 import { CONTROLS_FILES } from './consumer-controls-page.mjs'
 import { DATA_FILES } from './consumer-data-page.mjs'
 import { MOTION_FILES } from './consumer-motion-page.mjs'
@@ -28,12 +29,12 @@ export { CARD_SHADOW, PROBE } from './consumer-probe-page.mjs'
 const core = fileURLToPath(new URL('..', import.meta.url))
 const { devDependencies: dev } = JSON.parse(readFileSync(join(core, 'package.json'), 'utf8'))
 
-const BUTTONS = ['primary', 'secondary', 'ghost', 'danger']
+const BUTTONS = ['primary', 'secondary', 'ghost', 'danger', 'danger-solid']
   .flatMap((variant) => ['', 'disabled', 'loading'].map((state) => `<Button variant="${variant}" ${state} data-case="${variant} ${state}">Create task</Button>`))
   .join('\n      ')
 
 const dialog = (props) => `<Dialog title="Reject task" description="The task goes back to In Progress." trigger={<Button>Reject</Button>}
-        actions={<><Button variant="primary">Send back</Button><DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose></>} ${props}`
+        actions={<><DialogClose render={<Button variant="ghost" />}>Cancel</DialogClose><Button variant="primary">Send back</Button></>} ${props}`
 
 // No 'use client' in the pages: they are Server Components.
 const FILES = {
@@ -73,6 +74,7 @@ export default function Page() {
   ...DATA_FILES,
   ...CONTROLS_FILES,
   ...PRIMITIVES_FILES,
+  ...BENCHMARK_FILES,
   ...RUNS_FILES,
   ...BRAND_FILES,
   ...WORKFLOW_FILES,

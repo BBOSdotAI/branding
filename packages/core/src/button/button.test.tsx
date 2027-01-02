@@ -83,3 +83,34 @@ test('a quick tap looks pressed for 100 ms, and a loading button never does', ()
   expect(pressed()).toBe(false)
   vi.useRealTimers()
 })
+
+test('done shows a mark without a word of its own, and the button can still be pressed', async () => {
+  const onClick = vi.fn()
+  const marks = () => screen.getByRole('button').querySelectorAll('[aria-hidden]').length
+  const { rerender } = render(<Button onClick={onClick}>Save</Button>)
+  expect(marks()).toBe(0)
+  rerender(<Button done onClick={onClick}>Saved</Button>)
+  const button = screen.getByRole('button', { name: 'Saved' })
+  expect([marks(), button.hasAttribute('aria-busy'), button.hasAttribute('aria-disabled')]).toEqual([1, false, false])
+  await userEvent.click(button)
+  expect(onClick).toHaveBeenCalledTimes(1)
+})
+
+test('the same mark goes from loading to done, so that it can turn into the tick', () => {
+  const { rerender } = render(<Button loading>Saving</Button>)
+  const mark = screen.getByRole('button').querySelector('[aria-hidden]')
+  rerender(<Button loading={false} done>Saved</Button>)
+  expect(screen.getByRole('button').querySelector('[aria-hidden]')).toBe(mark)
+})
+
+test('an icon button shows the mark in the place of its icon', () => {
+  const { container, rerender } = render(<Button iconOnly aria-label="Save" loading={false}><svg /></Button>)
+  expect([container.querySelectorAll('svg').length, container.querySelectorAll('[aria-hidden]').length]).toEqual([1, 0])
+  rerender(<Button iconOnly aria-label="Save" loading><svg /></Button>)
+  expect([container.querySelectorAll('svg').length, container.querySelectorAll('[aria-hidden]').length]).toEqual([0, 1])
+})
+
+test('the shortcut is shown but is no part of the name', () => {
+  render(<Button shortcut="N">New task</Button>)
+  expect(screen.getByRole('button', { name: 'New task' }).textContent).toBe('New taskN')
+})

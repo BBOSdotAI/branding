@@ -69,3 +69,9 @@ test('controlled: it asks to close and stays open until the owner agrees', async
   expect(onOpenChange.mock.calls[0]?.[0]).toBe(false)
   screen.getByRole('dialog')
 })
+
+test('the line over the title and the keys are shown, and neither is part of its name', async () => {
+  render(<Dialog defaultOpen meta="AGT-04" title="Delete it?" hints={[{ keys: 'Esc', label: 'Close' }]} />)
+  const dialog = await screen.findByRole('dialog', { name: 'Delete it?' })
+  expect(dialog.textContent).toBe('AGT-04Delete it?EscClose')
+})

@@ -221,8 +221,8 @@ export default function SettingsForm({ text = english }: { text?: SettingsFormTe
                 description={<>{text.confirmBefore} <strong>{saved.address}</strong> {text.confirmAfter}</>}
                 trigger={<Button variant="danger">{text.delete}</Button>}
                 actions={<>
-                  <Button type="submit" form={deleteForm} variant="danger">{text.delete}</Button>
                   <DialogClose render={<Button variant="ghost" />}>{text.cancel}</DialogClose>
+                  <Button type="submit" form={deleteForm} variant="danger-solid">{text.delete}</Button>
                 </>}
               >
                 {/* This only closes the dialog: send the request to your API here, and check the name and the permission again on the server. */}

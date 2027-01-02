@@ -9,6 +9,11 @@ function growFrom(popup: HTMLElement, trigger: Element | null) {
   popup.style.translate = 'none'
   const to = popup.getBoundingClientRect()
   popup.style.translate = ''
+  // A sheet at the bottom of a phone slides up instead.
+  if (to.width >= document.documentElement.clientWidth) {
+    popup.style.transition = ''
+    return
+  }
   const { borderRadius, backgroundColor } = getComputedStyle(trigger)
   const round = Math.min(parseFloat(borderRadius) || 0, from.height / 2)
   popup.style.setProperty('--grow-away', `${from.x + from.width / 2 - to.x - to.width / 2}px ${from.y + from.height / 2 - to.y - to.height / 2}px`)

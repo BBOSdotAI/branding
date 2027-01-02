@@ -4,7 +4,8 @@ import { tokens } from '../../tokens/generate.mjs'
 /** A loud value for every token, so that one that does not reach a component shows. */
 export const PROBE = Object.fromEntries(Object.entries(tokens).flatMap(([group, entries]) => Object.keys(entries).map((name, index) => {
   const n = index + 1
-  const value = group === 'color' ? `rgb(${n}, 100, 200)`
+  // style: a number without a unit, and 1 turns a whole style on.
+  const value = group === 'style' ? '0' : group === 'color' ? `rgb(${n}, 100, 200)`
     : name.startsWith('font-') ? `"probe ${name}", serif`
       : group === 'elevation' ? `0 0 ${n}px rgb(${n}, 100, 200)` : group === 'layer' ? `${n + 40}`
       : name.startsWith('ease') ? 'linear'
@@ -18,7 +19,7 @@ export const CARD_SHADOW = PROBE['--os-shadow-card'].replace(/^0 0 (\S+) (.+)$/,
 export const PROBE_FILES = {
   // A theme on one part of the page. The dialog is added inside that part, so it needs a client component.
   'app/probe/page.tsx': `'use client'
-import { AgentCard, AgentNode, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Avatar, Button, ButtonLink, Card, ChatComposer, Checkbox, CloudComputerCard, CommandPalette, DenseList, Dialog, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, Menu, ParticleCanvas, Popover, ResponseRenderer, ReviewTrail, RunTimeline, SectionTitle, Skeleton, Switch, Table, Tabs, Tag, TaskCard, TaskProgress, Textarea, toast, Toaster, ToolCall, Tooltip, TopBar, UsageMeter, Workflow, Accordion, Badge, Breadcrumb, Combobox, Pagination, Progress, SegmentedControl, Slider } from '@88os/core'
+import { AgentCard, AgentNode, AppDock, ApprovalCard, ArtifactList, ArtifactRow, Avatar, Button, ButtonLink, Card, ChatComposer, Checkbox, CloudComputerCard, CommandPalette, DenseList, Dialog, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, Menu, ParticleCanvas, Popover, ResponseRenderer, ReviewTrail, RunTimeline, SectionTitle, Skeleton, Switch, Table, Tabs, Tag, TaskCard, TaskProgress, Textarea, toast, Toaster, ToolCall, Tooltip, TopBar, UsageMeter, Workflow, Accordion, Badge, Breadcrumb, ButtonGroup, Combobox, Pagination, Progress, SegmentedControl, Slider } from '@88os/core'
 import { useState } from 'react'
 import './probe.css'
 const actor = { kind: 'agent', name: 'Probe' } as const
@@ -28,6 +29,7 @@ export default function Page() {
     <div className="probe" ref={setPart}>
       <Button variant="primary" data-case="inside">Create task</Button>
       <Button data-case="border">Create task</Button>
+      <ButtonGroup label="Probe group" data-case="group"><Button>Copy</Button><Button>Move</Button></ButtonGroup>
       <Input label="Name" hint="Short." name="plain" />
       <Input label="Due" hint="Day first." error="Wrong." name="wrong" />
       <Textarea label="Reason" name="area" />

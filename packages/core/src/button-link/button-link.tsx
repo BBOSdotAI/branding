@@ -1,11 +1,11 @@
 import * as stylex from '@stylexjs/stylex'
 import type { ComponentProps, ReactElement } from 'react'
-import { buttonPress, buttonSizes, buttonStyles, type ButtonSize } from '../button-styles.ts'
+import { buttonPress, buttonSizes, buttonStyles, type ButtonSize, type ButtonVariant } from '../button-styles.ts'
 import { classNames } from '../class-names.ts'
 import { renderLink } from '../render-link.ts'
 
 export type ButtonLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
+  variant?: ButtonVariant
   /** 28, 36 or 44px high. On a touch screen each is at least 44px. */
   size?: ButtonSize
 } & (

@@ -43,6 +43,7 @@ test('runs: a version is sent back by keyboard with its id and the reason, and a
   assert.deepEqual(await axeViolations(page), [])
   await page.waitForFunction(() => document.activeElement.tagName === 'TEXTAREA')
   await page.keyboard.type('Too long')
+  await page.keyboard.press('Tab') // Cancel
   await page.keyboard.press('Tab')
   await page.keyboard.press('Enter')
   await trail.getByRole('alert').getByText('v2: Too long', { exact: true }).waitFor()

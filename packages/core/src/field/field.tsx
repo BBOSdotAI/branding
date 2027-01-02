@@ -11,6 +11,8 @@ const styles = stylex.create({
   field: {
     boxSizing: 'border-box',
     display: { default: 'grid', '[hidden]': 'none' },
+    gridTemplateColumns: 'minmax(0, 1fr)', // an input has a width of its own that the field must not take
+    alignContent: 'start', // in a row with a taller field
     gap: size['--os-space-1'],
     margin: 0,
     color: color['--os-text'],

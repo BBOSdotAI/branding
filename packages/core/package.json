@@ -61,6 +61,10 @@
       "types": "./dist/button/index.d.ts",
       "default": "./dist/button/index.js"
     },
+    "./button-group": {
+      "types": "./dist/button-group/index.d.ts",
+      "default": "./dist/button-group/index.js"
+    },
     "./button-link": {
       "types": "./dist/button-link/index.d.ts",
       "default": "./dist/button-link/index.js"

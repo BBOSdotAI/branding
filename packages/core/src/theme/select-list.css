@@ -32,7 +32,7 @@
       background: var(--os-surface);
       box-shadow: var(--os-shadow-overlay);
       color: var(--os-text);
-      clip-path: inset(0 0 calc(100% - var(--os-control)) round var(--os-radius-sm));
+      clip-path: inset(0 0 calc(100% - var(--os-control)) round var(--os-radius-field));
       opacity: 0;
       transition: clip-path var(--os-duration-fast) var(--os-ease-out), opacity var(--os-duration-fast), display var(--os-duration-fast) allow-discrete, overlay var(--os-duration-fast) allow-discrete;
     }
@@ -46,7 +46,7 @@
 
     @starting-style {
       [data-os-select]:open::picker(select) {
-        clip-path: inset(0 0 calc(100% - var(--os-control)) round var(--os-radius-sm));
+        clip-path: inset(0 0 calc(100% - var(--os-control)) round var(--os-radius-field));
         opacity: 0;
       }
     }
@@ -54,7 +54,7 @@
     [data-os-select] option {
       min-height: var(--os-control);
       padding: 0 var(--os-space-2);
-      border-radius: var(--os-radius-sm);
+      border-radius: var(--os-radius-row);
       outline-offset: -2px;
       cursor: pointer;
     }

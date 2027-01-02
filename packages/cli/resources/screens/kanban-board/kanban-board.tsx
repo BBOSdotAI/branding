@@ -78,8 +78,8 @@ export default function SprintBoard({ text = english }: { text?: KanbanBoardText
           title={text.create}
           trigger={<Button className="board-action" variant="primary">{text.create}</Button>}
           actions={<>
-            <Button type="submit" form={createForm} variant="primary">{text.create}</Button>
             <DialogClose render={<Button variant="ghost" />}>{text.cancel}</DialogClose>
+            <Button type="submit" form={createForm} variant="primary">{text.create}</Button>
           </>}
         >
           <form id={createForm} className="board-form" onSubmit={create}>

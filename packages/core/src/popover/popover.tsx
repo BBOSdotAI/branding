@@ -3,6 +3,7 @@
 import { Popover as Base } from '@base-ui/react/popover'
 import * as stylex from '@stylexjs/stylex'
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
+import { ButtonGroupContext } from '../button-group-context.ts'
 import { classNames } from '../class-names.ts'
 import { popupStyles, type Side } from '../popup-styles.ts'
 import { color, size, type } from '../theme/tokens.stylex.ts'
@@ -45,7 +46,7 @@ export function Popover({ title, description, trigger, children, side = 'bottom'
           <Base.Popup {...props} className={classNames(stylex.props(popupStyles.popup, styles.popup).className, className)}>
             <Base.Title {...stylex.props(styles.title)}>{title}</Base.Title>
             {description && <Base.Description {...stylex.props(styles.description)}>{description}</Base.Description>}
-            {children}
+            <ButtonGroupContext value={null}>{children}</ButtonGroupContext>
           </Base.Popup>
         </Base.Positioner>
       </Base.Portal>

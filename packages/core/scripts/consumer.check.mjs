@@ -5,6 +5,7 @@ import { app, openPage, readStyles } from './consumer-browser.mjs'
 import './consumer-agents.mjs'
 import './consumer-approvals.mjs'
 import './consumer-axe.mjs'
+import './consumer-benchmarks.mjs'
 import './consumer-brand.mjs'
 import './consumer-cards.mjs'
 import './consumer-chart.mjs'
@@ -32,7 +33,7 @@ import './consumer-workflow.mjs'
 test('the project wins with a class in "utilities", and its reset in "base" loses', async (t) => {
   const page = await openPage(t, '/')
   const styles = await readStyles(page.locator('[data-case="wide"]'))
-  assert.deepEqual([styles['padding-left'], styles['background-color'], styles['border-top-left-radius']], ['40px', 'rgb(40, 40, 44)', '999px'])
+  assert.deepEqual([styles['padding-left'], styles['background-color'], styles['border-top-left-radius']], ['40px', 'color(srgb 0.156863 0.156863 0.172549)', '999px'])
 })
 
 test('built with Turbopack, and the button is in the HTML from the server', async () => {
@@ -101,7 +102,7 @@ test('dialog: fits a 360px screen', async (t) => {
   const page = await openPage(t, '/', { viewport: { width: 360, height: 700 }, reducedMotion: 'reduce' })
   await page.getByRole('button', { name: 'Reject' }).click()
   const { x, width } = await page.getByRole('dialog').boundingBox()
-  assert.deepEqual([x, width], [16, 328])
+  assert.deepEqual([x, width], [0, 360])
 })
 
 test('a theme cannot make a touch target smaller than 44px or bring motion back', async (t) => {
@@ -127,7 +128,7 @@ test('the hidden attribute hides a component, as a prop and set on the element',
     element.hidden = hidden
     return `${element.tagName} ${getComputedStyle(element).display !== 'none'}`
   })))
-  assert.deepEqual(shown, ['BUTTON', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE', 'SPAN', 'DIV', 'DIV', 'HEADER', 'DIV', 'DIV', 'CANVAS', 'DIV', 'LABEL', 'SPAN', 'DIV', 'DIV', 'DIV', 'ARTICLE', 'DIV', 'FORM', 'DIV', 'SPAN', 'NAV', 'DIV', 'NAV', 'DIV', 'DIV', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
+  assert.deepEqual(shown, ['BUTTON', 'DIV', 'DIV', 'SPAN', 'DIV', 'LABEL', 'LABEL', 'FIELDSET', 'A', 'ARTICLE', 'DIV', 'DIV', 'SPAN', 'ARTICLE', 'ARTICLE', 'SPAN', 'SPAN', 'ARTICLE', 'ARTICLE', 'ARTICLE', 'UL', 'LI', 'ARTICLE', 'HEADER', 'NAV', 'DIV', 'DIV', 'UL', 'DIV', 'FIGURE', 'SPAN', 'DIV', 'DIV', 'HEADER', 'DIV', 'DIV', 'CANVAS', 'DIV', 'LABEL', 'SPAN', 'DIV', 'DIV', 'DIV', 'ARTICLE', 'DIV', 'FORM', 'DIV', 'SPAN', 'NAV', 'DIV', 'NAV', 'DIV', 'DIV', 'DIV'].map((tag) => [`${tag} false`, `${tag} true`, `${tag} false`]))
 })
 
 test('base.css: a dark page with the brand font, and the ring on a link of the project', async (t) => {

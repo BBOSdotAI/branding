@@ -110,7 +110,7 @@ test('press: with reduced motion nothing moves, and all of it still works', asyn
 test('fields: no line at rest, one when the person asks for more contrast, and a ring that closes in on focus', async (t) => {
   const [page, more] = await Promise.all([openPage(t, '/press'), openPage(t, '/press', { contrast: 'more' })])
   const edge = async (target) => (await readStyles(target.locator('[name="address"]')))['border-top-color']
-  assert.deepEqual([await edge(page), await edge(more)], ['rgba(0, 0, 0, 0)', 'rgb(120, 120, 128)'])
+  assert.deepEqual([await edge(page), await edge(more)], ['color(srgb 0 0 0 / 0)', 'rgb(120, 120, 128)'])
   assert.equal((await readStyles(more.locator('[name="one"]')))['background-color'], 'rgb(120, 120, 128)')
   const ring = async () => { const styles = await readStyles(page.locator('[name="address"]')); return [styles['outline-style'], styles['outline-width'], styles['outline-offset']] }
   assert.equal((await ring())[0], 'none')

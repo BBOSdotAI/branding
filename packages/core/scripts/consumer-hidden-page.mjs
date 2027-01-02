@@ -3,10 +3,12 @@ export const HIDDEN_FILES = {
   'app/hidden/actions.ts': `'use server'
 export async function hold() {}`,
   'app/hidden/page.tsx': `import { hold } from './actions'
-import { AgentCard, AgentNode, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Avatar, Button, ButtonLink, Card, ChatComposer, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, PageHeader, ParticleCanvas, Pattern, PriorityTag, Radio, ResponseRenderer, Reveal, ReviewTrail, RunTimeline, SectionTitle, Skeleton, StatusBadge, Switch, Table, Tabs, Tag, TaskCard, TaskProgress, ToolCall, TopBar, UsageMeter, Workflow, Accordion, Badge, Breadcrumb, Combobox, Pagination, Progress, SegmentedControl, Slider } from '@88os/core'
+import { AgentCard, AgentNode, AgentStatus, ApprovalCard, ArtifactList, ArtifactRow, AppDock, Avatar, Button, ButtonLink, Card, ChatComposer, Checkbox, CloudComputerCard, DenseList, EmptyState, Fieldset, Input, KanbanBoard, KpiTile, LineChart, Logo, PageHeader, ParticleCanvas, Pattern, PriorityTag, Radio, ResponseRenderer, Reveal, ReviewTrail, RunTimeline, SectionTitle, Select, Skeleton, StatusBadge, Switch, Table, Tabs, Tag, TaskCard, TaskProgress, ToolCall, TopBar, UsageMeter, Workflow, Accordion, Badge, Breadcrumb, ButtonGroup, Combobox, Pagination, Progress, SegmentedControl, Slider } from '@88os/core'
 export default function Page() {
   return <main>
       <Button hidden>Create task</Button>
+      <ButtonGroup label="Files" hidden><Button>Copy file</Button></ButtonGroup>
+      <Select label="Model" options={[{ value: 'a', label: 'A' }]} hidden />
       <StatusBadge status="done" hidden />
       <Input label="Title" hidden />
       <Checkbox label="Tick" hidden />
