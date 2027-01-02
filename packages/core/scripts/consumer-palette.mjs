@@ -80,6 +80,6 @@ test('palette: a theme on a part of the page reaches the palette added to it', a
   }
   await pick('', { 'background-color': probe('surface'), 'border-top-color': 'rgba(0, 0, 0, 0)', 'border-top-left-radius': probe('radius-lg'), color: probe('text') })
   await pick(' [role="option"]', { 'font-size': probe('size-ui'), 'padding-left': probe('space-2') })
-  await pick(' [role="listbox"]', { 'background-color': probe('surface-raised'), 'border-top-left-radius': probe('radius-sm'), left: probe('space-2') }, '::before')
+  await pick(' [role="listbox"]', { 'background-color': probe('surface-raised'), 'border-top-left-radius': probe('radius-row'), left: probe('space-2') }, '::before')
   await pick(' kbd', { color: probe('muted'), 'background-color': probe('tile'), 'font-size': probe('size-small'), 'border-top-left-radius': probe('radius-sm') })
 })

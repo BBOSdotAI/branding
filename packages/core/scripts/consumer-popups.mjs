@@ -67,7 +67,7 @@ test('palette: the highlight follows the arrow keys, and a search does not make 
 
 test('palette: while it closes, Enter runs nothing', async (t) => {
   const page = await openPage(t, '/palette')
-  await page.addStyleTag({ content: ':root { --os-duration-fast: 1s }' })
+  await page.addStyleTag({ content: ':root { --os-duration-base: 1s }' })
   await page.keyboard.press('Control+k')
   await page.locator('[role="combobox"]:focus').waitFor()
   await page.keyboard.press('Escape')
@@ -77,7 +77,7 @@ test('palette: while it closes, Enter runs nothing', async (t) => {
   assert.equal(await page.locator('output').textContent(), '')
 })
 
-for (const [reducedMotion, times] of [['no-preference', { menu: [460, 150], dialog: [460, 150], palette: [460, 250] }], ['reduce', { menu: [], dialog: [], palette: [] }]]) {
+for (const [reducedMotion, times] of [['no-preference', { menu: [310, 120], dialog: [310, 120], palette: [372, 170] }], ['reduce', { menu: [], dialog: [], palette: [] }]]) {
   test(`popups: they grow from their trigger and close faster than they open (motion: ${reducedMotion})`, async (t) => {
     for (const [path, button, role, name] of [['/controls', 'Actions', 'menu', 'menu'], ['/controls', 'Filter', 'dialog', 'dialog'], ['/palette', 'Search', 'dialog', 'palette']]) {
       const page = await openPage(t, path, { reducedMotion })

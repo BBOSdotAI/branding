@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import { Button } from './button.tsx'
@@ -53,4 +53,33 @@ test('an icon button needs a name', () => {
 test('each size and the outline look have their own class, and a small icon button stays round', () => {
   render(<><Button>a</Button><Button size="sm">b</Button><Button size="lg">c</Button><Button variant="outline">d</Button><Button size="sm" iconOnly aria-label="e">×</Button></>)
   expect(new Set(screen.getAllByRole('button').map((button) => button.className)).size).toBe(5)
+})
+
+test('a quick tap looks pressed for 100 ms, and a loading button never does', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'performance'] })
+  const onPointerDown = vi.fn()
+  const { rerender } = render(<Button onPointerDown={onPointerDown}>Save</Button>)
+  const button = screen.getByRole('button')
+  const pressed = () => button.hasAttribute('data-pressed')
+  fireEvent.pointerDown(button, { button: 0 })
+  expect([onPointerDown.mock.calls.length, pressed()]).toEqual([1, true])
+  vi.advanceTimersByTime(500)
+  expect(pressed()).toBe(true)
+  fireEvent.pointerUp(window)
+  vi.advanceTimersByTime(0)
+  expect(pressed()).toBe(false)
+
+  fireEvent.pointerDown(button, { button: 0 })
+  fireEvent.pointerUp(window)
+  vi.advanceTimersByTime(99)
+  expect(pressed()).toBe(true)
+  vi.advanceTimersByTime(1)
+  expect(pressed()).toBe(false)
+
+  fireEvent.pointerDown(button, { button: 2 })
+  expect(pressed()).toBe(false)
+  rerender(<Button loading>Save</Button>)
+  fireEvent.pointerDown(button, { button: 0 })
+  expect(pressed()).toBe(false)
+  vi.useRealTimers()
 })

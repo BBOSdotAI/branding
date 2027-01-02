@@ -21,10 +21,30 @@ test('press: a button gets a little smaller and comes back, a disabled one does 
     await page.mouse.down()
     const { scale } = await readStyles(button)
     await page.mouse.up()
+    await page.waitForFunction(() => !document.querySelector('[data-pressed]'))
     return [scale, (await readStyles(button)).scale]
   }
-  assert.deepEqual(await press('Save'), ['0.96', 'none'])
+  assert.deepEqual(await press('Save'), ['0.95', 'none'])
   assert.deepEqual(await press('Wait'), ['none', 'none'])
+})
+
+test('press: a tap that is over at once is seen too, in the step of each style', async (t) => {
+  const page = await openPage(t, '/press')
+  const button = page.getByRole('button', { name: 'Save' })
+  for (const [style, step] of [['signal', '0.95'], ['orbit', '0.95'], ['precision', '0.96']]) {
+    await page.evaluate((style) => { document.documentElement.dataset.style = style }, style)
+    await button.hover()
+    const seen = page.evaluate(() => new Promise((resolve) => {
+      const button = [...document.querySelectorAll('button')].find((one) => one.textContent === 'Save')
+      let low = 1
+      const look = () => { low = Math.min(low, parseFloat(getComputedStyle(button).scale) || 1); requestAnimationFrame(look) }
+      look()
+      setTimeout(() => resolve(String(low)), 400)
+    }))
+    await page.mouse.down()
+    await page.mouse.up()
+    assert.equal(await seen, step, style)
+  }
 })
 
 test('error: the field shakes once when the error comes, not when the page loads with one', async (t) => {

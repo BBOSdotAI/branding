@@ -21,8 +21,8 @@ export const cardLinkStyles = stylex.create({
     color: 'inherit',
     textDecoration: 'none',
     outline: { default: null, ':focus-visible': 'none' },
-    // Longer by what the card is lifted, or a pointer at the lower edge would leave the card and make it fall.
-    '::after': { content: '""', position: 'absolute', top: 0, insetInline: 0, bottom: { default: 0, ':hover': '-3px' }, borderRadius: size['--os-radius'] },
+    // Over the border, and longer by what the card is lifted, or a pointer at the lower edge would leave the card and make it fall.
+    '::after': { content: '""', position: 'absolute', top: 0, insetInline: 0, bottom: { default: `calc(-1 * ${size['--os-stroke']})`, ':hover': `calc(-3px - ${size['--os-stroke']})` }, borderRadius: size['--os-radius'] },
   },
 })
 

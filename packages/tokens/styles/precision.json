@@ -1,0 +1,25 @@
+{
+  "$extensions": {
+    "status": "temporary"
+  },
+  "size": {
+    "radius-sm": { "$value": "4px" },
+    "radius": { "$value": "8px" },
+    "radius-lg": { "$value": "10px" },
+    "radius-control": { "$value": "6px" },
+    "radius-field": { "$value": "6px" },
+    "radius-row": { "$value": "4px" },
+    "control": { "$value": "32px", "$extensions": { "media": { "(pointer: coarse)": "var(--os-touch)" } } },
+    "control-step": { "$value": "6px" }
+  },
+  "motion": {
+    "duration-slide": { "$value": "140ms", "$extensions": { "media": { "(prefers-reduced-motion: reduce)": "0ms" } } },
+    "lead": { "$value": "1" },
+    "ease-morph": { "$value": "cubic-bezier(0.4, 0, 0.2, 1)" },
+    "ease-press": { "$value": "cubic-bezier(0.22, 1, 0.36, 1)" },
+    "press": { "$value": "0.04" }
+  },
+  "style": {
+    "precision": { "$value": "1" }
+  }
+}

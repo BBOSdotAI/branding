@@ -60,9 +60,9 @@ const styles = stylex.create({
 })
 
 const sizes = stylex.create({
-  sm: { minHeight: { default: `calc(${size['--os-control']} - 8px - 2 * ${PAD})`, [COARSE]: TOUCH }, paddingInline: '10px', fontSize: type['--os-size-small'] },
+  sm: { minHeight: { default: `calc(${size['--os-control']} - ${size['--os-control-step']} - 2 * ${PAD})`, [COARSE]: TOUCH }, paddingInline: '10px', fontSize: type['--os-size-small'] },
   md: { minHeight: { default: `calc(${size['--os-control']} - 2 * ${PAD})`, [COARSE]: TOUCH }, paddingInline: '14px', fontSize: `calc(${type['--os-size-ui']} - 1px)` },
-  lg: { minHeight: { default: `calc(${size['--os-control']} + 8px - 2 * ${PAD})`, [COARSE]: TOUCH }, paddingInline: '18px', fontSize: type['--os-size-ui'] },
+  lg: { minHeight: { default: `calc(${size['--os-control']} + ${size['--os-control-step']} - 2 * ${PAD})`, [COARSE]: TOUCH }, paddingInline: '18px', fontSize: type['--os-size-ui'] },
 })
 
 /** icon: an svg with its own size, 14px as a rule. */

@@ -68,8 +68,8 @@ test('dialog: covers a sticky bar, and a press outside does not close it', async
   await page.getByRole('dialog').waitFor({ state: 'detached' })
 })
 
-test('dialog: opens over 460 ms, and not at all with reduced motion', async (t) => {
-  for (const [reducedMotion, expected] of [['no-preference', ['::after opacity 250', 'clip-path 460', 'opacity 460', 'translate 460']], ['reduce', []]]) {
+test('dialog: opens over 372 ms, and not at all with reduced motion', async (t) => {
+  for (const [reducedMotion, expected] of [['no-preference', ['::after opacity 170', 'clip-path 372', 'opacity 372', 'translate 372']], ['reduce', []]]) {
     const page = await openPage(t, '/', { reducedMotion })
     await page.evaluate(() => {
       window.motion = []

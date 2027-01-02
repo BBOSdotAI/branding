@@ -5,7 +5,8 @@ import { axeViolations, bareDifferences, openPage, readStyles } from './consumer
 
 const calm = { reducedMotion: 'reduce' }
 const touch = { ...calm, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } }
-const heights = (page, names, role = 'button') => Promise.all(names.map(async (name) => (await page.getByRole(role, { name, exact: true }).boundingBox()).height))
+/** Not boundingBox(): a button is turned by a hair, see pressStyles, and its box is that much larger. */
+const heights = (page, names, role = 'button') => Promise.all(names.map(async (name) => parseFloat((await readStyles(page.getByRole(role, { name, exact: true }))).height)))
 /** The value of a side of an element in every frame, until stop(). */
 const follow = async (locator, side) => {
   await locator.evaluate((element, side) => {

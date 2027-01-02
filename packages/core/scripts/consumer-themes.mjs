@@ -7,8 +7,11 @@ import { LOOKS_LIKE_A_PROJECT } from './consumer-axe.mjs'
 import { app, axeViolations, openPage } from './consumer-browser.mjs'
 
 const stress = fileURLToPath(new URL('stress-theme.css', import.meta.url))
+const style = (name) => (page) => page.evaluate((name) => { document.documentElement.dataset.style = name }, name)
 const THEMES = {
   light: (page) => page.evaluate(() => { document.documentElement.dataset.theme = 'light' }),
+  orbit: style('orbit'),
+  precision: style('precision'),
   stress: (page) => page.addStyleTag({ path: stress }),
 }
 const token = (page, name) => page.evaluate((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim(), name)
@@ -68,7 +71,7 @@ test('the CSS that "Copy theme" of the site gives works in a project, in dark, l
     const page = await openPage(t, '/', { reducedMotion: 'reduce' })
     await page.evaluate(() => document.querySelector('main').insertAdjacentHTML('beforeend', '<p data-theme="light"></p><p data-theme="dark"></p>'))
     const accents = () => page.evaluate(() => [':root', 'p[data-theme=light]', 'p[data-theme=dark]'].map((selector) => getComputedStyle(document.querySelector(selector)).getPropertyValue('--os-accent').trim()))
-    const { dark, light } = ACCENT_COLORS[accent] ?? { dark: '#f5f5f6', light: '#0a0a0a' }
+    const { dark, light } = ACCENT_COLORS[accent] ? { dark: ACCENT_COLORS[accent].dark.accent, light: ACCENT_COLORS[accent].light.accent } : { dark: '#f5f5f6', light: '#0a0a0a' }
     await page.addStyleTag({ content: accentCode(accent) })
     assert.deepEqual(await accents(), [dark, light, dark], accent)
     assert.deepEqual(await axeViolations(page), [], accent)

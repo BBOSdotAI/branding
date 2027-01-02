@@ -1,11 +1,14 @@
 // The look of Button and ButtonLink.
 import * as stylex from '@stylexjs/stylex'
-import { color, motion, size, type } from './theme/tokens.stylex.ts'
+import { pressStyles } from './press-styles.ts'
+import { color, size, type } from './theme/tokens.stylex.ts'
 
+// As in press-styles.ts: StyleX takes no text from another file.
+const DOWN = ':not(:disabled):not([aria-disabled="true"]):is(:active, [data-pressed])'
 const COARSE = '@media (pointer: coarse)'
 const TOUCH = `max(${size['--os-control']}, ${size['--os-touch']})`
-const SMALL = `calc(${size['--os-control']} - 8px)`
-const LARGE = `calc(${size['--os-control']} + 8px)`
+const SMALL = `calc(${size['--os-control']} - ${size['--os-control-step']})`
+const LARGE = `calc(${size['--os-control']} + ${size['--os-control-step']})`
 
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
@@ -26,7 +29,7 @@ export const buttonStyles = stylex.create({
     borderWidth: size['--os-stroke'],
     borderStyle: 'solid',
     borderColor: 'transparent', // forced colours drop the fill and draw this
-    borderRadius: size['--os-radius-full'],
+    borderRadius: size['--os-radius-control'],
     fontFamily: type['--os-font-sans'],
     fontSize: type['--os-size-ui'],
     fontVariantNumeric: 'tabular-nums',
@@ -37,14 +40,6 @@ export const buttonStyles = stylex.create({
     cursor: { default: 'pointer', ':disabled': 'not-allowed' },
     outline: { default: null, ':focus-visible': `2px solid ${color['--os-ring']}` },
     outlineOffset: { default: null, ':focus-visible': '2px' },
-    scale: { default: 'none', ':not(:disabled):active': { default: '0.96', '@media (prefers-reduced-motion: reduce)': 'none' } },
-    transitionProperty: 'background-color, color, scale',
-    transitionDuration: {
-      default: `${motion['--os-duration-fast']}, ${motion['--os-duration-fast']}, ${motion['--os-duration-slow']}`,
-      ':active': motion['--os-duration-fast'],
-      '@media (prefers-reduced-motion: reduce)': '0s',
-    },
-    transitionTimingFunction: `${motion['--os-ease']}, ${motion['--os-ease']}, ${motion['--os-ease-bounce']}`,
   },
   iconOnly: {
     width: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
@@ -55,6 +50,7 @@ export const buttonStyles = stylex.create({
     backgroundColor: {
       default: 'transparent',
       ':not(:disabled):hover': `color-mix(in srgb, ${color['--os-text']} 6%, transparent)`,
+      [DOWN]: color['--os-surface-raised'],
       ':disabled': color['--os-surface-raised'],
     },
     color: { default: color['--os-text'], ':disabled': color['--os-border-strong'] },
@@ -64,6 +60,7 @@ export const buttonStyles = stylex.create({
     backgroundColor: {
       default: color['--os-surface-raised'],
       ':not(:disabled):hover': `color-mix(in srgb, ${color['--os-text']} 8%, ${color['--os-surface-raised']})`,
+      [DOWN]: `color-mix(in srgb, ${color['--os-text']} 17%, ${color['--os-surface-raised']})`,
     },
     color: { default: color['--os-text'], ':disabled': color['--os-border-strong'] },
   },
@@ -72,18 +69,24 @@ export const buttonStyles = stylex.create({
       default: color['--os-accent'],
       // More of the page, and white words on an orange or a teal accent are below 4.5:1.
       ':not(:disabled):hover': `color-mix(in srgb, ${color['--os-accent']} 92%, ${color['--os-bg']})`,
+      [DOWN]: `color-mix(in srgb, ${color['--os-accent']} 74%, ${color['--os-bg']})`,
       ':disabled': color['--os-surface-raised'],
     },
     color: { default: color['--os-on-accent'], ':disabled': color['--os-border-strong'] },
   },
   ghost: {
-    backgroundColor: { default: 'transparent', ':not(:disabled):hover': color['--os-surface-raised'] },
+    backgroundColor: {
+      default: 'transparent',
+      ':not(:disabled):hover': color['--os-surface-raised'],
+      [DOWN]: `color-mix(in srgb, ${color['--os-text']} 8%, ${color['--os-surface-raised']})`,
+    },
     color: { default: color['--os-text'], ':disabled': color['--os-border-strong'] },
   },
   danger: {
     backgroundColor: {
       default: `color-mix(in srgb, ${color['--os-danger']} 12%, ${color['--os-bg']})`,
       ':not(:disabled):hover': `color-mix(in srgb, ${color['--os-danger']} 18%, ${color['--os-bg']})`,
+      [DOWN]: `color-mix(in srgb, ${color['--os-danger']} 32%, ${color['--os-bg']})`,
       ':disabled': color['--os-surface-raised'],
     },
     color: { default: color['--os-danger'], ':disabled': color['--os-border-strong'] },
@@ -101,6 +104,9 @@ export const buttonSizes = stylex.create({
   md: {},
   lg: { minHeight: { default: LARGE, [COARSE]: `max(${LARGE}, ${TOUCH})` }, paddingInline: `calc(${size['--os-space-1']} * 5.5)`, fontSize: `calc(${type['--os-size-ui']} + 1px)` },
 })
+
+/** How a button gives way. */
+export const buttonPress = (height: ButtonSize, icon = false) => [pressStyles.base, icon ? pressStyles.icon : height === 'lg' && pressStyles.large]
 
 /** The width of a button with only an icon. */
 export const iconSizes = stylex.create({

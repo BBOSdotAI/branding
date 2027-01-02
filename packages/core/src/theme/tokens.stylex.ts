@@ -58,9 +58,13 @@ export const size = stylex.defineVars({
   '--os-radius': '14px',
   '--os-radius-lg': '20px',
   '--os-radius-full': '999px',
+  '--os-radius-control': 'var(--os-radius-full)',
+  '--os-radius-field': 'calc(var(--os-radius-sm) + 2px)',
+  '--os-radius-row': 'calc(var(--os-radius-sm) + 1px)',
   '--os-stroke': '1px',
   '--os-touch': '44px',
   '--os-control': { default: '36px', '@media (pointer: coarse)': 'var(--os-touch)' },
+  '--os-control-step': '8px',
 })
 
 export const elevation = stylex.defineVars({
@@ -74,10 +78,13 @@ export const layer = stylex.defineVars({
 })
 
 export const motion = stylex.defineVars({
-  '--os-duration-fast': { default: '150ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
-  '--os-duration-base': { default: '250ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
-  '--os-duration-slow': { default: '380ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
-  '--os-duration-morph': { default: '460ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
+  '--os-duration-fast': { default: '120ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
+  '--os-duration-base': { default: '170ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
+  '--os-duration-slow': { default: '260ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
+  '--os-duration-morph': { default: '310ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
+  '--os-duration-slide': { default: '280ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
+  '--os-duration-hover': { default: '130ms', '@media (prefers-reduced-motion: reduce)': '0ms' },
+  '--os-lead': '0.55',
   '--os-duration-spin': '800ms',
   '--os-duration-loop': '1600ms',
   '--os-duration-reveal': '800ms',
@@ -87,4 +94,11 @@ export const motion = stylex.defineVars({
   '--os-ease-reveal': 'cubic-bezier(0.215, 0.61, 0.355, 1)',
   '--os-ease-morph': 'cubic-bezier(0.35, 0.3, 0.2, 1)',
   '--os-ease-open': 'cubic-bezier(0.4, 0.5, 0.1, 1)',
+  '--os-ease-press': 'linear(0, 0.28 7%, 0.83 19%, 1.09 29%, 1.16 37%, 1.1 47%, 0.99 61%, 0.97 69%, 1)',
+  '--os-press': '0.05',
+})
+
+export const style = stylex.defineVars({
+  '--os-orbit': '0',
+  '--os-precision': '0',
 })

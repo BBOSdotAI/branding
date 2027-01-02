@@ -7,8 +7,8 @@ import { classNames } from '../class-names.ts'
 import { color, elevation, motion, size, type } from '../theme/tokens.stylex.ts'
 
 const PAD = '3px'
-const FOLLOW = motion['--os-duration-morph']
-const LEAD = `calc(${FOLLOW} * 0.6)`
+const FOLLOW = motion['--os-duration-slide']
+const LEAD = `calc(${FOLLOW} * ${motion['--os-lead']})`
 const HIGH_CONTRAST = '@media (forced-colors: active)'
 
 const styles = stylex.create({

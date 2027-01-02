@@ -1,0 +1,8 @@
+{
+  "$extensions": {
+    "status": "temporary"
+  },
+  "style": {
+    "orbit": { "$value": "1" }
+  }
+}

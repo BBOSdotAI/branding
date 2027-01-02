@@ -2,8 +2,9 @@
 
 import * as stylex from '@stylexjs/stylex'
 import type { ComponentProps, MouseEvent } from 'react'
-import { buttonSizes, buttonStyles, iconSizes, type ButtonSize } from '../button-styles.ts'
+import { buttonPress, buttonSizes, buttonStyles, iconSizes, type ButtonSize } from '../button-styles.ts'
 import { classNames } from '../class-names.ts'
+import { holdPress } from '../hold-press.ts'
 import { motion } from '../theme/tokens.stylex.ts'
 
 const spin = stylex.keyframes({ to: { transform: 'rotate(1turn)' } })
@@ -37,7 +38,7 @@ export type ButtonProps = ComponentProps<'button'> & {
   loading?: boolean
 } & ({ iconOnly?: false } | { iconOnly: true; 'aria-label': string })
 
-export function Button({ variant = 'secondary', size = 'md', loading = false, iconOnly = false, type: buttonType = 'button', className, onClick, ...props }: ButtonProps) {
+export function Button({ variant = 'secondary', size = 'md', loading = false, iconOnly = false, type: buttonType = 'button', className, onClick, onPointerDown, ...props }: ButtonProps) {
   const ariaDisabled = loading || props['aria-disabled']
   const inactive = ariaDisabled === true || ariaDisabled === 'true'
   // Enter in a text field also clicks the submit button, so this stops a second submit too.
@@ -52,9 +53,13 @@ export function Button({ variant = 'secondary', size = 'md', loading = false, ic
       aria-busy={loading || props['aria-busy']}
       aria-disabled={ariaDisabled}
       className={classNames(
-        stylex.props(buttonStyles.base, buttonSizes[size], iconOnly && buttonStyles.iconOnly, iconOnly && iconSizes[size], buttonStyles[variant], inactive && buttonStyles.inactive, loading && styles.spinner).className,
+        stylex.props(buttonStyles.base, buttonPress(size, iconOnly), buttonSizes[size], iconOnly && buttonStyles.iconOnly, iconOnly && iconSizes[size], buttonStyles[variant], inactive && buttonStyles.inactive, loading && styles.spinner).className,
         className,
       )}
+      onPointerDown={(event) => {
+        if (!inactive) holdPress(event)
+        onPointerDown?.(event)
+      }}
       onClick={loading ? ignoreClick : onClick}
     />
   )

@@ -57,7 +57,7 @@ test('forms: a theme on a part of the page reaches every form control in it', as
   }
   await pick('input[name="plain"]', {
     'min-height': probe('control'), 'padding-top': probe('space-1'), 'padding-left': probe('space-4'), 'border-top-width': probe('stroke'),
-    'border-top-color': 'rgba(0, 0, 0, 0)', 'border-top-left-radius': probe('radius-sm'), 'background-color': probe('field'), color: probe('text'),
+    'border-top-color': 'rgba(0, 0, 0, 0)', 'border-top-left-radius': probe('radius-field'), 'background-color': probe('field'), color: probe('text'),
     'font-family': font(probe('font-sans')), 'font-size': probe('size-ui'), 'transition-duration': ['duration-fast', 'duration-base'].map(probe).join(', '), 'transition-timing-function': ['ease', 'ease-out'].map(probe).join(', '),
   })
   await pick('input[name="wrong"]', { 'outline-color': probe('danger') })

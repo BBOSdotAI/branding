@@ -15,13 +15,14 @@ test('a theme on a part of the page changes that part only, also the dialog adde
   }
   const font = (value) => value.replace(/^"(.+)", serif$/, '"$1", serif')
   await pick(page.locator('[data-case="inside"]'), {
-    'background-color': probe('accent'), color: probe('on-accent'), 'border-top-left-radius': probe('radius-full'), 'border-top-width': probe('stroke'),
+    'background-color': probe('accent'), color: probe('on-accent'), 'border-top-left-radius': probe('radius-control'), 'border-top-width': probe('stroke'),
     'min-height': probe('control'), 'padding-left': probe('space-4'), 'column-gap': probe('space-2'), 'font-size': probe('size-ui'),
-    'font-family': font(probe('font-sans')), 'transition-duration': ['duration-fast', 'duration-fast', 'duration-slow'].map(probe).join(', '), 'transition-timing-function': ['ease', 'ease', 'ease-bounce'].map(probe).join(', '),
+    'font-family': font(probe('font-sans')), 'transition-duration': ['duration-fast', 'duration-fast', 'duration-morph'].map(probe).join(', '), 'transition-timing-function': ['ease', 'ease', 'ease-press'].map(probe).join(', '),
   })
+  const opens = `${parseFloat(probe('duration-morph')) * 1.2}s`
   await pick(dialog, {
     'background-color': probe('surface'), color: probe('text'), 'border-top-color': 'rgba(0, 0, 0, 0)', 'padding-left': probe('space-6'),
-    'row-gap': probe('space-4'), 'font-size': probe('size-body'), 'transition-duration': [probe('duration-morph'), probe('duration-morph'), `${parseFloat(probe('duration-fast')) / 2}s`].join(', '),
+    'row-gap': probe('space-4'), 'font-size': probe('size-body'), 'transition-duration': [opens, opens, `${parseFloat(probe('duration-fast')) / 2}s`].join(', '),
     'box-shadow': 'rgb(1, 100, 200) 0px 0px 1px 0px',
   })
   await pick(dialog.getByText('Why'), { color: probe('muted') })

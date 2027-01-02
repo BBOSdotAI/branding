@@ -8,6 +8,9 @@ const CLOSING = '[data-ending-style]'
 
 const FAST = motion['--os-duration-fast']
 const MORPH = motion['--os-duration-morph']
+const HOVER = motion['--os-duration-hover']
+// A dialog is larger than a menu, so its edges get more time.
+const OPEN = `calc(${MORPH} * 1.2)`
 /** What is left of the popup when it has the size of its trigger. */
 const REST_X = 'max(0px, 100% - var(--anchor-width))'
 const REST_Y = 'max(0px, 100% - var(--anchor-height))'
@@ -58,7 +61,7 @@ export const popupStyles = stylex.create({
     translate: { default: 'none', '[data-starting-style]': MODAL_AWAY, [CLOSING]: MODAL_AWAY },
     transitionProperty: 'clip-path, translate, opacity',
     transitionDuration: {
-      default: `${MORPH}, ${MORPH}, calc(${FAST} / 2)`,
+      default: `${OPEN}, ${OPEN}, calc(${FAST} / 2)`,
       [REDUCED]: '0s',
       [CLOSING]: { default: `${motion['--os-duration-base']}, ${motion['--os-duration-base']}, ${FAST}`, [REDUCED]: '0s' },
     },
@@ -94,7 +97,7 @@ export const popupStyles = stylex.create({
     gap: size['--os-space-2'],
     minHeight: { default: size['--os-control'], '@media (pointer: coarse)': `max(${size['--os-control']}, ${size['--os-touch']})` },
     paddingInline: size['--os-space-2'],
-    borderRadius: size['--os-radius-sm'],
+    borderRadius: size['--os-radius-row'],
     color: { default: color['--os-text'], '[data-disabled]': color['--os-border-strong'] },
     textDecoration: 'none',
     cursor: { default: 'pointer', '[data-disabled]': 'not-allowed' },
@@ -112,12 +115,12 @@ export const popupStyles = stylex.create({
       zIndex: -1,
       top: 'var(--glide-top, 0)',
       bottom: 'calc(100% - var(--glide-top, 0px) - var(--glide-height, 0px))',
-      borderRadius: size['--os-radius-sm'],
+      borderRadius: size['--os-radius-row'],
       backgroundColor: color['--os-surface-raised'],
       opacity: 'var(--glide-shown, 0)',
       transitionProperty: 'top, bottom, opacity, background-color',
-      transitionDuration: { default: `calc(${MORPH} * var(--glide-top-pace, 0)), calc(${MORPH} * var(--glide-bottom-pace, 0)), ${FAST}, ${FAST}`, [REDUCED]: '0s' },
-      transitionTimingFunction: motion['--os-ease-morph'],
+      transitionDuration: { default: `calc(${HOVER} * var(--glide-top-pace, 0)), calc(${HOVER} * var(--glide-bottom-pace, 0)), ${FAST}, ${FAST}`, [REDUCED]: '0s' },
+      transitionTimingFunction: motion['--os-ease-out'],
     },
   },
 })

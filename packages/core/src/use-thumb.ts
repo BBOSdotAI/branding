@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 
+const LEAD = 'var(--os-lead)'
+
 /**
  * Says where the chosen item of a row is, the one with [data-chosen], for thumbStyles to draw a thumb that slides.
  * The edge in front is quick, the edge behind is slow. The ref goes on the row.
@@ -13,7 +15,7 @@ export function useThumb(chosen: unknown) {
     const slide = !jump && left.current !== undefined
     const right = item.offsetLeft > (left.current ?? 0)
     left.current = item.offsetLeft
-    const values = { left: `${item.offsetLeft}px`, width: `${item.offsetWidth}px`, 'left-pace': slide ? (right ? 1 : 0.6) : 0, 'right-pace': slide ? (right ? 0.6 : 1) : 0, shown: 1, item: 'transparent' }
+    const values = { left: `${item.offsetLeft}px`, width: `${item.offsetWidth}px`, 'left-pace': slide ? (right ? 1 : LEAD) : 0, 'right-pace': slide ? (right ? LEAD : 1) : 0, shown: 1, item: 'transparent' }
     for (const [name, value] of Object.entries(values)) row.current.style.setProperty(`--thumb-${name}`, String(value))
   }
   useLayoutEffect(() => place(false), [chosen])

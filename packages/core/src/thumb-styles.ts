@@ -13,7 +13,7 @@ export const thumbStyles = stylex.create({
     pointerEvents: 'none',
     transitionProperty: 'left, right',
     transitionDuration: {
-      default: `calc(${motion['--os-duration-morph']} * var(--thumb-left-pace, 0)), calc(${motion['--os-duration-morph']} * var(--thumb-right-pace, 0))`,
+      default: `calc(${motion['--os-duration-slide']} * var(--thumb-left-pace, 0)), calc(${motion['--os-duration-slide']} * var(--thumb-right-pace, 0))`,
       '@media (prefers-reduced-motion: reduce)': '0s',
     },
     transitionTimingFunction: motion['--os-ease-morph'],

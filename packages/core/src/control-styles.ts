@@ -18,7 +18,7 @@ export const controlStyles = stylex.create({
     borderStyle: 'solid',
     // At rest a field is a lighter patch without a line. Forced colours draw this border.
     borderColor: { default: 'transparent', [MORE]: color['--os-border-strong'] },
-    borderRadius: size['--os-radius-sm'],
+    borderRadius: size['--os-radius-field'],
     // Not :hover alone: in StyleX it beats :disabled.
     backgroundColor: {
       default: color['--os-field'],
@@ -59,12 +59,12 @@ export type ControlSize = 'sm' | 'md' | 'lg'
 
 const COARSE = '@media (pointer: coarse)'
 const TEXT = `max(16px, ${type['--os-size-body']})`
-const LARGE = `calc(${size['--os-control']} + 8px)`
+const LARGE = `calc(${size['--os-control']} + ${size['--os-control-step']})`
 
 const sizes = stylex.create({
   sm: {
     paddingBlock: `calc(${size['--os-space-1']} / 2)`,
-    minHeight: { default: `calc(${size['--os-control']} - 8px)`, [COARSE]: `max(${size['--os-control']}, ${size['--os-touch']})` },
+    minHeight: { default: `calc(${size['--os-control']} - ${size['--os-control-step']})`, [COARSE]: `max(${size['--os-control']}, ${size['--os-touch']})` },
     paddingInline: `calc(${size['--os-space-1']} * 2.5)`,
     fontSize: { default: `calc(${type['--os-size-ui']} - 1px)`, [COARSE]: TEXT },
   },

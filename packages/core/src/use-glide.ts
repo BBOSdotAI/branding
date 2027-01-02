@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 
 const FADE = 150
+const LEAD = 'var(--os-lead)'
 
 /**
  * Follows the row with [data-highlighted], by the mouse and by the keys, for popupStyles.glide to draw one highlight that slides.
@@ -23,8 +24,8 @@ export function useGlide() {
       // The edge in front is quick, the edge behind is slow. 0: no slide.
       const down = row.offsetTop >= top
       top = row.offsetTop
-      list.style.setProperty('--glide-top-pace', slide ? (down ? '1' : '0.6') : '0')
-      list.style.setProperty('--glide-bottom-pace', slide ? (down ? '0.6' : '1') : '0')
+      list.style.setProperty('--glide-top-pace', slide ? (down ? '1' : LEAD) : '0')
+      list.style.setProperty('--glide-bottom-pace', slide ? (down ? LEAD : '1') : '0')
       list.style.setProperty('--glide-top', `${row.offsetTop}px`)
       list.style.setProperty('--glide-height', `${row.offsetHeight}px`)
     }
